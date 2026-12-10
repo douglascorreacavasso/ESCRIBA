@@ -1,5 +1,5 @@
 {
-  "versao": "1.1",
+  "versao": "1.2",
   "data": "2026-12-10",
   "titulo": "Catálogo de referência de escritas, fonética e notações — ESCRIBA",
   "escopo": "Dados públicos e hipóteses metodológicas, nenhuma fotografia privada ou leitura confirmada. Intervalos Unicode são blocos de referência, não inventários fonéticos completos; valores de leitura exigem fonte e modo.",
@@ -1962,7 +1962,7 @@
       "modo": "ingles_referencia_dialetal",
       "codigo": "U+1046B",
       "caractere": "𐑫",
-      "ipa": "ʊ",
+      "ipa": "ʊ~u",
       "classe": "curta",
       "fonte": "https://www.shavian.info/alphabet/",
       "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
@@ -2162,10 +2162,1066 @@
       "modo": "ingles_referencia_dialetal",
       "codigo": "U+1047F",
       "caractere": "𐑿",
-      "ipa": "ju(ː)",
+      "ipa": "juː",
       "classe": "composta",
       "fonte": "https://www.shavian.info/alphabet/",
       "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "e",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "ɛ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "iː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "i",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "əʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "oʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "uː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "u",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɒ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɑ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ər",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10000",
+      "caractere": "𐀀",
+      "ipa": "a",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10001",
+      "caractere": "𐀁",
+      "ipa": "e",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10002",
+      "caractere": "𐀂",
+      "ipa": "i",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10003",
+      "caractere": "𐀃",
+      "ipa": "o",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10004",
+      "caractere": "𐀄",
+      "ipa": "u",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10005",
+      "caractere": "𐀅",
+      "ipa": "da",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10006",
+      "caractere": "𐀆",
+      "ipa": "de",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10007",
+      "caractere": "𐀇",
+      "ipa": "di",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10008",
+      "caractere": "𐀈",
+      "ipa": "do",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10009",
+      "caractere": "𐀉",
+      "ipa": "du",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000A",
+      "caractere": "𐀊",
+      "ipa": "ja",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000B",
+      "caractere": "𐀋",
+      "ipa": "je",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000D",
+      "caractere": "𐀍",
+      "ipa": "jo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000E",
+      "caractere": "𐀎",
+      "ipa": "ju",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000F",
+      "caractere": "𐀏",
+      "ipa": "ka",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10010",
+      "caractere": "𐀐",
+      "ipa": "ke",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10011",
+      "caractere": "𐀑",
+      "ipa": "ki",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10012",
+      "caractere": "𐀒",
+      "ipa": "ko",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10013",
+      "caractere": "𐀓",
+      "ipa": "ku",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10014",
+      "caractere": "𐀔",
+      "ipa": "ma",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10015",
+      "caractere": "𐀕",
+      "ipa": "me",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10016",
+      "caractere": "𐀖",
+      "ipa": "mi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10017",
+      "caractere": "𐀗",
+      "ipa": "mo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10018",
+      "caractere": "𐀘",
+      "ipa": "mu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10019",
+      "caractere": "𐀙",
+      "ipa": "na",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001A",
+      "caractere": "𐀚",
+      "ipa": "ne",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001B",
+      "caractere": "𐀛",
+      "ipa": "ni",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001C",
+      "caractere": "𐀜",
+      "ipa": "no",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001D",
+      "caractere": "𐀝",
+      "ipa": "nu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001E",
+      "caractere": "𐀞",
+      "ipa": "pa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001F",
+      "caractere": "𐀟",
+      "ipa": "pe",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10020",
+      "caractere": "𐀠",
+      "ipa": "pi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10021",
+      "caractere": "𐀡",
+      "ipa": "po",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10022",
+      "caractere": "𐀢",
+      "ipa": "pu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10023",
+      "caractere": "𐀣",
+      "ipa": "qa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10024",
+      "caractere": "𐀤",
+      "ipa": "qe",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10025",
+      "caractere": "𐀥",
+      "ipa": "qi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10026",
+      "caractere": "𐀦",
+      "ipa": "qo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10028",
+      "caractere": "𐀨",
+      "ipa": "ra",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10029",
+      "caractere": "𐀩",
+      "ipa": "re",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002A",
+      "caractere": "𐀪",
+      "ipa": "ri",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002B",
+      "caractere": "𐀫",
+      "ipa": "ro",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002C",
+      "caractere": "𐀬",
+      "ipa": "ru",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002D",
+      "caractere": "𐀭",
+      "ipa": "sa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002E",
+      "caractere": "𐀮",
+      "ipa": "se",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002F",
+      "caractere": "𐀯",
+      "ipa": "si",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10030",
+      "caractere": "𐀰",
+      "ipa": "so",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10031",
+      "caractere": "𐀱",
+      "ipa": "su",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10032",
+      "caractere": "𐀲",
+      "ipa": "ta",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10033",
+      "caractere": "𐀳",
+      "ipa": "te",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10034",
+      "caractere": "𐀴",
+      "ipa": "ti",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10035",
+      "caractere": "𐀵",
+      "ipa": "to",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10036",
+      "caractere": "𐀶",
+      "ipa": "tu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10037",
+      "caractere": "𐀷",
+      "ipa": "wa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10038",
+      "caractere": "𐀸",
+      "ipa": "we",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10039",
+      "caractere": "𐀹",
+      "ipa": "wi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003A",
+      "caractere": "𐀺",
+      "ipa": "wo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003C",
+      "caractere": "𐀼",
+      "ipa": "za",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003D",
+      "caractere": "𐀽",
+      "ipa": "ze",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003F",
+      "caractere": "𐀿",
+      "ipa": "zo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
     }
   ],
   "modelos_composicao": [
