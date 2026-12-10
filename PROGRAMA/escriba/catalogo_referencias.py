@@ -103,3 +103,30 @@ def exportar_sqlite(destino, incluir_glifos=True):
         return totais
     finally:
         Path(tmp).unlink(missing_ok=True)
+
+def interpretar_sequencia(sistema, modo, caracteres):
+    """Somente caracteres de referência já transcritos; nunca reconhece uma foto.
+    Cada unidade mantém as alternativas, a fonte e a ausência de leitura."""
+    d=carregar()
+    if not isinstance(caracteres,str) or len(caracteres)>10000:
+        raise ValueError("Sequência inválida ou muito longa")
+    registros=[v for v in d.get("valores_foneticos",[])
+               if v["sistema"]==sistema and v["modo"]==modo]
+    if not registros:
+        raise ValueError("Modo sem valores catalogados")
+    indice={v["caractere"]:v for v in registros}
+    unidades=[]
+    for ch in caracteres:
+        if ch.isspace():
+            unidades.append({"caractere":ch,"estado":"separador","valor":None})
+            continue
+        v=indice.get(ch)
+        unidades.append({"caractere":ch,"codigo":f"U+{ord(ch):04X}",
+                         "estado":"referencia" if v else "desconhecido",
+                         "valor":v["ipa"] if v else None,
+                         "tipo_valor":v.get("tipo_valor","fonetico_aproximado") if v else None,
+                         "fonte":v["fonte"] if v else None})
+    return {"sistema":sistema,"modo":modo,"unidades":unidades,
+            "desconhecidos":sum(u["estado"]=="desconhecido" for u in unidades),
+            "traducao":None,
+            "nota":"Transcrição de caracteres de referência, não interpretação de escrita desconhecida."}
