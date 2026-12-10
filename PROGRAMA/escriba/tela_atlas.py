@@ -133,5 +133,38 @@ def abrir(app):
             txt.insert("end",f"{r['marca']} -> {r['base']} | {r['lado']} | ambiguo={r['ambiguo']}\\n")
         txt.config(state="disabled")
     ttk.Button(bar,text="Modificadores",command=lambda:app.safe(marcas)).pack(side="left")
+    def catalogo_publico():
+        from tkinter import filedialog, messagebox
+        from .catalogo_referencias import buscar, exportar_sqlite
+        w=tk.Toplevel(win);w.title("Catálogo público — referências, não traduções")
+        w.geometry("850x520")
+        filtro=tk.StringVar()
+        entrada=ttk.Entry(w,textvariable=filtro);entrada.pack(fill="x",padx=8,pady=6)
+        ttk.Label(w,text="Pesquise por sistema, traço, elemento ou conceito.").pack()
+        area=ttk.Frame(w);area.pack(fill="both",expand=True,padx=8,pady=6)
+        texto=tk.Text(area,wrap="word",height=18)
+        rolar=ttk.Scrollbar(area,command=texto.yview)
+        texto.configure(yscrollcommand=rolar.set)
+        rolar.pack(side="right",fill="y");texto.pack(side="left",fill="both",expand=True)
+        def atualizar(*args):
+            import json
+            dados=buscar(filtro.get())
+            texto.config(state="normal");texto.delete("1.0","end")
+            texto.insert("end",f"{len(dados)} registros encontrados. Nenhuma tradução confirmada.\n\n")
+            for v in dados:
+                texto.insert("end",json.dumps(v,ensure_ascii=False,indent=2)+"\n\n")
+            texto.config(state="disabled")
+        def exportar():
+            arquivo=filedialog.asksaveasfilename(parent=w,defaultextension=".sqlite",filetypes=[("SQLite","*.sqlite")],title="Criar banco novo de referências")
+            if not arquivo:return
+            try:
+                totais=exportar_sqlite(arquivo)
+            except Exception as e:
+                messagebox.showerror("Exportação",str(e),parent=w);return
+            messagebox.showinfo("Banco de referências",str(totais),parent=w)
+        filtro.trace_add("write",atualizar)
+        ttk.Button(w,text="Exportar banco SQLite",command=exportar).pack(pady=6)
+        atualizar()
+    ttk.Button(bar,text="Catálogo público",command=lambda:app.safe(catalogo_publico)).pack(side="left")
     tipo.trace_add("write",lambda *a:render() if "d" in state else None)
     carregar()
