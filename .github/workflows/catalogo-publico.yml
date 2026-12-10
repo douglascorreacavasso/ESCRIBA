@@ -28,13 +28,16 @@ jobs:
           assert len(d["sistemas"])==len({s["id"] for s in d["sistemas"]})>=52
           assert [e["z"] for e in d["quimica"]["elementos"]]==list(range(1,119))
           assert len({e["sigla"] for e in d["quimica"]["elementos"]})==118
-          assert len(d["valores_foneticos"])==48
+          assert len(d["valores_foneticos"])>=152
+          assert len({(v["sistema"],v["modo"],v["codigo"]) for v in d["valores_foneticos"]})==len(d["valores_foneticos"])
+          assert sum(v["sistema"]=="linearb" for v in d["valores_foneticos"])==60
+          assert sum(v["modo"]=="ingles_referencia_dialetal" for v in d["valores_foneticos"])==48
           assert any(r.get("sigla")=="Au" for r in buscar("ouro"))
           assert any(r.get("id")=="duployan" for r in buscar("duployan"))
           assert len(list(glifos("shavian")))==48
           assert len(list(glifos("tengwar")))==0
           totais=exportar_sqlite("escriba_referencias.sqlite")
-          assert totais["glifos"]>10000 and totais["elementos"]==118 and totais["fonetica"]==48
+          assert totais["glifos"]>10000 and totais["elementos"]==118 and totais["fonetica"]==len(d["valores_foneticos"])
           with sqlite3.connect("escriba_referencias.sqlite") as c:
               assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
               assert c.execute("SELECT nome FROM elementos WHERE z=79").fetchone()[0]=="Ouro"
