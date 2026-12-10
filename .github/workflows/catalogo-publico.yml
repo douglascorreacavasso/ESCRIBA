@@ -1,0 +1,52 @@
+name: Validar catálogo público de referências
+on:
+  push:
+    paths:
+      - 'PROGRAMA/escriba/catalogo_escritas.json'
+      - 'PROGRAMA/escriba/catalogo_referencias.py'
+      - '.github/workflows/catalogo-publico.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar dados e gerar banco
+        working-directory: PROGRAMA
+        run: |
+          python -m py_compile escriba/catalogo_referencias.py escriba/tela_atlas.py
+          python - <<'PY'
+          from escriba.catalogo_referencias import carregar, buscar, glifos, exportar_sqlite
+          import sqlite3
+          d=carregar()
+          assert len(d["sistemas"])==len({s["id"] for s in d["sistemas"]})>=52
+          assert [e["z"] for e in d["quimica"]["elementos"]]==list(range(1,119))
+          assert len({e["sigla"] for e in d["quimica"]["elementos"]})==118
+          assert len(d["valores_foneticos"])==48
+          assert any(r.get("sigla")=="Au" for r in buscar("ouro"))
+          assert any(r.get("id")=="duployan" for r in buscar("duployan"))
+          assert len(list(glifos("shavian")))==48
+          assert len(list(glifos("tengwar")))==0
+          totais=exportar_sqlite("escriba_referencias.sqlite")
+          assert totais["glifos"]>10000 and totais["elementos"]==118 and totais["fonetica"]==48
+          with sqlite3.connect("escriba_referencias.sqlite") as c:
+              assert c.execute("PRAGMA integrity_check").fetchone()[0]=="ok"
+              assert c.execute("SELECT nome FROM elementos WHERE z=79").fetchone()[0]=="Ouro"
+          try:
+              exportar_sqlite("escriba_referencias.sqlite",False)
+              raise AssertionError("Sobrescrita indevida")
+          except FileExistsError:
+              pass
+          print(totais)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: escriba-referencias-sqlite
+          path: PROGRAMA/escriba_referencias.sqlite
+          if-no-files-found: error
