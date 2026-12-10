@@ -1,5 +1,5 @@
 {
-  "versao": "1.2",
+  "versao": "1.3",
   "data": "2026-12-10",
   "titulo": "Catálogo de referência de escritas, fonética e notações — ESCRIBA",
   "escopo": "Dados públicos e hipóteses metodológicas, nenhuma fotografia privada ou leitura confirmada. Intervalos Unicode são blocos de referência, não inventários fonéticos completos; valores de leitura exigem fonte e modo.",
@@ -1660,6 +1660,159 @@
         "elemento": null,
         "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
         "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F700",
+        "caractere": "🜀",
+        "conceito": "quintessência",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F701",
+        "caractere": "🜁",
+        "conceito": "ar",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F702",
+        "caractere": "🜂",
+        "conceito": "fogo",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F703",
+        "caractere": "🜃",
+        "conceito": "terra",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F704",
+        "caractere": "🜄",
+        "conceito": "água",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F71A",
+        "caractere": "🜚",
+        "conceito": "ouro",
+        "tipo": "metal",
+        "elemento": "Au",
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F71B",
+        "caractere": "🜛",
+        "conceito": "prata",
+        "tipo": "metal",
+        "elemento": "Ag",
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F713",
+        "caractere": "🜓",
+        "conceito": "cinábrio",
+        "tipo": "mineral",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F72B",
+        "caractere": "🜫",
+        "conceito": "minério de antimônio",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F73E",
+        "caractere": "🜾",
+        "conceito": "minério de bismuto",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F75B",
+        "caractere": "🝛",
+        "conceito": "amálgama",
+        "tipo": "mistura",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F75F",
+        "caractere": "🝟",
+        "conceito": "precipitado",
+        "tipo": "processo/produto",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F763",
+        "caractere": "🝣",
+        "conceito": "purificação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F764",
+        "caractere": "🝤",
+        "conceito": "putrefação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76A",
+        "caractere": "🝪",
+        "conceito": "alambique",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76B",
+        "caractere": "🝫",
+        "conceito": "banho-maria",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76D",
+        "caractere": "🝭",
+        "conceito": "retorta",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
       }
     ]
   },
@@ -3222,6 +3375,806 @@
       "tipo_valor": "transliteracao_convencional_nao_IPA",
       "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
       "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10400",
+      "caractere": "𐐀",
+      "ipa": "i",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10401",
+      "caractere": "𐐁",
+      "ipa": "e~eɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10402",
+      "caractere": "𐐂",
+      "ipa": "ɑ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10403",
+      "caractere": "𐐃",
+      "ipa": "ɔ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10404",
+      "caractere": "𐐄",
+      "ipa": "o~oʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10405",
+      "caractere": "𐐅",
+      "ipa": "u",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10406",
+      "caractere": "𐐆",
+      "ipa": "ɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10407",
+      "caractere": "𐐇",
+      "ipa": "ɛ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10408",
+      "caractere": "𐐈",
+      "ipa": "æ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10409",
+      "caractere": "𐐉",
+      "ipa": "ɒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040A",
+      "caractere": "𐐊",
+      "ipa": "ʌ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040B",
+      "caractere": "𐐋",
+      "ipa": "ʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040C",
+      "caractere": "𐐌",
+      "ipa": "aɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040D",
+      "caractere": "𐐍",
+      "ipa": "aʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040E",
+      "caractere": "𐐎",
+      "ipa": "w",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040F",
+      "caractere": "𐐏",
+      "ipa": "j",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10410",
+      "caractere": "𐐐",
+      "ipa": "h",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10411",
+      "caractere": "𐐑",
+      "ipa": "p",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10412",
+      "caractere": "𐐒",
+      "ipa": "b",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10413",
+      "caractere": "𐐓",
+      "ipa": "t",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10414",
+      "caractere": "𐐔",
+      "ipa": "d",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10415",
+      "caractere": "𐐕",
+      "ipa": "tʃ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10416",
+      "caractere": "𐐖",
+      "ipa": "dʒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10417",
+      "caractere": "𐐗",
+      "ipa": "k",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10418",
+      "caractere": "𐐘",
+      "ipa": "ɡ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10419",
+      "caractere": "𐐙",
+      "ipa": "f",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041A",
+      "caractere": "𐐚",
+      "ipa": "v",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041B",
+      "caractere": "𐐛",
+      "ipa": "θ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041C",
+      "caractere": "𐐜",
+      "ipa": "ð",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041D",
+      "caractere": "𐐝",
+      "ipa": "s",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041E",
+      "caractere": "𐐞",
+      "ipa": "z",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041F",
+      "caractere": "𐐟",
+      "ipa": "ʃ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10420",
+      "caractere": "𐐠",
+      "ipa": "ʒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10421",
+      "caractere": "𐐡",
+      "ipa": "r",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10422",
+      "caractere": "𐐢",
+      "ipa": "l",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10423",
+      "caractere": "𐐣",
+      "ipa": "m",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10424",
+      "caractere": "𐐤",
+      "ipa": "n",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10425",
+      "caractere": "𐐥",
+      "ipa": "ŋ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10426",
+      "caractere": "𐐦",
+      "ipa": "ɔɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10427",
+      "caractere": "𐐧",
+      "ipa": "ju",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10428",
+      "caractere": "𐐨",
+      "ipa": "i",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10429",
+      "caractere": "𐐩",
+      "ipa": "e~eɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042A",
+      "caractere": "𐐪",
+      "ipa": "ɑ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042B",
+      "caractere": "𐐫",
+      "ipa": "ɔ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042C",
+      "caractere": "𐐬",
+      "ipa": "o~oʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042D",
+      "caractere": "𐐭",
+      "ipa": "u",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042E",
+      "caractere": "𐐮",
+      "ipa": "ɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042F",
+      "caractere": "𐐯",
+      "ipa": "ɛ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10430",
+      "caractere": "𐐰",
+      "ipa": "æ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10431",
+      "caractere": "𐐱",
+      "ipa": "ɒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10432",
+      "caractere": "𐐲",
+      "ipa": "ʌ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10433",
+      "caractere": "𐐳",
+      "ipa": "ʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10434",
+      "caractere": "𐐴",
+      "ipa": "aɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10435",
+      "caractere": "𐐵",
+      "ipa": "aʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10436",
+      "caractere": "𐐶",
+      "ipa": "w",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10437",
+      "caractere": "𐐷",
+      "ipa": "j",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10438",
+      "caractere": "𐐸",
+      "ipa": "h",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10439",
+      "caractere": "𐐹",
+      "ipa": "p",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043A",
+      "caractere": "𐐺",
+      "ipa": "b",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043B",
+      "caractere": "𐐻",
+      "ipa": "t",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043C",
+      "caractere": "𐐼",
+      "ipa": "d",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043D",
+      "caractere": "𐐽",
+      "ipa": "tʃ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043E",
+      "caractere": "𐐾",
+      "ipa": "dʒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043F",
+      "caractere": "𐐿",
+      "ipa": "k",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10440",
+      "caractere": "𐑀",
+      "ipa": "ɡ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10441",
+      "caractere": "𐑁",
+      "ipa": "f",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10442",
+      "caractere": "𐑂",
+      "ipa": "v",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10443",
+      "caractere": "𐑃",
+      "ipa": "θ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10444",
+      "caractere": "𐑄",
+      "ipa": "ð",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10445",
+      "caractere": "𐑅",
+      "ipa": "s",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10446",
+      "caractere": "𐑆",
+      "ipa": "z",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10447",
+      "caractere": "𐑇",
+      "ipa": "ʃ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10448",
+      "caractere": "𐑈",
+      "ipa": "ʒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10449",
+      "caractere": "𐑉",
+      "ipa": "r",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044A",
+      "caractere": "𐑊",
+      "ipa": "l",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044B",
+      "caractere": "𐑋",
+      "ipa": "m",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044C",
+      "caractere": "𐑌",
+      "ipa": "n",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044D",
+      "caractere": "𐑍",
+      "ipa": "ŋ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044E",
+      "caractere": "𐑎",
+      "ipa": "ɔɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044F",
+      "caractere": "𐑏",
+      "ipa": "ju",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
     }
   ],
   "modelos_composicao": [
@@ -3300,6 +4253,36 @@
       ],
       "testes": [
         "Manter hipóteses fonograma, logograma e determinativo concorrentes."
+      ]
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-20/",
+      "observaveis": [
+        "pares maiúscula/minúscula por tamanho",
+        "formas consonantais relacionadas",
+        "sequência fonêmica"
+      ],
+      "testes": [
+        "Comparar escala sem contar a caixa como um fonema novo.",
+        "Separar grafia histórica de pronúncia moderna."
+      ]
+    },
+    {
+      "sistema": "tengwar",
+      "modo": "portugues_brasileiro_adaptacao",
+      "fonte": "https://www.tecendil.com/?mode=brazilian-portuguese&q=falam",
+      "observaveis": [
+        "posição de vogais",
+        "nasalização",
+        "dígrafos",
+        "variação de modo"
+      ],
+      "testes": [
+        "Consultar transcrição específica em português do Brasil; não reutilizar automaticamente o modo Quenya.",
+        "Registrar se o mapa é ortográfico ou fonético.",
+        "Comparar palavras inteiras e manter variantes."
       ]
     }
   ]
