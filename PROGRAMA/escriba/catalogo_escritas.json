@@ -1,5 +1,5 @@
 {
-  "versao": "1.0",
+  "versao": "1.1",
   "data": "2026-12-10",
   "titulo": "Catálogo de referência de escritas, fonética e notações — ESCRIBA",
   "escopo": "Dados públicos e hipóteses metodológicas, nenhuma fotografia privada ou leitura confirmada. Intervalos Unicode são blocos de referência, não inventários fonéticos completos; valores de leitura exigem fonte e modo.",
@@ -1685,5 +1685,566 @@
     "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript",
     "https://www.repository.cam.ac.uk/items/f50c0df4-f355-4bc0-be2a-8e960b2bb5da"
   ],
-  "restricoes": "Catálogo contém metadados e caracteres Unicode, não distribui fontes, mapas privados, imagens de glifos autenticadas nem pronúncias não verificadas."
+  "restricoes": "Catálogo contém metadados e caracteres Unicode, não distribui fontes, mapas privados, imagens de glifos autenticadas nem pronúncias não verificadas.",
+  "valores_foneticos": [
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10450",
+      "caractere": "𐑐",
+      "ipa": "p",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10451",
+      "caractere": "𐑑",
+      "ipa": "t",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10452",
+      "caractere": "𐑒",
+      "ipa": "k",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10453",
+      "caractere": "𐑓",
+      "ipa": "f",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10454",
+      "caractere": "𐑔",
+      "ipa": "θ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10455",
+      "caractere": "𐑕",
+      "ipa": "s",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10456",
+      "caractere": "𐑖",
+      "ipa": "ʃ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10457",
+      "caractere": "𐑗",
+      "ipa": "tʃ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10458",
+      "caractere": "𐑘",
+      "ipa": "j",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10459",
+      "caractere": "𐑙",
+      "ipa": "ŋ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045A",
+      "caractere": "𐑚",
+      "ipa": "b",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045B",
+      "caractere": "𐑛",
+      "ipa": "d",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045C",
+      "caractere": "𐑜",
+      "ipa": "ɡ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045D",
+      "caractere": "𐑝",
+      "ipa": "v",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045E",
+      "caractere": "𐑞",
+      "ipa": "ð",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045F",
+      "caractere": "𐑟",
+      "ipa": "z",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10460",
+      "caractere": "𐑠",
+      "ipa": "ʒ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10461",
+      "caractere": "𐑡",
+      "ipa": "dʒ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10462",
+      "caractere": "𐑢",
+      "ipa": "w",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10463",
+      "caractere": "𐑣",
+      "ipa": "h",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10464",
+      "caractere": "𐑤",
+      "ipa": "l",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10465",
+      "caractere": "𐑥",
+      "ipa": "m",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ~i",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "ɛ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɒ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046E",
+      "caractere": "𐑮",
+      "ipa": "r",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046F",
+      "caractere": "𐑯",
+      "ipa": "n",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "iː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "əʊ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "u(ː)",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047E",
+      "caractere": "𐑾",
+      "ipa": "ɪə",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047F",
+      "caractere": "𐑿",
+      "ipa": "ju(ː)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    }
+  ],
+  "modelos_composicao": [
+    {
+      "sistema": "tengwar",
+      "modo": "familia_geral",
+      "fonte": "https://at.boktypografen.se/tengwar.htm",
+      "observaveis": [
+        "comprimento e posição da haste",
+        "lado do arco",
+        "arco aberto/fechado",
+        "arco único/duplo",
+        "diacrítico superior/inferior",
+        "portador vocálico"
+      ],
+      "testes": [
+        "Comparar bases sem diacríticos e manter versão com diacríticos.",
+        "Testar se a posição da marca distingue a leitura e se depende do modo.",
+        "Não tratar todos os arcos como vogais."
+      ]
+    },
+    {
+      "sistema": "sarati",
+      "modo": "valorações distintas",
+      "fonte": "https://at.boktypografen.se/sarati_valuations.htm",
+      "observaveis": [
+        "barra",
+        "orientação da linha",
+        "marcas"
+      ],
+      "testes": [
+        "Testar orientações por sequência.",
+        "Separar versões históricas da escrita."
+      ]
+    },
+    {
+      "sistema": "duployan",
+      "modo": "família taquigráfica",
+      "fonte": "https://www.unicode.org/notes/tn37/tn37-1.html",
+      "observaveis": [
+        "ângulos de consoantes",
+        "arcos vocálicos",
+        "tangentes",
+        "continuidade",
+        "posição relativa"
+      ],
+      "testes": [
+        "Comparar palavras como caminhos conectados.",
+        "Testar rotação de vogais apenas quando prevista no modo.",
+        "Não deduzir ordem da caneta de uma foto estática."
+      ]
+    },
+    {
+      "sistema": "shavian",
+      "modo": "inglês",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "observaveis": [
+        "altura da letra",
+        "posição acima/abaixo da linha",
+        "pares de formas"
+      ],
+      "testes": [
+        "Normalizar escala global sem perder altura relativa.",
+        "Comparar pares surdos/sonoros com valores explicitados."
+      ]
+    },
+    {
+      "sistema": "egyptian",
+      "modo": "funções de signos",
+      "fonte": "https://www.unicode.org/reports/tr57/tr57-3.html",
+      "observaveis": [
+        "agrupamento",
+        "orientação",
+        "repetição",
+        "posição final"
+      ],
+      "testes": [
+        "Manter hipóteses fonograma, logograma e determinativo concorrentes."
+      ]
+    }
+  ]
 }
