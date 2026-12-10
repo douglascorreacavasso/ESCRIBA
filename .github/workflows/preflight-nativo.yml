@@ -23,7 +23,8 @@ jobs:
           python-version: '3.12'
           architecture: ${{ matrix.arch }}
       - name: Resolver as dependências da V9
-        run: python -m pip install --only-binary=:all: pyinstaller==6.22.3 tesserocr==2.13.0 ctranslate2==4.6.3 "sentencepiece>=0.2,<0.3" numpy opencv-python-headless Pillow fonttools
+        run: >-
+          python -m pip install --only-binary=:all: pyinstaller==6.22.3 tesserocr==2.13.0 ctranslate2==4.6.3 "sentencepiece>=0.2,<0.3" numpy opencv-python-headless Pillow fonttools
       - run: python -m pip check
       - name: Testar bibliotecas nativas
         shell: bash
