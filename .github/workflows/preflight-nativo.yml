@@ -1,0 +1,59 @@
+name: Diagnóstico nativo de compilação
+on:
+  push:
+    paths:
+      - '.github/workflows/preflight-nativo.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2022, arch: x64}
+          - {os: macos-15, arch: arm64}
+          - {os: macos-15-intel, arch: x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: ${{ matrix.arch }}
+      - name: Resolver as dependências da V9
+        run: python -m pip install --only-binary=:all: pyinstaller==6.22.3 tesserocr==2.13.0 ctranslate2==4.6.3 "sentencepiece>=0.2,<0.3" numpy opencv-python-headless Pillow fonttools
+      - run: python -m pip check
+      - name: Testar bibliotecas nativas
+        shell: bash
+        run: |
+          cat > probe.py <<'PY'
+          import platform, struct, tkinter, cv2, numpy, PIL, fontTools
+          import tesserocr, ctranslate2, sentencepiece
+          assert struct.calcsize('P') == 8
+          assert cv2.countNonZero(numpy.ones((8,8),dtype=numpy.uint8)) == 64
+          assert 'int8' in ctranslate2.get_supported_compute_types('cpu')
+          print(platform.system(), platform.machine(), tkinter.TkVersion)
+          print(tesserocr.tesseract_version())
+          print(ctranslate2.get_supported_compute_types('cpu'))
+          PY
+          python probe.py
+          python -m PyInstaller --noconfirm --clean --onedir --name EscribaProbe --collect-all ctranslate2 --collect-all tesserocr probe.py
+          if [ "$RUNNER_OS" = Windows ]; then
+            ./dist/EscribaProbe/EscribaProbe.exe
+          else
+            ./dist/EscribaProbe/EscribaProbe
+            command -v pkgbuild
+            command -v productbuild
+          fi
+      - name: Verificar Inno Setup
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          choco install innosetup --yes --no-progress
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw 'ISCC ausente' }
+      - name: Registrar dependências
+        if: always()
+        run: python -m pip freeze --all
