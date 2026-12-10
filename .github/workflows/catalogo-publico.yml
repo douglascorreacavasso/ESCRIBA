@@ -22,18 +22,24 @@ jobs:
         run: |
           python -m py_compile escriba/catalogo_referencias.py escriba/tela_atlas.py
           python - <<'PY'
-          from escriba.catalogo_referencias import carregar, buscar, glifos, exportar_sqlite
+          from escriba.catalogo_referencias import carregar, buscar, glifos, exportar_sqlite, interpretar_sequencia
           import sqlite3
           d=carregar()
           assert len(d["sistemas"])==len({s["id"] for s in d["sistemas"]})>=52
           assert [e["z"] for e in d["quimica"]["elementos"]]==list(range(1,119))
           assert len({e["sigla"] for e in d["quimica"]["elementos"]})==118
-          assert len(d["valores_foneticos"])>=152
+          assert len(d["valores_foneticos"])>=232
           assert len({(v["sistema"],v["modo"],v["codigo"]) for v in d["valores_foneticos"]})==len(d["valores_foneticos"])
           assert sum(v["sistema"]=="linearb" for v in d["valores_foneticos"])==60
           assert sum(v["modo"]=="ingles_referencia_dialetal" for v in d["valores_foneticos"])==48
           assert any(r.get("sigla")=="Au" for r in buscar("ouro"))
           assert any(r.get("id")=="duployan" for r in buscar("duployan"))
+          assert sum(v["sistema"]=="deseret" for v in d["valores_foneticos"])==80
+          assert len(d["quimica"]["simbolos_historicos"])>=36
+          assert interpretar_sequencia("shavian","ingles_GA","𐑴")["unidades"][0]["valor"]=="oʊ"
+          assert interpretar_sequencia("shavian","ingles_RP","𐑴")["unidades"][0]["valor"]=="əʊ"
+          assert interpretar_sequencia("linearb","transliteracao_micênica","𐀀?")["desconhecidos"]==1
+          assert interpretar_sequencia("deseret","ingles_historico_aproximado","𐐀𐐨")["unidades"][0]["valor"]=="i"
           assert len(list(glifos("shavian")))==48
           assert len(list(glifos("tengwar")))==0
           totais=exportar_sqlite("escriba_referencias.sqlite")
