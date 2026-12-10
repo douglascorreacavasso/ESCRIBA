@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 from .segmentacao import analisar, visualizar
 from .laboratorio import save
+from . import aprendizado_mascara as aprendizado
 import json
 
 
@@ -100,6 +101,7 @@ def abrir(app):
     zoom = tk.DoubleVar(value=1.0)
     estado = tk.StringVar()
     sujo = False
+    sugestoes = None
     trilha = []
     traco = None
     escala = min(1., 900/editor.base.shape[1], 570/editor.base.shape[0])
@@ -135,6 +137,10 @@ def abrir(app):
             im[a.astype(bool)]=(im[a.astype(bool)]*.45+np.array([30,170,230])*.55).astype(np.uint8)
             im[(a>0)&(b==0)]=[0,190,70]
             im[(a==0)&(b>0)]=[225,60,60]
+        elif v=="Sugestões de aprendizado" and sugestoes is not None:
+            im=folha.copy() if alinhada else cv2.cvtColor(255-a*255,cv2.COLOR_GRAY2RGB)
+            im[sugestoes["adicionar"] & (a==0)]=[0,190,70]
+            im[sugestoes["remover"] & (a>0)]=[225,60,60]
         elif v=="Máscara original":
             im=255-b*255
         elif v=="Componentes automáticos":
@@ -227,6 +233,40 @@ def abrir(app):
         render()
         return True
 
+    def aprovar_aprendizado():
+        if not messagebox.askyesno("Aprendizado local",
+            "Confirma que revisou TODA a máscara desta página, inclusive áreas sem correções? "
+            "Somente confirme se a página inteira estiver correta. "
+            "Isso não confirma a tradução.",parent=win):
+            return
+        if not gravar():
+            return
+        try:
+            aprendizado.aprovar(pasta)
+            messagebox.showinfo("ESCRIBA","Página aprovada como exemplo local.",parent=win)
+        except Exception as ex:
+            messagebox.showerror("ESCRIBA",str(ex),parent=win)
+
+    def revogar_aprendizado():
+        try:
+            (pasta/"aprendizado_aprovacao.json").unlink(missing_ok=True)
+            messagebox.showinfo("ESCRIBA","Aprovação removida. A revisão foi preservada.",parent=win)
+        except OSError as ex:
+            messagebox.showerror("ESCRIBA",str(ex),parent=win)
+
+    def mostrar_sugestoes():
+        nonlocal sugestoes
+        try:
+            sugestoes=aprendizado.sugerir(pasta.parent,pasta)
+            modo.set("Sugestões de aprendizado")
+            render()
+            messagebox.showinfo("Sugestões experimentais",
+                f"Base: {sugestoes['paginas']} outras imagens aprovadas. "
+                "Verde: possível adição; vermelho: possível remoção. "
+                "Nenhuma alteração aplicada. Confira na fotografia e use lápis ou borracha.",parent=win)
+        except Exception as ex:
+            messagebox.showwarning("ESCRIBA",str(ex),parent=win)
+
     def fechar():
         if sujo:
             resposta=messagebox.askyesnocancel("ESCRIBA","Salvar correções locais?",parent=win)
@@ -237,7 +277,10 @@ def abrir(app):
     ttk.Button(ferramentas,text="Desfazer",command=historico).pack(side="left")
     ttk.Button(ferramentas,text="Refazer",command=lambda:historico(True)).pack(side="left")
     ttk.Button(ferramentas,text="Salvar revisão",command=gravar).pack(side="right")
-    opcoes=["Máscara corrigida","Máscara original","Componentes automáticos","Componentes revisados"]
+    ttk.Button(barra,text="Aprovar página para aprender",command=aprovar_aprendizado).pack(side="left")
+    ttk.Button(barra,text="Revogar aprovação",command=revogar_aprendizado).pack(side="left")
+    ttk.Button(barra,text="Sugerir correções",command=mostrar_sugestoes).pack(side="left")
+    opcoes=["Máscara corrigida","Máscara original","Componentes automáticos","Componentes revisados","Sugestões de aprendizado"]
     if alinhada:
         opcoes += ["Folha","Sobreposição"]
     combo=ttk.Combobox(barra,state="readonly",textvariable=modo,values=opcoes,width=25)
