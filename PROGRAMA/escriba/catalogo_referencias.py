@@ -28,6 +28,7 @@ def buscar(termo="", prioridade=None):
                               fonte=d["quimica"]["fonte"]) for e in d["quimica"]["elementos"])
         registros.extend(dict(a, grupo="símbolo histórico", nome=a["conceito"])
                          for a in d["quimica"]["simbolos_historicos"])
+        registros.extend(dict(v, grupo="valor fonético", nome=v["ipa"]) for v in d.get("valores_foneticos",[]))
     return [r for r in registros if all(p in normalizar(
         json.dumps(r, ensure_ascii=False)) for p in palavras)]
 
@@ -75,6 +76,7 @@ def exportar_sqlite(destino, incluir_glifos=True):
                     CREATE TABLE glifos (sistema TEXT,codigo TEXT,caractere TEXT,nome_unicode TEXT,categoria TEXT,dados TEXT,PRIMARY KEY(sistema,codigo));
                     CREATE TABLE elementos (z INTEGER PRIMARY KEY,sigla TEXT UNIQUE,nome TEXT);
                     CREATE TABLE historicos (codigo TEXT,conceito TEXT,dados TEXT,PRIMARY KEY(codigo,conceito));
+                    CREATE TABLE fonetica (sistema TEXT,modo TEXT,codigo TEXT,ipa TEXT,dados TEXT,PRIMARY KEY(sistema,modo,codigo));
                     CREATE INDEX idx_glifos_codigo ON glifos(codigo);
                     CREATE INDEX idx_elementos_nome ON elementos(nome);
                 """)
@@ -86,7 +88,8 @@ def exportar_sqlite(destino, incluir_glifos=True):
                         con.executemany("INSERT INTO glifos VALUES (?,?,?,?,?,?)",((g["sistema"],g["codigo"],g["caractere"],g["nome_unicode"],g["categoria"],dump(g)) for g in glifos(s["id"])))
                 con.executemany("INSERT INTO elementos VALUES (?,?,?)",((e["z"],e["sigla"],e["nome_pt"]) for e in d["quimica"]["elementos"]))
                 con.executemany("INSERT INTO historicos VALUES (?,?,?)",((a["codigo"],a["conceito"],dump(a)) for a in d["quimica"]["simbolos_historicos"]))
-                totais={t:con.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("sistemas","glifos","elementos","historicos")}
+                con.executemany("INSERT INTO fonetica VALUES (?,?,?,?,?)",((v["sistema"],v["modo"],v["codigo"],v["ipa"],dump(v)) for v in d.get("valores_foneticos",[])))
+                totais={t:con.execute("SELECT count(*) FROM "+t).fetchone()[0] for t in ("sistemas","glifos","elementos","historicos","fonetica")}
         finally:
             con.close()
         # Reserve an exclusive destination: never replace a pre-existing file.
