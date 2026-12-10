@@ -1,0 +1,203 @@
+{
+  "testes": [
+    {
+      "arquivo": "teste_alfabeto_global.py",
+      "retorno": 0,
+      "segundos": 6.35
+    },
+    {
+      "arquivo": "teste_ataques_m71.py",
+      "retorno": 0,
+      "segundos": 11.63
+    },
+    {
+      "arquivo": "teste_ataques_m71_segunda.py",
+      "retorno": 0,
+      "segundos": 10.11
+    },
+    {
+      "arquivo": "teste_corpus.py",
+      "retorno": 0,
+      "segundos": 6.32
+    },
+    {
+      "arquivo": "teste_cruzamento.py",
+      "retorno": 0,
+      "segundos": 6.47
+    },
+    {
+      "arquivo": "teste_decifracao.py",
+      "retorno": 0,
+      "segundos": 4.38
+    },
+    {
+      "arquivo": "teste_dicionario.py",
+      "retorno": 0,
+      "segundos": 59.51
+    },
+    {
+      "arquivo": "teste_fotografias.py",
+      "retorno": 0,
+      "segundos": 7.24
+    },
+    {
+      "arquivo": "teste_gramatica.py",
+      "retorno": 0,
+      "segundos": 6.85
+    },
+    {
+      "arquivo": "teste_investigacao.py",
+      "retorno": 0,
+      "segundos": 5.6
+    },
+    {
+      "arquivo": "teste_lingua.py",
+      "retorno": 0,
+      "segundos": 4.85
+    },
+    {
+      "arquivo": "teste_memoria.py",
+      "retorno": 0,
+      "segundos": 4.89
+    },
+    {
+      "arquivo": "teste_morfologia.py",
+      "retorno": 0,
+      "segundos": 5.12
+    },
+    {
+      "arquivo": "teste_motor.py",
+      "retorno": 0,
+      "segundos": 5.33
+    },
+    {
+      "arquivo": "teste_notacao.py",
+      "retorno": 0,
+      "segundos": 7.43
+    },
+    {
+      "arquivo": "teste_ocr.py",
+      "retorno": 0,
+      "segundos": 5.65
+    },
+    {
+      "arquivo": "teste_quadros.py",
+      "retorno": 0,
+      "segundos": 4.87
+    },
+    {
+      "arquivo": "teste_semantica.py",
+      "retorno": 0,
+      "segundos": 4.87
+    },
+    {
+      "arquivo": "teste_variantes.py",
+      "retorno": 0,
+      "segundos": 4.88
+    },
+    {
+      "arquivo": "teste_auditoria_m79.py",
+      "retorno": 0,
+      "segundos": 5.46
+    }
+  ],
+  "fotografias": [
+    {
+      "foto": 1,
+      "recortes": 1030,
+      "blocos": 0,
+      "segundos": 0.43
+    },
+    {
+      "foto": 2,
+      "recortes": 1801,
+      "blocos": 0,
+      "segundos": 1.05
+    },
+    {
+      "foto": 3,
+      "recortes": 3058,
+      "blocos": 2,
+      "segundos": 1.18
+    },
+    {
+      "foto": 4,
+      "recortes": 2137,
+      "blocos": 1,
+      "segundos": 1.13
+    },
+    {
+      "foto": 5,
+      "recortes": 2118,
+      "blocos": 1,
+      "segundos": 0.92
+    },
+    {
+      "foto": 6,
+      "recortes": 377,
+      "blocos": 0,
+      "segundos": 0.75
+    },
+    {
+      "foto": 7,
+      "recortes": 377,
+      "blocos": 0,
+      "segundos": 0.75
+    },
+    {
+      "foto": 8,
+      "recortes": 2203,
+      "blocos": 0,
+      "segundos": 1.11
+    },
+    {
+      "foto": 9,
+      "recortes": 2427,
+      "blocos": 0,
+      "segundos": 1.12
+    },
+    {
+      "foto": 10,
+      "recortes": 797,
+      "blocos": 0,
+      "segundos": 0.78
+    },
+    {
+      "foto": 11,
+      "recortes": 2729,
+      "blocos": 0,
+      "segundos": 1.23
+    },
+    {
+      "foto": 12,
+      "recortes": 2330,
+      "blocos": 4,
+      "segundos": 0.81
+    },
+    {
+      "foto": 13,
+      "recortes": 2701,
+      "blocos": 9,
+      "segundos": 1.07
+    },
+    {
+      "foto": 14,
+      "recortes": 728,
+      "blocos": 0,
+      "segundos": 0.54
+    },
+    {
+      "foto": 15,
+      "recortes": 1350,
+      "blocos": 0,
+      "segundos": 0.58
+    },
+    {
+      "foto": 16,
+      "recortes": 953,
+      "blocos": 0,
+      "segundos": 0.62
+    }
+  ],
+  "observacao": "Fotografias processadas individualmente, sem deduplicação nem avaliação manual de precisão. Não são caracteres únicos."
+}

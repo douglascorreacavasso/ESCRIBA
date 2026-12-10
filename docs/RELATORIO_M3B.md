@@ -1,0 +1,3 @@
+# M3B — Morfologia e fonética experimental
+Novo painel em Hipóteses e grafo. Analisa componentes conectados, proporção, densidade, lacunas, pontas e ramificações aproximadas. Famílias são locais à página e limitadas a 512; excedentes ficam sem classificação. Pistas fonéticas por grupo são persistidas com peso 0,2/0,6/0,9, sem confirmação automática.
+Teste real: 1411 recortes analisados, 1018 componentes classificados, 512 famílias (teto atingido), 2,52 s incluindo importação. Não equivale a descoberta de letras ou sons. Seis scripts de testes passaram antes do ajuste de contagem de excedentes; teste M3B repetido após ajuste. Interface não validada visualmente; sem teste rígido de RAM ou bateria massiva. Fotografias privadas não incluídas.

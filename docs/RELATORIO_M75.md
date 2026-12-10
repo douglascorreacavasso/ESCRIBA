@@ -1,0 +1,3 @@
+# M7.5 — Variantes e temas
+Adicionado módulo de revisão não destrutiva: até três exemplares por grupo, pré-seleção por distância de matriz e topologia, distância Chamfer simétrica. Nenhuma fusão automática. A tela Hipóteses e grafo > Variantes e temas apresenta candidatos ou contraste de presença entre páginas selecionadas. Controles não são prova de ausência semântica.
+Teste novo: 10.000 pares aleatórios de descritores, identidade e incompatibilidade topológica, mais controles temáticos sintéticos. Passou. Compilação Python passou. Não foram reexecutados os testes anteriores nem as fotos reais; interface não validada visualmente. Nenhuma tradução real confirmada. Capturas antigas permanecem.

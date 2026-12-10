@@ -1,0 +1,150 @@
+{
+  "fotografias": [
+    {
+      "arquivo": "foto_01",
+      "componentes": 1596,
+      "texto": 1268,
+      "micro": 288,
+      "estrutura": 40,
+      "cortes": 103,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_02",
+      "componentes": 1882,
+      "texto": 1758,
+      "micro": 87,
+      "estrutura": 37,
+      "cortes": 105,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_03",
+      "componentes": 2902,
+      "texto": 2730,
+      "micro": 114,
+      "estrutura": 58,
+      "cortes": 128,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_04",
+      "componentes": 2037,
+      "texto": 1895,
+      "micro": 93,
+      "estrutura": 49,
+      "cortes": 106,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_05",
+      "componentes": 2010,
+      "texto": 1855,
+      "micro": 71,
+      "estrutura": 84,
+      "cortes": 125,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_06",
+      "componentes": 375,
+      "texto": 309,
+      "micro": 6,
+      "estrutura": 60,
+      "cortes": 37,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_07",
+      "componentes": 375,
+      "texto": 309,
+      "micro": 6,
+      "estrutura": 60,
+      "cortes": 37,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_08",
+      "componentes": 2270,
+      "texto": 2115,
+      "micro": 99,
+      "estrutura": 56,
+      "cortes": 138,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_09",
+      "componentes": 2476,
+      "texto": 2276,
+      "micro": 137,
+      "estrutura": 63,
+      "cortes": 122,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_10",
+      "componentes": 944,
+      "texto": 861,
+      "micro": 66,
+      "estrutura": 17,
+      "cortes": 122,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_11",
+      "componentes": 2524,
+      "texto": 2412,
+      "micro": 50,
+      "estrutura": 62,
+      "cortes": 167,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_12",
+      "componentes": 2617,
+      "texto": 2018,
+      "micro": 522,
+      "estrutura": 77,
+      "cortes": 117,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_13",
+      "componentes": 2797,
+      "texto": 2248,
+      "micro": 445,
+      "estrutura": 104,
+      "cortes": 160,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_14",
+      "componentes": 551,
+      "texto": 500,
+      "micro": 25,
+      "estrutura": 26,
+      "cortes": 25,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_15",
+      "componentes": 1736,
+      "texto": 1296,
+      "micro": 346,
+      "estrutura": 94,
+      "cortes": 32,
+      "conservacao": true
+    },
+    {
+      "arquivo": "foto_16",
+      "componentes": 940,
+      "texto": 872,
+      "micro": 26,
+      "estrutura": 42,
+      "cortes": 35,
+      "conservacao": true
+    }
+  ],
+  "testes_conservacao": 10000,
+  "observacao": "Sem gabarito linguístico; orientação automática usada."
+}

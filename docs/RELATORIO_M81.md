@@ -1,0 +1,4 @@
+# M8.1 — Segmentação alternativa
+Nova opção em Hipóteses e grafo > Segmentação alternativa. Cataloga todos os componentes conectados da máscara de tinta, incluindo microtraços e estruturas grandes; sugere cortes em vales sem executá-los. Salva JSON e imagem de revisão na pasta local da página. Não altera recortes antigos, grupos ou dicionário.
+Teste: 10.000 máscaras sintéticas, conservação de pixels e coordenadas; teste adicional de barra contínua. 16 fotografias privadas processadas em orientação automática, escala máxima 1500 px: 28.032 componentes, 24.722 candidatos a texto, 2.381 microtraços, 929 estruturas, 1.559 componentes com cortes candidatos. Conservação da máscara em 16/16. Não equivale a conservação da tinta física nem precisão OCR.
+Limitações: sem gabarito real, sem teste visual da janela, sem regressão integral; segmentação alternativa não alimenta automaticamente alfabeto. Nenhuma foto privada incluída.

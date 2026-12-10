@@ -1,0 +1,4 @@
+# M8.7a — Comparação de emblemas compostos
+A interface Hipóteses e grafo contém "Comparar emblemas em fotos". Selecione um livro, abra duas fotografias e arraste caixas sobre as inscrições (evitando molduras e texto vizinho). O resultado salva coordenadas relativas à fotografia, SHA-256, três medidas de distância Chamfer, rotações testadas, contagens de componentes e campos de identidade, leitura e significado vazios. Nenhuma associação é aplicada ao dicionário.
+A distância não é probabilidade; ainda não há limiar validado. O método é sensível a linhas do papel, reflexos, molduras e segmentação. As fotografias, recortes e relatórios privados não fazem parte do pacote.
+Validação: 1000 pares sintéticos de identidade/simetria, caixas inválidas, máscara vazia, preservação de entrada; 79 arquivos Python compilados. Não houve teste visual da interface nem regressão integral.

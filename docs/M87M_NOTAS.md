@@ -1,0 +1,7 @@
+# M8.7m — Semântica indireta (experimental)
+
+- Em Séries e narrativas, executar a análise inicial e depois **Investigar ordem, intenções e funções**. A seção `semantica_indireta` do resultado apresenta conceitos literais, ações candidatas, inferências contextuais, intervalos de origem e diagnóstico paralelo da pista final.
+- Duas regras novas: ação adversa com finalidade material; dano a pessoa próxima com finalidade material, candidato a traição. Marcadores explícitos de incerteza, negação ou fala relatada bloqueiam essas novas inferências de modo conservador. Não há resolução geral de escopo, correferência, sinônimos ou relações entre frases. A extração lexical antiga permanece intacta, inclusive suas limitações de negação.
+- A pista final não elimina arranjos nem confirma significados. O modelo continua considerando as duas direções; as contagens são condicionais e não probabilísticas. A inferência de um motivo narrativo não comprova a intenção real nem decifra um desenho.
+- Testes executados: 1.000 controles sintéticos do novo módulo (200 positivos e 800 negativos para traição), 1.000 alinhamentos anteriores contra enumerador independente, teste narrativo e persistência. Falha inicial de reconhecimento do possessivo masculino corrigida e testes repetidos.
+- Reavaliação de um relato contextual anteriormente fornecido, sem reprocessar imagens. Dados privados ficam fora do pacote. Sem tradução ou pronúncia confirmada. Não homologado no Windows; sem regressão integral.

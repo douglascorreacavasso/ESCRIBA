@@ -1,0 +1,9 @@
+# M8.7g — Contraste semântico entre páginas
+
+Em Hipóteses e grafo → Contraste semântico entre páginas, selecione uma foto e atribua um identificador lógico; fotos da mesma página devem compartilhar esse identificador. Cadastre conceitos presentes, ausentes (somente com evidência explícita) ou desconhecidos. Selecione a investigação léxica e a inscrição, e registre presença de inscrição inteira (com coordenadas normalizadas), ausência após revisão, ou incerteza. Recalcular contraste aplica as revisões do léxico e conta cada página lógica uma vez, exclui a página de origem e exige pelo menos duas páginas revisadas por grupo para calcular contraste. Os registros e correções ficam no SQLite local, em histórico de eventos. A estatística unilateral de Fisher é exploratória, não corrigida para múltiplos testes; não mede a probabilidade de tradução correta.
+
+A reavaliação de raízes agora examina até 12 janelas por inscrição, antes 5. Correspondências de partes não são consideradas presença de uma inscrição inteira, e ausência de resultado automático não é ausência de inscrição. Nenhuma hipótese gráfica promove um significado. Identificações de páginas dependem de cadastro correto; fotos de páginas sem numeração precisam ser revisadas. A interface exige revisão humana e não generaliza automaticamente correções.
+
+Avaliação privada: 84 janelas reavaliadas, 10 com pares gráficos candidatos; 19 identificadores lógicos provisórios para 20 fotos cadastradas; 3 ocorrências parciais sem cadastro lógico. 42 hipóteses contextuais, zero contrastes com controle suficiente, zero significados confirmados. O relatório privado não acompanha o pacote.
+
+Validação: 1000 cenários aleatórios de contagem e controle, persistência, duplicatas e desconhecidos; 1000 controles anteriores do léxico, 1000 controles de raízes e testes narrativos. Não equivale a uma avaliação de precisão linguística, nem validação no Windows.

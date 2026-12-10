@@ -1,0 +1,4 @@
+# M8.6c — Importação local de glifos
+No atlas, clique em Importar fonte + mapa. Selecione TTF/OTF confiável e JSON com registros nome, modo, codigo (inteiro Unicode decimal), origem (documentação do mapeamento). Não há codificação universal presumida. Utilize apenas fontes e mapas cuja procedência verificou.
+O importador rasteriza glifos, registra SHA256 da fonte, código e origem, rejeita a máscara de glifo ausente quando coincidente e mantém as leituras como hipóteses. Não instala fontes, não baixa arquivos, não distribui fontes.
+Teste de integração realizado com fonte latina local como fixture, não referência élfica. Dois modos importados, controle negativo recusado, quatro códigos inválidos rejeitados; teste anterior de referências também aprovado. Não foram importados glifos Tengwar reais nesta rodada. Não houve comparação com fotografias ou validação visual da interface.

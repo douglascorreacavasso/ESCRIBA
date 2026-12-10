@@ -1,0 +1,2 @@
+# M7.7
+Novo motor notacao.py e janela tela_notacao.py. 10.000 casos sintéticos com linhas horizontais retas e fragmento isolado, verificação de preservação e caixa inválida: aprovados. Na fotografia real das partituras, rotacionada 90 graus anti-horário, a metade inferior inteira produziu zero linhas candidatas e 210 fragmentos. Ainda é necessária marcação individual e melhoria para linhas interrompidas/curvas. Não houve decifração. Não foram executadas todas as regressões anteriores. Dados particulares não distribuídos.

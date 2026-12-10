@@ -1,0 +1,340 @@
+import tkinter as tk
+from tkinter import ttk, filedialog, simpledialog, messagebox
+from pathlib import Path
+from PIL import Image, ImageTk
+from escriba.laboratorio import Laboratorio
+
+class App(tk.Tk):
+    def __init__(self):
+        super().__init__(); self.title('Escriba • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        self.configure(bg='#e6eaf0'); self.lab=Laboratorio(Path(__file__).parent/'DADOS'/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
+        style=ttk.Style(self);style.theme_use('clam');style.configure('TButton',padding=8,background='#f4dce4');style.configure('TFrame',background='#e6eaf0')
+        bar=ttk.Frame(self,padding=8);bar.pack(fill='x')
+        ttk.Label(bar,text='ESCRIBA   /   Laboratório local',font=('Arial',19,'bold')).pack(side='left')
+        ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
+        ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
+        ttk.Button(bar,text='Retomar mesa',command=self.retomar_mesa).pack(side='right',padx=4)
+        tools=ttk.Frame(self,padding=(8,0));tools.pack(fill='x')
+        for text,cmd in [('Novo livro',self.novo),('Importar fotos',self.importar),('Agrupar',self.agrupar),('Desfazer',self.undo),('Tutorial',self.ajuda),('Estrutura',self.estrutura),('Fotos da página',self.fotos),('Quadros',self.quadros)]:
+            ttk.Button(tools,text=text,command=cmd).pack(side='left',padx=2)
+        body=ttk.Panedwindow(self,orient='horizontal');body.pack(fill='both',expand=True,padx=8,pady=8)
+        left=ttk.Frame(body,padding=8);body.add(left,weight=1)
+        ttk.Label(left,text='Livros').pack(anchor='w');self.books=tk.Listbox(left,exportselection=False,height=8);self.books.pack(fill='x');self.books.bind('<<ListboxSelect>>',self.selbook)
+        ttk.Label(left,text='Páginas').pack(anchor='w');self.pages=tk.Listbox(left,exportselection=False,height=12);self.pages.pack(fill='both',expand=True);self.pages.bind('<<ListboxSelect>>',self.selpage)
+        mid=ttk.Frame(body);body.add(mid,weight=4);self.tabs=ttk.Notebook(mid);self.tabs.pack(fill='both',expand=True)
+        page=ttk.Frame(self.tabs);self.tabs.add(page,text='Páginas e recorte')
+        controls=ttk.Frame(page);controls.pack(fill='x');self.stage=ttk.Combobox(controls,state='readonly',values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.stage.set('caixas');self.stage.pack(side='left');self.stage.bind('<<ComboboxSelected>>',lambda e:self.preview())
+        for name,delta in [('−',-0.2),('+',0.2)]:ttk.Button(controls,text=name,command=lambda d=delta:self.changezoom(d)).pack(side='left')
+        ttk.Button(controls,text='Identificar página',command=self.identificar_pagina).pack(side='left',padx=3)
+        ttk.Button(controls,text='Plano de novas fotos',command=self.plano_fotos).pack(side='left',padx=3)
+        self.canvas=tk.Canvas(page,bg='#cbd2dc');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
+        sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
+        alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Alfabeto e correções')
+        self.groups=tk.Listbox(alpha,exportselection=False,width=32);self.groups.pack(side='left',fill='y');self.groups.bind('<<ListboxSelect>>',self.selgroup)
+        right=ttk.Frame(alpha,padding=8);right.pack(fill='both',expand=True)
+        self.glabel=ttk.Label(right,text='Selecione um grupo');self.glabel.pack(anchor='w');self.members=tk.Listbox(right,exportselection=False,height=10);self.members.pack(fill='x');self.members.bind('<<ListboxSelect>>',self.selmember)
+        self.crop=ttk.Label(right);self.crop.pack(pady=8)
+        ttk.Button(right,text='Definir leitura / pista',command=self.corrigir).pack(fill='x');ttk.Button(right,text='Mover símbolo para grupo',command=self.mover).pack(fill='x')
+        ana=ttk.Frame(self.tabs);self.tabs.add(ana,text='Hipóteses e grafo');self.result=tk.Text(ana,wrap='word');self.result.pack(fill='both',expand=True)
+        actions=ttk.Frame(ana);actions.pack(fill='x')
+        ttk.Button(actions,text='Atualizar análise',command=self.analise).grid(row=0,column=0,sticky='ew')
+        ttk.Button(actions,text='Biblioteca linguística',command=self.linguas).grid(row=0,column=1,sticky='ew')
+        ttk.Button(actions,text='Morfologia e fonética',command=self.morfologia).grid(row=1,column=0,sticky='ew')
+        ttk.Button(actions,text='Decifração experimental',command=self.decifracao).grid(row=1,column=1,sticky='ew')
+        ttk.Button(actions,text='Composições experimentais',command=self.semantica).grid(row=2,column=0,sticky='ew')
+        ttk.Button(actions,text='OCR e tradução local',command=self.ocr_local).grid(row=2,column=1,sticky='ew')
+        ttk.Button(actions,text='Memória e grafo',command=self.memoria).grid(row=3,column=0,sticky='ew')
+        ttk.Button(actions,text='Corpus e duplicatas',command=self.corpus).grid(row=3,column=1,sticky='ew')
+        ttk.Button(actions,text='Auditar alfabeto global',command=self.auditar_alfabeto).grid(row=4,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Variantes e temas',command=self.variantes).grid(row=5,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Gramática experimental',command=self.gramatica).grid(row=6,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Partituras e notações',command=self.notacao).grid(row=7,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Dicionário e tradução parcial',command=self.dicionario).grid(row=8,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Segmentação alternativa',command=self.segmentacao).grid(row=9,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Atlas visual e referências',command=self.atlas_visual).grid(row=10,column=0,sticky='ew')
+        ttk.Button(actions,text='Nomes, emblemas e legendas',command=self.nomes).grid(row=10,column=1,sticky='ew')
+        ttk.Button(actions,text='Comparar emblemas em fotos',command=self.emblemas_cruzados).grid(row=11,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text="Séries e narrativas",command=self.narrativas).grid(row=12,column=0,sticky="ew")
+        ttk.Button(actions,text="Zoom isolado",command=self.zoom_isolado).grid(row=12,column=1,sticky="ew")
+        ttk.Button(actions,text='Contraste semântico entre páginas',command=self.contextos_cruzados).grid(row=13,column=0,columnspan=2,sticky='ew')
+        menu=tk.Menu(self); investigacao=tk.Menu(menu,tearoff=False)
+        investigacao.add_command(label='Conceitos e relações',command=self.conceitos_contextuais)
+        investigacao.add_command(label='Grafo e fila de investigação',command=self.grafo_investigativo)
+        investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
+        investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
+        menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
+        self.status=ttk.Label(self,text='Pronto • dados exclusivamente locais',padding=6);self.status.pack(fill='x')
+        self.refresh()
+    def retomar_mesa(self):
+        from escriba.tela_mesa_traducao import abrir
+        base=self.lab.base.parent/'mesas'/'avulsas';base.mkdir(parents=True,exist_ok=True)
+        f=filedialog.askopenfilename(parent=self,title='Selecione a fotografia preservada na pasta de uma mesa',initialdir=base,filetypes=[('Imagens','*.jpg *.jpeg *.png *.webp *.bmp *.tif')])
+        if f:
+            p=Path(f)
+            if p.parent.parent!=base or not p.name.startswith('original.'):return messagebox.showinfo('Mesa','Escolha uma imagem preservada dentro da pasta de uma mesa. Para novas fotos, use Imagem avulsa.')
+            self.safe(lambda:abrir(self,p.parent,p))
+    def mesa_avulsa(self):
+        from escriba.tela_mesa_traducao import abrir
+        self.safe(lambda:abrir(self,self.lab.base.parent/"mesas"/"avulsas"))
+    def mesa_traducao(self):
+        from escriba.tela_mesa_traducao import abrir
+        if not self.b or not self.p:return self.mesa_avulsa()
+        base=self.lab.base/self.b
+        self.safe(lambda:abrir(self,base/"mesa_traducao",base/self.p/"original.bin"))
+    def recorrencias(self):
+        from escriba.tela_recorrencias import abrir
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        self.safe(lambda:abrir(self,self.lab.base/self.b))
+    def grafos_cruzados(self):
+        from escriba.tela_grafos_cruzados import abrir
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        self.safe(lambda:abrir(self,self.lab.base/self.b))
+    def grafo_investigativo(self):
+        from escriba.tela_grafo_investigativo import abrir
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        self.safe(lambda:abrir(self,self.lab.base/self.b))
+    def conceitos_contextuais(self):
+        from escriba.tela_conceitos_contextuais import abrir
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        self.safe(lambda:abrir(self,self.lab.base/self.b))
+    def safe(self,fn):
+        try:fn()
+        except Exception as e:messagebox.showerror('Escriba',str(e))
+    def refresh(self):
+        self.ids=self.lab.livros();self.books.delete(0,'end')
+        for b in self.ids:self.books.insert('end',self.lab.livro(b)['nome'])
+        if self.b in self.ids:self.books.selection_set(self.ids.index(self.b));self.loadpages()
+    def novo(self):
+        n=simpledialog.askstring('Novo livro','Nome do livro')
+        if n:self.safe(lambda:self.create(n))
+    def create(self,n):self.b=self.lab.novo(n);self.p=None;self.refresh()
+    def selbook(self,e=None):
+        if self.books.curselection():self.b=self.ids[self.books.curselection()[0]];self.p=None;self.loadpages();self.canvas.delete('all')
+    def loadpages(self):
+        self.pids=self.lab.paginas(self.b);self.pages.delete(0,'end')
+        for p in self.pids:
+            import json
+            pasta=self.lab.base/self.b/p
+            rotulo=pasta/'identificacao_pagina.json'
+            nome=json.loads((pasta/'meta.json').read_text(encoding='utf8'))['nome']
+            if rotulo.exists():nome='['+json.loads(rotulo.read_text(encoding='utf8'))['rotulo']+'] '+nome
+            self.pages.insert('end',nome)
+        if self.p in self.pids:self.pages.selection_set(self.pids.index(self.p))
+        self.loadgroups()
+    def importar(self):
+        if not self.b:return messagebox.showinfo('Escriba','Crie ou selecione um livro.')
+        files=filedialog.askopenfilenames(filetypes=[('Imagens','*.png *.jpg *.jpeg *.bmp *.tif *.webp')])
+        def work():
+            for f in files:
+                ang=simpledialog.askinteger('Orientação da foto','Rotação anti-horária: 0, 90, 180 ou 270. Cancelar = sugestão automática (180° ambíguo).',minvalue=0,maxvalue=270)
+                if ang is not None and ang not in (0,90,180,270): raise ValueError('Use 0, 90, 180 ou 270.')
+                self.status.configure(text='Processando '+Path(f).name);self.update_idletasks();self.p=self.importar_com_revisao(f,ang)
+            self.loadpages();self.preview();self.status.configure(text='Importação concluída')
+        self.safe(work)
+    def importar_com_revisao(self,f,ang):
+        from escriba.corpus import candidatos, importar_verificado
+        matches=candidatos(self.lab,self.b,f)
+        for m in matches:
+            p=m["pagina"]
+            if m["exato"]:return p
+            import json
+            nome=json.loads((self.lab.base/self.b/p/"meta.json").read_text(encoding="utf8"))["nome"]
+            resposta=messagebox.askyesnocancel("Possível mesma página",f"Comparação geométrica com {nome}: {m['inliers']} pontos.\\nSim: anexar à página existente. Não: testar outra sugestão. Cancelar: interromper importação.")
+            if resposta is None:raise ValueError("Importação interrompida pelo usuário")
+            if resposta:return importar_verificado(self.lab,self.b,f,pagina=p)
+        return importar_verificado(self.lab,self.b,f,rotacao=ang)
+    def corpus(self):
+        if not self.b:return
+        from escriba.corpus import resumo,sugestoes_antigas
+        import json
+        def work():
+            a=resumo(self.lab,self.b)
+            if messagebox.askyesno("Corpus","Investigar duplicatas antigas? Pode demorar em livros grandes. Nenhuma página será excluída."):
+                a["duplicatas_candidatas"]=sugestoes_antigas(self.lab,self.b)
+            from escriba.cruzamento import investigar
+            a['sequencias_entre_paginas']=investigar(self.lab,self.b)
+            self.result.delete("1.0","end")
+            self.result.insert("end",json.dumps(a,ensure_ascii=False,indent=2))
+        self.safe(work)
+    def auditar_alfabeto(self):
+        if not self.b:return
+        from escriba.alfabeto_global import auditar
+        import json
+        def work():
+            self.result.delete('1.0','end')
+            self.result.insert('end',json.dumps(auditar(self.lab,self.b),ensure_ascii=False,indent=2))
+        self.safe(work)
+    def variantes(self):
+        if not self.b:return
+        from escriba.variantes import variantes,tema
+        import json
+        def work():
+            if messagebox.askyesno("Investigação","Investigar variantes visuais? Não altera os grupos."):
+                a=variantes(self.lab,self.b)
+            else:
+                ids=self.lab.paginas(self.b)
+                legenda="\\n".join(f"{i+1}: {p[:18]}" for i,p in enumerate(ids))
+                nome=simpledialog.askstring("Tema","Conceito candidato")
+                if not nome:return
+                def escolher(t):
+                    v=simpledialog.askstring(t,legenda+"\\nNúmeros separados por vírgula")
+                    if not v:raise ValueError("Seleção cancelada")
+                    nums=[int(x.strip()) for x in v.split(",")]
+                    if any(not 1<=x<=len(ids) for x in nums):raise ValueError("Página inválida")
+                    return [ids[x-1] for x in nums]
+                a=tema(self.lab,self.b,nome,escolher("Páginas positivas"),escolher("Controles"))
+            self.result.delete("1.0","end")
+            self.result.insert("end",json.dumps(a,ensure_ascii=False,indent=2))
+        self.safe(work)
+    def identificar_pagina(self):
+        if not self.b or not self.p:return messagebox.showinfo('Escriba','Selecione uma página.')
+        from escriba.laboratorio import save
+        def work():
+            rotulo=simpledialog.askstring('Identificar página','Número impresso ou rótulo (ex.: 21, SN-A, 25?). Não mescla páginas.',parent=self)
+            if rotulo and rotulo.strip():
+                save(self.lab.base/self.b/self.p/'identificacao_pagina.json',{'rotulo':rotulo.strip()[:100],'origem':'informado_pelo_usuario'})
+                self.loadpages()
+        self.safe(work)
+    def plano_fotos(self):
+        import json,hashlib
+        from escriba.recaptura import planejar
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        def work():
+            f=filedialog.askopenfilename(parent=self,title='Relatório de perfis com contraste_janelas',filetypes=[('JSON','*.json')])
+            if not f:return
+            rel=json.loads(Path(f).read_text(encoding='utf8'))
+            if 'contraste_janelas' not in rel:raise ValueError('Escolha um relatório de perfis com janelas externas.')
+            nomes={}
+            for p in self.lab.paginas(self.b):
+                folder=self.lab.base/self.b/p;label=folder/'identificacao_pagina.json'
+                if label.exists():
+                    r=json.loads(label.read_text(encoding='utf8'))['rotulo'];nomes[hashlib.sha256((folder/'original.bin').read_bytes()).hexdigest()]=r
+                    for a in (folder/'fotografias').glob('*.bin'):nomes[a.stem]=r
+            plano=planejar(rel,nomes)
+            self.tabs.select(2);self.result.delete('1.0','end');self.result.insert('end',json.dumps(plano,ensure_ascii=False,indent=2))
+            from escriba.laboratorio import save
+            save(self.lab.base/self.b/'plano_recaptura.json',plano)
+        self.safe(work)
+    def zoom_isolado(self):
+        from escriba.tela_zoom import selecionar
+        if not self.b or not self.p:return messagebox.showinfo("Escriba","Selecione uma página.")
+        self.safe(lambda:selecionar(self,self.lab.base/self.b/self.p/"original.bin"))
+    def contextos_cruzados(self):
+        from escriba.tela_contextos_cruzados import abrir
+        self.safe(lambda:abrir(self))
+    def narrativas(self):
+        from escriba.tela_narrativas import abrir
+        self.safe(lambda:abrir(self))
+    def emblemas_cruzados(self):
+        if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
+        from escriba.tela_emblemas import abrir
+        self.safe(lambda:abrir(self))
+    def nomes(self):
+        if not self.p:return messagebox.showinfo("Escriba","Selecione uma página.")
+        from escriba.atlas import pagina_atlas
+        from escriba.nomes import investigar
+        from escriba.laboratorio import save
+        import json
+        def work():
+            pasta=self.lab.base/self.b/self.p
+            a=investigar(pagina_atlas(pasta))
+            save(pasta/"nomes_candidatos.json",a)
+            self.result.delete("1.0","end")
+            self.result.insert("end",json.dumps(a,ensure_ascii=False,indent=2))
+        self.safe(work)
+    def atlas_visual(self):
+        from escriba.tela_atlas import abrir
+        self.safe(lambda:abrir(self))
+    def segmentacao(self):
+        from escriba.tela_segmentacao import abrir
+        self.safe(lambda:abrir(self))
+    def notacao(self):
+        from escriba.tela_notacao import abrir
+        self.safe(lambda:abrir(self))
+    def dicionario(self):
+        from escriba.tela_dicionario import abrir
+        self.safe(lambda:abrir(self))
+    def gramatica(self):
+        if not self.b:return
+        from escriba.gramatica import analisar,fonetica
+        import json
+        def work():
+            a={'ordem_registrada':analisar(self.lab,self.b),'ordem_inversa':analisar(self.lab,self.b,'inversa'),'pistas_foneticas':fonetica(self.lab,self.b)}
+            self.result.delete('1.0','end')
+            self.result.insert('end',json.dumps(a,ensure_ascii=False,indent=2))
+        self.safe(work)
+    def selpage(self,e=None):
+        if self.pages.curselection():self.p=self.pids[self.pages.curselection()[0]];self.preview();self.analise()
+    def changezoom(self,d):self.zoom=max(.2,min(4,self.zoom+d));self.preview()
+    def preview(self):
+        if not self.p:return
+        path=self.lab.base/self.b/self.p/(self.stage.get()+'.png')
+        if not path.exists():return self.status.configure(text='Etapa não disponível nesta versão da página.')
+        im=Image.open(path);im.thumbnail((int(850*self.zoom),int(1400*self.zoom)))
+        self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
+    def agrupar(self):
+        if self.b:self.safe(lambda:(self.lab.agrupar(self.b),self.loadgroups(),self.analise()))
+    def loadgroups(self):
+        self.gs=self.lab.livro(self.b)['grupos'];self.keys=list(self.gs);self.groups.delete(0,'end');self.members.delete(0,'end');self.g=None
+        for k,g in self.gs.items():self.groups.insert('end',f"{k} • {len(g['membros'])} • {g['leitura'] or '?'}")
+    def selgroup(self,e=None):
+        if not self.groups.curselection():return
+        self.g=self.keys[self.groups.curselection()[0]];self.ms=self.gs[self.g]['membros'];self.members.delete(0,'end');self.glabel.configure(text=self.g+' • leitura: '+(self.gs[self.g]['leitura'] or 'desconhecida'))
+        for m in self.ms:self.members.insert('end',m[-22:])
+        if self.ms:self.members.selection_set(0);self.selmember()
+    def selmember(self,e=None):
+        if not self.members.curselection():return
+        p,s=self.ms[self.members.curselection()[0]].split('/');im=Image.open(self.lab.base/self.b/p/'recortes'/(s+'.png'));im=im.resize((max(1,im.width*3),max(1,im.height*3)));im.thumbnail((300,300));self.cphoto=ImageTk.PhotoImage(im);self.crop.configure(image=self.cphoto)
+    def corrigir(self):
+        if not self.g:return
+        v=simpledialog.askstring('Pista manual','Leitura proposta (não é tradução confirmada):',initialvalue=self.gs[self.g]['leitura'])
+        if v is not None:self.safe(lambda:(self.lab.corrigir(self.b,self.g,v),self.loadgroups(),self.analise()))
+    def mover(self):
+        if not self.g or not self.members.curselection():return
+        m=self.ms[self.members.curselection()[0]];d=simpledialog.askstring('Corrigir grupo','Identificador do grupo de destino')
+        if d:self.safe(lambda:(self.lab.mover(self.b,m,d),self.loadgroups()))
+    def undo(self):
+        if self.b:self.safe(lambda:(self.lab.desfazer(self.b),self.loadgroups(),self.analise()))
+    def analise(self):
+        self.result.delete('1.0','end')
+        if not self.p:return
+        a=self.lab.analise(self.b,self.p);self.result.insert('end','TRANSCRIÇÃO POR PISTAS (□ = desconhecido)\n'+a['transcricao']+'\n\nFREQUÊNCIAS\n'+str(a['frequencias'])+'\n\nRELAÇÕES DE VIZINHANÇA\n')
+        for e in a['arestas']:self.result.insert('end',f"{e['origem']} → {e['destino']}: {e['contagem']}\n")
+    def memoria(self):
+        from escriba.tela_memoria import abrir
+        self.safe(lambda:abrir(self))
+    def fotos(self):
+        if not self.p:return messagebox.showinfo('Escriba','Selecione a página de referência.')
+        files=filedialog.askopenfilenames(title='Outras fotografias DA MESMA página',filetypes=[('Imagens','*.png *.jpg *.jpeg *.bmp *.tif *.webp')])
+        if not files:return
+        def work():
+            from escriba.fotografias import registrar
+            path,reports=registrar(self.lab,self.b,self.p,files)
+            win=tk.Toplevel(self);win.title('Fusão experimental • revise o alinhamento')
+            im=Image.open(path);im.thumbnail((850,650));photo=ImageTk.PhotoImage(im)
+            label=ttk.Label(win,image=photo);label.image=photo;label.pack()
+            ttk.Label(win,text=f"{sum(r['aceito'] for r in reports)}/{len(reports)} fotografias alinhadas. Original preservado.").pack()
+        self.safe(work)
+    def ocr_local(self):
+        from escriba.tela_ocr import abrir
+        self.safe(lambda:abrir(self))
+    def semantica(self):
+        from escriba.tela_semantica import abrir
+        self.safe(lambda:abrir(self))
+    def decifracao(self):
+        from escriba.tela_decifracao import abrir
+        self.safe(lambda:abrir(self))
+    def morfologia(self):
+        from escriba.tela_morfologia import abrir
+        self.safe(lambda:abrir(self))
+    def linguas(self):
+        from escriba.tela_lingua import abrir
+        self.safe(lambda:abrir(self))
+    def quadros(self):
+        from escriba.tela_quadros import abrir
+        self.safe(lambda:abrir(self))
+    def estrutura(self):
+        from escriba.tela_investigacao import abrir
+        self.safe(lambda:abrir(self))
+    def ajuda(self):messagebox.showinfo('Tutorial','1. Crie um livro.\n2. Importe fotografias.\n3. Compare as etapas de preparação.\n4. Agrupe símbolos.\n5. Revise os recortes e ensine leituras.\n6. Analise frequências e vizinhanças.\nOs dados ficam neste computador.')
+if __name__=='__main__':App().mainloop()

@@ -1,0 +1,3 @@
+# M8.3 — Comparação gráfica do atlas
+Busca local por componente selecionado, com normalização proporcional, restrições de lacunas, componentes e proporção, distância Chamfer simétrica e rotações de ±8°. Não funde grupos nem atribui sons. Limiar 2,5 heurístico, não calibrado. Até 12 resultados na interface; busca restrita à página atual. 
+Testes: 10.000 casos de identidade/translação; 100 verificações de incompatibilidade topológica. Duas fotografias reais: 1596 e 1916 componentes; três alvos por foto, cada um retornou 12 candidatos (limite). Não há rótulos de verdade de terreno: precisão e recall desconhecidos. Não houve comparação com alfabetos externos nem validação visual da interface ou regressão integral.

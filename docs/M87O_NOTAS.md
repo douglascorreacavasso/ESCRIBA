@@ -1,0 +1,9 @@
+# M8.7o — Grafo e fila de investigação
+
+Menu **Investigação → Grafo e fila de investigação**. Primeiro execute Séries e narrativas → Investigar partes e raízes gráficas (cria o léxico); opcionalmente, execute Investigar ordem, intenções e funções. A janela só oferece alinhamentos da mesma fotografia, mesmas regiões e mesmos trechos de eventos. Recalcular relê as revisões do léxico e os contextos cadastrados; o alinhamento é uma fotografia da análise anterior, não uma nova execução semântica. Atualizar fontes permite escolher análises recentes. Salvar grava JSON local, sem alterar o alfabeto ou o dicionário.
+
+Grafo tipado de fotografias, páginas lógicas, inscrições, partes, regiões, relato, eventos e conceitos; arestas de forma não transferem significado. Deduplicação de pares por hash e caixa normalizada. As inferências derivadas do relato não contam como novas fontes. Priorização heurística (100 completar relato; 95 resolver direção; 85 revisar ocorrência em página identificada; 75 revisar ocorrência sem número; 60 cadastrar controles). Não são probabilidades. O sistema sugere tarefas, não as executa autonomamente em segundo plano. O grafo não funde séries de páginas diferentes automaticamente; compara contextos revisados do livro para uma série por vez.
+
+Ensaio privado sobre relatórios anteriormente obtidos das fotografias: 70 nós, 148 arestas, 42 hipóteses, 10 pares externos candidatos deduplicados, 19 tarefas, 0 contrastes avaliáveis e 0 traduções/pronúncias confirmadas. Relatórios e imagens particulares não são distribuídos no ZIP. Não houve novo processamento fotográfico. O ensaio usa três relatórios anteriores da mesma série, não três fontes independentes.
+
+Validação: 1.000 novos controles de grafo, 1.000 controles de contraste, 1.000 controles lexicais, 1.000 de alinhamento narrativo, teste Tk de recálculo e salvamento (Linux/Xvfb). Sem homologação Windows, regressão integral ou teste de escala de 100 páginas nesta versão.

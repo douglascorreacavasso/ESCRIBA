@@ -1,0 +1,1 @@
+@echo off\ncd /d "%~dp0PROGRAMA"\nif not exist .venv\\Scripts\\python.exe (echo Execute INSTALAR_WINDOWS.bat primeiro & pause & exit /b 1)\n.venv\\Scripts\\python.exe main.py\nif errorlevel 1 pause\n

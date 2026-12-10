@@ -1,0 +1,161 @@
+## Mesa de Tradução V3
+- Agrupamentos candidatos por faixa selecionada e método visível na lista.
+- Comparação real da varredura cega e guiada; nenhuma tradução literal confirmada.
+
+## M8.7y
+- Componentes estáveis e relações posicionais entre três tratamentos; comparação opcional por modo com glifos locais.
+- 17 regiões reais, 79 componentes, quatro relações posicionais; nenhuma leitura confirmada.
+
+## M8.7x
+- Frequência local de curvas e motivos por página distinta; exclusão do par, ponderação por raridade e auditoria de amostras.
+- 45 pares reais: 19/SN-B sobe de 4º a 3º; dois controles acima. Nenhuma tradução confirmada.
+
+## M8.7w
+- Contraste adaptativo de motivos com tolerância espacial e lacunas de conexão, busca limitada e preservação do resultado estrito.
+- 45 pares reais: 12 motivos em três tratamentos, dez envolvendo controles. Sem tradução ou ganho de precisão comprovado.
+
+## M8.7v
+- Comparação de motivos por relações espaciais, proporções e extremidades compartilhadas.
+- 45 pares reais: apenas um com motivo nos três tratamentos; envolve controle visual. Sem ganho de precisão demonstrado.
+
+## M8.7u
+- Decomposição em caminhos espaciais, ciclos e junções; comparação por partes sem atribuição fonética.
+- 45 pares reais reavaliados: 41 com correspondências parciais nos três tratamentos, incluindo todos os 30 controles.
+
+## M8.7t
+- Isolamento periférico conservador, comparação de quatro representações e relatório auditável.
+- Reavaliação das 45 comparações anteriores: não há ganho comprovado de reconhecimento.
+
+## M8.7r
+- Auditoria intergrafos por livro, identificação de cópias, divergências e pontes gráficas sem transferência semântica.
+
+# M7 — candidata de distribuição
+- Preservados motores M0–M6.
+- Índice de membros em conjunto para evitar busca repetitiva no agrupamento.
+- Barra principal em linha separada e ações de análise organizadas em grade.
+- Corrigido arquivo de instalação Windows com sequências literais de quebra de linha.
+- Documentação pública, capturas reais com dados sintéticos e index de download.
+- Pendências: 14 telas originais completas, instaladores nativos, Argos, GEP, processamento ocioso, teto rígido de RAM, testes amplos e decifração real.
+\n## M7.2\nConsolidação M7.1, controle de fotos complementares, corpus e detector de reflexos integrado à fusão. Veja RELATORIO_M72.md.\n
+
+# M7.3 — Auditoria e cruzamento documental
+- Exclusão de diretórios de importação .tmp da lista de páginas, preservando IDs antigos.
+- Símbolos sem grupo não entram em frequências ou pares; interrompem sequências.
+- Sequências de 2 a 4 grupos dentro da mesma palavra segmentada, suporte mínimo de duas páginas cadastradas, ocorrências rastreáveis.
+- Interface: Hipóteses e grafo > Corpus e duplicatas.
+- 10.000 cenários aleatórios novos comparados a uma implementação de referência independente; todos passaram.
+- 20.000 casos anteriores de geometria/reflexos reexecutados com sucesso.
+- 14 scripts de regressão passaram (memória e morfologia inicialmente falharam após filtro excessivamente restritivo; corrigido e repetidos com sucesso).
+- Não houve nova análise das fotografias reais, teste visual, tradução confirmada, validação de RAM ou de instaladores. Duplicatas antigas não confirmadas ainda podem inflar o suporte. A segmentação não garante palavras reais.
+
+## M7.4
+Agrupamento visual conservador e auditoria do alfabeto global. Ver RELATORIO_M74.md.
+
+
+## M7.5
+Revisão de variantes e contraste temático. Veja RELATORIO_M75.md para testes e limitações.
+
+## M7.6
+Gramática experimental: palavras completas, padrões de afixos, posições e pistas fonéticas. Ver RELATORIO_M76.md.
+
+- M7.7: análise geométrica de notações com marcação manual.
+
+
+# M7.8 — Dicionário experimental
+Novo módulo `escriba/dicionario.py` e tela em Hipóteses e grafo → Dicionário e tradução parcial.
+Registra sequências de grupos, significado, fonte, peso experimental e estado em SQLite por livro. Histórico preservado; último registro de cada significado prevalece. Tradução parcial só exibe uma leitura explicitamente validada pelo usuário e sem alternativa ativa; caso contrário mostra □. A validação humana não prova tradução. Qualquer alteração de membros de um grupo invalida conservadoramente a assinatura anterior e exige revisão, inclusive a inclusão de exemplares novos. Usa limites provisórios de palavras; não resolve segmentação nem sintaxe.
+Teste `teste_dicionario.py`: 10.000 sequências aleatórias de estados e controles específicos de persistência, alteração de grupo, conflito e refutação, aprovados. Não foi executada a regressão integral, nem testada visualmente a tela, nem reprocessado o livro real. Nenhum símbolo real decifrado nesta rodada.
+
+
+## M7.9
+Auditoria integrada: consulte [RELATORIO_M79.md](RELATORIO_M79.md) e `AUDITORIA_M79.json`.
+
+
+# M8.1 — Segmentação alternativa
+Nova opção em Hipóteses e grafo > Segmentação alternativa. Cataloga todos os componentes conectados da máscara de tinta, incluindo microtraços e estruturas grandes; sugere cortes em vales sem executá-los. Salva JSON e imagem de revisão na pasta local da página. Não altera recortes antigos, grupos ou dicionário.
+Teste: 10.000 máscaras sintéticas, conservação de pixels e coordenadas; teste adicional de barra contínua. 16 fotografias privadas processadas em orientação automática, escala máxima 1500 px: 28.032 componentes, 24.722 candidatos a texto, 2.381 microtraços, 929 estruturas, 1.559 componentes com cortes candidatos. Conservação da máscara em 16/16. Não equivale a conservação da tinta física nem precisão OCR.
+Limitações: sem gabarito real, sem teste visual da janela, sem regressão integral; segmentação alternativa não alimenta automaticamente alfabeto. Nenhuma foto privada incluída.
+
+## M8.2
+Atlas visual não destrutivo e catálogo de referências externas.
+
+## M8.3
+Comparação de variantes no atlas, sem fusão automática.
+
+## M8.4
+Busca entre páginas com limiar inicial 1,25 (ajustável), proporção logarítmica 0,35 e diferença de densidade 0,25. Esses valores são heurísticos, não calibrados. Exclui a página de origem e máscaras exatamente idênticas; fotografias diferentes da mesma página dependem da deduplicação anterior. Mantém até três candidatos por página e o total de correspondências, coordenadas e identificadores. Ausência de máscara não é evidência negativa. A função resumo_tema compara presença por página em conjuntos disjuntos; disponível no código, ainda sem interface temática dedicada. Não atribui leitura. A janela de comparação oferece Buscar em outras paginas. A busca é sequencial e pode bloquear a janela durante a execução em livros grandes.
+
+## M8.5
+- Candidatos a emblemas e legendas, relatório local e testes espaciais.
+
+## M8.6 parcial
+Comparador de referências fonéticas cadastradas manualmente; teste sintético aprovado.
+
+## M8.6c
+Importação local de glifos por fonte e mapa explícito; ver RELATORIO_M86C.md.
+
+## M8.6d
+Perfil Alcarin, verificação cmap, correção dos scripts e dependências. Ver RELATORIO_M86D.md.
+
+## M8.7b
+Séries diagramáticas, narrativa com marco temporal, candidatos adversos, histórico local e janelas ordinais condicionais.
+
+## M8.7c
+Busca multiescala de inscrições, correlação centrada, exclusão heurística de estruturas grandes, alertas de qualidade nativa, zoom isolado e variantes não generativas.
+
+## M8.7d
+Reclassificação nativa com quatro máscaras, afinamento, custo estrutural e revisões locais exatas.
+
+## M8.7e
+Investigação de partes gráficas e cruzamento de janelas com procedência verificada. Ver M87E_NOTAS.md.
+
+## M8.7f
+- Léxico de evidências e correções com persistência SQLite, proveniência por região e bloqueio de transferência semântica entre partes. Veja M87F_NOTAS.md.
+
+## M8.7g
+- Contraste por páginas lógicas, revisão explícita e histórico local.
+- Reavaliação de até 12 janelas por inscrição.
+
+## M8.7h
+- Perfil de orientações e topologia, contraste de janelas e candidatos a marcas, sem inferência de som. Integração ao zoom e séries.
+
+## M8.7i
+Recaptura de regiões, identificação manual de páginas e diagnóstico de linhas. Ver M87I_NOTAS.md.
+
+
+## M8.7j
+Consenso de traços em fotografias complementares; veja [notas e limitações](M87J_NOTAS.md).
+
+
+## M8.7l
+Alinhamento narrativo condicional: ver [notas](M87L_NOTAS.md).
+
+## M8.7m
+- Inferências contextuais rastreáveis e diagnóstico paralelo da pista final. Veja M87M_NOTAS.md.
+
+## M8.7n
+Léxico contextual revisável e relações causais explícitas candidatas. Ver M87N_NOTAS.md.
+
+
+M8.7o: grafo investigativo tipado, fila de tarefas, deduplicação de ocorrências e revisão de evidências.
+
+## M8.7p — Executor investigativo local
+- Pré-análise automática de janelas candidatas, checkpoints SQLite, pausa, retomada e bloqueios explícitos.
+- Verificação por hash e execução em thread. Sem inferência linguística automática. Veja M87P_NOTAS.md.
+
+## M8.7q
+- Ciclo investigativo incremental, cache por dependências e execução opcional em ociosidade. Veja M87Q_NOTAS.md.
+
+
+## M8.7s
+No Zoom isolado, cadastre regiões; em Investigação → Recorrências entre páginas, selecione e investigue, depois salve os grafos. Veja M87S_NOTAS.md.
+
+## Mesa de Tradução V1
+- Fluxo colaborativo de imagem avulsa ou página cadastrada: marcações, varredura, contraste, revisão, traços corrigidos, aprendizado por exemplar e hipóteses revisáveis.
+- OCR e tradução local de línguas conhecidas em janela própria. Base M8.7y; não incorpora M8.7z inconclusa.
+
+## Mesa de Tradução V2
+- Analisar página/seleção; categorias mistas e indefinidas; qualificação, ajuste de contorno, relações visuais e contexto sem localização; cruzamento por livro e relatório.
+
+## Mesa V4
+- Detector complementar de notação gráfica (molduras e barras paralelas candidatas), integrado à mesa. Consulte MESA_TRADUCAO_V4.md.
