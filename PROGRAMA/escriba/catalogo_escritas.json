@@ -1,0 +1,1689 @@
+{
+  "versao": "1.0",
+  "data": "2026-12-10",
+  "titulo": "Catálogo de referência de escritas, fonética e notações — ESCRIBA",
+  "escopo": "Dados públicos e hipóteses metodológicas, nenhuma fotografia privada ou leitura confirmada. Intervalos Unicode são blocos de referência, não inventários fonéticos completos; valores de leitura exigem fonte e modo.",
+  "prioridades": {
+    "1": "comparação inicial",
+    "2": "comparação complementar",
+    "3": "controle de diversidade"
+  },
+  "sistemas": [
+    {
+      "id": "tengwar",
+      "nome": "Tengwar",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Hastes, arcos e marcas vocálicas; comparar modo por modo, incluindo escrita plena.",
+      "teste": "Testar mesma base com marcas distintas; não inferir som pelo desenho.",
+      "fontes": [
+        "https://www.tecendil.com/tengwar-handbook/",
+        "https://at.boktypografen.se/teng_modes.htm",
+        "https://www.tecendil.com/?mode=brazilian-portuguese&q=falam"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "sarati",
+      "nome": "Sarati",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Disposição vertical ou horizontal e marcas vocálicas.",
+      "teste": "Testar orientação global e ligação à barra.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/",
+        "https://at.boktypografen.se/sarati_valuations.htm"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "valmaric",
+      "nome": "Valmaric",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Sistema construído de Tolkien, distinto de Tengwar.",
+      "teste": "Consultar transcrição autenticada por modo antes de comparar.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/",
+        "https://glaemscrafu.jrrvf.com/english/glaemscribe.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cirth",
+      "nome": "Cirth",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [],
+      "estrutura": "Família de signos predominantemente angulares.",
+      "teste": "Separar das runas históricas; verificar valores por variante.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "duployan",
+      "nome": "Duployan",
+      "tipo": "taquigrafia",
+      "prioridade": 1,
+      "intervalos": [
+        "1BC00-1BC9F",
+        "1BCA0-1BCAF"
+      ],
+      "estrutura": "Consoantes de orientação estável; vogais curvas que se adaptam ao contexto.",
+      "teste": "Testar conexões tangenciais, orientação relativa e sequências inteiras.",
+      "fontes": [
+        "https://www.unicode.org/notes/tn37/tn37-1.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "shavian",
+      "nome": "Shavian",
+      "tipo": "alfabeto fonêmico",
+      "prioridade": 1,
+      "intervalos": [
+        "10450-1047F"
+      ],
+      "estrutura": "Formas altas, baixas e curtas; sem distinção de caixa.",
+      "teste": "Preservar altura relativa à linha; comparar com pronúncias inglesas.",
+      "fontes": [
+        "https://www.shavian.info/alphabet/",
+        "https://www.shavian.info/accents/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "deseret",
+      "nome": "Deseret",
+      "tipo": "alfabeto fonêmico",
+      "prioridade": 2,
+      "intervalos": [
+        "10400-1044F"
+      ],
+      "estrutura": "Alfabeto criado para o inglês.",
+      "teste": "Testar sequências fonêmicas com referência de dialeto.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ipa",
+      "nome": "Alfabeto Fonético Internacional",
+      "tipo": "notação fonética",
+      "prioridade": 1,
+      "intervalos": [
+        "0250-02AF",
+        "02B0-02FF",
+        "1D00-1D7F",
+        "1D80-1DBF",
+        "0300-036F",
+        "1DC0-1DFF"
+      ],
+      "estrutura": "Consoantes, vogais, diacríticos, tons e prosódia.",
+      "teste": "Separar fonemas de acento, duração e tom.",
+      "fontes": [
+        "https://www.internationalphoneticassociation.org/content/chart"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "runic",
+      "nome": "Runas históricas",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "16A0-16FF"
+      ],
+      "estrutura": "Traços angulares e variações históricas.",
+      "teste": "Não combinar valores de futharks diferentes.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ogham",
+      "nome": "Ogham",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "1680-169F"
+      ],
+      "estrutura": "Traços relacionados a uma linha de referência.",
+      "teste": "Medir quantidade e lado dos traços.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "glagolitic",
+      "nome": "Glagolítico",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "2C00-2C5F",
+        "1E000-1E02F"
+      ],
+      "estrutura": "Letras com combinações de curvas e formas fechadas.",
+      "teste": "Comparar contornos e variantes manuscritas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "coptic",
+      "nome": "Copta",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "2C80-2CFF"
+      ],
+      "estrutura": "Alfabeto com formas gregas e outras letras.",
+      "teste": "Usar letras inteiras e distinguir variantes gráficas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "greek",
+      "nome": "Grego",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "0370-03FF",
+        "1F00-1FFF"
+      ],
+      "estrutura": "Letras com marcas combináveis; também usadas como notação científica.",
+      "teste": "Distinguir palavras de variáveis e operadores.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "latin",
+      "nome": "Latino",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "0041-005A",
+        "0061-007A",
+        "00C0-024F",
+        "1E00-1EFF"
+      ],
+      "estrutura": "Sistema usado por muitas línguas.",
+      "teste": "Comparar ortografia, caligrafia e possíveis cifras.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cyrillic",
+      "nome": "Cirílico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "0400-052F",
+        "2DE0-2DFF",
+        "A640-A69F"
+      ],
+      "estrutura": "Letras comuns a várias línguas.",
+      "teste": "Separar caracteres parecidos de valores sonoros.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "armenian",
+      "nome": "Armênio",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "0530-058F"
+      ],
+      "estrutura": "Inventário de letras e sinais.",
+      "teste": "Comparar séries de palavras.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "georgian",
+      "nome": "Georgiano",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "10A0-10FF",
+        "1C90-1CBF",
+        "2D00-2D2F"
+      ],
+      "estrutura": "Formas de diferentes tradições gráficas.",
+      "teste": "Não misturar variantes sem registro.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hebrew",
+      "nome": "Hebraico",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0590-05FF"
+      ],
+      "estrutura": "Consoantes com marcas vocálicas opcionais.",
+      "teste": "Testar direita para esquerda e pontos associados à base.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "arabic",
+      "nome": "Árabe",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0600-06FF",
+        "0750-077F",
+        "08A0-08FF",
+        "FB50-FDFF",
+        "FE70-FEFF"
+      ],
+      "estrutura": "Letras conectadas e pontos distintivos.",
+      "teste": "Comparar formas iniciais, mediais, finais e isoladas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "syriac",
+      "nome": "Siríaco",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0700-074F",
+        "0860-086F"
+      ],
+      "estrutura": "Escrita conectada com tradições de vocalização.",
+      "teste": "Medir junções e posição de marcas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "phoenician",
+      "nome": "Fenício",
+      "tipo": "abjad",
+      "prioridade": 3,
+      "intervalos": [
+        "10900-1091F"
+      ],
+      "estrutura": "Escrita consonantal histórica.",
+      "teste": "Verificar direção e formas epigráficas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "avestan",
+      "nome": "Avéstico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10B00-10B3F"
+      ],
+      "estrutura": "Inventário alfabético com distinções fonéticas.",
+      "teste": "Testar sinais individuais em sequência.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "brahmi",
+      "nome": "Brahmi",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "11000-1107F"
+      ],
+      "estrutura": "Consoantes e marcas vocálicas relacionadas.",
+      "teste": "Testar sílabas gráficas e não somente letras isoladas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-14/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "devanagari",
+      "nome": "Devanágari",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "0900-097F",
+        "A8E0-A8FF",
+        "11B00-11B5F"
+      ],
+      "estrutura": "Agrupamentos com barra superior e marcas vocálicas.",
+      "teste": "Preservar ligaduras e posicionamento das marcas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tamil",
+      "nome": "Tâmil",
+      "tipo": "abugida",
+      "prioridade": 3,
+      "intervalos": [
+        "0B80-0BFF"
+      ],
+      "estrutura": "Consoantes e formas vocálicas associadas.",
+      "teste": "Comparar unidades silábicas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "thai",
+      "nome": "Tailandês",
+      "tipo": "abugida",
+      "prioridade": 3,
+      "intervalos": [
+        "0E00-0E7F"
+      ],
+      "estrutura": "Marcas vocálicas e tonais em várias posições.",
+      "teste": "Registrar posição e ordem lógica.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tibetan",
+      "nome": "Tibetano",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "0F00-0FFF"
+      ],
+      "estrutura": "Empilhamentos e sinais diacríticos.",
+      "teste": "Separar camadas verticais sem perder o conjunto.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "myanmar",
+      "nome": "Myanmar",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "1000-109F",
+        "AA60-AA7F",
+        "A9E0-A9FF"
+      ],
+      "estrutura": "Curvas e marcas combinadas.",
+      "teste": "Testar conjuntos e partes, não impor rotação livre.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hangul",
+      "nome": "Hangul",
+      "tipo": "silabário featural",
+      "prioridade": 2,
+      "intervalos": [
+        "1100-11FF",
+        "3130-318F",
+        "A960-A97F",
+        "D7B0-D7FF",
+        "AC00-D7AF"
+      ],
+      "estrutura": "Componentes fonéticos organizados em blocos silábicos.",
+      "teste": "Decompor blocos em unidades mantendo o agrupamento.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hiragana",
+      "nome": "Hiragana",
+      "tipo": "silabário",
+      "prioridade": 2,
+      "intervalos": [
+        "3040-309F"
+      ],
+      "estrutura": "Sílabas/moras, curvas e marcas de sonorização.",
+      "teste": "Testar sinais inteiros e diacríticos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "katakana",
+      "nome": "Katakana",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "30A0-30FF",
+        "31F0-31FF"
+      ],
+      "estrutura": "Moras em outro repertório gráfico.",
+      "teste": "Não equiparar forma a significado.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cherokee",
+      "nome": "Cherokee",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "13A0-13FF",
+        "AB70-ABBF"
+      ],
+      "estrutura": "Unidades silábicas.",
+      "teste": "Formas semelhantes a letras latinas não implicam mesmo valor.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "canadian",
+      "nome": "Silábicos indígenas canadenses",
+      "tipo": "silabário",
+      "prioridade": 1,
+      "intervalos": [
+        "1400-167F",
+        "18B0-18FF",
+        "11AB0-11ABF"
+      ],
+      "estrutura": "Séries de formas orientadas.",
+      "teste": "Testar orientação como distinção fonética em sistemas específicos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "vai",
+      "nome": "Vai",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "A500-A63F"
+      ],
+      "estrutura": "Repertório de sinais silábicos.",
+      "teste": "Testar frequência de unidades e distribuição.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ethiopic",
+      "nome": "Etíope",
+      "tipo": "silabário",
+      "prioridade": 2,
+      "intervalos": [
+        "1200-137F",
+        "1380-139F",
+        "2D80-2DDF",
+        "AB00-AB2F"
+      ],
+      "estrutura": "Famílias gráficas relacionadas a ordens vocálicas.",
+      "teste": "Testar mudanças sistemáticas em bases consonantais.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "linearb",
+      "nome": "Linear B",
+      "tipo": "silabário e ideogramas",
+      "prioridade": 2,
+      "intervalos": [
+        "10000-1007F",
+        "10080-100FF",
+        "10100-1013F"
+      ],
+      "estrutura": "Sinais silábicos, ideogramas e numerais.",
+      "teste": "Separar sinais fonéticos de registros de bens; procurar padrões repetidos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "lineara",
+      "nome": "Linear A",
+      "tipo": "logosilabário",
+      "prioridade": 2,
+      "intervalos": [
+        "10600-1077F"
+      ],
+      "estrutura": "Escrita ainda não decifrada integralmente.",
+      "teste": "Usar somente comparação estrutural; não importar valores de Linear B como certeza.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.repository.cam.ac.uk/items/f50c0df4-f355-4bc0-be2a-8e960b2bb5da"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "egyptian",
+      "nome": "Hieróglifos egípcios",
+      "tipo": "logosilabário",
+      "prioridade": 2,
+      "intervalos": [
+        "13000-1342F",
+        "13430-1345F",
+        "13460-143FF"
+      ],
+      "estrutura": "Sinais fonéticos, logogramas e classificadores.",
+      "teste": "Testar função, direção e agrupamentos; consultar Unikemet.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/reports/tr57/tr57-3.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cuneiform",
+      "nome": "Cuneiforme",
+      "tipo": "logosilabário",
+      "prioridade": 3,
+      "intervalos": [
+        "12000-123FF",
+        "12400-1247F",
+        "12480-1254F"
+      ],
+      "estrutura": "Sinais e repertórios numéricos de várias tradições.",
+      "teste": "Separar sistemas, época e valores.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "han",
+      "nome": "Han",
+      "tipo": "logográfico/morfossilábico",
+      "prioridade": 3,
+      "intervalos": [
+        "2E80-2EFF",
+        "2F00-2FDF",
+        "31C0-31EF",
+        "3400-4DBF",
+        "4E00-9FFF"
+      ],
+      "estrutura": "Radicais e outros componentes.",
+      "teste": "Comparar estrutura e função em contexto; não traduzir radical como palavra automaticamente.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tifinagh",
+      "nome": "Tifinagh",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "2D30-2D7F"
+      ],
+      "estrutura": "Repertório com linhas, círculos e pontos.",
+      "teste": "Testar relações espaciais e variantes.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ugaritic",
+      "nome": "Ugarítico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10380-1039F"
+      ],
+      "estrutura": "Sinais em forma de cunhas.",
+      "teste": "Distinguir do cuneiforme logosilábico.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "olditalic",
+      "nome": "Itálico antigo",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10300-1032F"
+      ],
+      "estrutura": "Formas epigráficas de tradições distintas.",
+      "teste": "Testar variantes e orientação.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cypriot",
+      "nome": "Silabário cipriota",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "10800-1083F"
+      ],
+      "estrutura": "Sinais silábicos históricos.",
+      "teste": "Testar sequências sem atribuição imediata.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "alchemy",
+      "nome": "Alquimia histórica",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "1F700-1F77F",
+        "2600-26FF"
+      ],
+      "estrutura": "Sinais de substâncias, instrumentos e operações.",
+      "teste": "Distinguir metal, minério, processo e símbolo astronômico.",
+      "fontes": [
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "math",
+      "nome": "Matemática",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "002B-002B",
+        "002D-002F",
+        "003C-003E",
+        "00D7-00D7",
+        "00F7-00F7",
+        "2070-209F",
+        "2190-22FF",
+        "27C0-27EF",
+        "2980-2AFF"
+      ],
+      "estrutura": "Operadores, relações, índices e delimitadores.",
+      "teste": "Testar alinhamento de fração, radical e igualdade; preservar estrutura 2D.",
+      "fontes": [
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "https://www.unicode.org/reports/tr25/tr25-16.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "music",
+      "nome": "Música",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "2669-266F",
+        "1D000-1D0FF",
+        "1D100-1D1FF",
+        "1D200-1D24F",
+        "1CF00-1CFCF"
+      ],
+      "estrutura": "Sinais musicais de tradições diferentes.",
+      "teste": "Separar pauta, altura, ritmo e marcas; não pressupor notação ocidental.",
+      "fontes": [
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-21/",
+        "https://unicode.org/Public/17.0.0/charts/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "numbers",
+      "nome": "Numerais",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "0030-0039",
+        "0660-0669",
+        "06F0-06F9",
+        "0966-096F",
+        "2160-218F",
+        "1D2E0-1D2FF",
+        "1D360-1D37F",
+        "1D2C0-1D2DF"
+      ],
+      "estrutura": "Sistemas numéricos posicionais e não posicionais.",
+      "teste": "Testar valor numérico, ordem, separadores e repetições.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "geometry",
+      "nome": "Geometria e setas",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "2190-21FF",
+        "25A0-25FF",
+        "27F0-27FF",
+        "2900-297F",
+        "2B00-2BFF"
+      ],
+      "estrutura": "Conectores, molduras e marcadores.",
+      "teste": "Não transformar molduras em letras; analisar topologia e relações.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "braille",
+      "nome": "Braille",
+      "tipo": "notação tátil",
+      "prioridade": 3,
+      "intervalos": [
+        "2800-28FF"
+      ],
+      "estrutura": "Células de pontos; repertório de padrões, não valores universais.",
+      "teste": "Detectar grade e separar código linguístico de configuração de pontos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cipher",
+      "nome": "Cifra de substituição",
+      "tipo": "hipótese estrutural",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Pode codificar língua conhecida sem relação visual com o alfabeto original.",
+      "teste": "Testar frequência, padrões de palavras e correspondências bijetivas; conservar hipótese nula.",
+      "fontes": [
+        "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "voynich",
+      "nome": "Manuscrito Voynich",
+      "tipo": "controle não decifrado",
+      "prioridade": 2,
+      "intervalos": [],
+      "estrutura": "Exemplo documental de escrita ainda não decifrada.",
+      "teste": "Usar como controle de método; ilustração temática não prova tradução.",
+      "fontes": [
+        "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    }
+  ],
+  "quimica": {
+    "fonte": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "nota": "Nomes portugueses para busca; número atômico e sigla não implicam correspondência gráfica. Manter alternativa desconhecida.",
+    "elementos": [
+      {
+        "z": 1,
+        "sigla": "H",
+        "nome_pt": "Hidrogênio"
+      },
+      {
+        "z": 2,
+        "sigla": "He",
+        "nome_pt": "Hélio"
+      },
+      {
+        "z": 3,
+        "sigla": "Li",
+        "nome_pt": "Lítio"
+      },
+      {
+        "z": 4,
+        "sigla": "Be",
+        "nome_pt": "Berílio"
+      },
+      {
+        "z": 5,
+        "sigla": "B",
+        "nome_pt": "Boro"
+      },
+      {
+        "z": 6,
+        "sigla": "C",
+        "nome_pt": "Carbono"
+      },
+      {
+        "z": 7,
+        "sigla": "N",
+        "nome_pt": "Nitrogênio"
+      },
+      {
+        "z": 8,
+        "sigla": "O",
+        "nome_pt": "Oxigênio"
+      },
+      {
+        "z": 9,
+        "sigla": "F",
+        "nome_pt": "Flúor"
+      },
+      {
+        "z": 10,
+        "sigla": "Ne",
+        "nome_pt": "Neônio"
+      },
+      {
+        "z": 11,
+        "sigla": "Na",
+        "nome_pt": "Sódio"
+      },
+      {
+        "z": 12,
+        "sigla": "Mg",
+        "nome_pt": "Magnésio"
+      },
+      {
+        "z": 13,
+        "sigla": "Al",
+        "nome_pt": "Alumínio"
+      },
+      {
+        "z": 14,
+        "sigla": "Si",
+        "nome_pt": "Silício"
+      },
+      {
+        "z": 15,
+        "sigla": "P",
+        "nome_pt": "Fósforo"
+      },
+      {
+        "z": 16,
+        "sigla": "S",
+        "nome_pt": "Enxofre"
+      },
+      {
+        "z": 17,
+        "sigla": "Cl",
+        "nome_pt": "Cloro"
+      },
+      {
+        "z": 18,
+        "sigla": "Ar",
+        "nome_pt": "Argônio"
+      },
+      {
+        "z": 19,
+        "sigla": "K",
+        "nome_pt": "Potássio"
+      },
+      {
+        "z": 20,
+        "sigla": "Ca",
+        "nome_pt": "Cálcio"
+      },
+      {
+        "z": 21,
+        "sigla": "Sc",
+        "nome_pt": "Escândio"
+      },
+      {
+        "z": 22,
+        "sigla": "Ti",
+        "nome_pt": "Titânio"
+      },
+      {
+        "z": 23,
+        "sigla": "V",
+        "nome_pt": "Vanádio"
+      },
+      {
+        "z": 24,
+        "sigla": "Cr",
+        "nome_pt": "Cromo"
+      },
+      {
+        "z": 25,
+        "sigla": "Mn",
+        "nome_pt": "Manganês"
+      },
+      {
+        "z": 26,
+        "sigla": "Fe",
+        "nome_pt": "Ferro"
+      },
+      {
+        "z": 27,
+        "sigla": "Co",
+        "nome_pt": "Cobalto"
+      },
+      {
+        "z": 28,
+        "sigla": "Ni",
+        "nome_pt": "Níquel"
+      },
+      {
+        "z": 29,
+        "sigla": "Cu",
+        "nome_pt": "Cobre"
+      },
+      {
+        "z": 30,
+        "sigla": "Zn",
+        "nome_pt": "Zinco"
+      },
+      {
+        "z": 31,
+        "sigla": "Ga",
+        "nome_pt": "Gálio"
+      },
+      {
+        "z": 32,
+        "sigla": "Ge",
+        "nome_pt": "Germânio"
+      },
+      {
+        "z": 33,
+        "sigla": "As",
+        "nome_pt": "Arsênio"
+      },
+      {
+        "z": 34,
+        "sigla": "Se",
+        "nome_pt": "Selênio"
+      },
+      {
+        "z": 35,
+        "sigla": "Br",
+        "nome_pt": "Bromo"
+      },
+      {
+        "z": 36,
+        "sigla": "Kr",
+        "nome_pt": "Criptônio"
+      },
+      {
+        "z": 37,
+        "sigla": "Rb",
+        "nome_pt": "Rubídio"
+      },
+      {
+        "z": 38,
+        "sigla": "Sr",
+        "nome_pt": "Estrôncio"
+      },
+      {
+        "z": 39,
+        "sigla": "Y",
+        "nome_pt": "Ítrio"
+      },
+      {
+        "z": 40,
+        "sigla": "Zr",
+        "nome_pt": "Zircônio"
+      },
+      {
+        "z": 41,
+        "sigla": "Nb",
+        "nome_pt": "Nióbio"
+      },
+      {
+        "z": 42,
+        "sigla": "Mo",
+        "nome_pt": "Molibdênio"
+      },
+      {
+        "z": 43,
+        "sigla": "Tc",
+        "nome_pt": "Tecnécio"
+      },
+      {
+        "z": 44,
+        "sigla": "Ru",
+        "nome_pt": "Rutênio"
+      },
+      {
+        "z": 45,
+        "sigla": "Rh",
+        "nome_pt": "Ródio"
+      },
+      {
+        "z": 46,
+        "sigla": "Pd",
+        "nome_pt": "Paládio"
+      },
+      {
+        "z": 47,
+        "sigla": "Ag",
+        "nome_pt": "Prata"
+      },
+      {
+        "z": 48,
+        "sigla": "Cd",
+        "nome_pt": "Cádmio"
+      },
+      {
+        "z": 49,
+        "sigla": "In",
+        "nome_pt": "Índio"
+      },
+      {
+        "z": 50,
+        "sigla": "Sn",
+        "nome_pt": "Estanho"
+      },
+      {
+        "z": 51,
+        "sigla": "Sb",
+        "nome_pt": "Antimônio"
+      },
+      {
+        "z": 52,
+        "sigla": "Te",
+        "nome_pt": "Telúrio"
+      },
+      {
+        "z": 53,
+        "sigla": "I",
+        "nome_pt": "Iodo"
+      },
+      {
+        "z": 54,
+        "sigla": "Xe",
+        "nome_pt": "Xenônio"
+      },
+      {
+        "z": 55,
+        "sigla": "Cs",
+        "nome_pt": "Césio"
+      },
+      {
+        "z": 56,
+        "sigla": "Ba",
+        "nome_pt": "Bário"
+      },
+      {
+        "z": 57,
+        "sigla": "La",
+        "nome_pt": "Lantânio"
+      },
+      {
+        "z": 58,
+        "sigla": "Ce",
+        "nome_pt": "Cério"
+      },
+      {
+        "z": 59,
+        "sigla": "Pr",
+        "nome_pt": "Praseodímio"
+      },
+      {
+        "z": 60,
+        "sigla": "Nd",
+        "nome_pt": "Neodímio"
+      },
+      {
+        "z": 61,
+        "sigla": "Pm",
+        "nome_pt": "Promécio"
+      },
+      {
+        "z": 62,
+        "sigla": "Sm",
+        "nome_pt": "Samário"
+      },
+      {
+        "z": 63,
+        "sigla": "Eu",
+        "nome_pt": "Európio"
+      },
+      {
+        "z": 64,
+        "sigla": "Gd",
+        "nome_pt": "Gadolínio"
+      },
+      {
+        "z": 65,
+        "sigla": "Tb",
+        "nome_pt": "Térbio"
+      },
+      {
+        "z": 66,
+        "sigla": "Dy",
+        "nome_pt": "Disprósio"
+      },
+      {
+        "z": 67,
+        "sigla": "Ho",
+        "nome_pt": "Hólmio"
+      },
+      {
+        "z": 68,
+        "sigla": "Er",
+        "nome_pt": "Érbio"
+      },
+      {
+        "z": 69,
+        "sigla": "Tm",
+        "nome_pt": "Túlio"
+      },
+      {
+        "z": 70,
+        "sigla": "Yb",
+        "nome_pt": "Itérbio"
+      },
+      {
+        "z": 71,
+        "sigla": "Lu",
+        "nome_pt": "Lutécio"
+      },
+      {
+        "z": 72,
+        "sigla": "Hf",
+        "nome_pt": "Háfnio"
+      },
+      {
+        "z": 73,
+        "sigla": "Ta",
+        "nome_pt": "Tântalo"
+      },
+      {
+        "z": 74,
+        "sigla": "W",
+        "nome_pt": "Tungstênio"
+      },
+      {
+        "z": 75,
+        "sigla": "Re",
+        "nome_pt": "Rênio"
+      },
+      {
+        "z": 76,
+        "sigla": "Os",
+        "nome_pt": "Ósmio"
+      },
+      {
+        "z": 77,
+        "sigla": "Ir",
+        "nome_pt": "Irídio"
+      },
+      {
+        "z": 78,
+        "sigla": "Pt",
+        "nome_pt": "Platina"
+      },
+      {
+        "z": 79,
+        "sigla": "Au",
+        "nome_pt": "Ouro"
+      },
+      {
+        "z": 80,
+        "sigla": "Hg",
+        "nome_pt": "Mercúrio"
+      },
+      {
+        "z": 81,
+        "sigla": "Tl",
+        "nome_pt": "Tálio"
+      },
+      {
+        "z": 82,
+        "sigla": "Pb",
+        "nome_pt": "Chumbo"
+      },
+      {
+        "z": 83,
+        "sigla": "Bi",
+        "nome_pt": "Bismuto"
+      },
+      {
+        "z": 84,
+        "sigla": "Po",
+        "nome_pt": "Polônio"
+      },
+      {
+        "z": 85,
+        "sigla": "At",
+        "nome_pt": "Astato"
+      },
+      {
+        "z": 86,
+        "sigla": "Rn",
+        "nome_pt": "Radônio"
+      },
+      {
+        "z": 87,
+        "sigla": "Fr",
+        "nome_pt": "Frâncio"
+      },
+      {
+        "z": 88,
+        "sigla": "Ra",
+        "nome_pt": "Rádio"
+      },
+      {
+        "z": 89,
+        "sigla": "Ac",
+        "nome_pt": "Actínio"
+      },
+      {
+        "z": 90,
+        "sigla": "Th",
+        "nome_pt": "Tório"
+      },
+      {
+        "z": 91,
+        "sigla": "Pa",
+        "nome_pt": "Protactínio"
+      },
+      {
+        "z": 92,
+        "sigla": "U",
+        "nome_pt": "Urânio"
+      },
+      {
+        "z": 93,
+        "sigla": "Np",
+        "nome_pt": "Neptúnio"
+      },
+      {
+        "z": 94,
+        "sigla": "Pu",
+        "nome_pt": "Plutônio"
+      },
+      {
+        "z": 95,
+        "sigla": "Am",
+        "nome_pt": "Amerício"
+      },
+      {
+        "z": 96,
+        "sigla": "Cm",
+        "nome_pt": "Cúrio"
+      },
+      {
+        "z": 97,
+        "sigla": "Bk",
+        "nome_pt": "Berquélio"
+      },
+      {
+        "z": 98,
+        "sigla": "Cf",
+        "nome_pt": "Califórnio"
+      },
+      {
+        "z": 99,
+        "sigla": "Es",
+        "nome_pt": "Einstênio"
+      },
+      {
+        "z": 100,
+        "sigla": "Fm",
+        "nome_pt": "Férmio"
+      },
+      {
+        "z": 101,
+        "sigla": "Md",
+        "nome_pt": "Mendelévio"
+      },
+      {
+        "z": 102,
+        "sigla": "No",
+        "nome_pt": "Nobélio"
+      },
+      {
+        "z": 103,
+        "sigla": "Lr",
+        "nome_pt": "Laurêncio"
+      },
+      {
+        "z": 104,
+        "sigla": "Rf",
+        "nome_pt": "Rutherfórdio"
+      },
+      {
+        "z": 105,
+        "sigla": "Db",
+        "nome_pt": "Dúbnio"
+      },
+      {
+        "z": 106,
+        "sigla": "Sg",
+        "nome_pt": "Seabórgio"
+      },
+      {
+        "z": 107,
+        "sigla": "Bh",
+        "nome_pt": "Bóhrio"
+      },
+      {
+        "z": 108,
+        "sigla": "Hs",
+        "nome_pt": "Hássio"
+      },
+      {
+        "z": 109,
+        "sigla": "Mt",
+        "nome_pt": "Meitnério"
+      },
+      {
+        "z": 110,
+        "sigla": "Ds",
+        "nome_pt": "Darmstádtio"
+      },
+      {
+        "z": 111,
+        "sigla": "Rg",
+        "nome_pt": "Roentgênio"
+      },
+      {
+        "z": 112,
+        "sigla": "Cn",
+        "nome_pt": "Copernício"
+      },
+      {
+        "z": 113,
+        "sigla": "Nh",
+        "nome_pt": "Nihônio"
+      },
+      {
+        "z": 114,
+        "sigla": "Fl",
+        "nome_pt": "Fleróvio"
+      },
+      {
+        "z": 115,
+        "sigla": "Mc",
+        "nome_pt": "Moscóvio"
+      },
+      {
+        "z": 116,
+        "sigla": "Lv",
+        "nome_pt": "Livermório"
+      },
+      {
+        "z": 117,
+        "sigla": "Ts",
+        "nome_pt": "Tenessino"
+      },
+      {
+        "z": 118,
+        "sigla": "Og",
+        "nome_pt": "Oganessônio"
+      }
+    ],
+    "simbolos_historicos": [
+      {
+        "codigo": "U+2609",
+        "caractere": "☉",
+        "conceito": "ouro",
+        "tipo": "metal",
+        "elemento": "Au",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+263D",
+        "caractere": "☽",
+        "conceito": "prata",
+        "tipo": "metal",
+        "elemento": "Ag",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+263F",
+        "caractere": "☿",
+        "conceito": "mercúrio",
+        "tipo": "metal",
+        "elemento": "Hg",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2640",
+        "caractere": "♀",
+        "conceito": "cobre",
+        "tipo": "metal",
+        "elemento": "Cu",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2642",
+        "caractere": "♂",
+        "conceito": "ferro",
+        "tipo": "metal",
+        "elemento": "Fe",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2643",
+        "caractere": "♃",
+        "conceito": "estanho",
+        "tipo": "metal",
+        "elemento": "Sn",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2644",
+        "caractere": "♄",
+        "conceito": "chumbo",
+        "tipo": "metal",
+        "elemento": "Pb",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F70D",
+        "caractere": "🜍",
+        "conceito": "enxofre",
+        "tipo": "substância",
+        "elemento": "S",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F714",
+        "caractere": "🜔",
+        "conceito": "sal",
+        "tipo": "substância",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F71C",
+        "caractere": "🜜",
+        "conceito": "minério de ferro",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F720",
+        "caractere": "🜠",
+        "conceito": "minério de cobre",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F729",
+        "caractere": "🜩",
+        "conceito": "minério de estanho",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F72A",
+        "caractere": "🜪",
+        "conceito": "minério de chumbo",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F73A",
+        "caractere": "🜺",
+        "conceito": "arsênio",
+        "tipo": "substância",
+        "elemento": "As",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F742",
+        "caractere": "🝂",
+        "conceito": "bórax",
+        "tipo": "composto",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F75E",
+        "caractere": "🝞",
+        "conceito": "sublimação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F760",
+        "caractere": "🝠",
+        "conceito": "destilação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F761",
+        "caractere": "🝡",
+        "conceito": "dissolução",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F765",
+        "caractere": "🝥",
+        "conceito": "cadinho",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      }
+    ]
+  },
+  "regras": [
+    "Não confundir língua, alfabeto, modo e notação.",
+    "Não converter distância gráfica em probabilidade de tradução.",
+    "Registrar direção, relação base-marca, proporção, junções, lacunas e posição na linha; comparar unidades completas e partes separadamente.",
+    "Não aplicar rotação/reflexão invariantes sem testar se alteram identidade.",
+    "Comparar com controles negativos e preservar candidatos desconhecidos.",
+    "Para hipótese fonética exigir mapeamento explícito de modo, dialeto e sequência de sons.",
+    "Para nomes químicos testar sigla, número, nome escrito, nome fonético e aliases independentemente.",
+    "Uma receita exige correspondências localizadas e não sobrepostas; restrição de quantidade não comprova identidades.",
+    "Manter evidências, objeções e alternativas com proveniência; nenhuma promoção automática a tradução confirmada.",
+    "Uma unidade repetida na mesma fotografia aproximada não é evidência independente."
+  ],
+  "fontes_metodo": [
+    "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/",
+    "https://www.unicode.org/reports/tr57/tr57-3.html",
+    "https://www.unicode.org/notes/tn37/tn37-1.html",
+    "https://www.internationalphoneticassociation.org/content/chart",
+    "https://www.tecendil.com/tengwar-handbook/",
+    "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+    "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript",
+    "https://www.repository.cam.ac.uk/items/f50c0df4-f355-4bc0-be2a-8e960b2bb5da"
+  ],
+  "restricoes": "Catálogo contém metadados e caracteres Unicode, não distribui fontes, mapas privados, imagens de glifos autenticadas nem pronúncias não verificadas."
+}
