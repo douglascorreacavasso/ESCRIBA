@@ -1,0 +1,2703 @@
+{
+  "versao": 11,
+  "estado": "provisorio",
+  "faces_esperadas": 200,
+  "faces_unicas_confirmadas": null,
+  "videos": [
+    {
+      "id": "V01",
+      "referencia": "1 a 13",
+      "frames": 10443,
+      "amostras_1s": 358,
+      "sha256": "01b3f5897aeef0fa1b26469e990764604b4811f92c0649f32b454f3ad62d3ef6"
+    },
+    {
+      "id": "V02",
+      "referencia": "15 a 33",
+      "frames": 8762,
+      "amostras_1s": 314,
+      "sha256": "36cc39d4c9a828724d9ed664a3b1bb1f69034897cf950727c433cfb99bad39b8"
+    },
+    {
+      "id": "V03",
+      "referencia": "34 a 47",
+      "frames": 6492,
+      "amostras_1s": 225,
+      "sha256": "583a1f87946e9c9880af085f765bd4ca0c89e7b1f4ff9009fd1ba88c0621d37a"
+    },
+    {
+      "id": "V04",
+      "referencia": "92 a 100",
+      "frames": 5247,
+      "amostras_1s": 188,
+      "sha256": "24bc214239efa7663873a88f707c5711ad085e403531523f59a4acfbe4f710e6"
+    },
+    {
+      "id": "V05",
+      "referencia": "WhatsApp 21.23.06",
+      "frames": 5392,
+      "amostras_1s": 180,
+      "sha256": "4cff25ff7de8bd99c94f0d9842fc2d7159476660c6a464992b583dc8a6e14957"
+    },
+    {
+      "id": "V06",
+      "referencia": "WhatsApp 21.23.57",
+      "frames": 5392,
+      "amostras_1s": 180,
+      "sha256": "eb0386f382b3c83a816eefe7bec36209a2a42b22423daf31c3a0836be777aa20"
+    }
+  ],
+  "totais": {
+    "registros": 299,
+    "registros_face": 97,
+    "recortes_novos": 68,
+    "detalhes": 202,
+    "componentes": 69573,
+    "fragmentos_candidatos": 68561
+  },
+  "registros": [
+    {
+      "id": "V1-01",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1352
+    },
+    {
+      "id": "V1-02",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 663
+    },
+    {
+      "id": "V1-03",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1271
+    },
+    {
+      "id": "V1-04",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1241
+    },
+    {
+      "id": "V1-05",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 942
+    },
+    {
+      "id": "V1-06",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 985
+    },
+    {
+      "id": "V1-07",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 834
+    },
+    {
+      "id": "V1-08",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 639
+    },
+    {
+      "id": "V1-09",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 851
+    },
+    {
+      "id": "V1-10",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 703
+    },
+    {
+      "id": "V1-11",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 825
+    },
+    {
+      "id": "V1-12",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 856
+    },
+    {
+      "id": "V1-13",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 823
+    },
+    {
+      "id": "V1-14",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1030
+    },
+    {
+      "id": "V1-15",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 718
+    },
+    {
+      "id": "V1-16",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 639
+    },
+    {
+      "id": "V1-17",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 616
+    },
+    {
+      "id": "V1-18",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 768
+    },
+    {
+      "id": "V1-19",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 841
+    },
+    {
+      "id": "V1-20",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1268
+    },
+    {
+      "id": "V1-21",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1057
+    },
+    {
+      "id": "V1-22",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1318
+    },
+    {
+      "id": "V1-23",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 970
+    },
+    {
+      "id": "V1-24",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1010
+    },
+    {
+      "id": "V1-25",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1519
+    },
+    {
+      "id": "V1-26",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1248
+    },
+    {
+      "id": "V1-27",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1112
+    },
+    {
+      "id": "V1-28",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1744
+    },
+    {
+      "id": "V1-29",
+      "video": "V01",
+      "tipo": "inventario_anterior",
+      "componentes": 1473
+    },
+    {
+      "id": "V02-T064-E",
+      "video": "V02",
+      "tempo_aprox_s": 64,
+      "tipo": "face_recortada",
+      "componentes": 100
+    },
+    {
+      "id": "V02-T064-D",
+      "video": "V02",
+      "tempo_aprox_s": 64,
+      "tipo": "face_recortada",
+      "componentes": 425
+    },
+    {
+      "id": "V02-T084-E",
+      "video": "V02",
+      "tempo_aprox_s": 84,
+      "tipo": "face_recortada",
+      "componentes": 359
+    },
+    {
+      "id": "V02-T084-D",
+      "video": "V02",
+      "tempo_aprox_s": 84,
+      "tipo": "face_recortada",
+      "componentes": 1115
+    },
+    {
+      "id": "V02-T088-E",
+      "video": "V02",
+      "tempo_aprox_s": 88,
+      "tipo": "face_recortada",
+      "componentes": 846
+    },
+    {
+      "id": "V02-T088-D",
+      "video": "V02",
+      "tempo_aprox_s": 88,
+      "tipo": "face_recortada",
+      "componentes": 843
+    },
+    {
+      "id": "V02-T108-E",
+      "video": "V02",
+      "tempo_aprox_s": 108,
+      "tipo": "face_recortada",
+      "componentes": 262
+    },
+    {
+      "id": "V02-T108-D",
+      "video": "V02",
+      "tempo_aprox_s": 108,
+      "tipo": "face_recortada",
+      "componentes": 99
+    },
+    {
+      "id": "V02-T124-E",
+      "video": "V02",
+      "tempo_aprox_s": 124,
+      "tipo": "face_recortada",
+      "componentes": 608
+    },
+    {
+      "id": "V02-T124-D",
+      "video": "V02",
+      "tempo_aprox_s": 124,
+      "tipo": "face_recortada",
+      "componentes": 202
+    },
+    {
+      "id": "V02-T140-E",
+      "video": "V02",
+      "tempo_aprox_s": 140,
+      "tipo": "face_recortada",
+      "componentes": 836
+    },
+    {
+      "id": "V02-T140-D",
+      "video": "V02",
+      "tempo_aprox_s": 140,
+      "tipo": "face_recortada",
+      "componentes": 1077
+    },
+    {
+      "id": "V02-T156-E",
+      "video": "V02",
+      "tempo_aprox_s": 156,
+      "tipo": "face_recortada",
+      "componentes": 533
+    },
+    {
+      "id": "V02-T156-D",
+      "video": "V02",
+      "tempo_aprox_s": 156,
+      "tipo": "face_recortada",
+      "componentes": 378
+    },
+    {
+      "id": "V02-T188-E",
+      "video": "V02",
+      "tempo_aprox_s": 188,
+      "tipo": "face_recortada",
+      "componentes": 356
+    },
+    {
+      "id": "V02-T188-D",
+      "video": "V02",
+      "tempo_aprox_s": 188,
+      "tipo": "face_recortada",
+      "componentes": 340
+    },
+    {
+      "id": "V02-T208-E",
+      "video": "V02",
+      "tempo_aprox_s": 208,
+      "tipo": "face_recortada",
+      "componentes": 1120
+    },
+    {
+      "id": "V02-T208-D",
+      "video": "V02",
+      "tempo_aprox_s": 208,
+      "tipo": "face_recortada",
+      "componentes": 915
+    },
+    {
+      "id": "V02-T252-E",
+      "video": "V02",
+      "tempo_aprox_s": 252,
+      "tipo": "face_recortada",
+      "componentes": 668
+    },
+    {
+      "id": "V02-T252-D",
+      "video": "V02",
+      "tempo_aprox_s": 252,
+      "tipo": "face_recortada",
+      "componentes": 621
+    },
+    {
+      "id": "V02-T280-E",
+      "video": "V02",
+      "tempo_aprox_s": 280,
+      "tipo": "face_recortada",
+      "componentes": 101
+    },
+    {
+      "id": "V02-T280-D",
+      "video": "V02",
+      "tempo_aprox_s": 280,
+      "tipo": "face_recortada",
+      "componentes": 30
+    },
+    {
+      "id": "V03-T016-E",
+      "video": "V03",
+      "tempo_aprox_s": 16,
+      "tipo": "face_recortada",
+      "componentes": 680
+    },
+    {
+      "id": "V03-T016-D",
+      "video": "V03",
+      "tempo_aprox_s": 16,
+      "tipo": "face_recortada",
+      "componentes": 977
+    },
+    {
+      "id": "V03-T024-E",
+      "video": "V03",
+      "tempo_aprox_s": 24,
+      "tipo": "face_recortada",
+      "componentes": 674
+    },
+    {
+      "id": "V03-T024-D",
+      "video": "V03",
+      "tempo_aprox_s": 24,
+      "tipo": "face_recortada",
+      "componentes": 763
+    },
+    {
+      "id": "V03-T040-E",
+      "video": "V03",
+      "tempo_aprox_s": 40,
+      "tipo": "face_recortada",
+      "componentes": 473
+    },
+    {
+      "id": "V03-T040-D",
+      "video": "V03",
+      "tempo_aprox_s": 40,
+      "tipo": "face_recortada",
+      "componentes": 207
+    },
+    {
+      "id": "V03-T068-E",
+      "video": "V03",
+      "tempo_aprox_s": 68,
+      "tipo": "face_recortada",
+      "componentes": 894
+    },
+    {
+      "id": "V03-T068-D",
+      "video": "V03",
+      "tempo_aprox_s": 68,
+      "tipo": "face_recortada",
+      "componentes": 937
+    },
+    {
+      "id": "V03-T108-E",
+      "video": "V03",
+      "tempo_aprox_s": 108,
+      "tipo": "face_recortada",
+      "componentes": 1184
+    },
+    {
+      "id": "V03-T108-D",
+      "video": "V03",
+      "tempo_aprox_s": 108,
+      "tipo": "face_recortada",
+      "componentes": 1273
+    },
+    {
+      "id": "V03-T128-E",
+      "video": "V03",
+      "tempo_aprox_s": 128,
+      "tipo": "face_recortada",
+      "componentes": 1081
+    },
+    {
+      "id": "V03-T128-D",
+      "video": "V03",
+      "tempo_aprox_s": 128,
+      "tipo": "face_recortada",
+      "componentes": 1391
+    },
+    {
+      "id": "V03-T144-E",
+      "video": "V03",
+      "tempo_aprox_s": 144,
+      "tipo": "face_recortada",
+      "componentes": 910
+    },
+    {
+      "id": "V03-T144-D",
+      "video": "V03",
+      "tempo_aprox_s": 144,
+      "tipo": "face_recortada",
+      "componentes": 899
+    },
+    {
+      "id": "V03-T176-E",
+      "video": "V03",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 169
+    },
+    {
+      "id": "V03-T176-D",
+      "video": "V03",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 76
+    },
+    {
+      "id": "V03-T216-E",
+      "video": "V03",
+      "tempo_aprox_s": 216,
+      "tipo": "face_recortada",
+      "componentes": 627
+    },
+    {
+      "id": "V03-T216-D",
+      "video": "V03",
+      "tempo_aprox_s": 216,
+      "tipo": "face_recortada",
+      "componentes": 665
+    },
+    {
+      "id": "V04-T120-E",
+      "video": "V04",
+      "tempo_aprox_s": 120,
+      "tipo": "face_recortada",
+      "componentes": 13
+    },
+    {
+      "id": "V04-T120-D",
+      "video": "V04",
+      "tempo_aprox_s": 120,
+      "tipo": "face_recortada",
+      "componentes": 166
+    },
+    {
+      "id": "V04-T140-E",
+      "video": "V04",
+      "tempo_aprox_s": 140,
+      "tipo": "face_recortada",
+      "componentes": 1039
+    },
+    {
+      "id": "V04-T140-D",
+      "video": "V04",
+      "tempo_aprox_s": 140,
+      "tipo": "face_recortada",
+      "componentes": 1120
+    },
+    {
+      "id": "V04-T176-E",
+      "video": "V04",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 415
+    },
+    {
+      "id": "V04-T176-D",
+      "video": "V04",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 583
+    },
+    {
+      "id": "V05-T032-E",
+      "video": "V05",
+      "tempo_aprox_s": 32,
+      "tipo": "face_recortada",
+      "componentes": 379
+    },
+    {
+      "id": "V05-T032-D",
+      "video": "V05",
+      "tempo_aprox_s": 32,
+      "tipo": "face_recortada",
+      "componentes": 569
+    },
+    {
+      "id": "V05-T116-E",
+      "video": "V05",
+      "tempo_aprox_s": 116,
+      "tipo": "face_recortada",
+      "componentes": 350
+    },
+    {
+      "id": "V05-T116-D",
+      "video": "V05",
+      "tempo_aprox_s": 116,
+      "tipo": "face_recortada",
+      "componentes": 296
+    },
+    {
+      "id": "V05-T132-E",
+      "video": "V05",
+      "tempo_aprox_s": 132,
+      "tipo": "face_recortada",
+      "componentes": 627
+    },
+    {
+      "id": "V05-T132-D",
+      "video": "V05",
+      "tempo_aprox_s": 132,
+      "tipo": "face_recortada",
+      "componentes": 680
+    },
+    {
+      "id": "V05-T148-E",
+      "video": "V05",
+      "tempo_aprox_s": 148,
+      "tipo": "face_recortada",
+      "componentes": 449
+    },
+    {
+      "id": "V05-T148-D",
+      "video": "V05",
+      "tempo_aprox_s": 148,
+      "tipo": "face_recortada",
+      "componentes": 875
+    },
+    {
+      "id": "V05-T164-E",
+      "video": "V05",
+      "tempo_aprox_s": 164,
+      "tipo": "face_recortada",
+      "componentes": 269
+    },
+    {
+      "id": "V05-T164-D",
+      "video": "V05",
+      "tempo_aprox_s": 164,
+      "tipo": "face_recortada",
+      "componentes": 340
+    },
+    {
+      "id": "V06-T016-E",
+      "video": "V06",
+      "tempo_aprox_s": 16,
+      "tipo": "face_recortada",
+      "componentes": 620
+    },
+    {
+      "id": "V06-T016-D",
+      "video": "V06",
+      "tempo_aprox_s": 16,
+      "tipo": "face_recortada",
+      "componentes": 777
+    },
+    {
+      "id": "V06-T060-E",
+      "video": "V06",
+      "tempo_aprox_s": 60,
+      "tipo": "face_recortada",
+      "componentes": 663
+    },
+    {
+      "id": "V06-T060-D",
+      "video": "V06",
+      "tempo_aprox_s": 60,
+      "tipo": "face_recortada",
+      "componentes": 723
+    },
+    {
+      "id": "V06-T092-E",
+      "video": "V06",
+      "tempo_aprox_s": 92,
+      "tipo": "face_recortada",
+      "componentes": 415
+    },
+    {
+      "id": "V06-T092-D",
+      "video": "V06",
+      "tempo_aprox_s": 92,
+      "tipo": "face_recortada",
+      "componentes": 582
+    },
+    {
+      "id": "V06-T124-E",
+      "video": "V06",
+      "tempo_aprox_s": 124,
+      "tipo": "face_recortada",
+      "componentes": 129
+    },
+    {
+      "id": "V06-T124-D",
+      "video": "V06",
+      "tempo_aprox_s": 124,
+      "tipo": "face_recortada",
+      "componentes": 143
+    },
+    {
+      "id": "V06-T148-E",
+      "video": "V06",
+      "tempo_aprox_s": 148,
+      "tipo": "face_recortada",
+      "componentes": 546
+    },
+    {
+      "id": "V06-T148-D",
+      "video": "V06",
+      "tempo_aprox_s": 148,
+      "tipo": "face_recortada",
+      "componentes": 924
+    },
+    {
+      "id": "V06-T176-E",
+      "video": "V06",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 454
+    },
+    {
+      "id": "V06-T176-D",
+      "video": "V06",
+      "tempo_aprox_s": 176,
+      "tipo": "face_recortada",
+      "componentes": 397
+    },
+    {
+      "id": "V02-T000-DET",
+      "video": "V02",
+      "tempo_aprox_s": 0,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T004-DET",
+      "video": "V02",
+      "tempo_aprox_s": 4,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T008-DET",
+      "video": "V02",
+      "tempo_aprox_s": 8,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T016-DET",
+      "video": "V02",
+      "tempo_aprox_s": 16,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T020-DET",
+      "video": "V02",
+      "tempo_aprox_s": 20,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T028-DET",
+      "video": "V02",
+      "tempo_aprox_s": 28,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T032-DET",
+      "video": "V02",
+      "tempo_aprox_s": 32,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T036-DET",
+      "video": "V02",
+      "tempo_aprox_s": 36,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T040-DET",
+      "video": "V02",
+      "tempo_aprox_s": 40,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T044-DET",
+      "video": "V02",
+      "tempo_aprox_s": 44,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T048-DET",
+      "video": "V02",
+      "tempo_aprox_s": 48,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T052-DET",
+      "video": "V02",
+      "tempo_aprox_s": 52,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T056-DET",
+      "video": "V02",
+      "tempo_aprox_s": 56,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T068-DET",
+      "video": "V02",
+      "tempo_aprox_s": 68,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T072-DET",
+      "video": "V02",
+      "tempo_aprox_s": 72,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T076-DET",
+      "video": "V02",
+      "tempo_aprox_s": 76,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T080-DET",
+      "video": "V02",
+      "tempo_aprox_s": 80,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T092-DET",
+      "video": "V02",
+      "tempo_aprox_s": 92,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T096-DET",
+      "video": "V02",
+      "tempo_aprox_s": 96,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T100-DET",
+      "video": "V02",
+      "tempo_aprox_s": 100,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T104-DET",
+      "video": "V02",
+      "tempo_aprox_s": 104,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T112-DET",
+      "video": "V02",
+      "tempo_aprox_s": 112,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T116-DET",
+      "video": "V02",
+      "tempo_aprox_s": 116,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T120-DET",
+      "video": "V02",
+      "tempo_aprox_s": 120,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T132-DET",
+      "video": "V02",
+      "tempo_aprox_s": 132,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T136-DET",
+      "video": "V02",
+      "tempo_aprox_s": 136,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T144-DET",
+      "video": "V02",
+      "tempo_aprox_s": 144,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T148-DET",
+      "video": "V02",
+      "tempo_aprox_s": 148,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T152-DET",
+      "video": "V02",
+      "tempo_aprox_s": 152,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T164-DET",
+      "video": "V02",
+      "tempo_aprox_s": 164,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T168-DET",
+      "video": "V02",
+      "tempo_aprox_s": 168,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T176-DET",
+      "video": "V02",
+      "tempo_aprox_s": 176,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T180-DET",
+      "video": "V02",
+      "tempo_aprox_s": 180,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T184-DET",
+      "video": "V02",
+      "tempo_aprox_s": 184,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T192-DET",
+      "video": "V02",
+      "tempo_aprox_s": 192,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T196-DET",
+      "video": "V02",
+      "tempo_aprox_s": 196,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T200-DET",
+      "video": "V02",
+      "tempo_aprox_s": 200,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T204-DET",
+      "video": "V02",
+      "tempo_aprox_s": 204,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T212-DET",
+      "video": "V02",
+      "tempo_aprox_s": 212,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T216-DET",
+      "video": "V02",
+      "tempo_aprox_s": 216,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T220-DET",
+      "video": "V02",
+      "tempo_aprox_s": 220,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T228-DET",
+      "video": "V02",
+      "tempo_aprox_s": 228,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T232-DET",
+      "video": "V02",
+      "tempo_aprox_s": 232,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T236-DET",
+      "video": "V02",
+      "tempo_aprox_s": 236,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T240-DET",
+      "video": "V02",
+      "tempo_aprox_s": 240,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T244-DET",
+      "video": "V02",
+      "tempo_aprox_s": 244,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T248-DET",
+      "video": "V02",
+      "tempo_aprox_s": 248,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T256-DET",
+      "video": "V02",
+      "tempo_aprox_s": 256,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T260-DET",
+      "video": "V02",
+      "tempo_aprox_s": 260,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T268-DET",
+      "video": "V02",
+      "tempo_aprox_s": 268,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T272-DET",
+      "video": "V02",
+      "tempo_aprox_s": 272,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T276-DET",
+      "video": "V02",
+      "tempo_aprox_s": 276,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T284-DET",
+      "video": "V02",
+      "tempo_aprox_s": 284,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T288-DET",
+      "video": "V02",
+      "tempo_aprox_s": 288,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T292-DET",
+      "video": "V02",
+      "tempo_aprox_s": 292,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T296-DET",
+      "video": "V02",
+      "tempo_aprox_s": 296,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T300-DET",
+      "video": "V02",
+      "tempo_aprox_s": 300,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T304-DET",
+      "video": "V02",
+      "tempo_aprox_s": 304,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V02-T308-DET",
+      "video": "V02",
+      "tempo_aprox_s": 308,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T000-DET",
+      "video": "V03",
+      "tempo_aprox_s": 0,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T004-DET",
+      "video": "V03",
+      "tempo_aprox_s": 4,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T008-DET",
+      "video": "V03",
+      "tempo_aprox_s": 8,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T012-DET",
+      "video": "V03",
+      "tempo_aprox_s": 12,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T020-DET",
+      "video": "V03",
+      "tempo_aprox_s": 20,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T028-DET",
+      "video": "V03",
+      "tempo_aprox_s": 28,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T036-DET",
+      "video": "V03",
+      "tempo_aprox_s": 36,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T044-DET",
+      "video": "V03",
+      "tempo_aprox_s": 44,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T048-DET",
+      "video": "V03",
+      "tempo_aprox_s": 48,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T052-DET",
+      "video": "V03",
+      "tempo_aprox_s": 52,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T056-DET",
+      "video": "V03",
+      "tempo_aprox_s": 56,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T060-DET",
+      "video": "V03",
+      "tempo_aprox_s": 60,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T064-DET",
+      "video": "V03",
+      "tempo_aprox_s": 64,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T072-DET",
+      "video": "V03",
+      "tempo_aprox_s": 72,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T076-DET",
+      "video": "V03",
+      "tempo_aprox_s": 76,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T080-DET",
+      "video": "V03",
+      "tempo_aprox_s": 80,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T084-DET",
+      "video": "V03",
+      "tempo_aprox_s": 84,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T088-DET",
+      "video": "V03",
+      "tempo_aprox_s": 88,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T092-DET",
+      "video": "V03",
+      "tempo_aprox_s": 92,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T096-DET",
+      "video": "V03",
+      "tempo_aprox_s": 96,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T100-DET",
+      "video": "V03",
+      "tempo_aprox_s": 100,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T104-DET",
+      "video": "V03",
+      "tempo_aprox_s": 104,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T112-DET",
+      "video": "V03",
+      "tempo_aprox_s": 112,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T120-DET",
+      "video": "V03",
+      "tempo_aprox_s": 120,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T132-DET",
+      "video": "V03",
+      "tempo_aprox_s": 132,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T140-DET",
+      "video": "V03",
+      "tempo_aprox_s": 140,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T148-DET",
+      "video": "V03",
+      "tempo_aprox_s": 148,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T152-DET",
+      "video": "V03",
+      "tempo_aprox_s": 152,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T156-DET",
+      "video": "V03",
+      "tempo_aprox_s": 156,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T164-DET",
+      "video": "V03",
+      "tempo_aprox_s": 164,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T168-DET",
+      "video": "V03",
+      "tempo_aprox_s": 168,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T172-DET",
+      "video": "V03",
+      "tempo_aprox_s": 172,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T184-DET",
+      "video": "V03",
+      "tempo_aprox_s": 184,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T188-DET",
+      "video": "V03",
+      "tempo_aprox_s": 188,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T192-DET",
+      "video": "V03",
+      "tempo_aprox_s": 192,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T200-DET",
+      "video": "V03",
+      "tempo_aprox_s": 200,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T204-DET",
+      "video": "V03",
+      "tempo_aprox_s": 204,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T208-DET",
+      "video": "V03",
+      "tempo_aprox_s": 208,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T212-DET",
+      "video": "V03",
+      "tempo_aprox_s": 212,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V03-T220-DET",
+      "video": "V03",
+      "tempo_aprox_s": 220,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T000-DET",
+      "video": "V04",
+      "tempo_aprox_s": 0,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T004-DET",
+      "video": "V04",
+      "tempo_aprox_s": 4,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T008-DET",
+      "video": "V04",
+      "tempo_aprox_s": 8,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T012-DET",
+      "video": "V04",
+      "tempo_aprox_s": 12,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T016-DET",
+      "video": "V04",
+      "tempo_aprox_s": 16,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T020-DET",
+      "video": "V04",
+      "tempo_aprox_s": 20,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T024-DET",
+      "video": "V04",
+      "tempo_aprox_s": 24,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T028-DET",
+      "video": "V04",
+      "tempo_aprox_s": 28,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T032-DET",
+      "video": "V04",
+      "tempo_aprox_s": 32,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T040-DET",
+      "video": "V04",
+      "tempo_aprox_s": 40,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T044-DET",
+      "video": "V04",
+      "tempo_aprox_s": 44,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T048-DET",
+      "video": "V04",
+      "tempo_aprox_s": 48,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T052-DET",
+      "video": "V04",
+      "tempo_aprox_s": 52,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T056-DET",
+      "video": "V04",
+      "tempo_aprox_s": 56,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T060-DET",
+      "video": "V04",
+      "tempo_aprox_s": 60,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T068-DET",
+      "video": "V04",
+      "tempo_aprox_s": 68,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T072-DET",
+      "video": "V04",
+      "tempo_aprox_s": 72,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T076-DET",
+      "video": "V04",
+      "tempo_aprox_s": 76,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T084-DET",
+      "video": "V04",
+      "tempo_aprox_s": 84,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T088-DET",
+      "video": "V04",
+      "tempo_aprox_s": 88,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T092-DET",
+      "video": "V04",
+      "tempo_aprox_s": 92,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T096-DET",
+      "video": "V04",
+      "tempo_aprox_s": 96,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T100-DET",
+      "video": "V04",
+      "tempo_aprox_s": 100,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T104-DET",
+      "video": "V04",
+      "tempo_aprox_s": 104,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T108-DET",
+      "video": "V04",
+      "tempo_aprox_s": 108,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T116-DET",
+      "video": "V04",
+      "tempo_aprox_s": 116,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T124-DET",
+      "video": "V04",
+      "tempo_aprox_s": 124,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T128-DET",
+      "video": "V04",
+      "tempo_aprox_s": 128,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T132-DET",
+      "video": "V04",
+      "tempo_aprox_s": 132,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T136-DET",
+      "video": "V04",
+      "tempo_aprox_s": 136,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T144-DET",
+      "video": "V04",
+      "tempo_aprox_s": 144,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T148-DET",
+      "video": "V04",
+      "tempo_aprox_s": 148,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T152-DET",
+      "video": "V04",
+      "tempo_aprox_s": 152,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T156-DET",
+      "video": "V04",
+      "tempo_aprox_s": 156,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T164-DET",
+      "video": "V04",
+      "tempo_aprox_s": 164,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T172-DET",
+      "video": "V04",
+      "tempo_aprox_s": 172,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T180-DET",
+      "video": "V04",
+      "tempo_aprox_s": 180,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V04-T184-DET",
+      "video": "V04",
+      "tempo_aprox_s": 184,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T000-DET",
+      "video": "V05",
+      "tempo_aprox_s": 0,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T004-DET",
+      "video": "V05",
+      "tempo_aprox_s": 4,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T008-DET",
+      "video": "V05",
+      "tempo_aprox_s": 8,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T012-DET",
+      "video": "V05",
+      "tempo_aprox_s": 12,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T020-DET",
+      "video": "V05",
+      "tempo_aprox_s": 20,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T024-DET",
+      "video": "V05",
+      "tempo_aprox_s": 24,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T028-DET",
+      "video": "V05",
+      "tempo_aprox_s": 28,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T036-DET",
+      "video": "V05",
+      "tempo_aprox_s": 36,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T040-DET",
+      "video": "V05",
+      "tempo_aprox_s": 40,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T044-DET",
+      "video": "V05",
+      "tempo_aprox_s": 44,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T052-DET",
+      "video": "V05",
+      "tempo_aprox_s": 52,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T056-DET",
+      "video": "V05",
+      "tempo_aprox_s": 56,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T064-DET",
+      "video": "V05",
+      "tempo_aprox_s": 64,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T072-DET",
+      "video": "V05",
+      "tempo_aprox_s": 72,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T076-DET",
+      "video": "V05",
+      "tempo_aprox_s": 76,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T080-DET",
+      "video": "V05",
+      "tempo_aprox_s": 80,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T084-DET",
+      "video": "V05",
+      "tempo_aprox_s": 84,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T088-DET",
+      "video": "V05",
+      "tempo_aprox_s": 88,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T092-DET",
+      "video": "V05",
+      "tempo_aprox_s": 92,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T100-DET",
+      "video": "V05",
+      "tempo_aprox_s": 100,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T104-DET",
+      "video": "V05",
+      "tempo_aprox_s": 104,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T108-DET",
+      "video": "V05",
+      "tempo_aprox_s": 108,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T112-DET",
+      "video": "V05",
+      "tempo_aprox_s": 112,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T120-DET",
+      "video": "V05",
+      "tempo_aprox_s": 120,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T124-DET",
+      "video": "V05",
+      "tempo_aprox_s": 124,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T128-DET",
+      "video": "V05",
+      "tempo_aprox_s": 128,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T136-DET",
+      "video": "V05",
+      "tempo_aprox_s": 136,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T144-DET",
+      "video": "V05",
+      "tempo_aprox_s": 144,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T152-DET",
+      "video": "V05",
+      "tempo_aprox_s": 152,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T160-DET",
+      "video": "V05",
+      "tempo_aprox_s": 160,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T168-DET",
+      "video": "V05",
+      "tempo_aprox_s": 168,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T172-DET",
+      "video": "V05",
+      "tempo_aprox_s": 172,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V05-T176-DET",
+      "video": "V05",
+      "tempo_aprox_s": 176,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T004-DET",
+      "video": "V06",
+      "tempo_aprox_s": 4,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T008-DET",
+      "video": "V06",
+      "tempo_aprox_s": 8,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T012-DET",
+      "video": "V06",
+      "tempo_aprox_s": 12,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T020-DET",
+      "video": "V06",
+      "tempo_aprox_s": 20,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T028-DET",
+      "video": "V06",
+      "tempo_aprox_s": 28,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T036-DET",
+      "video": "V06",
+      "tempo_aprox_s": 36,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T040-DET",
+      "video": "V06",
+      "tempo_aprox_s": 40,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T048-DET",
+      "video": "V06",
+      "tempo_aprox_s": 48,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T052-DET",
+      "video": "V06",
+      "tempo_aprox_s": 52,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T056-DET",
+      "video": "V06",
+      "tempo_aprox_s": 56,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T064-DET",
+      "video": "V06",
+      "tempo_aprox_s": 64,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T068-DET",
+      "video": "V06",
+      "tempo_aprox_s": 68,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T072-DET",
+      "video": "V06",
+      "tempo_aprox_s": 72,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T076-DET",
+      "video": "V06",
+      "tempo_aprox_s": 76,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T080-DET",
+      "video": "V06",
+      "tempo_aprox_s": 80,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T084-DET",
+      "video": "V06",
+      "tempo_aprox_s": 84,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T088-DET",
+      "video": "V06",
+      "tempo_aprox_s": 88,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T096-DET",
+      "video": "V06",
+      "tempo_aprox_s": 96,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T100-DET",
+      "video": "V06",
+      "tempo_aprox_s": 100,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T104-DET",
+      "video": "V06",
+      "tempo_aprox_s": 104,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T112-DET",
+      "video": "V06",
+      "tempo_aprox_s": 112,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T120-DET",
+      "video": "V06",
+      "tempo_aprox_s": 120,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T128-DET",
+      "video": "V06",
+      "tempo_aprox_s": 128,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T132-DET",
+      "video": "V06",
+      "tempo_aprox_s": 132,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T136-DET",
+      "video": "V06",
+      "tempo_aprox_s": 136,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T140-DET",
+      "video": "V06",
+      "tempo_aprox_s": 140,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T144-DET",
+      "video": "V06",
+      "tempo_aprox_s": 144,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T152-DET",
+      "video": "V06",
+      "tempo_aprox_s": 152,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T156-DET",
+      "video": "V06",
+      "tempo_aprox_s": 156,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T164-DET",
+      "video": "V06",
+      "tempo_aprox_s": 164,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T168-DET",
+      "video": "V06",
+      "tempo_aprox_s": 168,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    },
+    {
+      "id": "V06-T172-DET",
+      "video": "V06",
+      "tempo_aprox_s": 172,
+      "tipo": "detalhe_nao_associado",
+      "componentes": 0
+    }
+  ],
+  "treinamento": {
+    "metodo": "OCROTA assinatura visual + k-means",
+    "videos_treino": [
+      "V02",
+      "V03",
+      "V05",
+      "V06"
+    ],
+    "videos_teste": [
+      "V01",
+      "V04"
+    ],
+    "treino": 1704,
+    "teste": 1013,
+    "grupos": 48,
+    "mediana_ocrota_teste": 77.92,
+    "controles_identicos": 100,
+    "controles_deslocados": 89.859,
+    "controles_outro_grupo": 64.179,
+    "deslocado_supera_outro": "48/48",
+    "validado": false
+  },
+  "prototipos": [
+    {
+      "id": 1,
+      "face": "V03-T068-D",
+      "caixa": [
+        72,
+        169,
+        94,
+        178
+      ],
+      "ocorrencias_treino": 41
+    },
+    {
+      "id": 2,
+      "face": "V03-T024-D",
+      "caixa": [
+        106,
+        346,
+        113,
+        354
+      ],
+      "ocorrencias_treino": 26
+    },
+    {
+      "id": 3,
+      "face": "V06-T148-D",
+      "caixa": [
+        220,
+        253,
+        228,
+        266
+      ],
+      "ocorrencias_treino": 43
+    },
+    {
+      "id": 4,
+      "face": "V03-T068-E",
+      "caixa": [
+        305,
+        507,
+        310,
+        514
+      ],
+      "ocorrencias_treino": 31
+    },
+    {
+      "id": 5,
+      "face": "V02-T064-D",
+      "caixa": [
+        113,
+        289,
+        118,
+        296
+      ],
+      "ocorrencias_treino": 22
+    },
+    {
+      "id": 6,
+      "face": "V02-T156-D",
+      "caixa": [
+        184,
+        282,
+        195,
+        293
+      ],
+      "ocorrencias_treino": 26
+    },
+    {
+      "id": 7,
+      "face": "V03-T176-E",
+      "caixa": [
+        346,
+        368,
+        359,
+        392
+      ],
+      "ocorrencias_treino": 31
+    },
+    {
+      "id": 8,
+      "face": "V06-T148-E",
+      "caixa": [
+        230,
+        346,
+        241,
+        366
+      ],
+      "ocorrencias_treino": 33
+    },
+    {
+      "id": 9,
+      "face": "V06-T124-E",
+      "caixa": [
+        114,
+        235,
+        119,
+        244
+      ],
+      "ocorrencias_treino": 48
+    },
+    {
+      "id": 10,
+      "face": "V03-T144-E",
+      "caixa": [
+        217,
+        272,
+        232,
+        289
+      ],
+      "ocorrencias_treino": 18
+    },
+    {
+      "id": 11,
+      "face": "V03-T068-E",
+      "caixa": [
+        223,
+        485,
+        230,
+        491
+      ],
+      "ocorrencias_treino": 34
+    },
+    {
+      "id": 12,
+      "face": "V02-T156-E",
+      "caixa": [
+        75,
+        328,
+        80,
+        339
+      ],
+      "ocorrencias_treino": 30
+    },
+    {
+      "id": 13,
+      "face": "V02-T252-E",
+      "caixa": [
+        261,
+        197,
+        270,
+        205
+      ],
+      "ocorrencias_treino": 33
+    },
+    {
+      "id": 14,
+      "face": "V03-T144-D",
+      "caixa": [
+        420,
+        507,
+        428,
+        516
+      ],
+      "ocorrencias_treino": 22
+    },
+    {
+      "id": 15,
+      "face": "V02-T140-E",
+      "caixa": [
+        284,
+        273,
+        296,
+        279
+      ],
+      "ocorrencias_treino": 46
+    },
+    {
+      "id": 16,
+      "face": "V02-T084-D",
+      "caixa": [
+        75,
+        154,
+        83,
+        161
+      ],
+      "ocorrencias_treino": 20
+    },
+    {
+      "id": 17,
+      "face": "V02-T188-D",
+      "caixa": [
+        212,
+        362,
+        226,
+        374
+      ],
+      "ocorrencias_treino": 36
+    },
+    {
+      "id": 18,
+      "face": "V06-T060-E",
+      "caixa": [
+        206,
+        331,
+        211,
+        340
+      ],
+      "ocorrencias_treino": 62
+    },
+    {
+      "id": 19,
+      "face": "V03-T144-E",
+      "caixa": [
+        115,
+        195,
+        125,
+        207
+      ],
+      "ocorrencias_treino": 51
+    },
+    {
+      "id": 20,
+      "face": "V03-T216-D",
+      "caixa": [
+        80,
+        274,
+        85,
+        280
+      ],
+      "ocorrencias_treino": 20
+    },
+    {
+      "id": 21,
+      "face": "V03-T144-D",
+      "caixa": [
+        165,
+        311,
+        170,
+        318
+      ],
+      "ocorrencias_treino": 34
+    },
+    {
+      "id": 22,
+      "face": "V05-T132-E",
+      "caixa": [
+        122,
+        123,
+        136,
+        132
+      ],
+      "ocorrencias_treino": 38
+    },
+    {
+      "id": 23,
+      "face": "V06-T124-E",
+      "caixa": [
+        242,
+        342,
+        247,
+        349
+      ],
+      "ocorrencias_treino": 24
+    },
+    {
+      "id": 24,
+      "face": "V03-T128-D",
+      "caixa": [
+        190,
+        318,
+        200,
+        325
+      ],
+      "ocorrencias_treino": 42
+    },
+    {
+      "id": 25,
+      "face": "V03-T040-E",
+      "caixa": [
+        207,
+        248,
+        214,
+        256
+      ],
+      "ocorrencias_treino": 18
+    },
+    {
+      "id": 26,
+      "face": "V02-T084-D",
+      "caixa": [
+        122,
+        159,
+        128,
+        168
+      ],
+      "ocorrencias_treino": 34
+    },
+    {
+      "id": 27,
+      "face": "V02-T124-D",
+      "caixa": [
+        67,
+        287,
+        75,
+        295
+      ],
+      "ocorrencias_treino": 31
+    },
+    {
+      "id": 28,
+      "face": "V03-T128-E",
+      "caixa": [
+        31,
+        252,
+        42,
+        283
+      ],
+      "ocorrencias_treino": 80
+    },
+    {
+      "id": 29,
+      "face": "V05-T164-D",
+      "caixa": [
+        111,
+        162,
+        118,
+        171
+      ],
+      "ocorrencias_treino": 27
+    },
+    {
+      "id": 30,
+      "face": "V06-T060-E",
+      "caixa": [
+        168,
+        329,
+        174,
+        342
+      ],
+      "ocorrencias_treino": 32
+    },
+    {
+      "id": 31,
+      "face": "V02-T124-E",
+      "caixa": [
+        276,
+        186,
+        305,
+        196
+      ],
+      "ocorrencias_treino": 84
+    },
+    {
+      "id": 32,
+      "face": "V02-T188-E",
+      "caixa": [
+        109,
+        104,
+        122,
+        123
+      ],
+      "ocorrencias_treino": 47
+    },
+    {
+      "id": 33,
+      "face": "V06-T176-E",
+      "caixa": [
+        239,
+        156,
+        246,
+        163
+      ],
+      "ocorrencias_treino": 12
+    },
+    {
+      "id": 34,
+      "face": "V05-T032-E",
+      "caixa": [
+        164,
+        114,
+        169,
+        123
+      ],
+      "ocorrencias_treino": 45
+    },
+    {
+      "id": 35,
+      "face": "V03-T040-D",
+      "caixa": [
+        170,
+        235,
+        177,
+        243
+      ],
+      "ocorrencias_treino": 23
+    },
+    {
+      "id": 36,
+      "face": "V02-T188-D",
+      "caixa": [
+        262,
+        279,
+        268,
+        286
+      ],
+      "ocorrencias_treino": 29
+    },
+    {
+      "id": 37,
+      "face": "V06-T124-D",
+      "caixa": [
+        67,
+        299,
+        72,
+        310
+      ],
+      "ocorrencias_treino": 50
+    },
+    {
+      "id": 38,
+      "face": "V06-T016-D",
+      "caixa": [
+        266,
+        87,
+        285,
+        96
+      ],
+      "ocorrencias_treino": 33
+    },
+    {
+      "id": 39,
+      "face": "V02-T188-D",
+      "caixa": [
+        303,
+        374,
+        313,
+        385
+      ],
+      "ocorrencias_treino": 21
+    },
+    {
+      "id": 40,
+      "face": "V02-T280-D",
+      "caixa": [
+        192,
+        208,
+        206,
+        217
+      ],
+      "ocorrencias_treino": 30
+    },
+    {
+      "id": 41,
+      "face": "V03-T108-E",
+      "caixa": [
+        353,
+        471,
+        361,
+        480
+      ],
+      "ocorrencias_treino": 23
+    },
+    {
+      "id": 42,
+      "face": "V06-T092-D",
+      "caixa": [
+        35,
+        30,
+        40,
+        44
+      ],
+      "ocorrencias_treino": 74
+    },
+    {
+      "id": 43,
+      "face": "V03-T176-E",
+      "caixa": [
+        185,
+        262,
+        208,
+        281
+      ],
+      "ocorrencias_treino": 23
+    },
+    {
+      "id": 44,
+      "face": "V03-T128-E",
+      "caixa": [
+        353,
+        302,
+        372,
+        313
+      ],
+      "ocorrencias_treino": 53
+    },
+    {
+      "id": 45,
+      "face": "V03-T024-E",
+      "caixa": [
+        187,
+        361,
+        199,
+        368
+      ],
+      "ocorrencias_treino": 29
+    },
+    {
+      "id": 46,
+      "face": "V02-T208-D",
+      "caixa": [
+        184,
+        149,
+        190,
+        157
+      ],
+      "ocorrencias_treino": 33
+    },
+    {
+      "id": 47,
+      "face": "V02-T088-E",
+      "caixa": [
+        60,
+        50,
+        69,
+        67
+      ],
+      "ocorrencias_treino": 33
+    },
+    {
+      "id": 48,
+      "face": "V03-T016-D",
+      "caixa": [
+        331,
+        102,
+        343,
+        111
+      ],
+      "ocorrencias_treino": 29
+    }
+  ],
+  "barras_candidatas": {
+    "V01": 54,
+    "V02": 10,
+    "V03": 12,
+    "V04": 3,
+    "V05": 3,
+    "V06": 10
+  },
+  "rastreio": {
+    "comparacoes_detalhes": 406,
+    "comparacoes_ancoras": 126,
+    "vinculos_candidatos": 19,
+    "detalhes_com_vinculo": 18
+  },
+  "pacotes_locais": [
+    {
+      "arquivo": "Escriba_11_Corpus_Treinamento.zip",
+      "bytes": 83023570,
+      "sha256": "1f69e84b4dd5f96e690b9fbe4aa190369f44d265030bd70679caf6f4d8bbd385"
+    },
+    {
+      "arquivo": "Escriba_11_Frames_1s.zip",
+      "bytes": 75778183,
+      "sha256": "ad3e709157b8272336c3bcd02e6b6ec465432fd2e2897820226f3a5dd96cfad5"
+    }
+  ],
+  "observacao": "Os arquivos binários não foram enviados. As caixas dos protótipos referem-se aos recortes locais. Registros não equivalem a faces únicas, fragmentos não são glifos validados e não há tradução confirmada. A numeração física das faces, qualidade e duplicidades precisam de revisão."
+}
