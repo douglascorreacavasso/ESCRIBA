@@ -1,0 +1,42 @@
+{
+  "etapa": 19,
+  "escopo": "validacao_transcricao.py",
+  "perfis_programados": 100,
+  "classes_de_teste": 10,
+  "sementes_por_classe": 10,
+  "agentes_ia_independentes": false,
+  "diagnostico": {
+    "casos": 10000,
+    "falhas": 6000,
+    "por_classe": {
+      "linha_valida": 0,
+      "ordem_falsa": 415,
+      "glifo_invalido": 585,
+      "revisor_invalido": 590,
+      "flags_invalidas": 809,
+      "linha_rejeitada_antes": 1000,
+      "id_linha_duplicado": 1000,
+      "face_incorreta": 0,
+      "leitura_invalida": 601,
+      "separacao_invalida": 1000
+    }
+  },
+  "depois": {
+    "casos": 500000,
+    "falhas": 0
+  },
+  "regressao": {
+    "segmentos": 119,
+    "linhas_rejeitadas": 22,
+    "revisados": 0,
+    "auditoria_igual": true,
+    "preparacao_igual": true,
+    "separacao_valida_igual": true,
+    "renderizacao_valida_igual": true
+  },
+  "codigo": {
+    "commit": "d7908a8581338a995ce2d7a25532680334f009a0",
+    "blob_testado": "c22d0fb64a0f70b66327be3fa41aff280bf1cf9d"
+  },
+  "limites": "Casos sintéticos de dez classes, não ciclos de agentes independentes. Regressão sobre o corpus de sequências da etapa 03, não todas as páginas. Partição e aprendizado de máscara foram inspecionados, não modificados nem submetidos à bateria completa nesta rodada. Sem tradução confirmada."
+}
