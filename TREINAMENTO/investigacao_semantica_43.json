@@ -1,0 +1,154 @@
+{
+  "etapa": 43,
+  "base": "15afcd94c0fc94a09f3308eb884a8607da9597fa",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Procurar ocorrências de // não incluídas na lista de 31 pares da etapa 17, e examinar a vizinhança da marca",
+  "fonte": "Escriba_11_Corpus_Treinamento.zip",
+  "triagem": {
+    "registros_atlas": 29,
+    "faixa": "V1-01 a V1-29",
+    "metodo": "Inspeção visual exploratória de cinco atlas; seleção dirigida de dois registros com traços grandes e legíveis. Não é contagem exaustiva nem amostragem aleatória."
+  },
+  "imagens": [
+    {
+      "id": "V1-07",
+      "sha256": "704bf9a7d102e4752f1b5824409377e3d8443abff85d8b2f1ca40dd344c639a0",
+      "dimensoes": [
+        480,
+        864
+      ],
+      "pagina": null
+    },
+    {
+      "id": "V1-08",
+      "sha256": "3f162938d60cf7adb71e4f14eaa62232cdd4868a6e4822d4aaf454f49e39d157",
+      "dimensoes": [
+        480,
+        864
+      ],
+      "pagina_impressa": 4
+    }
+  ],
+  "registros": [
+    {
+      "id": "D1",
+      "face": "V1-07",
+      "caixa": [
+        287,
+        315,
+        335,
+        355
+      ],
+      "classe": "incerto",
+      "observacao": "Dois traços ascendentes, porém terceiro traço próximo no contexto; limite incerto."
+    },
+    {
+      "id": "D2",
+      "face": "V1-07",
+      "caixa": [
+        197,
+        465,
+        231,
+        508
+      ],
+      "classe": "par_reto_candidato",
+      "observacao": "Par ascendente entre forma ramificada à esquerda e forma com dois laços à direita."
+    },
+    {
+      "id": "D3",
+      "face": "V1-07",
+      "caixa": [
+        290,
+        614,
+        316,
+        655
+      ],
+      "classe": "par_reto_candidato",
+      "observacao": "Par ascendente entre formas curvas diferentes de D2."
+    },
+    {
+      "id": "D4",
+      "face": "V1-07",
+      "caixa": [
+        145,
+        716,
+        179,
+        758
+      ],
+      "classe": "par_reto_candidato",
+      "observacao": "Par ascendente antes de forma alta com curva inferior, após grupo com traço horizontal e duas curvas."
+    },
+    {
+      "id": "D5",
+      "face": "V1-08",
+      "caixa": [
+        93,
+        450,
+        127,
+        490
+      ],
+      "classe": "par_reto_candidato",
+      "observacao": "Par após forma de haste e curvas à direita, antes de formas curvas."
+    },
+    {
+      "id": "D6",
+      "face": "V1-08",
+      "caixa": [
+        112,
+        650,
+        147,
+        691
+      ],
+      "classe": "par_reto_candidato",
+      "observacao": "Par após haste com arco inferior à direita, antes de grupo angular."
+    },
+    {
+      "id": "D7",
+      "face": "V1-08",
+      "caixa": [
+        63,
+        650,
+        93,
+        690
+      ],
+      "classe": "incerto",
+      "observacao": "Possível par à esquerda da mesma haste arqueada que precede D6; limites e contato com traço anterior incertos."
+    },
+    {
+      "id": "D8",
+      "face": "V1-08",
+      "caixa": [
+        279,
+        697,
+        310,
+        729
+      ],
+      "classe": "incerto",
+      "observacao": "Traços diagonais junto de curvas superiores, possível composição em vez de par independente."
+    }
+  ],
+  "achados": [
+    "Cinco novos pares retos ascendentes candidatos em duas faces distintas; três caixas incertas. V1-07 e V1-08 não constavam da lista de pares estáveis revisados na etapa 41.",
+    "D5 e D6 têm à esquerda formas de haste com arco para a direita, porém D5 parece ter estrutura dupla e D6 arco único; não confirmar que sejam o mesmo caractere. À direita há grupos diferentes.",
+    "D2, D3 e D4 aparecem no interior de linhas, com vizinhanças diferentes. Isso enfraquece a hipótese restrita de que // só possa acompanhar uma única forma gráfica anterior.",
+    "D7 e D6 poderiam delimitar um grupo curto contendo uma haste arqueada, mas D7 é incerto. Não identificar palavra nem fonema.",
+    "Os novos achados demonstram lacunas na lista automática anterior, sem medir sensibilidade nem alterar o detector."
+  ],
+  "contagem": {
+    "registros_triagem": 29,
+    "registros_examinados_em_detalhe": 2,
+    "novos_recortes": 8,
+    "pares_retos_candidatos": 5,
+    "incertos": 3,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "artefato": {
+    "nome": "novos_pares.jpg",
+    "sha256": "59fc83267b68f0a2035c6292f04cc8647df86e51720a36370d5f207dc9116d97",
+    "publicacao": "Atlas local; relatório textual no GitHub."
+  },
+  "limites": "Triagem visual não exaustiva. Identidades de face baseadas nos registros e aparência de páginas distintas, não revisão física completa. Número impresso 4 legível em V1-08. Não inferir ordem de escrita, direção de leitura, separação lexical ou significado do par. 200 faces ainda não reconciliadas.",
+  "proximo": "Comparar grupos delimitados por pares candidatos dentro de V1-07 e V1-08, anotando sequências vizinhas inteiras, buscar ocorrências análogas sem pares, manter distinção entre traços retos, curvos e inclinação oposta."
+}
