@@ -1,0 +1,31 @@
+{
+  "etapa": 20,
+  "escopo": "núcleo de edição e integridade do aprendizado",
+  "perfis_programados": 100,
+  "classes": 10,
+  "agentes_ia_independentes": false,
+  "verificacao_rapida": {
+    "casos": 10000,
+    "falhas": 0
+  },
+  "bateria_final": {
+    "casos": 500000,
+    "falhas": 0,
+    "segundos": 12.348808243
+  },
+  "regressao": {
+    "mascaras_reais": 119,
+    "operacoes_simuladas": 714,
+    "regressoes": 0,
+    "metodo": "Comparação com desenho CV2 anterior, desfazer/refazer e restauração JSON"
+  },
+  "commits": {
+    "nucleo": "38463211ace4711767d8d7e0d15cdbb0f5d863bd",
+    "tela": "1bc6d88c0b142febb8337cff2eb0610c445a402b",
+    "particao": "14bcc3a12433142c65f9d349c16176bacec7fe35",
+    "aprendizado": "43ff6734eef75e407b3d112bf2950d88934e881b",
+    "testes_aprendizado": "b30ad45f3441ca3fdd783a1b1725bb0c6eeb2344"
+  },
+  "blob_nucleo_testado": "920c81bae2c5539ee1596cecae87901bbaf844eb",
+  "limites": "Bateria executada no núcleo, não na interface completa ou em todas as integrações. Testes de aprendizado atualizados e publicados, mas não executados nesta rodada. Sem nova tradução confirmada."
+}
