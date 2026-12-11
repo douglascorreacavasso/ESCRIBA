@@ -7,6 +7,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from .laboratorio import save
+from .integridade_revisao import conferir_revisao, aprovacao_valida
 
 N = 2 * 8 * 8 * 8
 
@@ -23,7 +24,10 @@ def carregar(pasta):
     a = cv2.imread(str(pasta/"mascara_revisada.png"),0)
     if any(x is None for x in (f,b,a)) or not f.shape == b.shape == a.shape:
         raise ValueError("Imagens de revisão ausentes ou desalinhadas")
-    return f, (b<255).astype(np.uint8), (a<255).astype(np.uint8)
+    base, revisada = (b<255).astype(np.uint8), (a<255).astype(np.uint8)
+    dados=json.loads((pasta/"revisao_mascara.json").read_text(encoding="utf8"))
+    conferir_revisao(base,revisada,dados)
+    return f, base, revisada
 
 
 def chaves(f,b):
@@ -52,7 +56,7 @@ def exemplo(pasta):
     pasta=Path(pasta)
     f,b,a=carregar(pasta)
     d=json.loads((pasta/"aprendizado_aprovacao.json").read_text(encoding="utf8"))
-    if not d.get("aprovado") or d.get("escopo")!="pagina_inteira":
+    if not aprovacao_valida(d):
         raise ValueError("Página não aprovada")
     if (d.get("folha"),d.get("base"),d.get("revisada"),d.get("revisao")) != (
         digest(f),digest(b),digest(a),hashlib.sha256((pasta/"revisao_mascara.json").read_bytes()).hexdigest()):
@@ -68,14 +72,17 @@ def aprender(livro, alvo):
     apoio=total.copy()
     vistos=set()
     paginas=0
-    alvo=Path(alvo)
+    livro=Path(livro).resolve()
+    alvo=Path(alvo).resolve()
+    if alvo.parent!=livro:
+        raise ValueError("Página alvo fora do livro")
     f0=cv2.imread(str(alvo/"folha.png"),0)
     b0=cv2.imread(str(alvo/"tinta.png"),0)
     if f0 is None or b0 is None or f0.shape!=b0.shape:
         raise ValueError("Página alvo inválida")
     alvo_f,alvo_b=digest(f0),digest((b0<255).astype(np.uint8))
     for p in sorted(Path(livro).glob("p_*")):
-        if p==alvo or not (p/"aprendizado_aprovacao.json").is_file():
+        if p.resolve().parent!=livro or p.resolve()==alvo or not (p/"aprendizado_aprovacao.json").is_file():
             continue
         try:
             d,t,e=exemplo(p)
