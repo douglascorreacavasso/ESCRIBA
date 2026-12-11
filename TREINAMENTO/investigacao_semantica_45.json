@@ -1,0 +1,283 @@
+{
+  "etapa": 45,
+  "base": "e2047170b3906abeed6d012f2a32d7dec014023f",
+  "tipo": "investigacao_linguistica_real",
+  "fontes": {
+    "V1-08": {
+      "sha256": "3f162938d60cf7adb71e4f14eaa62232cdd4868a6e4822d4aaf454f49e39d157",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "V1-07": {
+      "sha256": "704bf9a7d102e4752f1b5824409377e3d8443abff85d8b2f1ca40dd344c639a0",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "p85": {
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    }
+  },
+  "metodo": "Inspeção visual dirigida de sequências adjacentes; caixas aproximadas podem compartilhar traços inclinados. Ordem espacial esquerda-direita não estabelece leitura. H1 é rótulo local de família gráfica, não fonema. Reutiliza candidatos das etapas 43–44 para comparar contexto, não contar como novas ocorrências.",
+  "sequencias": [
+    {
+      "id": "S1",
+      "face": "V1-08",
+      "contexto": [
+        53,
+        447,
+        174,
+        496
+      ],
+      "regioes": [
+        [
+          63,
+          452,
+          86,
+          492
+        ],
+        [
+          92,
+          450,
+          127,
+          490
+        ],
+        [
+          116,
+          452,
+          165,
+          489
+        ]
+      ],
+      "descricao": [
+        "H1 duplo candidato",
+        "par ascendente",
+        "grupo curvo com dois arcos"
+      ],
+      "nota": "B/D5 da etapa 44/43"
+    },
+    {
+      "id": "S2",
+      "face": "V1-08",
+      "contexto": [
+        58,
+        643,
+        196,
+        695
+      ],
+      "regioes": [
+        [
+          97,
+          647,
+          121,
+          689
+        ],
+        [
+          112,
+          650,
+          147,
+          691
+        ],
+        [
+          148,
+          649,
+          191,
+          690
+        ]
+      ],
+      "descricao": [
+        "H1 simples candidato",
+        "par ascendente",
+        "grupo curvo e traços inclinados"
+      ],
+      "nota": "A/D6 da etapa 44/43"
+    },
+    {
+      "id": "S3",
+      "face": "V1-08",
+      "contexto": [
+        33,
+        567,
+        131,
+        622
+      ],
+      "regioes": [
+        [
+          67,
+          574,
+          84,
+          612
+        ],
+        [
+          84,
+          573,
+          109,
+          613
+        ]
+      ],
+      "descricao": [
+        "H1 simples candidato",
+        "grupo com marca alta e hastes"
+      ],
+      "nota": "contraste na mesma face; sem par evidente"
+    },
+    {
+      "id": "S4",
+      "face": "V1-08",
+      "contexto": [
+        27,
+        611,
+        137,
+        651
+      ],
+      "regioes": [
+        [
+          51,
+          619,
+          79,
+          649
+        ],
+        [
+          79,
+          621,
+          114,
+          650
+        ]
+      ],
+      "descricao": [
+        "H1 arqueado candidato",
+        "grupo inclinado e curvo"
+      ],
+      "nota": "contraste na mesma face; sem par evidente"
+    },
+    {
+      "id": "S5",
+      "face": "V1-07",
+      "contexto": [
+        149,
+        511,
+        259,
+        568
+      ],
+      "regioes": [
+        [
+          191,
+          513,
+          215,
+          563
+        ],
+        [
+          226,
+          519,
+          255,
+          564
+        ]
+      ],
+      "descricao": [
+        "H1 com possível laço",
+        "grupo de traços inclinados"
+      ],
+      "nota": "face distinta; sem par isolado evidente"
+    },
+    {
+      "id": "S6",
+      "face": "V1-07",
+      "contexto": [
+        331,
+        705,
+        448,
+        770
+      ],
+      "regioes": [
+        [
+          372,
+          708,
+          390,
+          763
+        ],
+        [
+          392,
+          711,
+          423,
+          760
+        ]
+      ],
+      "descricao": [
+        "H1 simples candidato",
+        "grupo com marca alta e curvas"
+      ],
+      "nota": "face distinta; sem par isolado evidente"
+    }
+  ],
+  "analise": [
+    "S1 e S2 apresentam padrão gráfico local semelhante: haste/arco, dois riscos ascendentes, grupo curvo. S1 tem arco duplo, S2 arco simples; grupo posterior diferente. Repetição de padrão, não de palavra ou de dois caracteres independentes confirmados.",
+    "S3–S6 foram escolhidas como contraste dirigido com formas arqueadas sem par isolado evidente. Não estabelecem distribuição estatística nem identidade H1.",
+    "S3 e S6 compartilham ordem visual de haste com arco seguida por forma com marca superior, mas a segunda região tem junções e proporções distintas; não é uma sequência integral confirmada.",
+    "Não foi identificada sequência lexical idêntica em faces distintas."
+  ],
+  "pagina85": {
+    "contexto_autor": "Processador de cristal, anel magnético e lasers (tema informado pelo autor, não tradução)",
+    "regioes": [
+      {
+        "id": "F1",
+        "caixa": [
+          22,
+          389,
+          218,
+          486
+        ]
+      },
+      {
+        "id": "F2",
+        "caixa": [
+          33,
+          492,
+          91,
+          563
+        ]
+      },
+      {
+        "id": "F3",
+        "caixa": [
+          112,
+          495,
+          163,
+          565
+        ]
+      },
+      {
+        "id": "F4",
+        "caixa": [
+          182,
+          490,
+          224,
+          567
+        ]
+      }
+    ],
+    "observacao": "Quatro configurações de grupos acima e abaixo de barras longas; F1 possui ponto preenchido entre grupos inferiores. F2–F4 têm barras separadas, sem operador de ligação inequívoco. São candidatos a estruturas fracionárias, não valores nem equações transcritas. F4 parcialmente junto à margem do recorte; não inferir fórmula composta.",
+    "limite": "Notação visual reforça a hipótese estrutural de frações já registrada; não atribui significado dos operandos."
+  },
+  "resultado": {
+    "sequencias_contextuais": 6,
+    "regioes_locais": 14,
+    "padroes_graficos_semelhantes_na_mesma_face": 1,
+    "configuracoes_fracionarias_candidatas": 4,
+    "palavras_traduzidas": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Amostra dirigida de duas faces iniciais e p85; não representa o livro. Não há segmentação, ordem de leitura, tradução ou validação independente. 200 faces não reconciliadas.",
+  "proximo": "Investigar repetição de operandos e inscrições isoladas na p85 e p82, usando papéis posicionais diferentes como contraste.",
+  "artefatos": {
+    "sequencias_contextuais.jpg": "ec0200a0ba1f4f46f35a84bdce77e55b54f341fd613b74776a7d74c4c8ba2d64",
+    "p85_estruturas.png": "bba95d230cd6310cc80c4eccd6907386f6d5c6a837da9a351b17d3a5e0dbc023"
+  }
+}
