@@ -5,6 +5,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from escriba import aprendizado_mascara as m
+from escriba.integridade_revisao import EditorMascara
 
 
 class TestAprendizadoMascara(unittest.TestCase):
@@ -20,11 +21,12 @@ class TestAprendizadoMascara(unittest.TestCase):
         f=rng.integers(170,240,(48,64),dtype=np.uint8)
         b=np.zeros(f.shape,np.uint8)
         b[seed%8:seed%8+8,8:16]=1
-        a=b.copy()
-        a[12:14,20:30]=1
+        ed=EditorMascara(b)
+        ed.traco('lapis',[(24,13)],1)
+        a=ed.atual
         for n,img in (("folha",f),("tinta",255-b*255),("mascara_revisada",255-a*255)):
             self.assertTrue(cv2.imwrite(str(p/(n+".png")),img))
-        (p/"revisao_mascara.json").write_text(json.dumps({"versao":1}),encoding="utf8")
+        (p/"revisao_mascara.json").write_text(json.dumps(ed.dados()),encoding="utf8")
         return p
 
     def test_aprovacao_e_contagem(self):
@@ -32,7 +34,7 @@ class TestAprendizadoMascara(unittest.TestCase):
         m.aprovar(p)
         _,t,e=m.exemplo(p)
         self.assertEqual(int(t.sum()),48*64)
-        self.assertEqual(int(e.sum()),20)
+        self.assertEqual(int(e.sum()),5)
 
     def test_revisao_desatualizada(self):
         p=self.pagina("p_a",2)
@@ -66,6 +68,24 @@ class TestAprendizadoMascara(unittest.TestCase):
             self.assertFalse((s["adicionar"]&s["remover"]).any())
         depois={p.name:p.read_bytes() for p in a.iterdir()}
         self.assertEqual(antes,depois)
+
+    def test_png_incompativel(self):
+        p=self.pagina("p_a",1)
+        a=cv2.imread(str(p/"mascara_revisada.png"),0)
+        a[0,0]=255-a[0,0]
+        self.assertTrue(cv2.imwrite(str(p/"mascara_revisada.png"),a))
+        with self.assertRaises(ValueError):
+            m.aprovar(p)
+
+    def test_aprovacao_ambigua(self):
+        p=self.pagina("p_a",1)
+        m.aprovar(p)
+        arq=p/"aprendizado_aprovacao.json"
+        d=json.loads(arq.read_text(encoding="utf8"))
+        d["aprovado"]="false"
+        arq.write_text(json.dumps(d),encoding="utf8")
+        with self.assertRaises(ValueError):
+            m.exemplo(p)
 
 
 if __name__=="__main__":
