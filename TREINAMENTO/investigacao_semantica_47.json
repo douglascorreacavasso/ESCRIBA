@@ -1,0 +1,240 @@
+{
+  "etapa": 47,
+  "base": "15170e8100729ec0d4b8508ab0c7cfb29d7b6ad9",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Investigar a disponibilidade de ancoras foneticas e estruturas musicais sem exigir novas gravacoes.",
+  "contexto": {
+    "fonte_direta": "Texto colado(6).txt, declaracao de que nao pretende fornecer novas gravacoes e descricao de barras duplas que desaparecem em certas estruturas.",
+    "referencia_recuperada": "Resumo de conversa anterior de 11/12/2026: caracteres representam pronuncias foneticas e ha estruturas correspondentes a partituras. Nao foi recuperada transcricao literal dessa declaracao, nem equivalencia especifica entre simbolo e som. Tratar como orientacao do autor, nao como demonstracao.",
+    "temas": "Paginas 12,27,58,68,81,82,85,88 previamente identificadas pelo autor. Nao sao traducoes alinhadas."
+  },
+  "audio": {
+    "metodo": "Deduplicacao SHA-256 dos 8 arquivos MP4 disponiveis; decodificacao FFmpeg para PCM mono 8 kHz para RMS em janelas de 1 s; PCM mono 16 kHz sem ganho para WebRTC VAD modo 3, janelas de 30 ms, sequencias consecutivas positivas de pelo menos 300 ms.",
+    "videos": [
+      {
+        "arquivo": "1 a 13.mp4",
+        "sha256": "01b3f5897aeef0fa1b26469e990764604b4811f92c0649f32b454f3ad62d3ef6",
+        "duracao_s": 358.315,
+        "rms_dbfs": -48.35,
+        "janelas_acima_menos_40dbfs": 6,
+        "trechos_candidatos": 94,
+        "duracao_candidatos_s": 52.74,
+        "janelas_mais_fortes_s": [
+          179,
+          190,
+          191,
+          310,
+          349
+        ]
+      },
+      {
+        "arquivo": "15 a 33 .mp4",
+        "sha256": "36cc39d4c9a828724d9ed664a3b1bb1f69034897cf950727c433cfb99bad39b8",
+        "duracao_s": 314.347,
+        "rms_dbfs": -44.66,
+        "janelas_acima_menos_40dbfs": 15,
+        "trechos_candidatos": 52,
+        "duracao_candidatos_s": 27.45,
+        "janelas_mais_fortes_s": [
+          46,
+          62,
+          63,
+          69,
+          313
+        ]
+      },
+      {
+        "arquivo": "34 a 47.mp4",
+        "sha256": "583a1f87946e9c9880af085f765bd4ca0c89e7b1f4ff9009fd1ba88c0621d37a",
+        "duracao_s": 224.832,
+        "rms_dbfs": -41.61,
+        "janelas_acima_menos_40dbfs": 25,
+        "trechos_candidatos": 62,
+        "duracao_candidatos_s": 40.2,
+        "janelas_mais_fortes_s": [
+          14,
+          218,
+          219,
+          220,
+          223
+        ]
+      },
+      {
+        "arquivo": "92 a 100.mp4",
+        "sha256": "24bc214239efa7663873a88f707c5711ad085e403531523f59a4acfbe4f710e6",
+        "duracao_s": 188.117,
+        "rms_dbfs": -43.85,
+        "janelas_acima_menos_40dbfs": 16,
+        "trechos_candidatos": 58,
+        "duracao_candidatos_s": 28.11,
+        "janelas_mais_fortes_s": [
+          44,
+          106,
+          111,
+          115,
+          132
+        ]
+      },
+      {
+        "arquivo": "WhatsApp Video 2026-12-10 at 21.23.06.mp4",
+        "sha256": "4cff25ff7de8bd99c94f0d9842fc2d7159476660c6a464992b583dc8a6e14957",
+        "duracao_s": 179.699,
+        "rms_dbfs": -39.01,
+        "janelas_acima_menos_40dbfs": 103,
+        "trechos_candidatos": 134,
+        "duracao_candidatos_s": 79.95,
+        "janelas_mais_fortes_s": [
+          6,
+          30,
+          31,
+          58,
+          113
+        ]
+      },
+      {
+        "arquivo": "WhatsApp Video 2026-12-10 at 21.23.57.mp4",
+        "sha256": "eb0386f382b3c83a816eefe7bec36209a2a42b22423daf31c3a0836be777aa20",
+        "duracao_s": 179.699,
+        "rms_dbfs": -43.64,
+        "janelas_acima_menos_40dbfs": 25,
+        "trechos_candidatos": 81,
+        "duracao_candidatos_s": 45.75,
+        "janelas_mais_fortes_s": [
+          124,
+          162,
+          167,
+          168,
+          175
+        ]
+      },
+      {
+        "arquivo": "WhatsApp Video 2026-12-10 at 21.42.00.mp4",
+        "sha256": "977a74550367332c1deb4fd3f8d77898f2281ea2bddf5ad6d751d9cfdf39c50d",
+        "duracao_s": 358.101,
+        "rms_dbfs": -43.91,
+        "janelas_acima_menos_40dbfs": 28,
+        "trechos_candidatos": 77,
+        "duracao_candidatos_s": 39.42,
+        "janelas_mais_fortes_s": [
+          62,
+          78,
+          146,
+          231,
+          244
+        ]
+      }
+    ],
+    "duplicata": "92 a 100_2.mp4 identico a 92 a 100.mp4",
+    "total_segundos": 1803.11,
+    "janelas_inteiras": 1800,
+    "janelas_acima_menos_40dbfs": 218,
+    "trechos_vad_candidatos": 558,
+    "duracao_candidatos_s": 313.62,
+    "limite": "VAD detecta padroes acusticos, nao confirma fala, narracao ou pronuncia da lingua. Ruido de manuseio pode produzir falsos positivos. Nenhum reconhecimento de fala ou audicao humana validada; nenhuma ancora fonetica extraida. Sem modelo ASR local disponivel nesta sessao. Audio permanece local."
+  },
+  "estruturas": {
+    "metodo": "Inspecao visual dos quatro atlas de faces do corpus 11 (97 registros, nao faces unicas), mais imagem V07/333 s previamente analisada na etapa 13; tres recortes dirigidos do corpus 11 e um recorte V07. Sem classificacao exaustiva do livro.",
+    "registros": [
+      {
+        "id": "V1-10",
+        "sha256": "4c802da5424fe86aa16fde35194f7dff2cab1d790d205ef83d38878514675e91",
+        "caixa": [
+          0,
+          380,
+          445,
+          620
+        ],
+        "observacao": "Tres faixas delimitadas a mao com grupos de escrita; nao se confirma pauta."
+      },
+      {
+        "id": "V1-22",
+        "pagina": 11,
+        "sha256": "c34aa001f9aadedb0732275f3ded1cc083441be2ed06ebba6ced286019ab7a2c",
+        "caixa": [
+          0,
+          500,
+          478,
+          580
+        ],
+        "centros_manuais": [
+          [
+            76,
+            545
+          ],
+          [
+            132,
+            539
+          ],
+          [
+            195,
+            539
+          ],
+          [
+            250,
+            536
+          ],
+          [
+            300,
+            534
+          ],
+          [
+            360,
+            534
+          ],
+          [
+            413,
+            530
+          ]
+        ],
+        "intervalos_horizontais_px": [
+          56,
+          63,
+          55,
+          50,
+          60,
+          53
+        ],
+        "cv_intervalos": 0.0765,
+        "observacao": "Sete marcas cheias em uma faixa, espacamento horizontal aproximadamente regular. Sem cinco linhas ou alturas distintas claras no recorte; perspectiva nao retificada. Nao inferir sete notas, escala ou duracao."
+      },
+      {
+        "id": "V05-T116-D",
+        "sha256": "7d61751d0da67d9d508ef52f8f74938eff3516be84b99439c18bb9b01b631db6",
+        "caixa": [
+          0,
+          87,
+          199,
+          348
+        ],
+        "observacao": "Cinco nos circulares com linhas de ligacao, sem pauta comprovada."
+      },
+      {
+        "id": "V07/333 s",
+        "sha256": "25f632f7ea9dcb0ad61746aac2747f2d951efd9c5dcc23df9c443a4b23d62393",
+        "caixa": [
+          75,
+          108,
+          840,
+          462
+        ],
+        "observacao": "Colunas de escrita. Etapa 13 nao confirmou separacao entre pauta e tinta nem recorrencia de janelas acima do controle exploratorio. Nao atribuir valores sonoros."
+      }
+    ]
+  },
+  "resultado": {
+    "videos_unicos": 7,
+    "registros_atlas": 97,
+    "recortes_estruturais": 4,
+    "partituras_confirmadas": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "audio.json": "4e8fa011cf2482f0e3b7342bf6ba46d7942eb2bd449c11b3f90ab7af0be98935",
+    "estruturas.json": "cf2277836a1dc5e34eaa2349fd33e06d841b1a44a45ebc422ada09e352784c2f",
+    "estruturas.jpg": "18aaf634683f7d47f579298a4b8e785ad8b72476ba74b17d212590882ac4f77a"
+  },
+  "limites": "Nao houve traducao, validacao fonetica, transcricao de audio ou identificacao de partitura. As 200 faces nao foram reconciliadas. Relatorio no GitHub, intervalos completos e atlas na conversa. Nao alterar motores nem solicitar gravacoes adicionais.",
+  "proximo": "Priorizar uma ancoragem visual direta de referentes numeraveis (pagina 88, cinco pontas dos dedos da mao esquerda conforme autor), confrontar rotulos e posicoes, sem atribuir fonemas inventados."
+}
