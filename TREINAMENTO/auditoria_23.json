@@ -1,0 +1,41 @@
+{
+  "etapa": 23,
+  "base": "f7098381c1963840d2adce6dba49c929f427cc6f",
+  "escopo": "Endurecimento de hipóteses concorrentes e inventário de faces",
+  "bateria": {
+    "ciclos": 50000,
+    "perfis_programados": 10,
+    "casos_por_perfil": 5000,
+    "verificacoes_adicionais": 10,
+    "falhas": 0,
+    "segundos": 6.402,
+    "semente": 23,
+    "comando": "cd PROGRAMA && python auditoria_23.py"
+  },
+  "perfis": [
+    "duplicação e conflito de votos",
+    "origem reutilizada entre partições",
+    "colisão de face/grupo/hash",
+    "entradas malformadas",
+    "IDs duplicados",
+    "JSON inválido",
+    "falsa revisão",
+    "duplicação semântica por caixa",
+    "semelhança visual sem fusão",
+    "identidade/ordem incompatível"
+  ],
+  "correcoes": [
+    "Validação antecipada de estruturas e tipos",
+    "Limites de registros, alternativas, profundidade e tamanho",
+    "Agregação de votos em uma passagem",
+    "Bloqueio de região revisada com símbolos conflitantes",
+    "Motivos explícitos de inelegibilidade",
+    "Inventário conservador de hashes exatos e perceptuais fornecidos",
+    "Ordem de faces somente revisada"
+  ],
+  "limites": [
+    "Perfis são rotinas programadas, não IAs independentes. As correções foram implementadas na revisão do código antes da bateria final, não houve reescrita a cada ciclo.",
+    "Não foi possível clonar o repositório por DNS; não houve regressão global, teste gráfico, teste de carga em máquina do usuário nem processamento das imagens originais.",
+    "Limites definidos nesta etapa são conservadores e poderão exigir processamento em lotes. Hash perceptual não é calculado pelo novo motor; recebe valores externos. Não há integração automática ao corpus ou à interface, nem traduções novas comprovadas."
+  ]
+}
