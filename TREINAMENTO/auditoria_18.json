@@ -1,0 +1,67 @@
+{
+  "etapa": 18,
+  "tipo": "auditoria adversarial sintética",
+  "perfis_programados": 100,
+  "modelos_ia_independentes": false,
+  "casos_por_perfil_final": 5000,
+  "diagnostico": {
+    "executados": 9900,
+    "omitidos": 100,
+    "falhas": 4400,
+    "perfis_com_falhas": 44
+  },
+  "verificacao_rapida": {
+    "casos": 10000,
+    "falhas": 0
+  },
+  "bateria_final": {
+    "casos": 500000,
+    "falhas": 0,
+    "segundos": 12.19
+  },
+  "regressao": {
+    "testes_unitarios_anteriores": 23,
+    "aprovados": 23,
+    "comparacoes_reais": 359,
+    "saidas_preservadas": 359,
+    "faces_candidatas_reavaliadas": 119
+  },
+  "motores": [
+    {
+      "arquivo": "segmentacao_adaptativa.py",
+      "commit": "373605511399f7ab86f5dd7df516bc43df258aff",
+      "falhas_antes": 900,
+      "casos_depois": 100000
+    },
+    {
+      "arquivo": "comparar_estabilidade.py",
+      "commit": "40e4bcadba117c89c6be027009e9a7d2ced7b65f",
+      "falhas_antes": 800,
+      "casos_depois": 100000
+    },
+    {
+      "arquivo": "riscos_estaveis.py",
+      "commit": "55dcb840dce07774ad8b7a5b1ad02728ac76765c",
+      "falhas_antes": 1200,
+      "casos_depois": 100000
+    },
+    {
+      "arquivo": "estrutura_glifos.py",
+      "commit": "4f7c8191241f2f0b9c62f416b23badc3da07d807",
+      "falhas_antes": 1000,
+      "casos_depois": 100000
+    },
+    {
+      "arquivo": "pauta_contextual.py",
+      "commit": "27930f0f93a822af77a73ea953b3c6f233a36331",
+      "falhas_antes": 500,
+      "casos_depois": 100000
+    }
+  ],
+  "pacote": {
+    "nome": "Escriba_18_Auditoria_500mil.zip",
+    "sha256": "e50985df6084eda35c7cf9a499ea77eb77b3009c433a7e27e13248272e466494",
+    "publicado": false
+  },
+  "limites": "Não é auditoria integral do ESCRIBA; não houve validação da interface, 100 agentes reais, nem tradução comprovada. Os 100 casos omitidos no diagnóstico correspondem ao parâmetro sigma infinito. Todos os motores publicados têm blobs idênticos aos testados."
+}
