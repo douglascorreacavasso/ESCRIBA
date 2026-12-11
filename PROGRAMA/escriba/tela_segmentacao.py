@@ -8,6 +8,7 @@ import numpy as np
 from .segmentacao import analisar, visualizar
 from .laboratorio import save
 from . import aprendizado_mascara as aprendizado
+from . import particao_glifos
 import json
 
 
@@ -267,6 +268,14 @@ def abrir(app):
         except Exception as ex:
             messagebox.showwarning("ESCRIBA",str(ex),parent=win)
 
+    def abrir_particao():
+        if not gravar():
+            return
+        try:
+            particao_glifos.abrir(win,pasta,editor.atual.copy())
+        except Exception as ex:
+            messagebox.showerror("ESCRIBA",str(ex),parent=win)
+
     def fechar():
         if sujo:
             resposta=messagebox.askyesnocancel("ESCRIBA","Salvar correções locais?",parent=win)
@@ -280,6 +289,7 @@ def abrir(app):
     ttk.Button(barra,text="Aprovar página para aprender",command=aprovar_aprendizado).pack(side="left")
     ttk.Button(barra,text="Revogar aprovação",command=revogar_aprendizado).pack(side="left")
     ttk.Button(barra,text="Sugerir correções",command=mostrar_sugestoes).pack(side="left")
+    ttk.Button(ferramentas,text="Unir / separar glifos",command=abrir_particao).pack(side="left")
     opcoes=["Máscara corrigida","Máscara original","Componentes automáticos","Componentes revisados","Sugestões de aprendizado"]
     if alinhada:
         opcoes += ["Folha","Sobreposição"]
