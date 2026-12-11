@@ -12,64 +12,7 @@ from . import particao_glifos
 import json
 
 
-class EditorMascara:
-    def __init__(self, mask):
-        if mask.ndim != 2 or not mask.size:
-            raise ValueError("Máscara inválida")
-        self.base = (mask > 0).astype(np.uint8)
-        self.atual = self.base.copy()
-        self.historico = []
-        self.pos = 0
-
-    def _aplicar(self, op):
-        pts = np.asarray(op["pontos"], dtype=np.int32)
-        raio = op["raio"]
-        valor = int(op["ferramenta"] == "lapis")
-        for a, b in zip(pts[:-1], pts[1:]):
-            cv2.line(self.atual, tuple(a), tuple(b), valor, 2*raio+1)
-        for p in (pts[0], pts[-1]):
-            cv2.circle(self.atual, tuple(p), raio, valor, -1)
-
-    def traco(self, ferramenta, pontos, raio):
-        if ferramenta not in ("lapis", "borracha") or not 1 <= raio <= 100 or not pontos:
-            raise ValueError("Pincel inválido")
-        h, w = self.base.shape
-        pts = [[int(x), int(y)] for x,y in pontos]
-        if any(not (0 <= x < w and 0 <= y < h) for x,y in pts):
-            raise ValueError("Traço fora da folha")
-        op = dict(ferramenta=ferramenta, pontos=pts, raio=int(raio))
-        self.historico = self.historico[:self.pos] + [op]
-        self.pos += 1
-        self._aplicar(op)
-
-    def _reconstruir(self):
-        self.atual = self.base.copy()
-        for op in self.historico[:self.pos]:
-            self._aplicar(op)
-
-    def desfazer(self):
-        if self.pos:
-            self.pos -= 1
-            self._reconstruir()
-
-    def refazer(self):
-        if self.pos < len(self.historico):
-            self.pos += 1
-            self._reconstruir()
-
-    def dados(self):
-        return dict(versao=1, shape=list(self.base.shape),
-                    sha256=hashlib.sha256(self.base.tobytes()).hexdigest(),
-                    operacoes=self.historico[:self.pos], estado="correcao_visual",
-                    traducao_confirmada=False)
-
-    def carregar(self, d):
-        if d["shape"] != list(self.base.shape) or d["sha256"] != self.dados()["sha256"]:
-            raise ValueError("A máscara original mudou; revisão anterior preservada.")
-        novo = EditorMascara(self.base)
-        for op in d["operacoes"]:
-            novo.traco(op["ferramenta"], op["pontos"], op["raio"])
-        self.atual, self.historico, self.pos = novo.atual, novo.historico, novo.pos
+from .integridade_revisao import EditorMascara
 
 
 def abrir(app):
@@ -235,6 +178,7 @@ def abrir(app):
         return True
 
     def aprovar_aprendizado():
+        nonlocal sugestoes
         if not messagebox.askyesno("Aprendizado local",
             "Confirma que revisou TODA a máscara desta página, inclusive áreas sem correções? "
             "Somente confirme se a página inteira estiver correta. "
@@ -244,19 +188,25 @@ def abrir(app):
             return
         try:
             aprendizado.aprovar(pasta)
+            sugestoes=None
+            render()
             messagebox.showinfo("ESCRIBA","Página aprovada como exemplo local.",parent=win)
         except Exception as ex:
             messagebox.showerror("ESCRIBA",str(ex),parent=win)
 
     def revogar_aprendizado():
+        nonlocal sugestoes
         try:
             (pasta/"aprendizado_aprovacao.json").unlink(missing_ok=True)
+            sugestoes=None
+            render()
             messagebox.showinfo("ESCRIBA","Aprovação removida. A revisão foi preservada.",parent=win)
         except OSError as ex:
             messagebox.showerror("ESCRIBA",str(ex),parent=win)
 
     def mostrar_sugestoes():
         nonlocal sugestoes
+        sugestoes=None
         try:
             sugestoes=aprendizado.sugerir(pasta.parent,pasta)
             modo.set("Sugestões de aprendizado")
@@ -266,6 +216,7 @@ def abrir(app):
                 "Verde: possível adição; vermelho: possível remoção. "
                 "Nenhuma alteração aplicada. Confira na fotografia e use lápis ou borracha.",parent=win)
         except Exception as ex:
+            render()
             messagebox.showwarning("ESCRIBA",str(ex),parent=win)
 
     def abrir_particao():
