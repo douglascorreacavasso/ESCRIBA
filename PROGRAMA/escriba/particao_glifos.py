@@ -1,5 +1,7 @@
 """Agrupamento lógico de tinta: não apaga, inventa ou desloca pixels."""
 import hashlib
+import copy
+from .integridade_revisao import mascara as validar_mascara, ids_validos, pontos_validos, operacoes_validas
 import json
 import uuid
 import tkinter as tk
@@ -12,7 +14,7 @@ from .laboratorio import save
 
 class Particao:
     def __init__(self, mascara):
-        self.base = np.asarray(mascara)>0
+        self.base = validar_mascara(mascara)
         if self.base.ndim!=2 or not self.base.size:
             raise ValueError("Máscara inválida")
         _,self.original=cv2.connectedComponents(self.base.astype(np.uint8),connectivity=8)
@@ -46,9 +48,11 @@ class Particao:
             raise ValueError("Operação desconhecida")
 
     def editar(self, tipo, ids, linha=None):
-        op=dict(tipo=tipo,ids=sorted(set(map(int,ids))))
+        op=dict(tipo=tipo,ids=ids_validos(ids))
+        if tipo=="separar" and linha is None:
+            raise ValueError("Linha obrigatória")
         if linha is not None:
-            op["linha"]=[[int(x),int(y)] for x,y in linha]
+            op["linha"]=pontos_validos(linha,self.base.shape,quantidade=2)
         self._aplicar(op)
         self.ops=self.ops[:self.pos]+[op]
         self.pos+=1
@@ -85,14 +89,15 @@ class Particao:
         np.maximum.at(ymax,ids,ys)
         grupos=[dict(id=int(i),caixa=[int(xmin[i]),int(ymin[i]),int(xmax[i])+1,int(ymax[i])+1],
                      pixels=int(cont[i]),estado="candidato") for i in np.flatnonzero(cont)]
-        return dict(versao=1,sha256=self.sha,shape=list(r.shape),operacoes=self.ops[:self.pos],
+        return dict(versao=1,sha256=self.sha,shape=list(r.shape),operacoes=copy.deepcopy(self.ops[:self.pos]),
                     grupos=grupos,traducao_confirmada=False)
 
     def carregar(self,d):
-        if d.get("versao")!=1 or d.get("sha256")!=self.sha or d.get("shape")!=list(self.base.shape):
-            raise ValueError("A máscara mudou; a partição antiga foi preservada.")
+        ops=operacoes_validas(d,self.base.shape,self.sha)
         novo=Particao(self.base)
-        for op in d["operacoes"]:
+        for op in ops:
+            if not {"tipo","ids"}<=op.keys():
+                raise ValueError("Operação incompleta")
             novo.editar(op["tipo"],op["ids"],op.get("linha"))
         self.rotulos,self.ops,self.pos=novo.rotulos,novo.ops,novo.pos
 
