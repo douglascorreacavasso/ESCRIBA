@@ -1,0 +1,69 @@
+{
+  "versao": 12,
+  "fonte": {
+    "video": "V07",
+    "sha256": "977a74550367332c1deb4fd3f8d77898f2281ea2bddf5ad6d751d9cfdf39c50d",
+    "frames": 9803,
+    "duracao_s": 358.107011,
+    "amostras": 358
+  },
+  "incremento": {
+    "aberturas": 11,
+    "recortes_face": 22,
+    "componentes": 8472
+  },
+  "acumulado_provisorio": {
+    "videos_unicos": 7,
+    "amostras_1s": 1803,
+    "registros_face": 119,
+    "componentes": 78045
+  },
+  "investigacao_grade": {
+    "tempo_aprox_s": 332,
+    "colunas": 11,
+    "janelas": 110,
+    "comparacoes_intercolunas": 5500,
+    "mediana_ocrota_identicos": 100,
+    "mediana_ocrota_deslocados": 80.27278733521473,
+    "mediana_ocrota_intercolunas": 62.986538087819795,
+    "melhor_par": 82.36,
+    "intervalos_colunas": [
+      30,
+      31,
+      31,
+      28,
+      29,
+      28,
+      33,
+      29,
+      31,
+      31,
+      30
+    ],
+    "correlacao_mediana_colunas": 0.30766495673045596,
+    "correlacao_mediana_espacos": 0.4998011772401328,
+    "conclusao": "O controle dos espaços tem maior periodicidade. A pauta pode explicar parte do ritmo; hipótese linguística não confirmada."
+  },
+  "alinhamento": {
+    "referencia_s": 332,
+    "frames_aceitos": [
+      330,
+      331,
+      333
+    ],
+    "frame_rejeitado": 334,
+    "proporcao_imagem_com_tres_amostras": 0.3381286402329749,
+    "erro_mediano_px": [
+      1.1087265014648438,
+      0.9551863074302673,
+      1.234060525894165
+    ]
+  },
+  "pacote": {
+    "arquivo": "Escriba_12_Corpus_Investigacao.zip",
+    "bytes": 22844688,
+    "sha256": "bd4987614259e8ecacb039536ec3869162caaec09933930e77e53ad9157a0118",
+    "publicado": false
+  },
+  "observacao": "Os recortes não equivalem a faces únicas. A grade não define caracteres ou ordem de leitura. Não há tradução comprovada."
+}
