@@ -1,0 +1,61 @@
+{
+  "etapa": 24,
+  "base": "fc522921a6839cc7b0bdaabe264e512a74a51c14",
+  "escopo": "Análise temporal descritiva de marcas simples/duplas por face independente e estrato",
+  "fontes": [
+    {
+      "url": "https://www.nature.com/articles/s40494-026-02351-8",
+      "aplicacao": "separar identidade e transformação gráfica; não implementado o modelo completo"
+    },
+    {
+      "url": "https://aclanthology.org/2024.cl-2.7/",
+      "aplicacao": "limites e pluralidade de modelos de decifração"
+    },
+    {
+      "url": "https://aclanthology.org/2021.tacl-1.5/",
+      "aplicacao": "não presumir segmentação; pesquisa para etapa posterior"
+    },
+    {
+      "url": "https://research-repository.st-andrews.ac.uk/handle/10023/9429",
+      "aplicacao": "decomposição de traços; pesquisa para etapa posterior"
+    },
+    {
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html",
+      "aplicacao": "evitar contagem de grupos correlatos; não implementação de GroupKFold"
+    }
+  ],
+  "bateria": {
+    "ciclos": 100000,
+    "perfis_programados": 10,
+    "casos_por_perfil": 10000,
+    "falhas": 0,
+    "segundos": 4.589,
+    "semente": 24,
+    "comando": "cd PROGRAMA && python auditoria_24.py",
+    "perfis": [
+      "queda conhecida e ordem de entrada",
+      "duplicidades de face/grupo/hash/ordem",
+      "contagens inválidas",
+      "conservação de contagens",
+      "ordem e revisão ausentes",
+      "ambiguidade de classificação",
+      "estratos incompatíveis",
+      "excesso de ambiguidade",
+      "peso igual de faces",
+      "tipos e textos malformados"
+    ]
+  },
+  "decisoes": [
+    "mínimo padrão de três faces por período em cada estrato, configurável; não é garantia estatística",
+    "excluir ambiguidade superior a 20%",
+    "limitar corpus a 200 faces",
+    "corte fornecido pelo investigador; não otimizar a posteriori",
+    "intervalos de identificação por ambiguidade, não de confiança"
+  ],
+  "limites": [
+    "100 mil casos sintéticos executados no novo motor isolado; não 100 mil ciclos de alteração de código nem agentes de IA independentes.",
+    "Clonagem do repositório falhou por DNS. Não houve regressão global, teste de interface, avaliação de design ou processamento de imagens reais nesta rodada.",
+    "Entradas agregadas dependem de revisão externa de ordem de produção, independência, protocolo e oportunidades observáveis. Nenhum resultado confirma causalidade, equivalência ou tradução.",
+    "Motor não integrado ao detector de riscos ou à interface. Nenhuma face nova revisada; nenhuma tradução comprovada."
+  ]
+}
