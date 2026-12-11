@@ -1,0 +1,248 @@
+{
+  "etapa": 48,
+  "base": "49b28f9c7e36447877648d0ba78ae028335effe7",
+  "tipo": "investigacao_linguistica_real",
+  "fonte": {
+    "arquivo": "WhatsApp Image 2026-12-09 at 10.17.23.jpeg",
+    "sha256": "d37d42b538045da3a8cbcceb8d53bc6a469eb3b6551783e3202ba8c199ca9a3f",
+    "pagina_impressa": 88,
+    "imagem_trabalho": {
+      "dimensoes": [
+        1000,
+        1333
+      ],
+      "sha256": "abfc68a91550215c52e692576ca7ea26aaa34ef015176dd3a2f44cef7821856e"
+    }
+  },
+  "ancora_autor": {
+    "origem": "declaracao anterior recuperada no contexto da conversa de 09/12/2026",
+    "conteudo": "Pontos de energia dos dedos da mao esquerda; cada esfera representa a ponta de um dedo; anotacoes sobre os demais dedos e abaixo sobre a mao.",
+    "limite": "Nao especifica ordem dos dedos, significado dos rotulos centrais ou externos, funcao das linhas ou localizacao do polegar. Relato tematico, nao traducao alinhada."
+  },
+  "metodo": "Inspecao visual da foto original redimensionada proporcionalmente, sem espelhamento. Cinco caixas centrais e cinco recortes externos escolhidos pela proximidade visual, sem afirmar vinculo semantico. Coordenadas de extremidades de raios e juncoes aproximadas. Comparacao qualitativa dos dez recortes no atlas.",
+  "registros": [
+    {
+      "id": "C1",
+      "centro_caixa": [
+        217,
+        392,
+        278,
+        459
+      ],
+      "externo_candidato": {
+        "id": "E1",
+        "caixa": [
+          250,
+          501,
+          306,
+          570
+        ]
+      },
+      "extremidades_visiveis_de_raios": [
+        [
+          264,
+          307
+        ],
+        [
+          343,
+          270
+        ],
+        [
+          378,
+          369
+        ]
+      ],
+      "juncao_visual_aproximada": [
+        117,
+        668
+      ],
+      "referente": "ponta de um dos cinco dedos da mao esquerda",
+      "dedo_individual": null,
+      "leitura": null
+    },
+    {
+      "id": "C2",
+      "centro_caixa": [
+        353,
+        511,
+        412,
+        579
+      ],
+      "externo_candidato": {
+        "id": "E2",
+        "caixa": [
+          365,
+          623,
+          413,
+          686
+        ]
+      },
+      "extremidades_visiveis_de_raios": [
+        [
+          410,
+          379
+        ],
+        [
+          530,
+          365
+        ],
+        [
+          519,
+          468
+        ]
+      ],
+      "juncao_visual_aproximada": [
+        191,
+        775
+      ],
+      "referente": "ponta de um dos cinco dedos da mao esquerda",
+      "dedo_individual": null,
+      "leitura": null
+    },
+    {
+      "id": "C3",
+      "centro_caixa": [
+        458,
+        666,
+        510,
+        721
+      ],
+      "externo_candidato": {
+        "id": "E3",
+        "caixa": [
+          432,
+          768,
+          505,
+          821
+        ]
+      },
+      "extremidades_visiveis_de_raios": [
+        [
+          557,
+          566
+        ],
+        [
+          656,
+          591
+        ],
+        [
+          630,
+          655
+        ]
+      ],
+      "juncao_visual_aproximada": [
+        287,
+        856
+      ],
+      "referente": "ponta de um dos cinco dedos da mao esquerda",
+      "dedo_individual": null,
+      "leitura": null
+    },
+    {
+      "id": "C4",
+      "centro_caixa": [
+        502,
+        862,
+        564,
+        932
+      ],
+      "externo_candidato": {
+        "id": "E4",
+        "caixa": [
+          362,
+          933,
+          432,
+          1009
+        ]
+      },
+      "extremidades_visiveis_de_raios": [
+        [
+          642,
+          807
+        ],
+        [
+          718,
+          856
+        ],
+        [
+          701,
+          929
+        ]
+      ],
+      "juncao_visual_aproximada": [
+        293,
+        938
+      ],
+      "referente": "ponta de um dos cinco dedos da mao esquerda",
+      "dedo_individual": null,
+      "leitura": null
+    },
+    {
+      "id": "C5",
+      "centro_caixa": [
+        320,
+        1080,
+        377,
+        1136
+      ],
+      "externo_candidato": {
+        "id": "E5",
+        "caixa": [
+          445,
+          1147,
+          505,
+          1191
+        ]
+      },
+      "extremidades_visiveis_de_raios": [
+        [
+          447,
+          1071
+        ],
+        [
+          588,
+          1127
+        ],
+        [
+          455,
+          1146
+        ]
+      ],
+      "juncao_visual_aproximada": [
+        239,
+        1016
+      ],
+      "referente": "ponta de um dos cinco dedos da mao esquerda",
+      "dedo_individual": null,
+      "leitura": null
+    }
+  ],
+  "observacoes": [
+    "Cinco circulos concentricos com inscricao central, ligados por tracos a uma estrutura angular comum a esquerda. Em cada um distinguem-se tres raios saindo de uma regiao de encontro no contorno; total 15 raios candidatos. Funcao e direcao das linhas nao determinadas.",
+    "C1 a C5 sao visualmente distintos; C3 e C4 compartilham aproximadamente um conjunto de curvas superiores, haste descendente e ramificacao transversal, mas as juncoes e marcas inferiores diferem. Possivel familia grafica, sem identidade confirmada.",
+    "C5 tem predominio de hastes e segmentos angulares; contraste com os quatro centros superiores. A esfera inferior pode sugerir o polegar pela disposicao, mas nao ha desenho anatomico explicito nem confirmacao do autor. Nao atribuir.",
+    "Os cinco externos selecionados nao apresentam copia integral evidente dos centros correspondentes, nem outra identidade inequivoca no atlas. Proximidade nao prova que sejam rotulos da esfera.",
+    "A interpretacao mais restrita sustentada pelo autor e a classe dos referentes das esferas. O papel das inscricoes centrais pode ser nome, propriedade, estado ou outro conceito; nao afirmar nomes dos dedos."
+  ],
+  "restricoes_combinatorias": {
+    "hipotese": "Se e somente se cada centro nomear exatamente um dedo distinto, ha 5! atribuicoes bijetivas antes de evidencias adicionais.",
+    "atribuicoes_possiveis": 120,
+    "atribuicoes_confirmadas": 0,
+    "nota": "Nao usar a ordem vertical da foto como leitura ou ordem anatomica demonstrada."
+  },
+  "resultados": {
+    "referentes_visuais_ancorados": 5,
+    "centros_catalogados": 5,
+    "externos_candidatos": 5,
+    "raios_visiveis_candidatos": 15,
+    "identidades_lexicais_confirmadas": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "centros_externos.jpg": "b99fc345a208ce286ab589db9b10b40f888385ca2e02169433aab7709aca5efe",
+    "p88_marcada.png": "c368296782b675aa1701fa0e34de6db7a749d1b17621f1e2c418bb845a4be4f0"
+  },
+  "limites": "Uma face, um observador, caixas aproximadas, sem teste independente de identidade; nao se comprova que os centros nomeiem dedos nem se traduzem palavras. As 200 faces ainda nao reconciliadas. Relatorio textual publicado; imagens locais.",
+  "proximo": "Procurar recorrencias dos cinco centros em outros contextos com referencias anatomicas ou de energia, distinguindo nomes de propriedades. Priorizar C3/C4 como contraste de familia, sem presumir equivalencia."
+}
