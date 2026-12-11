@@ -1,0 +1,24 @@
+{
+  "etapa": 22,
+  "escopo": "núcleo de hipóteses concorrentes e grafo auditável",
+  "testes": {
+    "metodos": 6,
+    "casos_sinteticos": 10000,
+    "falhas": 0,
+    "escopo": "duplicação e conflitos por grupo; testes adicionais de alternativas, identidade, partição, origem e elegibilidade"
+  },
+  "corpus_real": {
+    "manifestos_consultados": [
+      "auditoria_21.json",
+      "manifesto_video_12.json"
+    ],
+    "faces_elegiveis_registradas": 0,
+    "traducoes_confirmadas": 0,
+    "novas_faces_processadas": 0
+  },
+  "limites": [
+    "Não foi possível clonar o repositório no ambiente de execução (DNS); não foram executadas regressões globais nem testes gráficos.",
+    "Módulo independente, ainda não integrado à interface ou ao corpus; agrupamento de faces e origem canônica dependem de revisão.",
+    "Não executa agentes de IA independentes; contagens não são probabilidades."
+  ]
+}
