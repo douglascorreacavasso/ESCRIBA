@@ -1,0 +1,59 @@
+{
+  "etapa": 25,
+  "base": "8f9a6cc4db87a233621794bc833b7ee9e85784cd",
+  "escopo": "Rede acíclica de segmentações concorrentes, lacunas e cortes revisados; custos externos não probabilísticos",
+  "pesquisa": [
+    {
+      "url": "https://aclanthology.org/P18-1007/",
+      "aplicacao": "preservar múltiplas segmentações; sem implementar treino unigram"
+    },
+    {
+      "url": "https://aclanthology.org/P06-1085/",
+      "aplicacao": "não assumir palavras presegmentadas; dependências contextuais ainda não implementadas"
+    },
+    {
+      "url": "https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1581129/full",
+      "aplicacao": "motivar competição de hipóteses; sem implementar recozimento acoplado"
+    },
+    {
+      "url": "https://www.nature.com/articles/s40494-026-02351-8",
+      "aplicacao": "separar hipótese gráfica de semântica"
+    },
+    {
+      "url": "https://academic.oup.com/jrsssb/article/84/4/1082/7073271",
+      "aplicacao": "pesquisa futura de validação de mudanças"
+    },
+    {
+      "url": "https://www.fis.uni-hamburg.de/en/publikationen/detail.html?id=0e48d565-dc0e-4039-b6b1-bf6958920e17",
+      "aplicacao": "pesquisa futura de agrupamento paleográfico"
+    }
+  ],
+  "bateria": {
+    "ciclos": 100000,
+    "perfis_programados": 10,
+    "casos_por_perfil": 10000,
+    "verificacoes_adicionais": 5,
+    "falhas": 0,
+    "segundos": 1.459,
+    "semente": 25,
+    "comando": "cd PROGRAMA && python auditoria_25.py",
+    "perfis": [
+      "oráculo exaustivo",
+      "invariância à ordem de candidatos",
+      "contagem e ausência de confirmação",
+      "lacunas",
+      "cortes",
+      "duplicatas",
+      "custos inválidos",
+      "identificadores inválidos",
+      "índices inválidos",
+      "fallback desconhecido"
+    ]
+  },
+  "limites": [
+    "Testes executados isoladamente em Python; não agentes independentes, nem 100 mil reescritas do código.",
+    "Não executadas regressões integrais, interface ou dados reais. Módulo novo não integrado à interface ou ao corpus.",
+    "Custos, cortes e candidatos dependem do investigador. Máximo 256 unidades, 4096 candidatos, 16 caminhos retornados. Contagem exata dos caminhos não é probabilidade.",
+    "Nenhuma tradução ou nova face confirmada."
+  ]
+}
