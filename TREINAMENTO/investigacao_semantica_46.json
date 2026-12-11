@@ -1,0 +1,779 @@
+{
+  "etapa": 46,
+  "base": "fee26fb5cc6efe7f09c7f287214b5ac2632bc818",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Testar recorrencia dos grupos em posicoes de operandos da p85 em diagramas e inscricoes destacadas da p82 e p85.",
+  "fontes": {
+    "p82": {
+      "sha256": "c9b8d91ffa9174fc41e92f429fd0996fa27375fb2238d778788cbcfa0a270f92",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    },
+    "p85": {
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    }
+  },
+  "consultas": [
+    {
+      "id": "Q01",
+      "pagina": 85,
+      "caixa": [
+        29,
+        394,
+        75,
+        430
+      ],
+      "contexto": "F1 superior"
+    },
+    {
+      "id": "Q02",
+      "pagina": 85,
+      "caixa": [
+        91,
+        394,
+        125,
+        432
+      ],
+      "contexto": "F1 superior"
+    },
+    {
+      "id": "Q03",
+      "pagina": 85,
+      "caixa": [
+        133,
+        391,
+        163,
+        431
+      ],
+      "contexto": "F1 superior"
+    },
+    {
+      "id": "Q04",
+      "pagina": 85,
+      "caixa": [
+        177,
+        391,
+        215,
+        431
+      ],
+      "contexto": "F1 superior"
+    },
+    {
+      "id": "Q05",
+      "pagina": 85,
+      "caixa": [
+        87,
+        442,
+        119,
+        485
+      ],
+      "contexto": "F1 inferior"
+    },
+    {
+      "id": "Q06",
+      "pagina": 85,
+      "caixa": [
+        133,
+        440,
+        164,
+        474
+      ],
+      "contexto": "F1 inferior"
+    },
+    {
+      "id": "Q07",
+      "pagina": 85,
+      "caixa": [
+        44,
+        491,
+        82,
+        527
+      ],
+      "contexto": "F2-F4 superior"
+    },
+    {
+      "id": "Q08",
+      "pagina": 85,
+      "caixa": [
+        121,
+        492,
+        151,
+        528
+      ],
+      "contexto": "F2-F4 superior"
+    },
+    {
+      "id": "Q09",
+      "pagina": 85,
+      "caixa": [
+        191,
+        486,
+        228,
+        528
+      ],
+      "contexto": "F2-F4 superior"
+    },
+    {
+      "id": "Q10",
+      "pagina": 85,
+      "caixa": [
+        47,
+        536,
+        80,
+        562
+      ],
+      "contexto": "F2-F4 inferior"
+    },
+    {
+      "id": "Q11",
+      "pagina": 85,
+      "caixa": [
+        119,
+        537,
+        152,
+        565
+      ],
+      "contexto": "F2-F4 inferior"
+    },
+    {
+      "id": "Q12",
+      "pagina": 85,
+      "caixa": [
+        191,
+        535,
+        225,
+        567
+      ],
+      "contexto": "F2-F4 inferior"
+    },
+    {
+      "id": "Q13",
+      "pagina": 85,
+      "caixa": [
+        707,
+        251,
+        746,
+        294
+      ],
+      "contexto": "estrutura fracionaria superior direita, tres grupos separados por riscos"
+    },
+    {
+      "id": "Q14",
+      "pagina": 85,
+      "caixa": [
+        777,
+        244,
+        817,
+        294
+      ],
+      "contexto": "estrutura fracionaria superior direita, tres grupos separados por riscos"
+    },
+    {
+      "id": "Q15",
+      "pagina": 85,
+      "caixa": [
+        854,
+        248,
+        891,
+        293
+      ],
+      "contexto": "estrutura fracionaria superior direita, tres grupos separados por riscos"
+    }
+  ],
+  "referencias": [
+    {
+      "id": "R01",
+      "pagina": 82,
+      "caixa": [
+        605,
+        1014,
+        637,
+        1062
+      ]
+    },
+    {
+      "id": "R02",
+      "pagina": 82,
+      "caixa": [
+        674,
+        1020,
+        708,
+        1065
+      ]
+    },
+    {
+      "id": "R03",
+      "pagina": 82,
+      "caixa": [
+        752,
+        1025,
+        788,
+        1080
+      ]
+    },
+    {
+      "id": "R04",
+      "pagina": 82,
+      "caixa": [
+        834,
+        1027,
+        870,
+        1069
+      ]
+    },
+    {
+      "id": "R05",
+      "pagina": 82,
+      "caixa": [
+        604,
+        1079,
+        638,
+        1125
+      ]
+    },
+    {
+      "id": "R06",
+      "pagina": 82,
+      "caixa": [
+        665,
+        1075,
+        715,
+        1122
+      ]
+    },
+    {
+      "id": "R07",
+      "pagina": 82,
+      "caixa": [
+        749,
+        1089,
+        793,
+        1136
+      ]
+    },
+    {
+      "id": "R08",
+      "pagina": 82,
+      "caixa": [
+        840,
+        1089,
+        873,
+        1135
+      ]
+    },
+    {
+      "id": "R09",
+      "pagina": 82,
+      "caixa": [
+        915,
+        1094,
+        948,
+        1141
+      ]
+    },
+    {
+      "id": "R10",
+      "pagina": 82,
+      "caixa": [
+        603,
+        1139,
+        637,
+        1181
+      ]
+    },
+    {
+      "id": "R11",
+      "pagina": 82,
+      "caixa": [
+        676,
+        1141,
+        715,
+        1178
+      ]
+    },
+    {
+      "id": "R12",
+      "pagina": 82,
+      "caixa": [
+        755,
+        1141,
+        794,
+        1183
+      ]
+    },
+    {
+      "id": "R13",
+      "pagina": 82,
+      "caixa": [
+        844,
+        1149,
+        881,
+        1187
+      ]
+    },
+    {
+      "id": "R14",
+      "pagina": 82,
+      "caixa": [
+        921,
+        1146,
+        954,
+        1184
+      ]
+    },
+    {
+      "id": "R15",
+      "pagina": 82,
+      "caixa": [
+        595,
+        1197,
+        639,
+        1240
+      ]
+    },
+    {
+      "id": "R16",
+      "pagina": 82,
+      "caixa": [
+        681,
+        1192,
+        716,
+        1243
+      ]
+    },
+    {
+      "id": "R17",
+      "pagina": 82,
+      "caixa": [
+        847,
+        1195,
+        895,
+        1240
+      ]
+    },
+    {
+      "id": "R18",
+      "pagina": 82,
+      "caixa": [
+        929,
+        1193,
+        957,
+        1235
+      ]
+    },
+    {
+      "id": "R19",
+      "pagina": 82,
+      "caixa": [
+        428,
+        1017,
+        483,
+        1077
+      ]
+    },
+    {
+      "id": "R20",
+      "pagina": 85,
+      "caixa": [
+        635,
+        255,
+        672,
+        295
+      ]
+    },
+    {
+      "id": "R21",
+      "pagina": 85,
+      "caixa": [
+        618,
+        310,
+        660,
+        356
+      ]
+    },
+    {
+      "id": "R22",
+      "pagina": 85,
+      "caixa": [
+        593,
+        359,
+        630,
+        405
+      ]
+    },
+    {
+      "id": "R23",
+      "pagina": 85,
+      "caixa": [
+        565,
+        410,
+        599,
+        450
+      ]
+    },
+    {
+      "id": "R24",
+      "pagina": 85,
+      "caixa": [
+        542,
+        447,
+        576,
+        483
+      ]
+    },
+    {
+      "id": "R25",
+      "pagina": 85,
+      "caixa": [
+        516,
+        478,
+        550,
+        516
+      ]
+    },
+    {
+      "id": "R26",
+      "pagina": 85,
+      "caixa": [
+        476,
+        528,
+        513,
+        559
+      ]
+    },
+    {
+      "id": "R27",
+      "pagina": 85,
+      "caixa": [
+        446,
+        557,
+        481,
+        599
+      ]
+    },
+    {
+      "id": "R28",
+      "pagina": 85,
+      "caixa": [
+        405,
+        595,
+        444,
+        632
+      ]
+    },
+    {
+      "id": "R29",
+      "pagina": 85,
+      "caixa": [
+        365,
+        630,
+        401,
+        674
+      ]
+    },
+    {
+      "id": "R30",
+      "pagina": 85,
+      "caixa": [
+        331,
+        654,
+        364,
+        692
+      ]
+    },
+    {
+      "id": "R31",
+      "pagina": 85,
+      "caixa": [
+        287,
+        672,
+        322,
+        717
+      ]
+    },
+    {
+      "id": "R32",
+      "pagina": 85,
+      "caixa": [
+        248,
+        688,
+        283,
+        727
+      ]
+    },
+    {
+      "id": "R33",
+      "pagina": 85,
+      "caixa": [
+        216,
+        685,
+        241,
+        721
+      ]
+    },
+    {
+      "id": "R34",
+      "pagina": 85,
+      "caixa": [
+        52,
+        899,
+        100,
+        953
+      ]
+    },
+    {
+      "id": "R35",
+      "pagina": 85,
+      "caixa": [
+        127,
+        901,
+        168,
+        949
+      ]
+    },
+    {
+      "id": "R36",
+      "pagina": 85,
+      "caixa": [
+        183,
+        901,
+        226,
+        956
+      ]
+    },
+    {
+      "id": "R37",
+      "pagina": 85,
+      "caixa": [
+        250,
+        906,
+        291,
+        959
+      ]
+    },
+    {
+      "id": "R38",
+      "pagina": 85,
+      "caixa": [
+        311,
+        913,
+        351,
+        960
+      ]
+    },
+    {
+      "id": "R39",
+      "pagina": 85,
+      "caixa": [
+        389,
+        934,
+        424,
+        974
+      ]
+    },
+    {
+      "id": "R40",
+      "pagina": 85,
+      "caixa": [
+        665,
+        1112,
+        720,
+        1183
+      ]
+    },
+    {
+      "id": "R41",
+      "pagina": 85,
+      "caixa": [
+        657,
+        371,
+        706,
+        406
+      ]
+    },
+    {
+      "id": "R42",
+      "pagina": 85,
+      "caixa": [
+        719,
+        368,
+        754,
+        406
+      ]
+    },
+    {
+      "id": "R43",
+      "pagina": 85,
+      "caixa": [
+        760,
+        369,
+        797,
+        408
+      ]
+    },
+    {
+      "id": "R44",
+      "pagina": 85,
+      "caixa": [
+        806,
+        364,
+        842,
+        408
+      ]
+    },
+    {
+      "id": "R45",
+      "pagina": 85,
+      "caixa": [
+        860,
+        365,
+        899,
+        406
+      ]
+    }
+  ],
+  "metodo": "Recortes manuais; maior dimensao 48 px mantendo proporcao, contraste positivo Gauss sigma 3 menos cinza e magnitude Sobel. Normalizacao percentil 95 minimo 1, truncamento a 1, canvas 64x64; media dos maximos TM_CCORR_NORMED em ambos sentidos com margem 5. Descritores correlatos. Revisao visual dos atlas de referencias e melhores correspondencias.",
+  "ranking": [
+    {
+      "consulta": "Q01",
+      "top_contraste": "R12",
+      "score_contraste": 0.438349,
+      "top_gradiente": "R15",
+      "score_gradiente": 0.673985
+    },
+    {
+      "consulta": "Q02",
+      "top_contraste": "R24",
+      "score_contraste": 0.466331,
+      "top_gradiente": "R24",
+      "score_gradiente": 0.736262
+    },
+    {
+      "consulta": "Q03",
+      "top_contraste": "R44",
+      "score_contraste": 0.503006,
+      "top_gradiente": "R36",
+      "score_gradiente": 0.767661
+    },
+    {
+      "consulta": "Q04",
+      "top_contraste": "R35",
+      "score_contraste": 0.431652,
+      "top_gradiente": "R04",
+      "score_gradiente": 0.708204
+    },
+    {
+      "consulta": "Q05",
+      "top_contraste": "R09",
+      "score_contraste": 0.499038,
+      "top_gradiente": "R09",
+      "score_gradiente": 0.719701
+    },
+    {
+      "consulta": "Q06",
+      "top_contraste": "R10",
+      "score_contraste": 0.509119,
+      "top_gradiente": "R34",
+      "score_gradiente": 0.746552
+    },
+    {
+      "consulta": "Q07",
+      "top_contraste": "R17",
+      "score_contraste": 0.424201,
+      "top_gradiente": "R06",
+      "score_gradiente": 0.707063
+    },
+    {
+      "consulta": "Q08",
+      "top_contraste": "R04",
+      "score_contraste": 0.495724,
+      "top_gradiente": "R04",
+      "score_gradiente": 0.73699
+    },
+    {
+      "consulta": "Q09",
+      "top_contraste": "R02",
+      "score_contraste": 0.458686,
+      "top_gradiente": "R13",
+      "score_gradiente": 0.729688
+    },
+    {
+      "consulta": "Q10",
+      "top_contraste": "R06",
+      "score_contraste": 0.449137,
+      "top_gradiente": "R26",
+      "score_gradiente": 0.688454
+    },
+    {
+      "consulta": "Q11",
+      "top_contraste": "R11",
+      "score_contraste": 0.483409,
+      "top_gradiente": "R11",
+      "score_gradiente": 0.716705
+    },
+    {
+      "consulta": "Q12",
+      "top_contraste": "R15",
+      "score_contraste": 0.459105,
+      "top_gradiente": "R26",
+      "score_gradiente": 0.710508
+    },
+    {
+      "consulta": "Q13",
+      "top_contraste": "R13",
+      "score_contraste": 0.456174,
+      "top_gradiente": "R36",
+      "score_gradiente": 0.725337
+    },
+    {
+      "consulta": "Q14",
+      "top_contraste": "R30",
+      "score_contraste": 0.494024,
+      "top_gradiente": "R36",
+      "score_gradiente": 0.721831
+    },
+    {
+      "consulta": "Q15",
+      "top_contraste": "R45",
+      "score_contraste": 0.461047,
+      "top_gradiente": "R10",
+      "score_gradiente": 0.71254
+    }
+  ],
+  "revisao": {
+    "Q02": "R24: ambos com laco a esquerda e haste alta a direita; R24 possui arco superior fechado e curva inferior ausente ou nao distinguivel em Q02.",
+    "Q05": "R09: haste vertical e traco transversal, cruzamentos e grupos superiores diferentes; pauta atravessa os recortes.",
+    "Q08": "R04: curvas e marcas superiores, mas juncoes e hastes diferentes.",
+    "Q11": "R11: grupo com curva e marca lateral, mas lacos fechados evidentes em R11 nao discerniveis em Q11."
+  },
+  "resultados": {
+    "consultas": 15,
+    "referencias": 45,
+    "referencias_p82": 19,
+    "referencias_p85": 26,
+    "pares": 675,
+    "avaliacoes": 1350,
+    "concordancias_top1": 4,
+    "identidades_confirmadas": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "conclusao": "Nenhuma recorrencia integral confirmada. A concordancia entre rankings nao valida identidade. O recorte Q02/R24 permanece candidato parcial na mesma pagina, em contextos diferentes. Nao atribuir significado de cristal, laser, frequencia ou variavel. A selecao nao inclui busca exaustiva em texto corrido; a segmentacao de caracteres continua indefinida. Sem controle caligrafico independente nesta rodada. 200 faces nao reconciliadas.",
+  "artefatos": {
+    "resultados.json": "d74e3673d5bb97af6669b07661e10b7a19ccbe99ab8eca8bd733327644c6ef53",
+    "comparacoes.jpg": "e280f5d01ee5c9b5c1b46db206a188e7239024c627ad713380ca9c066b9c4ddc",
+    "p82_marcada.png": "f4a6f9c417ba63e20ace6c6b51a092219af77b9f93dc469e6fcd97fcf4ac3445",
+    "p85_marcada.png": "c572784a3f48f2e5df3e5c2b83bc7a131e54f37d33acae0c313f31250af6bc06",
+    "referencias.jpg": "a47ff329590ae11e089570d217e06a74049f7271112c3b9a93a016bad550012c",
+    "analisar.py": "1aca2781d6e6de18769eb3638331d7233242735ae3551749c8809c0df01467cb"
+  },
+  "publicacao": "Relatorio textual com coordenadas e rankings; matrizes completas e imagens locais.",
+  "proximo": "Priorizar evidencias semanticas e foneticas ancoradas pelo autor; recuperar declaracoes originais sobre pronuncia e estrutura musical, confrontar com imagens correspondentes, evitando repeticao indefinida de buscas por similaridade sem ancoragem."
+}
