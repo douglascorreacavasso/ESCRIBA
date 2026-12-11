@@ -1,0 +1,129 @@
+{
+  "etapa": 26,
+  "tipo": "investigacao_semantica_real",
+  "base": "6df2aa27a97189b7889896d0e3b77f5fec5f5f2e",
+  "escopo": {
+    "folhas_fisicas_declaradas": 100,
+    "faces_esperadas": 200,
+    "corpus_11": {
+      "imagens": 299,
+      "registros_de_faces": 97,
+      "detalhes": 202
+    },
+    "corpus_12": {
+      "registros_de_faces": 22,
+      "examinados_na_rodada_anterior": true
+    },
+    "registros_face_examinados_em_atlas_nesta_rodada": 97,
+    "amostras_inspecionadas_individualmente": 9,
+    "faces_unicas_confirmadas": null
+  },
+  "origem": "Escriba_11_Corpus_Treinamento.zip",
+  "evidencias": [
+    {
+      "id": "S26-01",
+      "conceitos_candidatos": [
+        "sol",
+        "luz",
+        "emissão"
+      ],
+      "registros": [
+        {
+          "face": "V1-23",
+          "pagina_impressa": 12,
+          "sha256": "dfc3edba29a01d5603c7441e4585c7b84f5635193be6aa31542d979999dc7ee9",
+          "observacao": "Círculo com raios e inscrição interna, inscrição destacada abaixo, três colunas com cabeçalhos."
+        },
+        {
+          "face": "V02-T108-D",
+          "sha256": "2db574cba011f0326b44ab3639dc00cddb7c6eb1f8eb2cdedee3ec33c6ce1442",
+          "observacao": "Círculo radiado sem inscrição central legível."
+        },
+        {
+          "face": "V06-T016-D",
+          "sha256": "7380d7b1a875399dcc70b1d7cb933c24edd68eba197365b68974015f179f1619",
+          "observacao": "Círculo com contorno radiado parcial e inscrições internas, identidade temática não comprovada."
+        }
+      ],
+      "limite": "Motivo radiado pode representar outros conceitos; nenhum glifo transcrito nem equivalência lexical."
+    },
+    {
+      "id": "S26-02",
+      "conceitos_candidatos": [
+        "olho",
+        "visão",
+        "observação"
+      ],
+      "registros": [
+        {
+          "face": "V1-27",
+          "pagina_impressa": 14,
+          "sha256": "9a61cf0902e69495461d27b4154f43cb1557523c38e9d1c3181dc803404abb5d",
+          "observacao": "Figura ocular com pupila, traços periféricos e três grupos gráficos acima."
+        },
+        {
+          "face": "V03-T040-D",
+          "sha256": "838406b5521a3004e8bcd9649b044533db911b427c4f53d5aa942d9b034d9814",
+          "observacao": "Figura ocular central em losango dividido em setores."
+        },
+        {
+          "face": "V05-T132-D",
+          "sha256": "593647251464e50de444a620a9884e5ae0d6ed323188e86ff571864934aec62c",
+          "observacao": "Figura semelhante a olho sob barra e triângulo, dentro de crescente."
+        }
+      ],
+      "limite": "Sem correspondência inequívoca entre inscrições; forma ocular pode ser metafórica."
+    },
+    {
+      "id": "S26-03",
+      "conceitos_candidatos": [
+        "lua",
+        "ciclo",
+        "fase"
+      ],
+      "registros": [
+        {
+          "face": "V1-14",
+          "sha256": "be09f4cd4a0112f8af4d7f90b465978d3f33121e4514cfa7658236cc01c6ef58",
+          "observacao": "Dois crescentes opostos e círculo central inscrito, três blocos de texto abaixo."
+        },
+        {
+          "face": "V05-T132-D",
+          "sha256": "593647251464e50de444a620a9884e5ae0d6ed323188e86ff571864934aec62c",
+          "observacao": "Crescente envolvendo figura ocular."
+        }
+      ],
+      "limite": "Hipóteses de tema e estrutura; não leitura de palavra."
+    },
+    {
+      "id": "S26-04",
+      "conceitos_candidatos": [
+        "passagem",
+        "abertura",
+        "recipiente"
+      ],
+      "registros": [
+        {
+          "face": "V03-T016-E",
+          "sha256": "7ca58dd631f017dc7f0e051cdb01194d5fde14d5e7ffbaf235de7a7cd719fc04",
+          "observacao": "Contorno circular ligado a trapézio, inscrições internas e texto ao redor."
+        },
+        {
+          "face": "V03-T016-D",
+          "sha256": "b62156308e809a351e986331af7d1749c216d261a4b11e0455ba8ee12fdde679",
+          "observacao": "Contorno semelhante, texto interno e circundante visualmente diferentes."
+        }
+      ],
+      "limite": "Não pressupor que contorno seja fechadura nem que as faces sejam independentes sem revisão. Hipótese mais fraca."
+    }
+  ],
+  "resultados": {
+    "familias_iconograficas_candidatas": 4,
+    "significados_de_glifos_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "frases_traduzidas": 0,
+    "motores_alterados": 0
+  },
+  "proximo": "Buscar as inscrições integrais associadas a cada motivo em detalhes do corpus e comparar com regiões de controle sem o motivo. Não misturar significado do desenho com significado da inscrição.",
+  "limites": "Inspeção visual de recortes e atlas, sem teste estatístico novo. Não verificadas as 200 faces únicas. Não foram publicados arquivos binários nem novas traduções."
+}
