@@ -1,0 +1,395 @@
+{
+  "etapa": 34,
+  "base": "4c8bc5e44ebeea64e50e23d4074ef626d0dcbb4b",
+  "tipo": "investigacao_linguistica_real",
+  "fonte": "92 a 100.mp4",
+  "referencias": "44 recortes classificados como candidatos na etapa 33; 9 incertos excluídos por qualidade antes da comparação.",
+  "frames_sha256": {
+    "153": "84a2ebab87c32776ea42cca930e94c233b772ea854d528b5ea274a4211a4708c",
+    "155": "387393ef8e775e118b75a01b037e2791199180b2762e02f66a3c46e23d6e758a",
+    "156": "ae6fc3319a5b87346b2c70a71c717e0d9d4d25db25d2b6acbb172b3c00214ba2",
+    "158": "4ccf69025a1f09dec62eb5454d34b6663b2cfd4402f944c7a9baa47fbd37f71c",
+    "160": "76baebc7b0aa1b2f7888f78ce989852ec5818f2aa432f148a51020dc82ab33c5"
+  },
+  "metodo": "Recortes manuais, maior dimensão 48 px, proporção preservada, canvas 64x64. Contraste local max(Gauss sigma3-cinza,0), normalização pelo percentil 95 com mínimo 1, truncamento a 1. Segundo descritor: magnitude do gradiente Sobel. TM_CCORR_NORMED simétrica, deslocamento de até 5 px. Dois descritores correlatos, não evidências independentes.",
+  "consultas": [
+    {
+      "id": "P01",
+      "tempo_s": 153,
+      "caixa": [
+        426,
+        77,
+        451,
+        109
+      ],
+      "melhor_contraste": "G23",
+      "score_contraste": 0.517854,
+      "melhor_gradiente": "G23",
+      "score_gradiente": 0.597444
+    },
+    {
+      "id": "P02",
+      "tempo_s": 153,
+      "caixa": [
+        427,
+        113,
+        454,
+        148
+      ],
+      "melhor_contraste": "G73",
+      "score_contraste": 0.526267,
+      "melhor_gradiente": "G73",
+      "score_gradiente": 0.572332
+    },
+    {
+      "id": "P03",
+      "tempo_s": 153,
+      "caixa": [
+        429,
+        158,
+        452,
+        190
+      ],
+      "melhor_contraste": "G13",
+      "score_contraste": 0.461333,
+      "melhor_gradiente": "G43",
+      "score_gradiente": 0.596124
+    },
+    {
+      "id": "P04",
+      "tempo_s": 153,
+      "caixa": [
+        430,
+        201,
+        451,
+        235
+      ],
+      "melhor_contraste": "G51",
+      "score_contraste": 0.514227,
+      "melhor_gradiente": "G94",
+      "score_gradiente": 0.621295
+    },
+    {
+      "id": "P05",
+      "tempo_s": 153,
+      "caixa": [
+        487,
+        80,
+        522,
+        129
+      ],
+      "melhor_contraste": "G25",
+      "score_contraste": 0.455214,
+      "melhor_gradiente": "G64",
+      "score_gradiente": 0.551641
+    },
+    {
+      "id": "P06",
+      "tempo_s": 153,
+      "caixa": [
+        460,
+        137,
+        487,
+        171
+      ],
+      "melhor_contraste": "G62",
+      "score_contraste": 0.430397,
+      "melhor_gradiente": "G62",
+      "score_gradiente": 0.566791
+    },
+    {
+      "id": "P07",
+      "tempo_s": 153,
+      "caixa": [
+        499,
+        138,
+        535,
+        172
+      ],
+      "melhor_contraste": "G73",
+      "score_contraste": 0.450554,
+      "melhor_gradiente": "G92",
+      "score_gradiente": 0.540536
+    },
+    {
+      "id": "P08",
+      "tempo_s": 153,
+      "caixa": [
+        474,
+        177,
+        515,
+        244
+      ],
+      "melhor_contraste": "G11",
+      "score_contraste": 0.475724,
+      "melhor_gradiente": "G32",
+      "score_gradiente": 0.561725
+    },
+    {
+      "id": "P09",
+      "tempo_s": 153,
+      "caixa": [
+        521,
+        239,
+        542,
+        265
+      ],
+      "melhor_contraste": "G84",
+      "score_contraste": 0.44342,
+      "melhor_gradiente": "G73",
+      "score_gradiente": 0.552329
+    },
+    {
+      "id": "P10",
+      "tempo_s": 153,
+      "caixa": [
+        549,
+        238,
+        584,
+        267
+      ],
+      "melhor_contraste": "G45",
+      "score_contraste": 0.439074,
+      "melhor_gradiente": "G62",
+      "score_gradiente": 0.519352
+    },
+    {
+      "id": "P11",
+      "tempo_s": 153,
+      "caixa": [
+        589,
+        239,
+        624,
+        268
+      ],
+      "melhor_contraste": "G84",
+      "score_contraste": 0.441127,
+      "melhor_gradiente": "G32",
+      "score_gradiente": 0.526081
+    },
+    {
+      "id": "P12",
+      "tempo_s": 153,
+      "caixa": [
+        636,
+        236,
+        666,
+        264
+      ],
+      "melhor_contraste": "G85",
+      "score_contraste": 0.435835,
+      "melhor_gradiente": "G85",
+      "score_gradiente": 0.503136
+    },
+    {
+      "id": "P13",
+      "tempo_s": 153,
+      "caixa": [
+        675,
+        228,
+        711,
+        262
+      ],
+      "melhor_contraste": "G41",
+      "score_contraste": 0.340296,
+      "melhor_gradiente": "G15",
+      "score_gradiente": 0.451459
+    },
+    {
+      "id": "P14",
+      "tempo_s": 153,
+      "caixa": [
+        460,
+        378,
+        500,
+        416
+      ],
+      "melhor_contraste": "G91",
+      "score_contraste": 0.421629,
+      "melhor_gradiente": "G91",
+      "score_gradiente": 0.570816
+    },
+    {
+      "id": "P15",
+      "tempo_s": 153,
+      "caixa": [
+        535,
+        380,
+        572,
+        417
+      ],
+      "melhor_contraste": "G63",
+      "score_contraste": 0.485898,
+      "melhor_gradiente": "G84",
+      "score_gradiente": 0.597455
+    },
+    {
+      "id": "P16",
+      "tempo_s": 153,
+      "caixa": [
+        589,
+        382,
+        625,
+        422
+      ],
+      "melhor_contraste": "G91",
+      "score_contraste": 0.437416,
+      "melhor_gradiente": "G81",
+      "score_gradiente": 0.56419
+    },
+    {
+      "id": "P17",
+      "tempo_s": 153,
+      "caixa": [
+        648,
+        378,
+        680,
+        429
+      ],
+      "melhor_contraste": "G62",
+      "score_contraste": 0.445776,
+      "melhor_gradiente": "G64",
+      "score_gradiente": 0.582123
+    },
+    {
+      "id": "P18",
+      "tempo_s": 153,
+      "caixa": [
+        709,
+        383,
+        747,
+        437
+      ],
+      "melhor_contraste": "G32",
+      "score_contraste": 0.443388,
+      "melhor_gradiente": "G32",
+      "score_gradiente": 0.563879
+    }
+  ],
+  "controle": {
+    "caixas_155": {
+      "G11": [
+        240,
+        96,
+        283,
+        158
+      ],
+      "G12": [
+        315,
+        94,
+        358,
+        161
+      ],
+      "G13": [
+        406,
+        84,
+        462,
+        161
+      ],
+      "G14": [
+        499,
+        81,
+        568,
+        183
+      ],
+      "G15": [
+        588,
+        84,
+        666,
+        162
+      ],
+      "G21": [
+        216,
+        173,
+        250,
+        244
+      ],
+      "G22": [
+        261,
+        179,
+        314,
+        246
+      ],
+      "G23": [
+        341,
+        176,
+        394,
+        245
+      ],
+      "G24": [
+        438,
+        175,
+        483,
+        256
+      ],
+      "G25": [
+        535,
+        184,
+        600,
+        251
+      ],
+      "G26": [
+        625,
+        179,
+        680,
+        246
+      ]
+    },
+    "pares": 484,
+    "avaliacoes_descritor": 968,
+    "top1_contraste": 11,
+    "top1_gradiente": 11,
+    "intervalo_score_contraste": [
+      0.626235,
+      0.926517
+    ],
+    "intervalo_score_gradiente": [
+      0.720869,
+      0.949166
+    ],
+    "limite": "Mesmo traçado físico em duas capturas próximas, não amostra independente de escrita; recortes selecionados manualmente."
+  },
+  "resultado": {
+    "consultas": 18,
+    "pares": 792,
+    "avaliacoes_descritor": 1584,
+    "concordancias_top1": 6,
+    "intervalo_top1_contraste": [
+      0.340296,
+      0.526267
+    ],
+    "intervalo_top1_gradiente": [
+      0.451459,
+      0.621295
+    ],
+    "achados": [
+      "P01/G23: laço inferior e ramificação superior parcialmente parecidos, diferenças impedem confirmar identidade.",
+      "P08/G32: curvatura e região interna semelhantes em parte; P08 não tem o mesmo contorno completo, e descritores divergem.",
+      "Nenhum melhor escore de consulta atingiu o menor escore de controle do respectivo descritor. Não transformar isso em limiar universal de identidade; os controles são capturas do mesmo traçado, não variantes caligráficas.",
+      "A revisão visual das 18 linhas não confirmou recorrência integral. Página 99 apresenta marcas destacadas e blocos de escrita menor, mas sua função não está determinada."
+    ],
+    "fonemas_confirmados": 0,
+    "significados_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": [
+    {
+      "arquivo": "resultados.json",
+      "sha256": "939d738be7161902bec9e90ee7dc86b7d10b5a17530f8e0e87a176b0e5e85a7c"
+    },
+    {
+      "arquivo": "comparacao_p99.jpg",
+      "sha256": "257b9e6abba61e7332e6dbd5813ba49afa845049291c07821fbfb82ee5eb8103"
+    },
+    {
+      "arquivo": "controle_catalogo.jpg",
+      "sha256": "e8e19ea4250d79b9db2482a3b1914f523f690b628af06344a4d85a183db52f22"
+    },
+    {
+      "arquivo": "pagina99_marcada.jpg",
+      "sha256": "6a7bbc6024ae69f21e4b13a958e07955a4e9f6e9054e27991f32313ba89893cd"
+    }
+  ],
+  "limites": "A rodada investigou a página 99 contra o catálogo da face oposta, não as 200 faces; sem transcrição ou tradução nova. Os recortes podem conter múltiplos caracteres e pauta. Pontuações não são probabilidades. Arquivos binários e ranking completo estão nos artefatos da conversa; relatório resumido publicado no GitHub.",
+  "proximo": "Procurar inscrições de melhor resolução em fotografias originais, priorizando âncoras de conteúdo fornecidas pelo autor e repetições de sequências em contextos distintos, em vez de impor correspondências pelo maior escore."
+}
