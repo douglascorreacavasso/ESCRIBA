@@ -1,0 +1,221 @@
+{
+  "etapa": 44,
+  "base": "c96636e6c7c7e45967ae70733de730c464725272",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Investigar componente entre pares candidatos da p4 e procurar formas semelhantes com e sem pares, incluindo p7 numerada.",
+  "fontes": {
+    "V1-07": {
+      "sha256": "704bf9a7d102e4752f1b5824409377e3d8443abff85d8b2f1ca40dd344c639a0",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "V1-08": {
+      "sha256": "3f162938d60cf7adb71e4f14eaa62232cdd4868a6e4822d4aaf454f49e39d157",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "V1-10": {
+      "sha256": "4c802da5424fe86aa16fde35194f7dff2cab1d790d205ef83d38878514675e91",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "V1-17": {
+      "sha256": "d8d4041ba4b55980569eafe7081f893b6dfdaf884ab3757c204fc8d3a5b3b6b8",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "p7": {
+      "original": "1000878200.webp",
+      "sha256_original": "b980826daedbe57b39bdf405a3ac65cee09a6dc32f2c2b6c183b1fc751185459",
+      "sha256": "3a88856fa88cbec3459cfdd1463db1907343f7f567bb36eedb62117b0935a6fb",
+      "dimensoes": [
+        1000,
+        1333
+      ],
+      "transformacao": "Redimensionamento proporcional e JPEG sem mudança de orientação."
+    }
+  },
+  "origem_V1": "Escriba_11_Corpus_Treinamento.zip/ faces/<id>/imagem.jpg",
+  "metodo": "Inspeção visual dirigida de recortes manuais. A entre D7 e D6 da etapa 43. H1 é identificador gráfico, não letra latina nem fonema. J é contraste de inclinação, não controle estatístico.",
+  "registros": [
+    {
+      "id": "A",
+      "face": "V1-08",
+      "caixa": [
+        97,
+        647,
+        121,
+        689
+      ],
+      "classe": "nucleo_simples",
+      "contexto_pares": "pares_candidatos_ambos",
+      "observacao": "Haste alta e arco inferior aberto à direita; referência. Par à esquerda tem limite incerto."
+    },
+    {
+      "id": "B",
+      "face": "V1-08",
+      "caixa": [
+        63,
+        452,
+        86,
+        492
+      ],
+      "classe": "arco_duplo",
+      "contexto_pares": "par_candidato_direita",
+      "observacao": "Haste e dois arcos à direita; não fundir com A."
+    },
+    {
+      "id": "C",
+      "face": "V1-08",
+      "caixa": [
+        104,
+        129,
+        136,
+        181
+      ],
+      "classe": "arco_com_curva_final",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Arco longo com curva terminal, proporção diferente."
+    },
+    {
+      "id": "D",
+      "face": "V1-08",
+      "caixa": [
+        70,
+        572,
+        92,
+        612
+      ],
+      "classe": "nucleo_simples_candidato",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Arco inferior menor; contato com grupo vizinho incerto."
+    },
+    {
+      "id": "E",
+      "face": "V1-07",
+      "caixa": [
+        191,
+        513,
+        215,
+        563
+      ],
+      "classe": "arco_possivel_laco",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Arco inferior parece incluir ponto ou laço."
+    },
+    {
+      "id": "F",
+      "face": "V1-07",
+      "caixa": [
+        372,
+        708,
+        390,
+        763
+      ],
+      "classe": "nucleo_simples_candidato",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Haste alta e arco inferior direito aberto; melhor recorrência visual em outra face inicial."
+    },
+    {
+      "id": "G",
+      "face": "V1-10",
+      "caixa": [
+        146,
+        293,
+        179,
+        330
+      ],
+      "classe": "nucleo_simples_candidato",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Arco inferior direito e haste, imagem desfocada."
+    },
+    {
+      "id": "H",
+      "face": "V1-10",
+      "caixa": [
+        190,
+        347,
+        216,
+        386
+      ],
+      "classe": "arco_com_marca_superior",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Marca escura acima do arco; segmentação incerta."
+    },
+    {
+      "id": "I",
+      "face": "V1-10",
+      "caixa": [
+        307,
+        555,
+        337,
+        608
+      ],
+      "classe": "incerto",
+      "contexto_pares": "par_candidato_esquerda",
+      "observacao": "Haste inclinada, possível arco inferior; reflexo e linhas próximas."
+    },
+    {
+      "id": "K",
+      "face": "p7",
+      "caixa": [
+        693,
+        982,
+        714,
+        1026
+      ],
+      "classe": "nucleo_simples_candidato",
+      "contexto_pares": "sem_par_adjacente_evidente",
+      "observacao": "Haste alta e arco inferior direito; traço horizontal coincide parcialmente com pauta, pode ser componente adicional."
+    },
+    {
+      "id": "J",
+      "face": "V1-17",
+      "caixa": [
+        420,
+        402,
+        453,
+        439
+      ],
+      "classe": "controle_contraste",
+      "contexto_pares": "nao_comparavel",
+      "observacao": "Traços descendentes para a direita, com forma angular contígua. Não agrupar com barras ascendentes."
+    }
+  ],
+  "contagens": {
+    "regioes": 11,
+    "regioes_candidatas": 10,
+    "controle_contraste": 1,
+    "registros_de_imagem": 5,
+    "contextos": {
+      "pares_candidatos_ambos": 1,
+      "par_candidato_direita": 1,
+      "sem_par_adjacente_evidente": 7,
+      "par_candidato_esquerda": 1,
+      "nao_comparavel": 1
+    },
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "achados": [
+    "A e F apresentam a semelhança mais clara de haste longa com arco inferior aberto à direita; F não apresenta par adjacente evidente. D e G são candidatos adicionais; K na p7 tem traço horizontal incerto.",
+    "B tem dois arcos, C tem arco longo com curva terminal, E e H podem conter marcas adicionais; não fundir automaticamente.",
+    "Formas semelhantes com e sem pares adjacentes são compatíveis com pares facultativos ou independentes, mas não comprovam identidade lexical ou evolução da escrita.",
+    "Nenhuma sequência completa repetida com e sem // confirmada; apenas família gráfica."
+  ],
+  "limites": "Seleção dirigida, sem denominador de ocorrências, sem validação independente ou fonética. Ausência evidente no recorte não significa ausência no livro. Não inferir cronologia de produção pela numeração. Revisão integral das 200 faces incompleta. Relatório publicado, atlas local.",
+  "artefato": {
+    "nome": "familia_H1.jpg",
+    "sha256": "030a0599ae6f608b39850e6a048bb36dcfe329b68c9b185cf30a68eb8183c863"
+  },
+  "proximo": "Buscar dois ou mais grupos consecutivos iguais em contextos diferentes com transcrição gráfica provisória; registrar barras separadamente. Priorizar páginas tematicamente ancoradas para referência semântica direta."
+}
