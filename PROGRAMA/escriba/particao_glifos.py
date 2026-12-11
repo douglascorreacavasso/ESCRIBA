@@ -1,6 +1,7 @@
 """Agrupamento lógico de tinta: não apaga, inventa ou desloca pixels."""
 import hashlib
 import json
+import uuid
 import tkinter as tk
 from tkinter import ttk, messagebox
 import cv2
@@ -103,8 +104,15 @@ def abrir(parent,pasta,mascara):
         try:
             ed.carregar(json.loads(caminho.read_text(encoding="utf8")))
         except (ValueError,KeyError,TypeError,OSError) as exc:
-            messagebox.showerror("Partição",str(exc)+" Não será sobrescrita.",parent=parent)
-            return
+            if not messagebox.askyesno("Partição",str(exc)+" Arquivar a revisão anterior e iniciar uma nova partição?",parent=parent):
+                return
+            try:
+                arquivo=pasta/("particao_arquivada_"+uuid.uuid4().hex+".json")
+                caminho.rename(arquivo)
+            except OSError as erro:
+                messagebox.showerror("Partição",str(erro),parent=parent)
+                return
+            ed=Particao(mascara)
     w=tk.Toplevel(parent)
     w.title("ESCRIBA — Unir e separar glifos")
     w.geometry("1080x760")
