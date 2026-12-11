@@ -1,0 +1,485 @@
+{
+  "etapa": 31,
+  "base": "ee22265656f6e5a6a3bea2a867e81e3658e4692d",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Confrontar as legendas de oito elementos com quatro receitas, sem presumir segmentação ou tradução.",
+  "fontes": {
+    "A": "image(20261209-055150).webp",
+    "B": "image(20261209-055152).webp, rotacionada 90 graus anti-horário",
+    "H": "image(20261209-055200).webp, rotacionada como na etapa 29",
+    "receitas": "R1–R4 retificadas na etapa 30, 488x488 após margens"
+  },
+  "caixas": {
+    "formato": "x,y,X,Y, pixels das imagens orientadas",
+    "A": [
+      [
+        34,
+        962,
+        120,
+        1001
+      ],
+      [
+        143,
+        964,
+        214,
+        1016
+      ],
+      [
+        231,
+        953,
+        314,
+        985
+      ],
+      [
+        328,
+        970,
+        418,
+        1016
+      ],
+      [
+        435,
+        950,
+        517,
+        982
+      ],
+      [
+        534,
+        970,
+        618,
+        1009
+      ],
+      [
+        645,
+        942,
+        727,
+        977
+      ],
+      [
+        737,
+        969,
+        823,
+        1011
+      ]
+    ],
+    "B": [
+      [
+        43,
+        850,
+        128,
+        892
+      ],
+      [
+        149,
+        852,
+        225,
+        902
+      ],
+      [
+        245,
+        840,
+        330,
+        874
+      ],
+      [
+        341,
+        859,
+        435,
+        907
+      ],
+      [
+        442,
+        839,
+        530,
+        875
+      ],
+      [
+        542,
+        863,
+        622,
+        904
+      ],
+      [
+        648,
+        836,
+        727,
+        874
+      ],
+      [
+        734,
+        865,
+        814,
+        904
+      ]
+    ],
+    "H": [
+      [
+        11,
+        661,
+        273,
+        788
+      ],
+      [
+        340,
+        653,
+        540,
+        795
+      ],
+      [
+        605,
+        592,
+        824,
+        697
+      ],
+      [
+        875,
+        620,
+        1088,
+        746
+      ],
+      [
+        1120,
+        542,
+        1317,
+        633
+      ],
+      [
+        1330,
+        550,
+        1512,
+        650
+      ]
+    ]
+  },
+  "controle_legendas": {
+    "metodo": "Redimensionar a 112x56, contraste local gaussiano sigma 3, TM_CCORR_NORMED simétrico com deslocamento de até 5 pixels.",
+    "pares": 64,
+    "top1": 8,
+    "total": 8,
+    "matriz_arredondada": [
+      [
+        0.658,
+        0.312,
+        0.373,
+        0.287,
+        0.324,
+        0.298,
+        0.26,
+        0.31
+      ],
+      [
+        0.297,
+        0.831,
+        0.255,
+        0.295,
+        0.282,
+        0.311,
+        0.282,
+        0.336
+      ],
+      [
+        0.36,
+        0.303,
+        0.717,
+        0.342,
+        0.32,
+        0.299,
+        0.283,
+        0.288
+      ],
+      [
+        0.29,
+        0.273,
+        0.264,
+        0.652,
+        0.283,
+        0.327,
+        0.264,
+        0.347
+      ],
+      [
+        0.28,
+        0.3,
+        0.305,
+        0.316,
+        0.388,
+        0.286,
+        0.283,
+        0.289
+      ],
+      [
+        0.247,
+        0.302,
+        0.259,
+        0.315,
+        0.284,
+        0.661,
+        0.298,
+        0.28
+      ],
+      [
+        0.241,
+        0.282,
+        0.346,
+        0.272,
+        0.342,
+        0.309,
+        0.531,
+        0.3
+      ],
+      [
+        0.289,
+        0.299,
+        0.304,
+        0.3,
+        0.277,
+        0.263,
+        0.298,
+        0.815
+      ]
+    ],
+    "limite": "Mesmo traçado físico, não equivalência entre escritas independentes. E5 tem margem pequena (.072) e reflexo em A."
+  },
+  "busca": {
+    "metodo": "Duas capturas da legenda por elemento: B/H para E1–E6, B/A para E7–E8. Alturas 24,32,40,48,56,64,72; largura proporcional à referência. Contraste local e TM_CCORR_NORMED dentro de margem de 15 pixels da receita.",
+    "pares": 32,
+    "avaliacoes": 448,
+    "concordancia_regional_iou_maior_que_02": 4,
+    "pares_concordantes": [
+      {
+        "E": 3,
+        "R": 1,
+        "iou": 0.503,
+        "caixas": [
+          [
+            286,
+            111,
+            346,
+            135
+          ],
+          [
+            296,
+            111,
+            363,
+            143
+          ]
+        ],
+        "scores": [
+          0.518,
+          0.484
+        ]
+      },
+      {
+        "E": 4,
+        "R": 3,
+        "iou": 0.354,
+        "caixas": [
+          [
+            301,
+            42,
+            348,
+            66
+          ],
+          [
+            283,
+            42,
+            324,
+            66
+          ]
+        ],
+        "scores": [
+          0.45,
+          0.465
+        ]
+      },
+      {
+        "E": 4,
+        "R": 4,
+        "iou": 0.872,
+        "caixas": [
+          [
+            101,
+            320,
+            148,
+            344
+          ],
+          [
+            103,
+            320,
+            144,
+            344
+          ]
+        ],
+        "scores": [
+          0.468,
+          0.468
+        ]
+      },
+      {
+        "E": 8,
+        "R": 3,
+        "iou": 0.815,
+        "caixas": [
+          [
+            410,
+            192,
+            459,
+            216
+          ],
+          [
+            411,
+            190,
+            460,
+            214
+          ]
+        ],
+        "scores": [
+          0.581,
+          0.505
+        ]
+      }
+    ],
+    "conclusao": "A inspeção do atlas não sustenta identidade integral em nenhum dos quatro pares. Há desfoque e coincidência de traços isolados; não interpretar IoU como probabilidade. Os 28 pares restantes não tiveram sobreposição entre as melhores janelas.",
+    "limite": "A busca não estabelece ausência de um ingrediente; mesma caligrafia pode apresentar formas muito diferentes."
+  },
+  "controle_receitas": {
+    "metodo": "Quatro janelas em cada receita da foto A, retificada manualmente em 512x512; buscar na respectiva aproximação retificada em 488x488, escalas .8,.9,1,1.1,1.2, margem 15. Distância aproximada entre centros sem corrigir a margem de 12 pixels removida das aproximações.",
+    "quadrilateros_A": [
+      [
+        [
+          31,
+          1141
+        ],
+        [
+          219,
+          1144
+        ],
+        [
+          215,
+          1350
+        ],
+        [
+          23,
+          1341
+        ]
+      ],
+      [
+        [
+          241,
+          1149
+        ],
+        [
+          432,
+          1145
+        ],
+        [
+          431,
+          1364
+        ],
+        [
+          237,
+          1351
+        ]
+      ],
+      [
+        [
+          462,
+          1151
+        ],
+        [
+          677,
+          1148
+        ],
+        [
+          683,
+          1370
+        ],
+        [
+          458,
+          1366
+        ]
+      ],
+      [
+        [
+          699,
+          1157
+        ],
+        [
+          880,
+          1155
+        ],
+        [
+          889,
+          1375
+        ],
+        [
+          701,
+          1370
+        ]
+      ]
+    ],
+    "janelas": [
+      [
+        45,
+        65,
+        155,
+        125
+      ],
+      [
+        280,
+        140,
+        390,
+        200
+      ],
+      [
+        65,
+        290,
+        175,
+        350
+      ],
+      [
+        300,
+        390,
+        410,
+        450
+      ]
+    ],
+    "total": 16,
+    "avaliacoes": 80,
+    "centros_dentro_de_50px": 16,
+    "mediana_distancia_px": 20.7272,
+    "scores_min_max": [
+      0.7032,
+      0.8924
+    ],
+    "limite": "Controle de localização aproximada do mesmo texto físico; não teste de reconhecimento de novas ocorrências. Tolerância de 50 pixels é exploratória e ampla."
+  },
+  "artefatos": [
+    {
+      "arquivo": "resultados.json",
+      "sha256": "72eb74997e08889836b5bf8b4d208efb6ea25284b060d4897efc91bb0cb00297"
+    },
+    {
+      "arquivo": "controle_receitas.json",
+      "sha256": "014fc4425e910e98e0153251ce5a92f01554117f48d5c35b826e9dd93d22e1d3"
+    },
+    {
+      "arquivo": "legendas.jpg",
+      "sha256": "d125598ba7446c9929a1b55169473dd7ac2ad99d0fc5177f272d8939184f52b4"
+    },
+    {
+      "arquivo": "busca_legendas.jpg",
+      "sha256": "a84d588e388182555bceee028d9ee4fe043e14435e28d14ddee8bc4b87dcfdc6"
+    },
+    {
+      "arquivo": "controle_receitas.jpg",
+      "sha256": "1f0434b4e858deac1a1fa11d380131648d4530419b9b7f860899c5fec9644508"
+    }
+  ],
+  "resultado": {
+    "significados_proprios_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Esta rodada concentra-se na face de química, não nas 200 faces. Não foram decompostas as legendas em caracteres validados, nem inferida a direção de leitura. Somente relatório publicado; binários permanecem nos artefatos da conversa.",
+  "proximo": "Procurar âncoras semânticas previamente fornecidas pelo autor e comparar grupos de traços menores em diversas faces, com revisão manual dos limites. Não presumir que uma legenda seja uma palavra indivisível."
+}
