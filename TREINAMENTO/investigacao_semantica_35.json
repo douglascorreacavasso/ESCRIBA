@@ -1,0 +1,157 @@
+{
+  "etapa": 35,
+  "base": "e5e787992ce91c5034cca12fd943a5fe8eb9f31d",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Vincular âncoras temáticas do autor às imagens e procurar funções de escrita em outras faces",
+  "fontes": [
+    {
+      "id": "V02",
+      "nome": "15 a 33 .mp4",
+      "amostras_atlas": 40,
+      "rotacao": "90 graus horária"
+    },
+    {
+      "id": "V05",
+      "nome": "WhatsApp Video 2026-12-10 at 21.23.06.mp4",
+      "amostras_atlas": 23
+    },
+    {
+      "id": "V06",
+      "nome": "WhatsApp Video 2026-12-10 at 21.23.57.mp4",
+      "amostras_atlas": 23
+    },
+    {
+      "id": "V07",
+      "nome": "WhatsApp Video 2026-12-10 at 21.42.00.mp4",
+      "amostras_atlas": 45
+    }
+  ],
+  "metodo": "Extração por tempo solicitado ao OpenCV, atlas a cada 8 s, revisão visual dos quatro atlas. V02: segundo atlas 200–232 s de 2 em 2 s, 17 amostras (5 repetem instantes do primeiro atlas). Recortes manuais sem OCR nem classificação automática.",
+  "ancoras": [
+    {
+      "pagina": 12,
+      "tema_autor": "Deus equivalente ao Sol",
+      "registro": "V1-23",
+      "caixas": [
+        [
+          166,
+          127,
+          269,
+          205
+        ],
+        [
+          142,
+          261,
+          314,
+          329
+        ]
+      ],
+      "observacao": "Inscrição central e inscrição abaixo do emblema não têm identidade visual integral evidente. Não é possível atribuir 'Sol' a uma delas."
+    },
+    {
+      "pagina_candidata": 27,
+      "tema_autor": "Portal de energia",
+      "registro": "V02 222 s",
+      "caixa_titulo": [
+        285,
+        51,
+        568,
+        137
+      ],
+      "observacao": "Face direita anterior à virada que mostra número 28 em V02 232 s. Número 27 não legível; identificação depende de paginação contínua e ausência de folhas puladas. Título com marcas destacadas e texto maior em duas linhas. Não é uma tradução.",
+      "sha256_frame": "814cd054d58f994d1ed8d78b0ba2f5d6b5d9931ed619d618ab1fdacb537ba0c2"
+    },
+    {
+      "registro": "V07 320 s",
+      "caixa": [
+        358,
+        240,
+        607,
+        461
+      ],
+      "observacao": "Diagrama radiado contém inscrição central com prolongamento vertical curvo e traços laterais diferentes do centro da p12. Nenhuma identidade integral observada; tema não confirmado.",
+      "sha256_frame": "aa685365c9c911f06b6853592642c257226fa1bcac8bd50283aa0df87cafab39"
+    },
+    {
+      "registro": "V06 24 s",
+      "caixa": [
+        316,
+        105,
+        472,
+        249
+      ],
+      "observacao": "Centro radiado com marcas pequenas; desfoque impede comparação lexical confiável.",
+      "sha256_frame": "f1edba07a33b8295126f76644341953c025edbd53fd50ca0af16c4d98aabe437"
+    }
+  ],
+  "notacao": {
+    "registro": "V06 22 s",
+    "sha256_frame": "db5220e9982553ee8b8115876b8f9334891d14d66b7a4824f695f0348f7217a5",
+    "contexto": "Face direita visível na abertura V06 18 s, diferente da face de química examinada na etapa 30; número não estabelecido.",
+    "recortes": [
+      {
+        "id": "A",
+        "caixa": [
+          101,
+          95,
+          302,
+          177
+        ],
+        "observacao": "Grupo superior, barra de divisão candidata e sinal semelhante a radical no grupo inferior."
+      },
+      {
+        "id": "B",
+        "caixa": [
+          658,
+          88,
+          843,
+          174
+        ],
+        "observacao": "Estrutura semelhante a A, parcialmente encoberta por reflexo."
+      },
+      {
+        "id": "C",
+        "caixa": [
+          371,
+          324,
+          685,
+          451
+        ],
+        "observacao": "Radical aparente com barra longa superior, barra intermediária separando grupos, parênteses, pontos entre grupos, pequenas marcas altas possivelmente expoentes. Alcance do radical e leitura dos operandos não estabelecidos."
+      }
+    ],
+    "hipoteses_funcionais": [
+      "Divisão/fração",
+      "Radiciação",
+      "Agrupamento",
+      "Multiplicação por ponto",
+      "Possível notação de expoente (nova pista, fraca)"
+    ],
+    "comparacao": "Convergência estrutural com fórmulas da face de química da etapa 30, em face distinta. Não prova tradução de glifo próprio ou validade de fórmula; não há valor numérico conhecido."
+  },
+  "artefatos": [
+    {
+      "nome": "ancoras.jpg",
+      "sha256": "390eb748988083b1d9e5f4cb03b69b01eda5c0126cdb5648e49a7224da2c6ead"
+    },
+    {
+      "nome": "notacao_v06.jpg",
+      "sha256": "e87beec0a8b7e2cd3d1383e7aee46505154cf73d17bd32bf3dc74ed62478d765"
+    },
+    {
+      "nome": "V02_200_232.jpg",
+      "sha256": "bdb3e64dc139e1998358f857b426bab8ac8de19b40323391733ac4d9e50f54bc"
+    }
+  ],
+  "resultados": {
+    "amostras_atlas_inicial": 131,
+    "amostras_atlas_detalhado": 17,
+    "instantes_distintos_nos_atlas": 143,
+    "novas_regioes_formula": 3,
+    "significados_proprios_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Amostras de vídeo não equivalem a faces distintas. Sem confirmação de paginação de p27 ou dos demais temas. Comparação qualitativa, não estatística. As 200 faces ainda não foram reconciliadas. Somente relatório publicado; binários disponíveis na conversa.",
+  "proximo": "Separar as posições de operadores e operandos nas fórmulas das duas faces; buscar recorrências dos operandos em texto adjacente e localizar fotografias numeradas das páginas de frequência/laser."
+}
