@@ -1,0 +1,820 @@
+{
+  "etapa": 33,
+  "base": "0817d9a6a117b8e1b3bd10648c118b5368479b81",
+  "tipo": "investigacao_linguistica_real",
+  "continuidade_32": "Etapa 32 local sem publicação; reexame do vídeo original nesta etapa.",
+  "fonte": "92 a 100.mp4",
+  "sha256_video": "24bc214239efa7663873a88f707c5711ad085e403531523f59a4acfbe4f710e6",
+  "dimensoes": [
+    848,
+    480
+  ],
+  "frames": {
+    "142": "7e90aa3cf4654b8b8c00b6f1fdeae226bbdbdd225391357f2f17990ee6cc1243",
+    "153": "84a2ebab87c32776ea42cca930e94c233b772ea854d528b5ea274a4211a4708c",
+    "156": "ae6fc3319a5b87346b2c70a71c717e0d9d4d25db25d2b6acbb172b3c00214ba2",
+    "158": "4ccf69025a1f09dec62eb5454d34b6663b2cfd4402f944c7a9baa47fbd37f71c",
+    "160": "76baebc7b0aa1b2f7888f78ce989852ec5818f2aa432f148a51020dc82ab33c5"
+  },
+  "pagina": "Face esquerda da página oposta ao número impresso 99 legível em t153, possivelmente 98 se paginação contínua; número esquerdo não confirmado.",
+  "regioes": [
+    {
+      "id": "G11",
+      "linha": 1,
+      "coluna": 1,
+      "tempo_s": 156,
+      "caixa": [
+        230,
+        65,
+        271,
+        130
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G12",
+      "linha": 1,
+      "coluna": 2,
+      "tempo_s": 156,
+      "caixa": [
+        302,
+        62,
+        347,
+        130
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G13",
+      "linha": 1,
+      "coluna": 3,
+      "tempo_s": 156,
+      "caixa": [
+        392,
+        46,
+        453,
+        130
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G14",
+      "linha": 1,
+      "coluna": 4,
+      "tempo_s": 156,
+      "caixa": [
+        492,
+        42,
+        563,
+        148
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G15",
+      "linha": 1,
+      "coluna": 5,
+      "tempo_s": 156,
+      "caixa": [
+        581,
+        45,
+        665,
+        128
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G21",
+      "linha": 2,
+      "coluna": 1,
+      "tempo_s": 156,
+      "caixa": [
+        203,
+        145,
+        237,
+        215
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G22",
+      "linha": 2,
+      "coluna": 2,
+      "tempo_s": 156,
+      "caixa": [
+        250,
+        145,
+        303,
+        215
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G23",
+      "linha": 2,
+      "coluna": 3,
+      "tempo_s": 156,
+      "caixa": [
+        330,
+        143,
+        385,
+        216
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G24",
+      "linha": 2,
+      "coluna": 4,
+      "tempo_s": 156,
+      "caixa": [
+        431,
+        143,
+        478,
+        228
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G25",
+      "linha": 2,
+      "coluna": 5,
+      "tempo_s": 156,
+      "caixa": [
+        530,
+        150,
+        595,
+        222
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G26",
+      "linha": 2,
+      "coluna": 6,
+      "tempo_s": 156,
+      "caixa": [
+        622,
+        146,
+        680,
+        212
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G31",
+      "linha": 3,
+      "coluna": 1,
+      "tempo_s": 156,
+      "caixa": [
+        200,
+        235,
+        239,
+        305
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G32",
+      "linha": 3,
+      "coluna": 2,
+      "tempo_s": 156,
+      "caixa": [
+        255,
+        234,
+        297,
+        297
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G33",
+      "linha": 3,
+      "coluna": 3,
+      "tempo_s": 156,
+      "caixa": [
+        337,
+        241,
+        381,
+        302
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G34",
+      "linha": 3,
+      "coluna": 4,
+      "tempo_s": 156,
+      "caixa": [
+        427,
+        236,
+        479,
+        304
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G35",
+      "linha": 3,
+      "coluna": 5,
+      "tempo_s": 156,
+      "caixa": [
+        541,
+        250,
+        587,
+        312
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G36",
+      "linha": 3,
+      "coluna": 6,
+      "tempo_s": 156,
+      "caixa": [
+        656,
+        248,
+        685,
+        296
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G41",
+      "linha": 4,
+      "coluna": 1,
+      "tempo_s": 156,
+      "caixa": [
+        201,
+        310,
+        236,
+        364
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G42",
+      "linha": 4,
+      "coluna": 2,
+      "tempo_s": 156,
+      "caixa": [
+        258,
+        312,
+        304,
+        369
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G43",
+      "linha": 4,
+      "coluna": 3,
+      "tempo_s": 156,
+      "caixa": [
+        349,
+        313,
+        384,
+        368
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G44",
+      "linha": 4,
+      "coluna": 4,
+      "tempo_s": 156,
+      "caixa": [
+        443,
+        325,
+        492,
+        386
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G45",
+      "linha": 4,
+      "coluna": 5,
+      "tempo_s": 156,
+      "caixa": [
+        530,
+        337,
+        591,
+        412
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G46",
+      "linha": 4,
+      "coluna": 6,
+      "tempo_s": 156,
+      "caixa": [
+        625,
+        342,
+        681,
+        404
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G51",
+      "linha": 5,
+      "coluna": 1,
+      "tempo_s": 158,
+      "caixa": [
+        130,
+        190,
+        160,
+        245
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G52",
+      "linha": 5,
+      "coluna": 2,
+      "tempo_s": 158,
+      "caixa": [
+        185,
+        186,
+        226,
+        247
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G53",
+      "linha": 5,
+      "coluna": 3,
+      "tempo_s": 158,
+      "caixa": [
+        268,
+        179,
+        300,
+        241
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G54",
+      "linha": 5,
+      "coluna": 4,
+      "tempo_s": 158,
+      "caixa": [
+        350,
+        190,
+        388,
+        241
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G55",
+      "linha": 5,
+      "coluna": 5,
+      "tempo_s": 158,
+      "caixa": [
+        446,
+        189,
+        481,
+        239
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G56",
+      "linha": 5,
+      "coluna": 6,
+      "tempo_s": 158,
+      "caixa": [
+        535,
+        191,
+        574,
+        237
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G61",
+      "linha": 6,
+      "coluna": 1,
+      "tempo_s": 160,
+      "caixa": [
+        67,
+        43,
+        104,
+        97
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G62",
+      "linha": 6,
+      "coluna": 2,
+      "tempo_s": 160,
+      "caixa": [
+        147,
+        35,
+        181,
+        91
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G63",
+      "linha": 6,
+      "coluna": 3,
+      "tempo_s": 160,
+      "caixa": [
+        229,
+        32,
+        266,
+        94
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G64",
+      "linha": 6,
+      "coluna": 4,
+      "tempo_s": 160,
+      "caixa": [
+        339,
+        24,
+        379,
+        89
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G65",
+      "linha": 6,
+      "coluna": 5,
+      "tempo_s": 160,
+      "caixa": [
+        428,
+        15,
+        477,
+        80
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G66",
+      "linha": 6,
+      "coluna": 6,
+      "tempo_s": 160,
+      "caixa": [
+        533,
+        34,
+        562,
+        98
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G71",
+      "linha": 7,
+      "coluna": 1,
+      "tempo_s": 160,
+      "caixa": [
+        72,
+        119,
+        99,
+        181
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G72",
+      "linha": 7,
+      "coluna": 2,
+      "tempo_s": 160,
+      "caixa": [
+        144,
+        124,
+        177,
+        190
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G73",
+      "linha": 7,
+      "coluna": 3,
+      "tempo_s": 160,
+      "caixa": [
+        231,
+        137,
+        273,
+        195
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G74",
+      "linha": 7,
+      "coluna": 4,
+      "tempo_s": 160,
+      "caixa": [
+        338,
+        140,
+        378,
+        199
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G75",
+      "linha": 7,
+      "coluna": 5,
+      "tempo_s": 160,
+      "caixa": [
+        434,
+        131,
+        469,
+        204
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G76",
+      "linha": 7,
+      "coluna": 6,
+      "tempo_s": 160,
+      "caixa": [
+        525,
+        150,
+        564,
+        216
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G81",
+      "linha": 8,
+      "coluna": 1,
+      "tempo_s": 160,
+      "caixa": [
+        75,
+        210,
+        105,
+        259
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G82",
+      "linha": 8,
+      "coluna": 2,
+      "tempo_s": 160,
+      "caixa": [
+        144,
+        208,
+        181,
+        261
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G83",
+      "linha": 8,
+      "coluna": 3,
+      "tempo_s": 160,
+      "caixa": [
+        236,
+        226,
+        276,
+        281
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G84",
+      "linha": 8,
+      "coluna": 4,
+      "tempo_s": 160,
+      "caixa": [
+        341,
+        229,
+        383,
+        284
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G85",
+      "linha": 8,
+      "coluna": 5,
+      "tempo_s": 160,
+      "caixa": [
+        436,
+        237,
+        477,
+        289
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G86",
+      "linha": 8,
+      "coluna": 6,
+      "tempo_s": 160,
+      "caixa": [
+        523,
+        249,
+        563,
+        305
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    },
+    {
+      "id": "G91",
+      "linha": 9,
+      "coluna": 1,
+      "tempo_s": 160,
+      "caixa": [
+        74,
+        265,
+        105,
+        312
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G92",
+      "linha": 9,
+      "coluna": 2,
+      "tempo_s": 160,
+      "caixa": [
+        147,
+        275,
+        182,
+        332
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G93",
+      "linha": 9,
+      "coluna": 3,
+      "tempo_s": 160,
+      "caixa": [
+        235,
+        292,
+        277,
+        343
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G94",
+      "linha": 9,
+      "coluna": 4,
+      "tempo_s": 160,
+      "caixa": [
+        345,
+        302,
+        382,
+        367
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G95",
+      "linha": 9,
+      "coluna": 5,
+      "tempo_s": 160,
+      "caixa": [
+        436,
+        315,
+        478,
+        377
+      ],
+      "qualidade": "recorte candidato",
+      "leitura": null
+    },
+    {
+      "id": "G96",
+      "linha": 9,
+      "coluna": 6,
+      "tempo_s": 160,
+      "caixa": [
+        526,
+        327,
+        564,
+        393
+      ],
+      "qualidade": "limite/reflexo/contraste incerto",
+      "leitura": null
+    }
+  ],
+  "estrutura": {
+    "linhas_visuais": 9,
+    "contagem_por_linha": [
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ],
+    "observacao": "Regiões destacadas intercaladas com escrita menor. IDs seguem posição visual, não direção de leitura. A página direita tem um glifo muito maior e inscrições em organização diferente."
+  },
+  "familias_candidatas": [
+    {
+      "ids": [
+        "G23",
+        "G45",
+        "G84"
+      ],
+      "pista": "laço inferior e traços angulares superiores; diferenças laterais e na quantidade de laços"
+    },
+    {
+      "ids": [
+        "G43",
+        "G52",
+        "G73"
+      ],
+      "pista": "traços cruzados e pequenos laços inferiores"
+    },
+    {
+      "ids": [
+        "G24",
+        "G53",
+        "G82"
+      ],
+      "pista": "laço superior e prolongamento descendente, ramificações diferentes"
+    }
+  ],
+  "artefato": {
+    "nome": "catalogo_53.jpg",
+    "sha256": "1e8f3d7fa1ea84ca2519249df1d7ef0e8913e0f6d0bb6e86d7029f3ef3ba5348",
+    "local": "artefato da conversa; binário não publicado"
+  },
+  "resultado": {
+    "frames_extraidos": 10,
+    "regioes_candidatas": 53,
+    "incertas": 9,
+    "faces_catalogadas": 1,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_alterados": 0
+  },
+  "limites": "Recortes manuais incluem escrita vizinha; 53 regiões não equivalem a 53 caracteres distintos, palavras ou fonemas. Agrupamento visual não confirma identidade. Não há texto paralelo ou pronúncia identificada. Próxima etapa: comparar os componentes com texto menor e outras faces, registrar correspondências e controles, sem atribuir sons por semelhança."
+}
