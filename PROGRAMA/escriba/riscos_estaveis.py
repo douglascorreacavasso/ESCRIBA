@@ -5,8 +5,8 @@ import math
 
 
 def riscos(mask):
-    b=np.asarray(mask,dtype=np.uint8)
-    if b.ndim!=2 or not b.size: raise ValueError('Máscara 2D inválida')
+    b=np.asarray(mask)
+    if b.ndim!=2 or not b.size or b.dtype.kind not in 'buif' or not np.isfinite(b).all() or np.any(b<0): raise ValueError('Máscara 2D inválida')
     n,lab,st,cent=cv2.connectedComponentsWithStats((b>0).astype(np.uint8),connectivity=8)
     out=[]
     for i,(x,y,w,h,area) in enumerate(st[1:],1):
@@ -47,6 +47,8 @@ def parear(rs,lab):
 
 
 def estaveis(m1,m2,limiar=.55):
+    if np.shape(m1)!=np.shape(m2) or not np.isfinite(limiar) or not 0<limiar<=1:
+        raise ValueError('Máscaras desalinhadas ou limiar inválido')
     r1,l1=riscos(m1);r2,l2=riscos(m2)
     p1=parear(r1,l1);p2=parear(r2,l2)
     # Correspondência recíproca por sobreposição e orientação.
