@@ -1,0 +1,307 @@
+{
+  "etapa": 36,
+  "base": "b591756a854379b1863599602bc051af22a1aaf5",
+  "tipo": "investigacao_linguistica_real",
+  "fonte": {
+    "video": "WhatsApp Video 2026-12-10 at 21.23.57.mp4",
+    "id": "V06",
+    "sha256": "eb0386f382b3c83a816eefe7bec36209a2a42b22423daf31c3a0836be777aa20",
+    "amostras_s": [
+      20.5,
+      21,
+      21.5,
+      22,
+      22.5,
+      23,
+      23.5
+    ]
+  },
+  "achado": "Sequência de oito inscrições destacadas imediatamente acima da fórmula C, na mesma face de V06 examinada na etapa 35. O número oito não estabelece identidade com os oito elementos químicos. Ordem visual esquerda-direita, não direção linguística validada.",
+  "caixas_22": [
+    [
+      321,
+      274,
+      360,
+      316
+    ],
+    [
+      372,
+      269,
+      411,
+      316
+    ],
+    [
+      425,
+      271,
+      466,
+      316
+    ],
+    [
+      491,
+      269,
+      533,
+      320
+    ],
+    [
+      552,
+      272,
+      596,
+      320
+    ],
+    [
+      620,
+      270,
+      676,
+      320
+    ],
+    [
+      695,
+      270,
+      741,
+      320
+    ],
+    [
+      765,
+      270,
+      810,
+      322
+    ]
+  ],
+  "caixas_225": [
+    [
+      308,
+      333,
+      347,
+      380
+    ],
+    [
+      356,
+      333,
+      397,
+      380
+    ],
+    [
+      411,
+      336,
+      452,
+      382
+    ],
+    [
+      480,
+      333,
+      527,
+      385
+    ],
+    [
+      550,
+      335,
+      595,
+      385
+    ],
+    [
+      619,
+      334,
+      673,
+      387
+    ],
+    [
+      693,
+      336,
+      741,
+      387
+    ],
+    [
+      768,
+      336,
+      810,
+      390
+    ]
+  ],
+  "referencias": {
+    "elementos": "E1–E8 retificados da foto 055152_rot com quadriláteros B da etapa 30, 96x96, margens 12",
+    "catalogo": "44 regiões de qualidade candidata da etapa 33, frames originais conforme etapa 34"
+  },
+  "metodo": "Maior dimensão 48px, proporção preservada, canvas 64x64. Contraste local max(Gauss sigma3 - cinza,0) e magnitude gradiente Sobel. Normalização pelo percentil 95 com mínimo 1, truncamento a 1. Média de máximos TM_CCORR_NORMED nos dois sentidos, deslocamento até 5 px. Recortes manuais; descritores correlatos, não evidências independentes.",
+  "controle": {
+    "pares": 64,
+    "avaliacoes": 128,
+    "top1_correto_ambos": 8,
+    "diagonal": [
+      [
+        0.802,
+        0.863
+      ],
+      [
+        0.825,
+        0.886
+      ],
+      [
+        0.858,
+        0.884
+      ],
+      [
+        0.883,
+        0.914
+      ],
+      [
+        0.829,
+        0.867
+      ],
+      [
+        0.754,
+        0.828
+      ],
+      [
+        0.85,
+        0.899
+      ],
+      [
+        0.858,
+        0.899
+      ]
+    ],
+    "limite": "Capturas da mesma inscrição física com intervalo de 0,5 s; não identifica variantes caligráficas independentes."
+  },
+  "elementos": {
+    "pares": 64,
+    "avaliacoes": 128,
+    "top1_duplo": 2,
+    "ranking": [
+      [
+        "E1",
+        0.413,
+        "E1",
+        0.723
+      ],
+      [
+        "E1",
+        0.421,
+        "E1",
+        0.69
+      ],
+      [
+        "E6",
+        0.418,
+        "E2",
+        0.701
+      ],
+      [
+        "E6",
+        0.384,
+        "E1",
+        0.689
+      ],
+      [
+        "E7",
+        0.388,
+        "E4",
+        0.69
+      ],
+      [
+        "E1",
+        0.374,
+        "E3",
+        0.659
+      ],
+      [
+        "E1",
+        0.403,
+        "E5",
+        0.726
+      ],
+      [
+        "E8",
+        0.363,
+        "E1",
+        0.695
+      ]
+    ],
+    "revisao": "Q1 e Q2 apontam ambos para E1, mas apresentam formas diferentes entre si e em relação a E1. Sem identidade integral e sem correspondência um a um demonstrada."
+  },
+  "catalogo": {
+    "pares": 352,
+    "avaliacoes": 704,
+    "top1_duplo": 1,
+    "ranking": [
+      [
+        "G84",
+        0.459,
+        "G32",
+        0.733
+      ],
+      [
+        "G23",
+        0.441,
+        "G44",
+        0.719
+      ],
+      [
+        "G35",
+        0.423,
+        "G33",
+        0.704
+      ],
+      [
+        "G35",
+        0.442,
+        "G35",
+        0.703
+      ],
+      [
+        "G83",
+        0.407,
+        "G44",
+        0.708
+      ],
+      [
+        "G91",
+        0.471,
+        "G22",
+        0.688
+      ],
+      [
+        "G73",
+        0.447,
+        "G22",
+        0.747
+      ],
+      [
+        "G95",
+        0.456,
+        "G65",
+        0.719
+      ]
+    ],
+    "revisao": "Q4/G35 compartilham algumas curvas, mas a revisão visual não confirma equivalência. Nenhum máximo externo chega ao menor valor do respectivo controle. Isso não constitui limiar universal nem prova ausência de recorrência."
+  },
+  "formula_C": {
+    "caixa": [
+      370,
+      323,
+      684,
+      455
+    ],
+    "observacao": "Uma barra superior longa ligada a traço semelhante a radical; barra intermediária com grupos acima e abaixo; ponto preenchido em cada nível; grupos entre parênteses nos dois níveis; pequenas marcas elevadas após o grupo superior e inferior. A pequena marca elevada à esquerda do grupo superior fica dentro do contorno do radical, não estabelece índice. O alcance semântico da barra superior e o papel das marcas altas permanecem incertos.",
+    "modelo_posicional": "radical candidato [ (A com marca alta B) ponto C / D ponto (E com marca alta F) ]; representação estrutural, não transcrição matemática nem leitura dos operandos.",
+    "limite": "Não foi demonstrada identidade entre os oito grupos Q e os operandos."
+  },
+  "artefatos": {
+    "frames": {
+      "22": "db5220e9982553ee8b8115876b8f9334891d14d66b7a4824f695f0348f7217a5",
+      "22.5": "c9f4ce83c1c7df29a52c96a8997aeb843f719eb933a92c5e2886da11a05e44a7"
+    },
+    "cruzamento.jpg": "ada0e78c07fd8c66ed516c13e1ec400fcf3ec1634ce6c5747164e980937adce5",
+    "pagina_marcada.png": "19790eb05a567f999a5f803f1688768613261c117616ea8c881fb484e6d8d161",
+    "resultados.json": "bd0f787749af6c2e6daba75341536fcf9ff3e6febbfc1f465bba013597e35792",
+    "formula_c.png": "fb1f6bb386923519c1847ec9174080ba92cbae27602b10a5d974fa2bf518553a"
+  },
+  "resultado": {
+    "pares": 480,
+    "avaliacoes": 960,
+    "novos_significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Relatório resumido publicado; artefatos e matrizes completas disponíveis na conversa. Investigação restrita a uma nova sequência destacada, duas referências já catalogadas e fórmula de V06. Sem revisão integral das 200 faces, sem ancoragem fonética ou semântica nova. Não interpretar escores como probabilidades.",
+  "proximo": "Localizar fotografias numeradas e de maior resolução das páginas temáticas de laser/frequência (82 e 85 conforme referências recuperadas anteriormente); procurar repetições de unidades ou sequências em contextos contrastivos, sem presumir identidade pelos desenhos."
+}
