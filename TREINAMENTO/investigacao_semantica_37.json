@@ -1,0 +1,157 @@
+{
+  "etapa": 37,
+  "base": "2d6b78c5e51cead12a20f201218e78c570a9e981",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Localizar fotografias numeradas de 82 e 85; procurar recorrências independentes de traços.",
+  "fontes": [
+    {
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.24 (1).jpeg",
+      "sha256": "3309fd1d436288e860ca91edb33f41f38b53a12bf7238fda2f5653d7ae6d125a",
+      "pagina": 82,
+      "orientacao": "90 graus anti-horário, redimensionada para 1000x1333"
+    },
+    {
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.24.jpeg",
+      "sha256": "aa1c0139dded8a6a796baeb2b31adfd8880528ddd6ca132e75aa1a41fb430be0",
+      "pagina": 85,
+      "orientacao": "vertical, redimensionada para 1000x1333"
+    },
+    {
+      "arquivo": "1000878210.webp",
+      "sha256": "618123c3c24b61a9b4c07f60895aee3faa18a13b4f154b52ff3cc98b16ebef9a",
+      "pagina": 19,
+      "orientacao": "900x1200"
+    },
+    {
+      "arquivo": "1000878211.webp",
+      "sha256": "fc740b34e0d700382ba6389962772e9645ef8a516c685381f80a947582f70f5d",
+      "pagina": null,
+      "observacao": "Face esquerda oposta a 19, reconhecível pelo círculo parcial na face direita; não atribuir número sem conferência.",
+      "orientacao": "900x1200"
+    }
+  ],
+  "inventario": {
+    "fotografias_recuperadas": 28,
+    "grupo_webp": 18,
+    "grupo_jpeg": 10,
+    "frames_extraidos_V07": 49,
+    "observacao": "Número 49 visível em V07 aos 28s, não confundir ordem do vídeo com páginas 82/85. Os atlas incluem duplicidades e capturas de uma mesma face; não são contagem de faces únicas.",
+    "sha256_frame_28": "87c7e42f7afc039aa8b1abc6551e6dbc9af984aacbbbac4f5365eb4c752452d5"
+  },
+  "achados": [
+    {
+      "id": "S37-01",
+      "tipo": "recorrencia_grafica_independente_candidata",
+      "fontes": [
+        {
+          "pagina": 19,
+          "caixa": [
+            307,
+            38,
+            507,
+            273
+          ]
+        },
+        {
+          "pagina": "face oposta a 19",
+          "caixa": [
+            393,
+            245,
+            600,
+            462
+          ]
+        }
+      ],
+      "observacao": "Duas inscrições grandes separadamente desenhadas, com barra horizontal superior, haste descendente à esquerda com curva inferior, ramificação central e arco direito com extremidade angular e traço curvo inferior separado. Molduras distintas: na p19 a composição fica acima de V com arco, na face oposta dentro de círculo em triângulo. Forte semelhança estrutural qualitativa; identidade linguística, segmentação e significado ainda não confirmados. Podem ser emblemas, não palavras."
+    },
+    {
+      "id": "S37-02",
+      "tipo": "candidato_de_recorrencia",
+      "fontes": [
+        {
+          "pagina": 82,
+          "caixa": [
+            429,
+            1022,
+            485,
+            1075
+          ]
+        },
+        {
+          "pagina": 85,
+          "caixa": [
+            665,
+            1112,
+            720,
+            1183
+          ]
+        }
+      ],
+      "observacao": "Inscrições centrais circulares apresentam haste direita e curvas à esquerda; a de p85 tem segmento superior inclinado e cruzamento horizontal, a de p82 tem ramificação diferente. Semelhança parcial, insuficiente para equivalência. Temas fornecidos pelo autor: holograma 3D por frequência/laser (82); processador de cristal, anel metálico magnético e lasers (85). Não atribuir laser, frequência ou energia ao símbolo."
+    },
+    {
+      "id": "S37-03",
+      "tipo": "estrutura",
+      "fontes": [
+        {
+          "pagina": 82,
+          "caixa": [
+            587,
+            1014,
+            969,
+            1245
+          ]
+        },
+        {
+          "pagina": 85,
+          "caixa": [
+            37,
+            895,
+            358,
+            963
+          ]
+        }
+      ],
+      "observacao": "P82 contém grade visual aproximada de 4 linhas por 5 colunas de inscrições, com reflexo e marcas pouco legíveis. P85 contém cinco grupos destacados em linha, antes de triângulo. Priorizar recorte manual e contraste de posições, sem presumir que sejam fonemas, números ou palavras."
+    },
+    {
+      "id": "S37-04",
+      "tipo": "controle_de_contexto",
+      "fontes": [
+        {
+          "pagina": 82,
+          "caixa": [
+            348,
+            20,
+            650,
+            99
+          ]
+        },
+        {
+          "pagina": 85,
+          "caixa": [
+            260,
+            0,
+            552,
+            88
+          ]
+        }
+      ],
+      "observacao": "Títulos distintos; nenhum segmento integral inequivocamente identificado em ambos por revisão visual. A coincidência temática não constitui texto paralelo."
+    }
+  ],
+  "artefatos": {
+    "confronto.jpg": "e083081ded5bf92eac5fb4bdc51cf32ba1872f04294c5337012d8fa1470ce000",
+    "whats_completas.jpg": "520e4e534298eab3406ba18c2c3fd4f77b82b68c26fea483b1b3492e48febcbc",
+    "fotos_completas.jpg": "554f7d105c28a68de4767c9f5b605b8b796950b089dd5652dc20183f49b92a29"
+  },
+  "resultados": {
+    "paginas_alvo_localizadas": 2,
+    "recorrencias_de_emblemas_fortes_candidatas": 1,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Análise visual qualitativa, sem teste estatístico ou segmentação linguística validada. Não houve revisão integral das 200 faces. Relatório publicado, imagens permanecem nos artefatos da conversa.",
+  "proximo": "Catalogar individualmente a grade da p82; comparar com catálogo da face oposta à p99 e inscrições de p85. Procurar a composição S37-01 em texto menor e outras faces, distinguindo repetição emblemática de recorrência lexical."
+}
