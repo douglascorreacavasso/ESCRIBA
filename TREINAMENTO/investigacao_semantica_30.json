@@ -1,0 +1,585 @@
+{
+  "etapa": 30,
+  "base": "1929ec20e61699306939f5bdec0f463f0cf2128a",
+  "tipo": "investigacao_linguistica_real",
+  "fontes": [
+    {
+      "arquivo": "image(20261209-055150).webp",
+      "sha256": "21c6d4c5b7adb61af165512aa1485986ba4a65516554bb472474365185e29a82"
+    },
+    {
+      "arquivo": "image(20261209-055152).webp",
+      "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074"
+    },
+    {
+      "arquivo": "image(20261209-055210).webp",
+      "sha256": "4d4a691b80b9b346de3dc80ac5f1c8c0b143d4c030fce22df4b6553462b5470d"
+    },
+    {
+      "arquivo": "image(20261209-055214).webp",
+      "sha256": "e849ab2f443f6c796ce84761425064fedfda37f1aedd1156ea72830313807a85"
+    }
+  ],
+  "achado_material": "Recuperadas duas fotografias já enviadas: 055152 mostra os oito elementos; 055214 amplia R3 e R4, com sombra na região direita. Todas representam a mesma face física; não são amostras linguísticas independentes.",
+  "metodo": {
+    "rotacao": "055152 e 055214: 90 graus anti-horário",
+    "retificacao": "Perspectiva individual por quatro pontos manuais; caixas de elementos 96x96 com margem de 12 pixels removida; receitas 512x512 com margem de 12 pixels removida",
+    "contraste": "max(Gauss(cinza,sigma)-cinza,0); sigma 3 para referências e 4 para receitas",
+    "controle": "TM_CCORR_NORMED, deslocamento permitido de até 6 pixels em ambos eixos; matriz 8x8 de capturas da mesma face",
+    "quadrados_a": [
+      [
+        [
+          57,
+          880
+        ],
+        [
+          128,
+          880
+        ],
+        [
+          128,
+          960
+        ],
+        [
+          58,
+          960
+        ]
+      ],
+      [
+        [
+          148,
+          872
+        ],
+        [
+          217,
+          871
+        ],
+        [
+          218,
+          956
+        ],
+        [
+          147,
+          956
+        ]
+      ],
+      [
+        [
+          234,
+          869
+        ],
+        [
+          323,
+          867
+        ],
+        [
+          323,
+          951
+        ],
+        [
+          234,
+          954
+        ]
+      ],
+      [
+        [
+          340,
+          869
+        ],
+        [
+          412,
+          868
+        ],
+        [
+          412,
+          948
+        ],
+        [
+          339,
+          948
+        ]
+      ],
+      [
+        [
+          438,
+          867
+        ],
+        [
+          511,
+          866
+        ],
+        [
+          510,
+          950
+        ],
+        [
+          437,
+          950
+        ]
+      ],
+      [
+        [
+          536,
+          865
+        ],
+        [
+          614,
+          864
+        ],
+        [
+          614,
+          948
+        ],
+        [
+          536,
+          949
+        ]
+      ],
+      [
+        [
+          639,
+          861
+        ],
+        [
+          717,
+          860
+        ],
+        [
+          719,
+          944
+        ],
+        [
+          639,
+          945
+        ]
+      ],
+      [
+        [
+          738,
+          863
+        ],
+        [
+          812,
+          862
+        ],
+        [
+          813,
+          945
+        ],
+        [
+          737,
+          945
+        ]
+      ]
+    ],
+    "quadrados_b": [
+      [
+        [
+          60,
+          770
+        ],
+        [
+          128,
+          768
+        ],
+        [
+          129,
+          843
+        ],
+        [
+          60,
+          846
+        ]
+      ],
+      [
+        [
+          155,
+          765
+        ],
+        [
+          222,
+          763
+        ],
+        [
+          222,
+          841
+        ],
+        [
+          155,
+          841
+        ]
+      ],
+      [
+        [
+          247,
+          763
+        ],
+        [
+          325,
+          762
+        ],
+        [
+          325,
+          840
+        ],
+        [
+          248,
+          841
+        ]
+      ],
+      [
+        [
+          352,
+          765
+        ],
+        [
+          422,
+          765
+        ],
+        [
+          421,
+          836
+        ],
+        [
+          352,
+          836
+        ]
+      ],
+      [
+        [
+          452,
+          765
+        ],
+        [
+          520,
+          765
+        ],
+        [
+          521,
+          838
+        ],
+        [
+          452,
+          837
+        ]
+      ],
+      [
+        [
+          550,
+          768
+        ],
+        [
+          615,
+          765
+        ],
+        [
+          617,
+          835
+        ],
+        [
+          551,
+          836
+        ]
+      ],
+      [
+        [
+          647,
+          765
+        ],
+        [
+          714,
+          764
+        ],
+        [
+          715,
+          834
+        ],
+        [
+          647,
+          836
+        ]
+      ],
+      [
+        [
+          741,
+          766
+        ],
+        [
+          805,
+          767
+        ],
+        [
+          805,
+          835
+        ],
+        [
+          741,
+          836
+        ]
+      ]
+    ],
+    "receitas": [
+      [
+        [
+          274,
+          278
+        ],
+        [
+          757,
+          250
+        ],
+        [
+          794,
+          711
+        ],
+        [
+          316,
+          741
+        ]
+      ],
+      [
+        [
+          855,
+          248
+        ],
+        [
+          1323,
+          224
+        ],
+        [
+          1344,
+          671
+        ],
+        [
+          881,
+          696
+        ]
+      ],
+      [
+        [
+          435,
+          290
+        ],
+        [
+          969,
+          270
+        ],
+        [
+          1001,
+          779
+        ],
+        [
+          464,
+          811
+        ]
+      ],
+      [
+        [
+          1060,
+          279
+        ],
+        [
+          1413,
+          280
+        ],
+        [
+          1455,
+          729
+        ],
+        [
+          1080,
+          762
+        ]
+      ]
+    ],
+    "escalas": [
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      1,
+      1.15,
+      1.3
+    ]
+  },
+  "controle": {
+    "pares": 64,
+    "primeiro_lugar": 8,
+    "total": 8,
+    "matriz_arredondada": [
+      [
+        0.575,
+        0.316,
+        0.245,
+        0.225,
+        0.297,
+        0.284,
+        0.315,
+        0.286
+      ],
+      [
+        0.318,
+        0.467,
+        0.253,
+        0.182,
+        0.263,
+        0.263,
+        0.306,
+        0.287
+      ],
+      [
+        0.336,
+        0.314,
+        0.496,
+        0.287,
+        0.285,
+        0.27,
+        0.295,
+        0.308
+      ],
+      [
+        0.24,
+        0.214,
+        0.309,
+        0.741,
+        0.272,
+        0.265,
+        0.29,
+        0.35
+      ],
+      [
+        0.319,
+        0.388,
+        0.293,
+        0.255,
+        0.543,
+        0.329,
+        0.275,
+        0.281
+      ],
+      [
+        0.259,
+        0.313,
+        0.238,
+        0.265,
+        0.3,
+        0.382,
+        0.332,
+        0.305
+      ],
+      [
+        0.312,
+        0.311,
+        0.271,
+        0.272,
+        0.269,
+        0.313,
+        0.443,
+        0.31
+      ],
+      [
+        0.265,
+        0.269,
+        0.317,
+        0.257,
+        0.353,
+        0.293,
+        0.317,
+        0.414
+      ]
+    ],
+    "limite": "Controle restrito ao mesmo traçado físico, com retificação manual, não generaliza para outras ocorrências escritas. Amostra diferente do teste anterior de seis símbolos."
+  },
+  "busca": {
+    "pares_elemento_receita": 32,
+    "avaliacoes_molde_escala": 512,
+    "matriz_picos_arredondada_linhas_E1_E8_colunas_R1_R4": [
+      [
+        0.477,
+        0.49,
+        0.489,
+        0.489
+      ],
+      [
+        0.488,
+        0.5,
+        0.473,
+        0.491
+      ],
+      [
+        0.474,
+        0.455,
+        0.471,
+        0.461
+      ],
+      [
+        0.515,
+        0.482,
+        0.482,
+        0.493
+      ],
+      [
+        0.433,
+        0.46,
+        0.452,
+        0.466
+      ],
+      [
+        0.465,
+        0.479,
+        0.477,
+        0.477
+      ],
+      [
+        0.493,
+        0.497,
+        0.519,
+        0.46
+      ],
+      [
+        0.478,
+        0.464,
+        0.449,
+        0.477
+      ]
+    ],
+    "revisao": "32 melhores janelas examinadas no atlas. Muitos picos correspondem a traços parciais ou desfoque. Nenhuma equivalência integral demonstrada. E4/R1 e E7/R3 têm picos relativamente altos, mas imagens não justificam leitura. Não excluir ingredientes; podem estar escritos pela legenda ou por forma diferente."
+  },
+  "notacao": {
+    "origem_anterior": "Escriba_V4_alquimia_privado.json já registrava estruturas candidatas de igualdade, barra, radical e parênteses.",
+    "evidencia_nova": "Duas expressões distintas na mesma face, com sinal de duas barras horizontais entre grupos de expressão, visível em capturas diferentes. Na central, sinais semelhantes a radical, parênteses, menos e ponto também são observáveis.",
+    "hipoteses": [
+      {
+        "sinal": "=",
+        "funcao": "igualdade ou equivalência",
+        "forca": "forte pista contextual para notação convencional, não confirmada pelo autor"
+      },
+      {
+        "sinal": "barra horizontal longa",
+        "funcao": "fração ou divisão",
+        "forca": "pista contextual"
+      },
+      {
+        "sinal": "√",
+        "funcao": "radical",
+        "forca": "pista contextual; índice e alcance não confirmados"
+      },
+      {
+        "sinal": "− / ·",
+        "funcao": "subtração / multiplicação",
+        "forca": "candidatos, papel não confirmado"
+      }
+    ],
+    "limite": "Não se conhece o conteúdo dos operandos; sinais convencionais não são traduções de glifos próprios. Não confundir = com // da evolução da escrita."
+  },
+  "resultados": {
+    "fotos_novas_recuperadas": 2,
+    "elementos_comparados": 8,
+    "receitas_comparadas": 4,
+    "novos_significados_proprios_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "proximo": "Contrastar legendas e componentes menores, procurar ocorrências de sinais matemáticos em outras faces, utilizar pistas semânticas existentes do autor. Não criar novos motores até concluir a investigação."
+}
