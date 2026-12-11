@@ -1,0 +1,39 @@
+{
+  "etapa": 21,
+  "escopo": "separação por faces e decifração monoalfabética experimental",
+  "bateria": {
+    "casos": 500000,
+    "perfis_programados": 100,
+    "classes": 10,
+    "falhas": 0,
+    "segundos": 6.174380367999959,
+    "escopo": "particionar e impedir trigrama através de lacunas; não 500 mil decifrações completas"
+  },
+  "controle_artificial": {
+    "sem_pista": {
+      "acertos": 0,
+      "total": 4,
+      "p": 0.005
+    },
+    "com_uma_pista": {
+      "acertos": 4,
+      "total": 4,
+      "p": 0.005
+    },
+    "p_embaralhado": 0.75,
+    "treino_invariante": true,
+    "desconhecido_preservado": true
+  },
+  "corpus_real": {
+    "segmentos": 119,
+    "revisados": 0,
+    "linhas_rejeitadas": 22,
+    "faces_elegiveis": 0,
+    "traducao_confirmada": false
+  },
+  "codigo": {
+    "commit": "c23fc9c31c4ae730448de552815e8426b230320c",
+    "blob": "2181a1ec64f7cbccb84e5bd10ae148a6dc8e968b"
+  },
+  "limites": "Controles artificiais não comprovam tradução. O modo anterior permanece intacto. Novo módulo ainda não integrado à interface. Não foram executados agentes de IA independentes. Duplicatas exatas entre partições são excluídas da avaliação, sem apagar a fonte; duplicatas aproximadas ainda exigem revisão."
+}
