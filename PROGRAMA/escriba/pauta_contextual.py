@@ -4,13 +4,16 @@ import numpy as np
 
 
 def atenuar(imagem, largura=81, sigma=4, intensidade=1.0):
+    imagem=np.asarray(imagem)
+    if imagem.dtype!=np.uint8 or imagem.ndim not in (2,3) or not imagem.size or (imagem.ndim==3 and imagem.shape[2] not in (3,4)):
+        raise ValueError('Imagem uint8 inválida')
     if imagem.ndim==3:
         g=cv2.cvtColor(imagem,cv2.COLOR_BGR2GRAY)
     else:
         g=imagem
     if g.ndim!=2 or g.dtype!=np.uint8 or min(g.shape)<9:
         raise ValueError('Imagem uint8 inválida')
-    if largura<9 or largura%2==0 or largura>g.shape[1] or sigma<=0 or not 0<=intensidade<=1:
+    if not isinstance(largura,(int,np.integer)) or isinstance(largura,(bool,np.bool_)) or largura<9 or largura%2==0 or largura>g.shape[1] or not np.isfinite(sigma) or not 0<sigma<=max(g.shape) or not 0<=intensidade<=1:
         raise ValueError('Parâmetros inválidos')
     c=cv2.subtract(cv2.GaussianBlur(g,(0,0),sigma),g)
     # Abertura horizontal retém apenas suporte contínuo na mesma linha.
