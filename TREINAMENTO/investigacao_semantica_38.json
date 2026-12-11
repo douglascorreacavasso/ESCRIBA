@@ -1,0 +1,357 @@
+{
+  "etapa": 38,
+  "base": "10eeb8793ce9b656d3b207554135255d9db29e69",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Confrontar grade da p82 com catálogo da etapa 33, examinar pares internos e emblemas.",
+  "fontes": {
+    "pagina82.png": "c9b8d91ffa9174fc41e92f429fd0996fa27375fb2238d778788cbcfa0a270f92",
+    "pagina85.png": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+    "92 a 100.mp4": "24bc214239efa7663873a88f707c5711ad085e403531523f59a4acfbe4f710e6",
+    "catalogo.json": "541ccba24e122963e2a3d233a03c5d713d26954f4ce413af63496fe34f37dac4"
+  },
+  "regioes": [
+    {
+      "id": "M11",
+      "caixa": [
+        605,
+        1014,
+        637,
+        1062
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M12",
+      "caixa": [
+        674,
+        1020,
+        708,
+        1065
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M13",
+      "caixa": [
+        752,
+        1025,
+        788,
+        1080
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M14",
+      "caixa": [
+        834,
+        1027,
+        870,
+        1069
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M15",
+      "caixa": [
+        913,
+        1028,
+        949,
+        1069
+      ],
+      "excluido": true
+    },
+    {
+      "id": "M21",
+      "caixa": [
+        604,
+        1079,
+        638,
+        1125
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M22",
+      "caixa": [
+        665,
+        1075,
+        715,
+        1122
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M23",
+      "caixa": [
+        749,
+        1089,
+        793,
+        1136
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M24",
+      "caixa": [
+        840,
+        1089,
+        873,
+        1135
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M25",
+      "caixa": [
+        915,
+        1094,
+        948,
+        1141
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M31",
+      "caixa": [
+        603,
+        1139,
+        637,
+        1181
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M32",
+      "caixa": [
+        676,
+        1141,
+        715,
+        1178
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M33",
+      "caixa": [
+        755,
+        1141,
+        794,
+        1183
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M34",
+      "caixa": [
+        844,
+        1149,
+        881,
+        1187
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M35",
+      "caixa": [
+        921,
+        1146,
+        954,
+        1184
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M41",
+      "caixa": [
+        595,
+        1197,
+        639,
+        1240
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M42",
+      "caixa": [
+        681,
+        1192,
+        716,
+        1243
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M43",
+      "caixa": [
+        763,
+        1197,
+        805,
+        1240
+      ],
+      "excluido": true
+    },
+    {
+      "id": "M44",
+      "caixa": [
+        847,
+        1195,
+        895,
+        1240
+      ],
+      "excluido": false
+    },
+    {
+      "id": "M45",
+      "caixa": [
+        929,
+        1193,
+        957,
+        1235
+      ],
+      "excluido": false
+    }
+  ],
+  "metodo": "Recortes manuais na imagem 1000x1333. Excluir M15 (reflexo) e M43 (vinco) antes da busca. Referências 44 recortes candidatos da etapa 33, tempos 156,158,160 do vídeo. Redimensionar cinza com dimensão máxima 48 e proporção preservada; contraste positivo Gauss sigma3 menos cinza e magnitude Sobel calculados antes de preencher canvas 64x64. Normalizar percentil 95 (mínimo 1), limitar a 1. Média dos máximos TM_CCORR_NORMED nos dois sentidos com padding 5. Descritores correlatos.",
+  "cruzamento": {
+    "consultas": 18,
+    "referencias": 44,
+    "pares": 792,
+    "avaliacoes": 1584,
+    "top1_concordante": [
+      {
+        "consulta": "M11",
+        "referencia": "G12",
+        "escores": [
+          0.435966,
+          0.714389
+        ]
+      },
+      {
+        "consulta": "M25",
+        "referencia": "G12",
+        "escores": [
+          0.471429,
+          0.727784
+        ]
+      },
+      {
+        "consulta": "M34",
+        "referencia": "G25",
+        "escores": [
+          0.443471,
+          0.69202
+        ]
+      }
+    ],
+    "intervalos_dos_maximos": [
+      [
+        0.406514,
+        0.49933
+      ],
+      [
+        0.645148,
+        0.734734
+      ]
+    ],
+    "revisao": "Atlas das 18 consultas não sustenta identidade integral. M11 e M25 são visualmente distintos, embora ambos apontem a G12; evidência de ambiguidade, não tradução."
+  },
+  "controle": {
+    "caixas": "11 caixas G11–G15 e G21–G26 do frame 155, conforme etapa 34",
+    "pares": 484,
+    "avaliacoes": 968,
+    "top1_contraste": 11,
+    "top1_gradiente": 11,
+    "intervalos_dos_escores_corretos": [
+      [
+        0.627,
+        0.927
+      ],
+      [
+        0.79,
+        0.966
+      ]
+    ],
+    "limite": "Mesmo traçado físico; não calibrado para variantes caligráficas. Pré-processamento desta rodada difere ligeiramente da etapa 34."
+  },
+  "pares_internos": {
+    "pares": 153,
+    "avaliacoes": 306,
+    "maiores_por_soma": [
+      [
+        "M23",
+        "M31",
+        0.468305,
+        0.697046
+      ],
+      [
+        "M12",
+        "M42",
+        0.482565,
+        0.682465
+      ],
+      [
+        "M31",
+        "M44",
+        0.452238,
+        0.68083
+      ],
+      [
+        "M22",
+        "M33",
+        0.442012,
+        0.68033
+      ],
+      [
+        "M22",
+        "M24",
+        0.434914,
+        0.681384
+      ],
+      [
+        "M21",
+        "M45",
+        0.397153,
+        0.71054
+      ]
+    ],
+    "revisao": "Seis primeiros pares revistos no atlas. M23/M31 têm curvas próximas, mas elementos inferiores e junções diferentes. Nenhuma equivalência integral confirmada. A disposição 4x5 é observável; não inferir regra por linha ou coluna sem exemplos."
+  },
+  "emblemas": {
+    "centros_p82_p85": {
+      "caixas": [
+        [
+          428,
+          1017,
+          483,
+          1077
+        ],
+        [
+          663,
+          1111,
+          720,
+          1183
+        ]
+      ],
+      "observacao": "Ampliação revela haste vertical direita e formas curvas esquerdas em ambos, mas ramificação superior e junção central diferentes. Círculo externo aparece em ambas as figuras. Não confirmar identidade, nem leitura laser/frequência."
+    },
+    "S37_01": "Revisão visual do atlas de 18 fotos das páginas iniciais não revelou terceira ocorrência integral inequívoca do emblema de p19 e face oposta. Texto pequeno não inspecionado integralmente; ausência no atlas não é ausência no livro."
+  },
+  "artefatos": {
+    "resultados.json": "793580cebae088e48d31cf80135e3961183f06c4b7b7e30f85fd3bd5816b15b2",
+    "comparacao_grade.jpg": "9a2511cf46218371f8e7920d0bda3fa9aef1103adf24485c6c361ae9e5e1121e",
+    "grade_marcada.png": "b7e17e1a007607cc213d97c3c5e90e6bd8426c8e13bf2d70add6a290a94fd150",
+    "pares_grade.jpg": "03c7e568a72022cc0ec9744046c306ae64ae5f20897704194621f59d9788c086",
+    "centros.jpg": "fa848b671bb8b411d8b03828428c1fc21ca64b931cd1f76fff6f29ceeeab89c2"
+  },
+  "resultados": {
+    "regioes_catalogadas": 20,
+    "excluidas": 2,
+    "pares": 1429,
+    "avaliacoes": 2858,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Somente relatório publicado; matrizes completas e imagens permanecem nos arquivos da conversa. Escores não são probabilidades. Nenhum caractere próprio traduzido. Não examinadas integralmente as 200 faces. Não validar ausência ou equivalência por pontuação.",
+  "proximo": "Priorizar transcrição manual de sequências de alta legibilidade e comparar contexto imediato em páginas tematicamente ancoradas; registrar caracteres provisórios e possíveis limites, em vez de depender exclusivamente do melhor escore visual."
+}
