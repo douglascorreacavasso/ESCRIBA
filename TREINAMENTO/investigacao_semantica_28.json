@@ -1,0 +1,173 @@
+{
+  "etapa": 28,
+  "base": "889da85b99d9dab7c847c90b12e26396ae0363ea",
+  "tipo": "investigacao_real_de_recorrencias",
+  "fontes": [
+    "Escriba_11_Corpus_Treinamento.zip",
+    "Escriba_12_Corpus_Investigacao.zip",
+    "V03_50s.png"
+  ],
+  "corpus": {
+    "imagens_distintas_por_sha256": 321,
+    "registros_candidatos_de_face": 119,
+    "aproximacoes": 202,
+    "faces_fisicas_unicas_confirmadas": null
+  },
+  "metodo": {
+    "moldes_frame_50s": {
+      "B4": [
+        294,
+        159,
+        338,
+        212
+      ],
+      "B5": [
+        528,
+        125,
+        574,
+        196
+      ]
+    },
+    "contraste": "max(gaussiana sigma 4 - cinza,0)",
+    "escalas": [
+      0.4,
+      0.5,
+      0.65,
+      0.8,
+      1,
+      1.25,
+      1.5
+    ],
+    "comparacao": "OpenCV TM_CCORR_NORMED, maximo por imagem e molde",
+    "comparacoes": 4494,
+    "primeira_tentativa_descartada": {
+      "comparacoes": 5136,
+      "metodo": "TM_CCOEFF_NORMED",
+      "motivo": "picos espurios 1.0 em regioes de baixo contraste"
+    }
+  },
+  "controles": {
+    "B4": {
+      "face": "V03-T040-D",
+      "rank": 241,
+      "de": 321,
+      "score": 0.5957365036010742,
+      "maior_pico_na_face_fora_do_alvo": true
+    },
+    "B5": {
+      "face": "V03-T040-D",
+      "rank": 308,
+      "de": 321,
+      "score": 0.5463963747024536,
+      "maior_pico_na_face_fora_do_alvo": true,
+      "melhor_ocorrencia": {
+        "registro": "V03-T048-DET",
+        "score": 0.7729306817054749,
+        "caixa": [
+          590,
+          167,
+          636,
+          238
+        ],
+        "sha256": "2e1430aaed1c2d2f4809d13b1b27003b786f3f314a01e65c8fcdfa1c2d76de79",
+        "observacao": "mesmo simbolo na mesma face em outra captura; nao independente"
+      }
+    },
+    "B4_maior_pico": {
+      "registro": "V03-T120-DET",
+      "score": 0.7072511315345764,
+      "caixa": [
+        279,
+        457,
+        301,
+        483
+      ],
+      "sha256": "cd39a7a24b456c5ed680981fa5d5659efd9635085a30cf20d4176ed28765067e",
+      "observacao": "texto corrido em outra regiao, correspondencia inconclusiva"
+    }
+  },
+  "revisao": {
+    "top_24_por_molde_fora_de_V03": 48,
+    "contextos_examinados": 6,
+    "candidatos": [
+      {
+        "registro": "V1-28",
+        "molde": "B4",
+        "score": 0.6664932370185852,
+        "caixa": [
+          211,
+          754,
+          229,
+          775
+        ],
+        "sha256": "70bfdb18bab57d072524e999e962772b174c2bc179c7432f87e6297097d9d3ae"
+      },
+      {
+        "registro": "V1-26",
+        "molde": "B4",
+        "score": 0.6503117084503174,
+        "caixa": [
+          37,
+          622,
+          55,
+          643
+        ],
+        "sha256": "eea87491145068110875beadaa34f43c3e76917b69bf0d4791b2e0f8625ead61"
+      },
+      {
+        "registro": "V05-T084-DET",
+        "molde": "B4",
+        "score": 0.6406559348106384,
+        "caixa": [
+          698,
+          151,
+          720,
+          177
+        ],
+        "sha256": "45a9f430355e2b253d948f17b45120340606a9c3ca7ad1bdbeba05bf7b2a7052"
+      },
+      {
+        "registro": "V1-09",
+        "molde": "B4",
+        "score": 0.6370590329170227,
+        "caixa": [
+          63,
+          120,
+          98,
+          162
+        ],
+        "sha256": "c261715eee6e6c0e395e9b3dba2e17125a9b1ae0cf7b5783bdf7b6194b57e24"
+      },
+      {
+        "registro": "V02-T192-DET",
+        "molde": "B5",
+        "score": 0.6340351104736328,
+        "caixa": [
+          204,
+          304,
+          222,
+          332
+        ],
+        "sha256": "283901381a12840dd7dbd6a8620e1887234434d360c22624896f6ba38f57a6f4"
+      },
+      {
+        "registro": "V1-05",
+        "molde": "B4",
+        "score": 0.6416346430778503,
+        "caixa": [
+          355,
+          267,
+          373,
+          288
+        ],
+        "sha256": "4b1ba75fa1784f1783207463ad861f99b5e1f851e21492a3c2efcd75dcf8a5aa"
+      }
+    ],
+    "conclusao": "Picos em texto corrido e molduras, frequentes falsos positivos de linhas e desfoque. Nenhuma recorrencia integral independente comprovada. Pontuacao nao e probabilidade; baixa recuperacao do controle conhecido impede interpretar ausencia como ausencia de glifo."
+  },
+  "resultados": {
+    "novas_traducoes": 0,
+    "motores_modificados": 0
+  },
+  "proximo": "Usar capturas de maior resolucao, rectificar perspectiva e comparar estrutura dos tracos manualmente antes de atribuir identidades. Procurar ancora semantica em inscricoes maiores."
+}
