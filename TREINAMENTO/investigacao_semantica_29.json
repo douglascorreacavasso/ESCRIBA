@@ -1,0 +1,176 @@
+{
+  "etapa": 29,
+  "base": "cc03b4246e0be4f29df29b491afa7a1d40b01d11",
+  "tipo": "investigacao_semantica_real",
+  "ancora": {
+    "origem": "informacao anterior do autor, corroborada pelo campo contexto_usuario do arquivo Escriba_V5_receitas_auditoria_privado.json",
+    "descricao": "Oito elementos químicos candidatos E1–E8 e quatro receitas R1–R4; cada receita cita ao menos dois elementos da lista, sem identidade ou ordem química conhecidas."
+  },
+  "fontes": [
+    "image(20261209-055150).webp",
+    "image(20261209-055200).webp",
+    "image(20261209-055210).webp",
+    "Escriba_elementos_investigacao_privado.json",
+    "Escriba_V5_receitas_auditoria_privado.json"
+  ],
+  "metodo": {
+    "rotacao": "90 graus anti-horario nos dois closeups",
+    "referencias": {
+      "E1i": [
+        74,
+        468,
+        208,
+        604
+      ],
+      "E2i": [
+        356,
+        429,
+        482,
+        583
+      ],
+      "E3i": [
+        615,
+        408,
+        758,
+        550
+      ],
+      "E4i": [
+        890,
+        392,
+        1027,
+        520
+      ],
+      "E5i": [
+        1145,
+        369,
+        1261,
+        522
+      ],
+      "E6i": [
+        1364,
+        353,
+        1450,
+        495
+      ],
+      "E1l": [
+        19,
+        663,
+        273,
+        780
+      ],
+      "E2l": [
+        340,
+        657,
+        535,
+        790
+      ],
+      "E3l": [
+        608,
+        596,
+        816,
+        690
+      ],
+      "E4l": [
+        876,
+        624,
+        1084,
+        742
+      ],
+      "E5l": [
+        1125,
+        546,
+        1310,
+        629
+      ],
+      "E6l": [
+        1336,
+        557,
+        1508,
+        646
+      ]
+    },
+    "receitas_retificadas": {
+      "R1": [
+        [
+          274,
+          278
+        ],
+        [
+          757,
+          250
+        ],
+        [
+          794,
+          711
+        ],
+        [
+          316,
+          741
+        ]
+      ],
+      "R2": [
+        [
+          855,
+          248
+        ],
+        [
+          1323,
+          224
+        ],
+        [
+          1344,
+          671
+        ],
+        [
+          881,
+          696
+        ]
+      ]
+    },
+    "controles": "trechos de fórmula e texto inferior; não são negativos confirmados",
+    "escalas": [
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.8,
+      1
+    ],
+    "score": "média de TM_CCORR_NORMED no contraste local e magnitude do gradiente, comparação na mesma janela; margem sobre maior controle",
+    "pares": 48,
+    "pares_receitas": 24,
+    "pares_controles": 24
+  },
+  "achados": {
+    "R1": {
+      "melhor_margem": "E1 interior",
+      "score": 0.522,
+      "margem": 0.009
+    },
+    "R2": {
+      "melhor_margem": "E5 legenda",
+      "score": 0.542,
+      "margem": 0.033
+    },
+    "controle_positivo_exploratorio": {
+      "metodo": "Outro método: cosseno de contraste redimensionado a 64x64; seis símbolos em duas fotos da mesma face, 36 comparações",
+      "ranks": [
+        5,
+        5,
+        2,
+        1,
+        1,
+        6
+      ],
+      "top1": 2,
+      "total": 6
+    },
+    "conclusao": "Nenhuma correspondência integral inequívoca em revisão visual dos 24 pares. Não interpretar margens como probabilidade. Controle positivo insuficiente; não descartar presença dos elementos nas receitas. R3 parcial e R4 ausente no closeup de receitas, E7/E8 não integralmente disponíveis no closeup de elementos."
+  },
+  "resultados": {
+    "novos_significados_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "proximo": "Usar âncoras semânticas do autor, procurar segmentos menores e recorrências alinhadas em receitas e textos; preservar correspondência entre símbolos internos e legendas sem presumir equivalência. Recuperar outras capturas de R3/R4."
+}
