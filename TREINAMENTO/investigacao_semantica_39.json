@@ -1,0 +1,102 @@
+{
+  "etapa": 39,
+  "base": "edd8dc049e768b3f1940a60c4fbd75c0708a81e6",
+  "tipo": "investigacao_linguistica_real",
+  "fontes": {
+    "pagina82": "c9b8d91ffa9174fc41e92f429fd0996fa27375fb2238d778788cbcfa0a270f92",
+    "pagina85": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302"
+  },
+  "sequencias": [
+    [
+      "H82A",
+      82,
+      [
+        350,
+        20,
+        644,
+        103
+      ],
+      "A B C DASH D E BAR"
+    ],
+    [
+      "H82B",
+      82,
+      [
+        172,
+        347,
+        275,
+        407
+      ],
+      "A B"
+    ],
+    [
+      "H82C",
+      82,
+      [
+        749,
+        337,
+        865,
+        415
+      ],
+      "A B BAR"
+    ],
+    [
+      "H85A",
+      85,
+      [
+        258,
+        0,
+        552,
+        88
+      ],
+      "A B C D PAIR E BAR"
+    ],
+    [
+      "F85A",
+      85,
+      [
+        704,
+        241,
+        898,
+        344
+      ],
+      "A DASH1 B DASH2 C / LINE / U"
+    ],
+    [
+      "F85B",
+      85,
+      [
+        22,
+        388,
+        222,
+        487
+      ],
+      "U / LINE / A DOT B"
+    ],
+    [
+      "Q85",
+      85,
+      [
+        38,
+        895,
+        355,
+        968
+      ],
+      "Q1 Q2 Q3 Q4 Q5"
+    ]
+  ],
+  "nota": "Identificadores locais, não equivalências entre sequências. 7 regiões sequenciais, 36 sub-regiões. Ordem espacial não implica direção de leitura.",
+  "observacoes": [
+    "H82A, H82C e H85A contêm haste alta na extremidade visual direita. H82B não contém haste terminal isolada evidente.",
+    "H85A contém par de marcas aproximadamente verticais antes do grupo final; não equiparar automaticamente a //.",
+    "F85A tem dois traços horizontais entre grupos acima de barra longa; H82A contém traço horizontal em título. Forma não basta para atribuir subtração.",
+    "F85B apresenta ponto entre dois grupos abaixo de barra longa.",
+    "Q85 apresenta quatro grupos com laço inferior candidato."
+  ],
+  "artefato_local": {
+    "nome": "sequencias.json",
+    "sha256": "0ba4f291e838ae3a856f882632e5ee8892b94c38272c719a422b2558f7f4531a",
+    "atlas": "sequencias_anotadas.jpg"
+  },
+  "limites": "Publicação retrospectiva do resumo de trabalho local da etapa 39. Caixas aproximadas, nenhuma unidade linguística confirmada; nenhum significado ou fonema traduzido; motores intactos."
+}
