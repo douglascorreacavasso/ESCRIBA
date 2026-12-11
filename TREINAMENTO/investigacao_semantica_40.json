@@ -1,0 +1,261 @@
+{
+  "etapa": 40,
+  "base": "18b874d3e173c9069f259661f5964399e0a3bf3f",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Testar hipótese de que hastes altas na margem visual direita sejam delimitadores, comparando títulos e legendas de outras páginas com anotações da etapa 39.",
+  "fontes": [
+    {
+      "pagina": "12",
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.26 (2).jpeg",
+      "sha256": "e7744ac85d8945fa174ce217c8af7da6cf01017fbaddc09d24ab2da279350d58"
+    },
+    {
+      "pagina": "27",
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.26.jpeg",
+      "sha256": "74527d2d5f7bbea47909dd5d3d250704da7456a2d0d3b01183e1eee15805aa29"
+    },
+    {
+      "pagina": "68",
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.25.jpeg",
+      "sha256": "e5517c7ec7f9dbb1b1d4332ec9abd2ae2e5c4ba95afceba884c20baf186cd09e"
+    },
+    {
+      "pagina": "88",
+      "arquivo": "WhatsApp Image 2026-12-09 at 10.17.23.jpeg",
+      "sha256": "d37d42b538045da3a8cbcceb8d53bc6a469eb3b6551783e3202ba8c199ca9a3f"
+    },
+    {
+      "pagina": "22",
+      "arquivo": "1000878214.webp",
+      "sha256": "cea2acc599518a9033d611545965651c95a0473845c9a837f744ff75077e20b8"
+    },
+    {
+      "pagina": "24",
+      "arquivo": "1000878216.webp",
+      "sha256": "85c6bd673ffcfcb90ee5d3c663a987314de6edde8024dc0b19156a8ecc452266"
+    },
+    {
+      "pagina": "25",
+      "arquivo": "1000878217.webp",
+      "sha256": "cc4cd12b0dd3d61e5897cf8d5242e7a2053d62c3a155032c63efca8cc6c84546"
+    },
+    {
+      "pagina": "7",
+      "arquivo": "1000878200.webp",
+      "sha256": "b980826daedbe57b39bdf405a3ac65cee09a6dc32f2c2b6c183b1fc751185459"
+    }
+  ],
+  "metodo": "Inspeção visual dirigida. Fotos verticais redimensionadas a 1000x1333, caixas manuais em pixels, sem espelhamento. Amostra escolhida por inscrições destacadas legíveis, não aleatória ou representativa do livro; julgamento de ausência refere-se apenas à haste terminal isolada evidente. Não inferir direção de leitura.",
+  "recortes": [
+    {
+      "id": "12A",
+      "pagina": 12,
+      "caixa": [
+        300,
+        360,
+        680,
+        530
+      ],
+      "classe": "haste_simples_incerta",
+      "observacao": "Última haste alta inclinada; proximidade a outros traços, independência não confirmada."
+    },
+    {
+      "id": "27A",
+      "pagina": 27,
+      "caixa": [
+        550,
+        100,
+        755,
+        210
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "27B",
+      "pagina": 27,
+      "caixa": [
+        320,
+        935,
+        620,
+        1055
+      ],
+      "classe": "sem_haste_terminal_evidente",
+      "observacao": "Haste longa no interior da inscrição."
+    },
+    {
+      "id": "68A",
+      "pagina": 68,
+      "caixa": [
+        225,
+        55,
+        650,
+        165
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "68B",
+      "pagina": 68,
+      "caixa": [
+        285,
+        745,
+        580,
+        865
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "88A",
+      "pagina": 88,
+      "caixa": [
+        45,
+        5,
+        285,
+        130
+      ],
+      "classe": "par_terminal_candidato",
+      "observacao": "Duas hastes altas próximas na extremidade direita, uma curva e outra quase reta."
+    },
+    {
+      "id": "88B",
+      "pagina": 88,
+      "caixa": [
+        565,
+        5,
+        760,
+        120
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "22A",
+      "pagina": 22,
+      "caixa": [
+        290,
+        310,
+        625,
+        450
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "24A",
+      "pagina": 24,
+      "caixa": [
+        145,
+        315,
+        355,
+        405
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "24B",
+      "pagina": 24,
+      "caixa": [
+        470,
+        280,
+        630,
+        380
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "24C",
+      "pagina": 24,
+      "caixa": [
+        755,
+        325,
+        920,
+        405
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "25A",
+      "pagina": 25,
+      "caixa": [
+        115,
+        105,
+        280,
+        225
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "25B",
+      "pagina": 25,
+      "caixa": [
+        725,
+        125,
+        940,
+        230
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "25C",
+      "pagina": 25,
+      "caixa": [
+        400,
+        895,
+        635,
+        1035
+      ],
+      "classe": "sem_haste_terminal_evidente"
+    },
+    {
+      "id": "7A",
+      "pagina": 7,
+      "caixa": [
+        405,
+        40,
+        675,
+        165
+      ],
+      "classe": "excluido",
+      "observacao": "Expressão parcial com marcas horizontais, não rótulo comparável."
+    }
+  ],
+  "resultados": {
+    "fotos": 8,
+    "recortes": 15,
+    "comparaveis": 14,
+    "par_terminal_candidato": 1,
+    "haste_simples_incerta": 1,
+    "sem_haste_terminal_evidente": 12,
+    "excluidos": 1,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "confronto": [
+    {
+      "referencia": "88A",
+      "contra": "H85A da etapa 39",
+      "observacao": "Par de hastes aproximadamente verticais na p88 aparece na extremidade direita; em H85A, par candidato aparece antes de outro grupo e uma haste final. Não demonstrada identidade entre os pares; não equiparar a //."
+    },
+    {
+      "referencia": "88B",
+      "contra": "88A",
+      "observacao": "Outra inscrição destacada da mesma face não apresenta par final evidente. Contraria hipótese de que todo título deva terminar com par de hastes."
+    },
+    {
+      "referencia": "12A e 27B",
+      "observacao": "Haste alta candidata à direita em 12A, haste longa interna em 27B. É necessário distinguir componentes de glifo de marcadores independentes."
+    }
+  ],
+  "hipoteses": [
+    "delimitador facultativo de grupo",
+    "modificador de uma inscrição",
+    "componente do próprio caractere",
+    "variação gráfica sem função delimitadora"
+  ],
+  "conclusao": "A hipótese de delimitador terminal obrigatório não é sustentada pela amostra. Marcadores facultativos e modificadores permanecem candidatos, mas não há atribuição semântica. Hastes simples, duplas verticais e riscos diagonais // devem permanecer categorias separadas até prova de equivalência.",
+  "artefatos": {
+    "titulos.jpg": "d3bf579e553f03ac1634d753416ef3d973be19c20140fb8a4fb96a9361117701",
+    "caixas.json": "e91baf2d8d24a7a0f36019d03b84706ec3d284c51ef17e391fb48254366d13eb"
+  },
+  "limites": "Somente relatório textual publicado; imagens locais. Não há transcrição lexical, teste fonético ou revisão integral das 200 faces. Nenhum teste sintético. Classificação qualitativa por um observador.",
+  "proximo": "Procurar os mesmos marcadores entre sequências de texto corrido de maior resolução; comparar contexto anterior e posterior, e manter hipóteses concorrentes. Priorizar evidências com ancoragem direta do autor."
+}
