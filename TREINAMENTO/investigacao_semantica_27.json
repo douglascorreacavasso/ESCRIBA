@@ -1,0 +1,191 @@
+{
+  "etapa": 27,
+  "tipo": "investigacao_linguistica",
+  "base": "eb66f8d1bdfe3991b5ff86e4ccceaa00ab8826dd",
+  "fonte": {
+    "pacote": "Escriba_11_Corpus_Treinamento.zip",
+    "video": "34 a 47.mp4",
+    "sha256_video": "583a1f87946e9c9880af085f765bd4ca0c89e7b1f4ff9009fd1ba88c0621d37a",
+    "dimensoes_video": [
+      1024,
+      576
+    ]
+  },
+  "regioes": [
+    {
+      "face": "V1-27",
+      "sha256": "9a61cf0902e69495461d27b4154f43cb1557523c38e9d1c3181dc803404abb5d",
+      "caixas": [
+        [
+          "A1",
+          63,
+          233,
+          141,
+          342
+        ],
+        [
+          "A2",
+          165,
+          195,
+          270,
+          276
+        ],
+        [
+          "A3",
+          325,
+          200,
+          401,
+          306
+        ]
+      ]
+    },
+    {
+      "face": "V03-T040-D",
+      "sha256": "838406b5521a3004e8bcd9649b044533db911b427c4f53d5aa942d9b034d9814",
+      "caixas": [
+        [
+          "B1",
+          91,
+          177,
+          119,
+          204
+        ],
+        [
+          "B2",
+          60,
+          122,
+          84,
+          143
+        ],
+        [
+          "B3",
+          141,
+          112,
+          165,
+          132
+        ],
+        [
+          "B4",
+          58,
+          225,
+          88,
+          259
+        ],
+        [
+          "B5",
+          149,
+          228,
+          181,
+          260
+        ],
+        [
+          "B6",
+          92,
+          349,
+          149,
+          391
+        ]
+      ]
+    },
+    {
+      "face": "V05-T132-D",
+      "sha256": "593647251464e50de444a620a9884e5ae0d6ed323188e86ff571864934aec62c",
+      "caixas": [
+        [
+          "C1",
+          72,
+          21,
+          165,
+          72
+        ],
+        [
+          "C2",
+          118,
+          108,
+          147,
+          135
+        ],
+        [
+          "C3",
+          114,
+          181,
+          176,
+          208
+        ]
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "t_s": 30,
+      "sha256_png": "8acf645b0e647a2e4ac14c319f72f245f58c2ff67c6ebea035cbd88636bd54a7",
+      "observacao": "Três molduras circulares com inscrições diferentes, junto de figura triangular e texto; moldura isolada não identifica conteúdo."
+    },
+    {
+      "t_s": 50,
+      "sha256_png": "a7d596947f85126fc61a0a52d9bca5c904a5e4ad8174a7340223ae9480073d70",
+      "caixas": [
+        [
+          "B4",
+          285,
+          150,
+          346,
+          247
+        ],
+        [
+          "B5",
+          499,
+          119,
+          581,
+          231
+        ]
+      ]
+    },
+    {
+      "t_s": 51,
+      "sha256_png": "67d65141b2e67b6fa2c08a08b3a93c14e5484fa7bf731025726472a2697459d8",
+      "observacao": "Confirma visualmente posição dos dois grupos na mesma página; não constitui amostra independente."
+    },
+    {
+      "t_s": 52,
+      "sha256_png": "a073ca46c0c3e116565dd54b215006c128dfd4b8d6ca4d2afa2a76740013f2e5",
+      "observacao": "Vista dos quadrantes e pupila, com desfoque."
+    }
+  ],
+  "achados": [
+    {
+      "id": "S27-01",
+      "descricao": "B4 e B5 apresentam traço curvo externo à esquerda e traços internos angulares/curvos parcialmente semelhantes, com diferenças visíveis em marcas laterais e inferiores. Comparação em recorte e frame aproximado.",
+      "hipoteses": [
+        "núcleo gráfico comum com modificadores",
+        "símbolos distintos com traços compartilhados",
+        "composição gráfica contextual ou decorativa"
+      ],
+      "estado": "candidato_visual",
+      "limite": "Mesma face, sem confirmação de equivalência fonética ou semântica; não separar traços automaticamente."
+    },
+    {
+      "id": "S27-02",
+      "descricao": "As 12 regiões das três figuras oculares não mostram uma inscrição completa inequívoca comum a todas; não atribuir olho/visão a uma palavra específica.",
+      "estado": "inconclusivo",
+      "limite": "Resolução variável, recortes manuais e possibilidade de variantes e segmentações distintas."
+    },
+    {
+      "id": "S27-03",
+      "descricao": "O frame de 30 s contém três inscrições distintas em círculos fora do diagrama ocular. Isso reforça cautela ao atribuir significado literal à moldura circular.",
+      "estado": "controle_qualitativo",
+      "limite": "Não prova função universal de delimitador."
+    }
+  ],
+  "contagem": {
+    "faces_alvo": 3,
+    "regioes_manualmente_recortadas": 12,
+    "amostras_video_visualizadas_em_atlas": 13,
+    "significados_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "frases_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "proximo": "Procurar o núcleo candidato B4/B5 em texto corrido e em diagramas não oculares; recuperar aproximações originais, registrar também ausências e alternativas. Separar contexto do desenho de significado lexical.",
+  "limites": "Análise qualitativa sem teste estatístico. Nenhuma nova identidade de face confirmada; não houve inspeção completa das 200 faces nesta rodada."
+}
