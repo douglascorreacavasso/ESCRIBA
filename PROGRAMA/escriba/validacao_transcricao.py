@@ -4,43 +4,53 @@ import json
 from collections import Counter, defaultdict
 
 
+def texto(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def revisado(s):
+    return (s.get('estado') == 'validado' and texto(s.get('glifo'))
+            and texto(s.get('revisor')) and s.get('flags', []) == [])
+
+
 def auditar(dados):
     segmentos = dados.get('segmentos', [])
     flags = Counter(f for s in segmentos for f in set(s.get('flags', [])))
-    revisados = [s for s in segmentos if s.get('estado') == 'validado' and
-                 s.get('glifo') and s.get('revisor') and not s.get('flags')]
     return dict(total=len(segmentos), sem_alertas=sum(not s.get('flags') for s in segmentos),
-                alertas=dict(flags), revisados=len(revisados),
+                alertas=dict(flags), revisados=sum(revisado(s) for s in segmentos),
                 manuais_provisorios=len(dados.get('unidades_manuais', [])),
-                motivos_provisorios=len(dados.get('motivos_manuais', [])),
-                confirmado=False)
+                motivos_provisorios=len(dados.get('motivos_manuais', [])), confirmado=False)
 
 
 def preparar(dados):
-    """Preserva linhas completas; nunca concatena através de lacunas."""
+    """Preserva linhas completas e rejeita identificadores ambíguos."""
     index = {}
     for s in dados.get('segmentos', []):
-        if s['id'] in index:
-            raise ValueError('Identificador de segmento duplicado')
-        index[s['id']] = s
+        i = s.get('id')
+        if not texto(i) or i in index:
+            raise ValueError('Identificador de segmento inválido ou duplicado')
+        index[i] = s
+    linhas = dados.get('linhas', [])
+    ids_linhas = [l.get('id') for l in linhas]
+    if any(not texto(i) for i in ids_linhas) or len(set(ids_linhas)) != len(ids_linhas):
+        raise ValueError('Identificador de linha inválido ou duplicado')
     faces = defaultdict(list)
     rejeitadas = []
     usados = set()
-    for l in dados.get('linhas', []):
+    for l in linhas:
         ids = l.get('tokens', [])
-        if not ids or len(ids) != len(set(ids)) or usados.intersection(ids):
+        if (not isinstance(ids, list) or not ids or any(not texto(i) for i in ids)
+                or len(ids) != len(set(ids)) or usados.intersection(ids)):
             rejeitadas.append(l['id'])
             continue
-        usados.update(ids)
         ss = [index.get(i, {}) for i in ids]
         face = l.get('face_canonica')
-        if not face or not l.get('ordem_validada') or not all(
-            s.get('estado') == 'validado' and s.get('glifo') and s.get('revisor')
-            and not s.get('flags') and s.get('linha') == l['id']
-            and s.get('face_canonica') == face for s in ss
+        if not texto(face) or l.get('ordem_validada') is not True or not all(
+            revisado(s) and s.get('linha') == l['id'] and s.get('face_canonica') == face for s in ss
         ):
             rejeitadas.append(l['id'])
             continue
+        usados.update(ids)
         faces[face].append([s['glifo'] for s in ss])
     return dict(faces=dict(faces), rejeitadas=rejeitadas)
 
@@ -48,6 +58,10 @@ def preparar(dados):
 def separar(corpus):
     """Agrupa por face canônica para evitar vazamento entre fotos da mesma face."""
     faces = corpus['faces']
+    if not isinstance(faces, dict) or any(not texto(f) or not isinstance(ls,list) or not ls
+            or any(not isinstance(l,list) or not l or any(not texto(g) for g in l) for l in ls)
+            for f,ls in faces.items()):
+        raise ValueError('Corpus canônico inválido')
     chaves = sorted(faces)
     if len(chaves) < 3:
         raise ValueError('Necessárias ao menos três faces canônicas revisadas')
@@ -63,8 +77,9 @@ def separar(corpus):
 
 def renderizar(glifos, mapa):
     """Exibe hipótese de leitura sem preencher lacunas ou afirmar tradução."""
-    return dict(leitura=[mapa.get(g) or '[?]' for g in glifos],
-                faltantes=sum(not mapa.get(g) for g in glifos),
+    leituras = [mapa.get(g) for g in glifos]
+    return dict(leitura=[v if texto(v) else '[?]' for v in leituras],
+                faltantes=sum(not texto(v) for v in leituras),
                 estado='leitura experimental', confirmado=False)
 
 
