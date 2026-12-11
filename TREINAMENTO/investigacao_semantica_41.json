@@ -1,0 +1,391 @@
+{
+  "etapa": 41,
+  "base": "e8875b99047f696ef4a526aed254e1ce2abf210d",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Revisar manualmente todos os 31 pares estáveis da etapa 17 em seu contexto textual, distinguindo notação e traços de diagramas.",
+  "fontes": [
+    "Escriba_17_Riscos_Estaveis.zip/resultado.json",
+    "Escriba_11_Corpus_Treinamento.zip",
+    "Escriba_12_Corpus_Investigacao_2.zip"
+  ],
+  "metodo": "Recuperação das imagens pelo SHA-256 declarado na etapa 17, reprodução da escala e verificação do shape. Contexto de até 85 pixels adicionais em cada lado e 35 acima/abaixo; recorte ampliado com margem 5. Inspeção visual das 31 janelas e da face completa V06-T016-D. Nenhum detector novo desenvolvido.",
+  "registros": [
+    {
+      "id": 1,
+      "registro": "V1-01",
+      "caixa": [
+        59,
+        94,
+        90,
+        119
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 2,
+      "registro": "V1-01",
+      "caixa": [
+        85,
+        421,
+        101,
+        431
+      ],
+      "classe_visual": "par_reto_textual_candidato"
+    },
+    {
+      "id": 3,
+      "registro": "V1-01",
+      "caixa": [
+        81,
+        441,
+        107,
+        458
+      ],
+      "classe_visual": "par_reto_textual_candidato"
+    },
+    {
+      "id": 4,
+      "registro": "V1-01",
+      "caixa": [
+        154,
+        332,
+        171,
+        340
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 5,
+      "registro": "V1-05",
+      "caixa": [
+        317,
+        371,
+        326,
+        380
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 6,
+      "registro": "V1-16",
+      "caixa": [
+        402,
+        405,
+        412,
+        414
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 7,
+      "registro": "V1-16",
+      "caixa": [
+        221,
+        625,
+        233,
+        641
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 8,
+      "registro": "V1-17",
+      "caixa": [
+        396,
+        376,
+        412,
+        392
+      ],
+      "classe_visual": "par_inclinacao_oposta"
+    },
+    {
+      "id": 9,
+      "registro": "V1-19",
+      "caixa": [
+        114,
+        610,
+        144,
+        641
+      ],
+      "classe_visual": "par_curvo"
+    },
+    {
+      "id": 10,
+      "registro": "V1-19",
+      "caixa": [
+        156,
+        617,
+        179,
+        635
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 11,
+      "registro": "V1-20",
+      "caixa": [
+        331,
+        553,
+        345,
+        567
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 12,
+      "registro": "V1-21",
+      "caixa": [
+        194,
+        334,
+        208,
+        346
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 13,
+      "registro": "V1-22",
+      "caixa": [
+        151,
+        606,
+        165,
+        625
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 14,
+      "registro": "V1-23",
+      "caixa": [
+        99,
+        634,
+        121,
+        653
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 15,
+      "registro": "V1-24",
+      "caixa": [
+        54,
+        287,
+        76,
+        299
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 16,
+      "registro": "V1-24",
+      "caixa": [
+        292,
+        321,
+        315,
+        335
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 17,
+      "registro": "V1-25",
+      "caixa": [
+        318,
+        377,
+        331,
+        387
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 18,
+      "registro": "V1-27",
+      "caixa": [
+        76,
+        613,
+        94,
+        624
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 19,
+      "registro": "V1-28",
+      "caixa": [
+        303,
+        519,
+        313,
+        526
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 20,
+      "registro": "V1-29",
+      "caixa": [
+        131,
+        498,
+        151,
+        507
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 21,
+      "registro": "V1-29",
+      "caixa": [
+        67,
+        295,
+        108,
+        317
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 22,
+      "registro": "V02-T156-D",
+      "caixa": [
+        164,
+        523,
+        185,
+        544
+      ],
+      "classe_visual": "nao_par_claro"
+    },
+    {
+      "id": 23,
+      "registro": "V02-T188-E",
+      "caixa": [
+        391,
+        219,
+        412,
+        236
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 24,
+      "registro": "V02-T208-D",
+      "caixa": [
+        208,
+        415,
+        224,
+        420
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 25,
+      "registro": "V02-T252-E",
+      "caixa": [
+        186,
+        99,
+        206,
+        110
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 26,
+      "registro": "V03-T016-E",
+      "caixa": [
+        341,
+        274,
+        360,
+        289
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 27,
+      "registro": "V04-T176-E",
+      "caixa": [
+        388,
+        189,
+        408,
+        206
+      ],
+      "classe_visual": "inconclusivo"
+    },
+    {
+      "id": 28,
+      "registro": "V06-T016-D",
+      "caixa": [
+        349,
+        666,
+        376,
+        685
+      ],
+      "classe_visual": "traco_diagrama"
+    },
+    {
+      "id": 29,
+      "registro": "V06-T016-D",
+      "caixa": [
+        292,
+        540,
+        316,
+        560
+      ],
+      "classe_visual": "traco_diagrama"
+    },
+    {
+      "id": 30,
+      "registro": "V06-T016-D",
+      "caixa": [
+        304,
+        564,
+        330,
+        582
+      ],
+      "classe_visual": "traco_diagrama"
+    },
+    {
+      "id": 31,
+      "registro": "V06-T016-D",
+      "caixa": [
+        273,
+        527,
+        302,
+        543
+      ],
+      "classe_visual": "traco_diagrama"
+    }
+  ],
+  "contagens": {
+    "par_reto_textual_candidato": 2,
+    "par_inclinacao_oposta": 1,
+    "par_curvo": 1,
+    "nao_par_claro": 8,
+    "traco_diagrama": 4,
+    "inconclusivo": 15
+  },
+  "achados": [
+    "Os dois candidatos mais claros de barras retas ascendentes em texto são 02 e 03, na mesma face V1-01 em linhas vizinhas. O par aparece internamente nas linhas e não apenas na extremidade; segmentação de palavras não conhecida.",
+    "08 apresenta inclinação oposta e 09 curvatura evidente, não agrupados automaticamente com //.",
+    "Todos os quatro pares V06 vêm de traços descontínuos em arcos concêntricos de um diagrama na mesma imagem, não de texto corrido. A face completa confirma o contexto. Portanto, não usar esses quatro pares como evidência de retomada tardia de //.",
+    "Oito caixas não apresentam par claro na revisão visual; quinze permanecem inconclusivas por baixa resolução, sobreposição ou limites incertos."
+  ],
+  "resultado": {
+    "pares_revistos": 31,
+    "registros_distintos": 21,
+    "pares_retos_textuais_candidatos": 2,
+    "faces_com_pares_retos_textuais_candidatos": 1,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Classificação exploratória por um observador, não validação independente. Não comprova ausência de // em outros registros nem evolução temporal; não há denominador de oportunidades revisadas ou cronologia de produção confirmada. Não se pode concluir função de separador. A etapa 17 não foi modificada; este relatório registra revisão posterior.",
+  "artefatos": {
+    "registros_json_sha256": "15348d12eff61604286fc936bb3331294835cd87b28ba8b0bfa2d63cc6178636",
+    "atlas": [
+      "contextos_1.jpg",
+      "contextos_2.jpg",
+      "contextos_3.jpg",
+      "contextos_4.jpg"
+    ],
+    "face": "face_V06.png",
+    "publicacao": "relatório textual; imagens e JSON detalhado disponíveis na conversa"
+  },
+  "proximo": "Recuperar a face V1-01 em vídeo/fotografia de maior resolução, transcrever as linhas vizinhas de 02 e 03 com limites incertos explícitos e testar se o par ocorre entre unidades recorrentes; procurar controles em outras faces sem pressupor desaparecimento do sinal."
+}
