@@ -1,0 +1,40 @@
+{
+  "etapa": 42,
+  "base": "1e1ba55f3043e0910f6cf5f090dc1f4ccb3f9d80",
+  "tipo": "investigacao_linguistica_real",
+  "registro_retrospectivo": true,
+  "fonte": "1 a 13.mp4",
+  "face": "V1-01",
+  "tempo_s": 14.5,
+  "sha256_frame_png": "75d75b8b492e11985057bbe82c07e735521a536e8f6164afd70b79b2710771d5",
+  "observacoes": [
+    {
+      "id": "A",
+      "observacao": "Dois riscos ascendentes na primeira linha destacada; à esquerda há forma arqueada com haste, à direita traços curvos."
+    },
+    {
+      "id": "B",
+      "observacao": "Dois riscos ascendentes na linha imediatamente inferior; à esquerda há curva e hastes, à direita forma angular/curva."
+    },
+    {
+      "id": "C",
+      "observacao": "Terceiro par candidato na linha inferior, próximo da margem visual esquerda."
+    }
+  ],
+  "artefato": {
+    "nome": "pares_contexto.jpg",
+    "sha256": "e315c166ccfe1833713eaf65be3e815059312dda547086aa7e238a0b9937f369"
+  },
+  "hipoteses": [
+    "separador facultativo",
+    "modificador",
+    "unidade independente",
+    "componente de glifo"
+  ],
+  "limites": "Reconstrução documental a partir do atlas visual e resultado da etapa 42. Sem confirmar segmentação, direção, identidade de caracteres vizinhos ou função. Três candidatos em uma face, não três faces independentes.",
+  "resultado": {
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  }
+}
