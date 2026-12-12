@@ -2,7 +2,26 @@
 import argparse, json, sys, threading
 from pathlib import Path
 from queue import Queue, Empty
-from escriba.retroativo import executar, SAIDA
+from escriba.retroativo import executar as executar_motor, SAIDA
+from escriba.reconciliacao_automatica import reconciliar, fontes
+
+def base_padrao():
+    origens=[Path(__file__).resolve(),Path(sys.executable).resolve()]
+    for origem in origens:
+        for p in origem.parents:
+            base=p/'TREINAMENTO'/'ACERVO'
+            if (base/'PROCESSAR').is_dir():return base
+    return None
+
+def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repetir=False):
+    pasta=Path(pasta).resolve()
+    if not pasta.is_dir():raise ValueError('Pasta inexistente')
+    progresso('Etapa 1/2 — reconciliando capturas e faces candidatas')
+    r=reconciliar(pasta,cancelar,progresso)
+    if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
+    progresso('Etapa 2/2 — investigando as imagens e filas existentes')
+    return executar_motor(pasta,intervalo,cancelar,progresso,repetir)
+
 
 def abrir(parent=None, pasta=None):
     import tkinter as tk
@@ -10,10 +29,10 @@ def abrir(parent=None, pasta=None):
     w=tk.Toplevel(parent) if parent is not None else tk.Tk()
     w.title('ESCRIBA | Investigação automática');w.geometry('820x410');w.minsize(640,350)
     q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False}
-    origem=tk.StringVar(master=w,value=str(pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False)
+    origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False)
     box=ttk.Frame(w,padding=18);box.pack(fill='both',expand=True)
     ttk.Label(box,text='Investigação retroativa e contínua',font=('TkDefaultFont',16,'bold')).pack(anchor='w')
-    ttk.Label(box,text='Selecione a pasta dos manuscritos ou a pasta DADOS/livros do ESCRIBA.\nAs fontes são preservadas. Cada captura tem checkpoint local.').pack(anchor='w',pady=10)
+    ttk.Label(box,text='A base TREINAMENTO/ACERVO é detectada automaticamente quando presente.\nAs fontes são preservadas. Cada captura tem checkpoint local.').pack(anchor='w',pady=10)
     row=ttk.Frame(box);row.pack(fill='x');ent=ttk.Entry(row,textvariable=origem);ent.pack(side='left',fill='x',expand=True)
     def escolher():
         p=filedialog.askdirectory(parent=w,initialdir=origem.get() or str(Path.home()))
@@ -23,7 +42,7 @@ def abrir(parent=None, pasta=None):
     chk=ttk.Checkbutton(row2,text='Repetir tarefas com erro',variable=retry);chk.pack(side='left')
     status=ttk.Label(box,text='Pronto para iniciar.',wraplength=740);status.pack(anchor='w',pady=8)
     bar=ttk.Progressbar(box,mode='indeterminate');bar.pack(fill='x')
-    ttk.Label(box,text='A investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
+    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens e executar filas existentes.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
     def iniciar():
         if st['rodando']:return
         try:
@@ -54,7 +73,7 @@ def abrir(parent=None, pasta=None):
         except Empty:pass
         w.after(150,poll)
     actions=ttk.Frame(box);actions.pack(fill='x',pady=10)
-    start=ttk.Button(actions,text='Executar tudo / retomar',command=iniciar);start.pack(side='left')
+    start=ttk.Button(actions,text='Iniciar / continuar análise',command=iniciar);start.pack(side='left')
     pause=ttk.Button(actions,text='Pausar',command=pausar,state='disabled');pause.pack(side='left',padx=8)
     ttk.Button(actions,text='Fechar',command=fechar).pack(side='right')
     w.protocol('WM_DELETE_WINDOW',fechar);w.after(150,poll);return w
