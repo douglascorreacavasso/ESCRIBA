@@ -88,3 +88,49 @@ A auditoria de CORPUS_PROVISORIO.json da pesquisa recebida encontrou 2.255 compo
 ## 2.4.8 — variantes caligráficas, sem contaminar o corpus
 
 Investiga descritores de regiões sem grupo no aprofundamento textual, não necessariamente todos os 2.734 componentes sem grupo nas linhas reconstruídas. Descritores 12×12 são comparados com os membros dos grupos existentes, utilizando sete transformações fixas: original, rotação ±7°, cisalhamento horizontal ±0,12 e duas misturas de 20% com dilatação/erosão. A proposta exige custo normalizado máximo 0,24 em dois suportes de grupos candidatos de faces distintos, ambos diferentes da origem, sob a mesma transformação, com margem mínima 0,05 em relação ao segundo grupo com dois suportes quando existe. Esses limiares são exploratórios, não calibrados; não provam equivalência de grafema. Não há propagação, incorporação ao corpus ou alteração de identificadores. Registra origem, caixa, transformação, custo, suportes e ambiguidade em TEXTOS_PRIORITARIOS.json; RELATORIO.json contém apenas resumo. Caixas roxas no leitor representam propostas, não grupos confirmados. O SQLite texto_prioritario.sqlite3 guarda cada resultado em lotes de 64 e na pausa. Reutiliza a extração e a correlação anteriores; novas entradas invalidam o cache. Os testes sintéticos foram acrescentados, e a homologação Windows foi acionada usando a versão 2.4.6 como base confirmada. Nenhuma medição de ganho no livro real ainda. Próximos pontos: componentes sem descritor, segmentação de traços, avaliação de hipóteses alternativas sem modificar o corpus original e livro 3D.
+
+## Pesquisa técnica aprofundada — 12/12/2026 (propostas, não implementação)
+
+A release Windows 2.4.9 foi publicada e homologada; os indicadores do manuscrito continuam históricos até receber nova execução real. A prioridade é reconstruir evidência, não aumentar artificialmente a quantidade de ciclos. A pesquisa externa abaixo não representa testes de terceiros executados pelo ESCRIBA.
+
+### Experimentos prioritários e referências primárias
+
+| ID | Experimento e comparador | Critério de avaliação |
+|---|---|---|
+| E01 | Revisão de pares de vistas: SIFT/ORB existente versus LightGlue + extrator com licença compatível | precisão/recall de pares revisados, falsos agrupamentos, cobertura geométrica, tempo; não impor 200 grupos |
+| E02 | Correção de perspectiva/curvatura: original, homografia e UVDoc | erro de alinhamento de pontos revisados, preservação de traços e reversibilidade; sem completar tinta inexistente |
+| E03 | Binarização: Otsu, adaptativa, Sauvola, modelo neural opcional | F1 de pixels, DRD quando houver máscaras de referência e avaliação de traços perdidos; desacordo não é evidência de tinta |
+| E04 | Junção de fragmentos: proximidade, eixo de linha, distância de extremos do esqueleto, tangentes, espessura | precisão de propostas em positivos/negativos revisados; manter separado, unido e divisão alternativa; nenhuma alteração canônica automática |
+| E05 | Segmentação de linha curva e ordem de leitura: Kraken, polígonos e baseline | IoU de região, erros de linha/ordem; não impor leitura horizontal |
+| E06 | Descritores 12×12 existentes versus HOG/esqueleto e DINOv2-S/14 congelado | recuperação top-k, precisão de pares, recall e tempo; não depender só de similaridade neural |
+| E07 | Agrupamento atual versus HDBSCAN e classificação few-shot | pairwise F1, ARI e taxa de rejeição; separar variantes de classe e manter ruído |
+| E08 | Transcrição por linha com classes simbólicas neutras e modelo CTC sem modelo de linguagem conhecido | SER em partição reservada, incluindo inserção/remoção/substituição; treino só com revisão de sinais, não significados |
+| E09 | Hipóteses concorrentes de direção e segmentação de unidades | log-loss por unidade reservada, estabilidade por face, comparação com controles Markov, permutação por bloco, cópia e notações estruturadas |
+| E10 | Decifração por substituição simples/homofônica e alinhamento fonológico condicionado a referência elegível | recuperação de chaves conhecidas, erro de símbolo, desempenho em faces reservadas; abstenção sem referência/âncora suficiente |
+| E11 | Anotações de glifos e evidências: TEI g/charDecl, PAGE XML para linhas e polígonos | exportação/importação sem perder coordenadas, origem e revisão; IDs estáveis sem atribuição Unicode oficial |
+| E12 | Planejador experimental com catálogo fechado de tarefas e refutação | novos experimentos únicos, ganho frente ao planejador determinístico, orçamento, retomada, controles negativos e taxa de hipóteses rejeitadas |
+| E13 | Backup consistente durante execução com SQLite Online Backup API | integridade, retomada em cópia, ausência de perda de WAL; preservar coleta manual existente |
+| E14 | Aceleração local de visão: ONNX CPU, CUDA se compatível, WinML/DirectML conforme ambiente | saída equivalente dentro de tolerância, VRAM/RAM pico, tempo, fallback; GPU física ainda não comprovada |
+| E15 | Notação gráfica/diagramas como grafos de elementos e relações (MUSCIMA++ como inspiração) | precisão de nós e arestas revisados; não pressupor partitura ocidental ou equivalência química |
+
+### Fontes e limites
+
+- TRANSCRIPT (DECRYPT), algoritmo de segmentação, agrupamento e transcrição de símbolos: https://ecp.ep.liu.se/index.php/histocrypt/article/view/409 e https://github.com/decrypt-project/transcripttool. Estudar código e licença antes de integrar.
+- Lost in Transcription of Graphic Signs in Ciphers (2022): https://ecp.ep.liu.se/index.php/histocrypt/article/view/403. Compara agrupamento não supervisionado e few-shot em sinais históricos.
+- HR-Ciphers ICDAR 2024: https://rrc.cvc.uab.es/?ch=27&com=tasks. Benchmark de cerca de 600 páginas, distintos alfabetos e disponibilidade de treino; CER/SER mede transcrição e não tradução.
+- HHCS: https://ieeexplore.ieee.org/document/11352721/. Candidato a benchmark de detecção/classificação de símbolos; licença e acesso à base a verificar.
+- LightGlue: https://github.com/cvg/LightGlue. Código e pesos do matcher Apache-2.0; extratores têm termos próprios (SuperPoint restritivo). Não empacotar pesos incompatíveis.
+- UVDoc: https://arxiv.org/abs/2302.02887. Correção geométrica neural por malha; avaliar licença separadamente e testar transformação inversa no acervo.
+- Kraken: https://kraken.re/main/user_guide/training_recognition.html e https://kraken.re/7.2/user_guide/training_segmentation.html. Treino por linhas anotadas; não usar modelos de idiomas conhecidos como decifradores de glifos inéditos.
+- DINOv2: https://github.com/facebookresearch/dinov2. Código/pesos Apache-2.0 segundo o projeto; teste congelado antes de fine-tuning. HDBSCAN: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.HDBSCAN.html.
+- Roman e Meyer (2024), redes siamesas para semelhança entre glifos: https://aclanthology.org/2024.lt4hala-1.12/. Semelhança gráfica não estabelece parentesco linguístico.
+- Luo et al. (2021): https://aclanthology.org/2021.tacl-1.5/. Segmentação e alinhamento de cognatos com restrições fonológicas; não dispensa vocabulário de referência. Otimização combinatória e limites de casos reais: https://pmc.ncbi.nlm.nih.gov/articles/PMC12162589/.
+- Revisão linguística do Voynich: https://www.annualreviews.org/content/journals/10.1146/annurev-linguistics-011619-030613; paleografia e sensibilidade à transcrição: https://muse.jhu.edu/article/754633; controles não linguísticos de Sproat: https://www.cambridge.org/core/journals/language/article/abs/statistical-comparison-of-written-language-and-nonlinguistic-symbol-systems/9D2C4213767B8A8DEBEC765AB6517955. Entropia não prova idioma ou significado.
+- DescryptTool (2026): https://www.tandfonline.com/doi/full/10.1080/01611194.2026.2693460. Inspiração para bancada de agentes com ferramentas; três casos históricos não demonstram solução universal.
+- Caligrafia chinesa cursiva: https://github.com/nccuviplab/CursiveChineseCalligraphyDataset; verificar termos das imagens. CASIA https://www.nlpr.ia.ac.cn/databases/handwriting/Application_form.html tem condições acadêmicas restritivas; não redistribuir sem permissão.
+- MUSCIMA++ https://ufal.mff.cuni.cz/muscima modela primitivas e relações em grafos. Audiveris https://audiveris.github.io/audiveris/_pages/handbook/ é focado em notação ocidental impressa e AGPL; não é reconhecedor de notação inédita manuscrita.
+- TEI: https://www.tei-c.org/release/doc/tei-p5-doc/en/html/ref-g.html. SQLite: https://sqlite.org/backup.html. ONNX Runtime: https://onnxruntime.ai/docs/execution-providers/DirectML-ExecutionProvider.html (DirectML em manutenção, WinML caminho de evolução; compatibilidade e offline a testar).
+
+### Protocolo de avaliação proposto
+
+Construir amostra piloto de 100 pares de capturas (mesma face/diferentes/indeterminados), 200 regiões de símbolos revisadas (incluindo casos difíceis) e 20 linhas; quantidades são metas de anotação inicial, não resultados. Particionar por grupos de vistas e, quando possível, faces físicas revisadas, mantendo imagens próximas do mesmo vídeo juntas; reservar conjunto final sem usá-lo para escolher parâmetros. Com poucas faces, relatar intervalos de incerteza e independência não comprovada. Preservar baseline 2.4.9, sementes, versões, hashes, parâmetros, negativas e erros. Cada hipótese tem estado observação/proposta/contestada/rejeitada/revisada; associação semântica e tradução confirmada exigem critérios próprios. A fila deve evitar repetir assinatura de experimento idêntica; execução prolongada tem orçamento, parada por estagnação e opção de revisão humana. O modelo local não escreve código arbitrário nem confirma interpretação. Próxima implementação recomendada: E04 + amostra piloto E01/E06, antes de treinar modelos grandes. Não há nova tradução nem medição no manuscrito nesta rodada.
