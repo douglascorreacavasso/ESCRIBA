@@ -106,6 +106,8 @@ def investigar_corpus(corpus, ancoras, cancelar=lambda:False):
     """
     if not isinstance(ancoras,list) or len(ancoras)>500:
         raise ValueError('Esperada lista de até 500 âncoras')
+    if cancelar():return dict(estado='pausado')
+    if not ancoras:return dict(estado='aguarda_evidencia',motivo='Nenhuma pista semântica localizada elegível',ancoras_recebidas=0,ancoras_aceitas=0,rejeitadas=[],sequencias_ancoradas=0,interpretacoes_concorrentes=0,hipoteses=[],traducoes_confirmadas=0)
     indice=defaultdict(list); linhas=[]
     for l in corpus['linhas']:
         if cancelar():return dict(estado='pausado')
@@ -141,6 +143,7 @@ def investigar_corpus(corpus, ancoras, cancelar=lambda:False):
             rejeitadas.append(dict(indice=n,motivo=str(e)))
     por_primeiro=defaultdict(list)
     for k in hipoteses:por_primeiro[k[0]].append(k)
+    origens={k:{a['face_candidata'] for a in hs} for k,hs in hipoteses.items()}
     achados=defaultdict(list);totais=Counter();grupos=defaultdict(set)
     for sha,l in linhas:
         if cancelar():return dict(estado='pausado')
@@ -150,7 +153,7 @@ def investigar_corpus(corpus, ancoras, cancelar=lambda:False):
                 caixas=l['caixas'][i:i+len(k)]
                 if any(b is None for b in caixas):continue
                 # Não usar outras fotos da mesma face candidata como novas evidências.
-                if l['face_candidata'] in {a['face_candidata'] for a in hipoteses[k]}:continue
+                if l['face_candidata'] in origens[k]:continue
                 totais[k]+=1;grupos[k].add(l['face_candidata'])
                 if len(achados[k])<30:
                     achados[k].append(dict(sha256=sha,face_candidata=l['face_candidata'],linha=l['id'],caixas=caixas,rotulos=l.get('rotulos',[]),estado='correspondencia_grafica_nao_semantica'))
