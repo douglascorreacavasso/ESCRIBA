@@ -18,7 +18,7 @@ Commit de entrada 4bc73ce09f2ee70ebfd72b3b4699d708770e5243: 1.006 imagens, 23.06
 | Contrastes entre temas históricos de páginas rotuladas | Integrado, sem transferência de significado |
 | Perfis de referências locais com metadados | Integrado, quando disponíveis |
 | Substituição monoalfabética com faces reservadas | Motor existente acionado quando há corpus revisado elegível e referências |
-| Planejador local opcional, seleção entre cinco tarefas | Adaptador integrado, modelo/runtime ainda não empacotados |
+| Planejador local opcional, seleção entre seis tarefas | Adaptador integrado, modelo/runtime ainda não empacotados |
 | Identidade de faces e direção confirmadas | Pendente de evidência/revisão |
 | Segmentação concorrente por espaço e gramática distribucional | Integradas em 2.4.1, reutilizando o motor existente; três limiares, duas orientações e avaliação de afixos em bases novas por grupos reservados |
 | Morfologia gráfica aprofundada, cifra polialfabética, silabário, logografia e sistemas mistos | Motores parciais existentes; integrar e validar cada hipótese |
@@ -27,7 +27,7 @@ Commit de entrada 4bc73ce09f2ee70ebfd72b3b4699d708770e5243: 1.006 imagens, 23.06
 | Léxico validado e tradução independente | Pendente |
 | GPU para visão, aceleração Rust e modelos locais treinados no manuscrito | Não implementados nesta versão |
 
-O ciclo atual executa cinco tarefas com checkpoints SQLite por hash de conteúdo, sem repetir etapas quando não há novos dados. A validação é bloqueada se faltam transcrição revisada e corpora de referência. Os resultados de cada etapa e pendências são registrados em RELATORIO_LINGUISTICO.json; CORPUS_PROVISORIO.json conserva caixas e lacunas. Nenhuma confirmação de idioma ou de palavra é criada automaticamente. A próxima rodada precisa de novos dados, novo algoritmo ou hipótese testável, não de repetição indefinida.
+O ciclo atual executa seis tarefas com checkpoints SQLite por hash de conteúdo, sem repetir etapas quando não há novos dados. A validação é bloqueada se faltam transcrição revisada e corpora de referência. Os resultados de cada etapa e pendências são registrados em RELATORIO_LINGUISTICO.json; CORPUS_PROVISORIO.json conserva caixas e lacunas. Nenhuma confirmação de idioma ou de palavra é criada automaticamente. A próxima rodada precisa de novos dados, novo algoritmo ou hipótese testável, não de repetição indefinida.
 
 ## IA local proposta
 
@@ -58,3 +58,7 @@ Atualizar via INSTALAR_WINDOWS.bat quando 2.4 estiver homologada. Abrir CONTINUA
 O motor gramatical existente agora recebe diretamente as unidades do corpus provisório. Três limiares de distância espacial (0,35; 0,65; 1,0) e duas orientações são examinados, sem unir lacunas. As hipóteses de afixos são extraídas do treino e avaliadas em bases novas nos grupos reservados. Não há escolha de direção pelo resultado reservado nem garantia de independência física. O relatório passa a mostrar cobertura, lacunas, grupos com linhas e os cenários avaliados. Checkpoints das quatro tarefas anteriores são preservados quando o conteúdo não muda; a quinta tarefa é executada uma vez por chave. Falha no aprofundamento bloqueia o consumo de resultados linguísticos antigos. O planejador local permanece opcional; pesos e runtime não foram empacotados nesta versão.
 
 A raiz possui apenas INSTALAR_WINDOWS.bat, INICIAR_ESCRIBA.bat e COLETAR_RESULTADOS_LOCAIS.bat. A compilação separada do investigador foi aposentada; o módulo e CLI continuam disponíveis. Nenhum acervo ou banco de pesquisa foi removido.
+
+## 2.4.2 — segmentação por motivos aprendidos
+
+A rede de segmentação concorrente existente é reutilizada como sexta tarefa da fila. Aprende motivos de 2 a 4 unidades exclusivamente nos grupos candidatos de treino (suporte de pelo menos dois grupos), congela custos e avalia até três caminhos por linha em grupos reservados. Exclui linhas exatamente duplicadas entre treino e reserva e preserva lacunas. Relata cobertura contra 19 permutações, amostragem determinística de até 256 linhas reservadas e até 3.000 motivos. Não comprova independência entre faces físicas nem identificação de palavras; os controles são exploratórios. A retomada limpa somente erros das fases reexecutadas e não conserva estados de pausa obsoletos. Os cinco checkpoints anteriores permanecem reutilizáveis quando o corpus e referências não mudam. Não há novo BAT ou novo motor paralelo. Pesos e runtime da IA ainda opcionais, não distribuídos.
