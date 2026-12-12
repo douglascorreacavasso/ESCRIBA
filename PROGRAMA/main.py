@@ -8,7 +8,7 @@ from escriba.laboratorio import Laboratorio
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.1 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        super().__init__(); self.title('ESCRIBA 2.2 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
         self.configure(bg='#e6eaf0'); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
         style=ttk.Style(self);style.theme_use('clam');style.configure('TButton',padding=8,background='#f4dce4');style.configure('TFrame',background='#e6eaf0')
         bar=ttk.Frame(self,padding=8);bar.pack(fill='x')
@@ -356,7 +356,15 @@ class App(tk.Tk):
     def ajuda(self):messagebox.showinfo('Tutorial','1. Crie um livro.\n2. Importe fotografias.\n3. Compare as etapas de preparação.\n4. Agrupe símbolos.\n5. Revise os recortes e ensine leituras.\n6. Analise frequências e vizinhanças.\nOs dados ficam neste computador.')
 def principal():
     logging.basicConfig(filename=str(logs()/'escriba.log'),level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',encoding='utf-8')
+    mutex=None
     try:
+        if sys.platform=='win32':
+            import ctypes
+            kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+            kernel.CreateMutexW.argtypes=[ctypes.c_void_p,ctypes.c_int,ctypes.c_wchar_p]
+            kernel.CreateMutexW.restype=ctypes.c_void_p
+            mutex=kernel.CreateMutexW(None,False,'ESCRIBA.Desktop.Main')
+            if not mutex:raise OSError(ctypes.get_last_error(),'Falha ao criar mutex do aplicativo')
         if len(sys.argv)>2 and sys.argv[1]=='--analisar':
             from retroativo_main import executar
             r=executar(sys.argv[2],progresso=logging.info)
@@ -373,7 +381,7 @@ def principal():
             w=app._investigador
             assert w.winfo_exists() and 'Investigação automática' in w.title()
             assert w.btn_iniciar.winfo_exists() and w.btn_preparar.winfo_exists()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'versao':'2.1.0'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'versao':'2.2.0'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
@@ -383,6 +391,10 @@ def principal():
                 root=tk.Tk();root.withdraw();messagebox.showerror('ESCRIBA — falha na abertura',f'{e}\n\nConsulte {logs() / "escriba.log"}',parent=root);root.destroy()
             except Exception:pass
         return 1
+    finally:
+        if mutex:
+            kernel.CloseHandle.argtypes=[ctypes.c_void_p]
+            kernel.CloseHandle(mutex)
 
 if __name__=='__main__':sys.exit(principal())
 
