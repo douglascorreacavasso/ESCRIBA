@@ -1,0 +1,213 @@
+{
+  "etapa": 59,
+  "base": "16b0d85e77806480ace127193fca796698f7722e",
+  "objetivo": "Testar a família candidata Q14–R21–R37 contra R36 e outros grupos na p85, sob variação das caixas e revisão contextual.",
+  "fontes": [
+    {
+      "arquivo": "pagina85.png",
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    },
+    {
+      "arquivo": "TREINAMENTO/investigacao_semantica_58.json",
+      "blob_sha": "498891b029a17ab664b46106e0cef4175a7effbd"
+    },
+    {
+      "arquivo": "PROGRAMA/escriba/revisao_estrutural.py",
+      "blob_sha": "188bf3646018d1833978ba8bafbf6284d115b4d7"
+    }
+  ],
+  "caixas_px": {
+    "Q14": [
+      778,
+      245,
+      817,
+      294
+    ],
+    "R21": [
+      618,
+      311,
+      660,
+      356
+    ],
+    "R37": [
+      251,
+      906,
+      291,
+      958
+    ],
+    "R36": [
+      184,
+      902,
+      226,
+      957
+    ],
+    "Q13": [
+      707,
+      252,
+      747,
+      295
+    ],
+    "Q15": [
+      855,
+      249,
+      892,
+      294
+    ],
+    "R35": [
+      128,
+      902,
+      169,
+      950
+    ],
+    "R38": [
+      312,
+      913,
+      350,
+      960
+    ],
+    "R20": [
+      636,
+      256,
+      672,
+      296
+    ],
+    "R22": [
+      594,
+      359,
+      630,
+      406
+    ]
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "Q14 tem gancho superior inclinado, curvas no meio e gancho inferior ascendente à direita. R21 tem gancho superior mais horizontal e dois prolongamentos inferiores oblíquos; R37 tem organização superior distinta e curva inferior vertical com laço interior. R36 apresenta dois grupos de traços adjacentes e curva inferior, mas não reproduz o gancho superior de Q14. Não confirmar identidade gráfica integral.",
+      "R21 está dentro da faixa anelar oblíqua do diagrama principal; R36 e R37 estão na fileira de inscrições inferior esquerda, não diretamente ligados a um componente individual por linha-guia inequívoca. Q14 está entre dois traços curtos candidatos a operadores na expressão superior direita. A localização não permite transferir nome de peça ou grandeza.",
+      "Margem larga inclui pauta, traços de operadores e bordas de diagramas; margens negativas podem cortar tinta. Contagens de laços não equivalem a fonemas."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py e zoom_simbolos.py",
+    "execucao": "Reutilizadas as funções locais perfis, comparar e dependências do código recuperado; confrontadas com o código atual no GitHub. Executadas em Python/OpenCV sobre a imagem real. Agregação de medianas em script externo, não execução integral ou GUI nem alteração dos motores.",
+    "metodo": "10 regiões, 5 margens simétricas em pixels (-2,0,2,4,6); 45 pares distintos por margem, quatro máscaras por perfil. Comparações de mesma tinta entre caixa-base e as cinco margens para cada inscrição, inclusive a própria caixa. Custos menores indicam proximidade heurística, não probabilidade.",
+    "regioes": 10,
+    "perfis": 50,
+    "pares": 225,
+    "pares_validos": 225,
+    "controles": 50,
+    "autocontroles_exatos": 10,
+    "custos_Q14": {
+      "R21": [
+        0.842749,
+        0.838827,
+        0.759324,
+        0.898686,
+        0.91284
+      ],
+      "R37": [
+        0.890727,
+        0.834227,
+        0.822421,
+        0.972518,
+        0.952849
+      ],
+      "R36": [
+        0.749474,
+        0.651563,
+        0.647451,
+        0.734317,
+        0.876823
+      ],
+      "Q13": [
+        0.826441,
+        0.711855,
+        0.711105,
+        0.759534,
+        0.708309
+      ],
+      "Q15": [
+        0.866473,
+        0.793733,
+        0.768111,
+        0.783255,
+        0.767548
+      ]
+    },
+    "primeiro_lugar_Q14": [
+      "R36",
+      "R36",
+      "R36",
+      "R36",
+      "Q13"
+    ],
+    "controle_Q14": [
+      0.297613,
+      0,
+      0.345877,
+      0.618248,
+      0.670361
+    ],
+    "controle_margem6_intervalo": [
+      0.579155,
+      0.819696
+    ],
+    "lacunas_margem0": {
+      "Q14": [
+        2,
+        1,
+        3,
+        2
+      ],
+      "R21": [
+        3,
+        1,
+        2,
+        3
+      ],
+      "R37": [
+        3,
+        1,
+        3,
+        3
+      ],
+      "R36": [
+        2,
+        0,
+        3,
+        2
+      ]
+    },
+    "pares_trio_margem0": {
+      "R21_R37": 0.79726,
+      "R21_R36": 0.792145,
+      "R37_R36": 0.764415
+    },
+    "observacao": "R36 supera R21/R37 nas cinco margens, primeiro entre nove alternativas em quatro; Q13 vence na maior margem. Na caixa original, R21/R37 não são mais próximos entre si do que de R36. Os tratamentos divergem sobre quantidade de laços e controles de mesma tinta mudam substancialmente com margem. Não existe limiar validado de identidade."
+  },
+  "comparacao": "A análise visual não sustenta identidade integral do trio e o motor não oferece preferência robusta por R21/R37. A hipótese específica de mesma inscrição perde suporte; a possibilidade de compartilhamento parcial permanece. Não confundir R36 mais próximo com tradução ou classe gráfica confirmada.",
+  "classificacao": {
+    "confirmado": "225 comparações válidas; 50 controles de margem incluindo 10 autocontroles; contextos espaciais distintos; sensibilidade à caixa.",
+    "enfraquecido": "Q14–R21–R37 como recorrência da mesma unidade integral.",
+    "inconclusivo": "Identidade de R36 com Q14 e qualquer correspondência semântica ou fonética.",
+    "rejeitado": "Usar contagem de laços ou menor custo isolado como validação de tradução."
+  },
+  "resultado": {
+    "faces": 1,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "26d883f9a0bde5850cbe52feee08ad82c86450eb9fcf208426260e21b849ef34",
+    "resultados.json": "e579f2551139c2ef1c05a15f9987657f3c1e8e9806888e014625b182adb11983",
+    "topologia.png": "e24e299192f11de2890316f7b4ac74f6cc74460cd94296d76e4bc06b8d2f3473",
+    "recortes_contexto.png": "3cf35a049590c31129b3fbcaf392e762b313813a40fbf340bbcab031b7a88f6a"
+  },
+  "limites": "Uma única imagem e amostra dirigida; controles de mesma tinta não são variantes independentes. Margens e máscaras são perturbações da mesma foto, não novas evidências independentes. Não há gabarito semântico. Imagens privadas permanecem locais.",
+  "proximo": "Etapa 60: encerrar esta série de comparação de formas como método principal e mudar para alinhamento semântico de diagramas. Usar p85 e p82 e as descrições do autor para localizar referências com linha-guia ou relação espacial inequívoca; enumerar associações alternativas de conceitos (cristal, anel, plataforma, laser, frequência) sem atribuir nomes onde a correspondência não é única; usar motor existente de contexto/semântica e controle de permutação."
+}
