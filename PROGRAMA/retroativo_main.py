@@ -123,19 +123,6 @@ def abrir(parent=None, pasta=None):
     voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
     w.btn_voltar=voltar
     w.protocol('WM_DELETE_WINDOW',fechar)
-    if parent is not None:
-        anterior=parent.state()
-        def restaurar(event):
-            if event.widget is not w:return
-            try:
-                if parent.winfo_exists():
-                    parent.deiconify()
-                    if anterior=='zoomed':parent.state('zoomed')
-                    parent.lift()
-                    parent.after_idle(parent.focus_set)
-            except tk.TclError:pass
-        w.bind('<Destroy>',restaurar,add='+')
-        parent.withdraw()
     w.deiconify();w.lift();w.after_idle(w.focus_set)
     w.after(150,poll);return w
 
