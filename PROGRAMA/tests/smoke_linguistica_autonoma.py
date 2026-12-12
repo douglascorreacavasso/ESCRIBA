@@ -27,7 +27,7 @@ with tempfile.TemporaryDirectory() as td:
     c=la.load(out/'CORPUS_PROVISORIO.json');assert all(x['tokens']==['A',None,'C'] for x in c['linhas']),c
     assert r['etapas']['frequencias']['motivos']==[],r
     assert r['etapas']['validacao']['estado']=='aguarda_evidencia'
-    assert la.executar(base,out)['retomadas']==5
+    assert la.executar(base,out)['retomadas']==6
     assert la.executar(base,out,lambda:True)['estado']=='pausado'
     cc={'linhas':[{'tokens':['A','B','A','B','A','B'],'face_candidata':f'F{i}','rotulos':[]} for i in range(20)]}
     assert la.estrutura(cc,lambda:False)['permutacoes']==99
@@ -42,4 +42,17 @@ with tempfile.TemporaryDirectory() as td:
     assert len(g['cenarios'])==6 and not set(g['grupos_treino'])&set(g['grupos_reserva'])
     assert g['melhor_direcao'] is None
     assert any(a['bases_novas']>0 for s in g['cenarios'] for a in s['teste_afixos'])
+    # Motivos aprendidos apenas no treino; linhas únicas na reserva.
+    from escriba.segmentacao_concorrente import investigar_corpus
+    linhas=[dict(id=str(i),face_candidata='F'+str(i),tokens=['A','B','C','D']*5+[None,'X'+str(i)]) for i in range(20)]
+    s=investigar_corpus({'linhas':linhas})
+    assert s['estado']=='executado_exploratorio' and s['permutacoes']==19,s
+    assert not set(s['grupos_treino'])&set(s['grupos_reserva'])
+    assert s['cobertura']>s['controle_media'] and not s['confirmado']
+    for e in s['evidencias']:
+        for p in e['caminhos']:
+            assert not any(a<=20<b and t=='candidato' for a,b,t,_,_ in p['segmentos'])
+    assert investigar_corpus({'linhas':linhas},lambda:True)['estado']=='pausado'
+    for l in linhas:l['tokens']=['A','B','C','D']*5
+    assert investigar_corpus({'linhas':linhas})['estado']=='aguarda_evidencia'
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
