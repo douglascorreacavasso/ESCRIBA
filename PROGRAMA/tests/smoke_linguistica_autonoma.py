@@ -27,9 +27,19 @@ with tempfile.TemporaryDirectory() as td:
     c=la.load(out/'CORPUS_PROVISORIO.json');assert all(x['tokens']==['A',None,'C'] for x in c['linhas']),c
     assert r['etapas']['frequencias']['motivos']==[],r
     assert r['etapas']['validacao']['estado']=='aguarda_evidencia'
-    assert la.executar(base,out)['retomadas']==4
+    assert la.executar(base,out)['retomadas']==5
     assert la.executar(base,out,lambda:True)['estado']=='pausado'
     cc={'linhas':[{'tokens':['A','B','A','B','A','B'],'face_candidata':f'F{i}','rotulos':[]} for i in range(20)]}
     assert la.estrutura(cc,lambda:False)['permutacoes']==99
     assert la.estrutura(cc,lambda:True)['estado']=='pausado'
+    # Tres particoes alternativas, duas orientacoes, sem atravessar lacunas.
+    linhas=[]
+    for i in range(20):
+        linhas.append(dict(id=str(i),face_candidata='F'+str(i),rotulos=[],tokens=['A','B'+str(i),'C',None,'D'],caixas=[[.1,.2,.15,.3],[.16,.2,.21,.3],[.22,.2,.27,.3],None,[.4,.2,.45,.3]]))
+    c={'linhas':linhas}
+    assert all(None not in x[2] and not ('C' in x[2] and 'D' in x[2]) for x in la.unidades(c,.65))
+    g=la.gramatica_provisoria(c,lambda:False)
+    assert len(g['cenarios'])==6 and not set(g['grupos_treino'])&set(g['grupos_reserva'])
+    assert g['melhor_direcao'] is None
+    assert any(a['bases_novas']>0 for s in g['cenarios'] for a in s['teste_afixos'])
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
