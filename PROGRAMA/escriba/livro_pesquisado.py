@@ -10,7 +10,12 @@ class LivroPesquisado:
         self.base=Path(base or acervo_pesquisado())
         out=self.base/SAIDA
         r=json.loads((out/'RECONCILIACAO_FACES.json').read_text(encoding='utf8'))
-        self.faces=sorted(r['grupos'],key=lambda g:(not bool(g.get('rotulos_candidatos')),g.get('rotulos_candidatos',[]),g['id']))
+        def ordem(g):
+            rot=g.get('rotulos_candidatos',[])
+            nums=[int(x) for x in rot if str(x).isdigit()]
+            return (not bool(nums),min(nums,default=10**9),g['id'])
+        self.faces=sorted(r['grupos'],key=ordem)
+        self.pendentes=r.get('detalhes_sem_referencia',[])
         self.linhas={}
         p=out/'CORPUS_PROVISORIO.json'
         if p.is_file():
@@ -21,12 +26,17 @@ class LivroPesquisado:
     def nome(self,i):
         g=self.faces[i];r=', '.join(g.get('rotulos_candidatos',[]))
         return (f'[{r}?] ' if r else '')+g['id']+' • '+str(len(g.get('vistas',[])))+' vista(s)'
-    def imagem(self,i,marcar=True,tamanho=(900,1250)):
-        g=self.faces[i];ref=g['referencia'];p=(self.base/ref['arquivo']).resolve()
+    def vistas(self,i):
+        g=self.faces[i];rows=[g['referencia']];vistos={g['referencia']['sha256']}
+        for r in g.get('vistas',[])+g.get('detalhes',[]):
+            if r['sha256'] not in vistos:rows.append(r);vistos.add(r['sha256'])
+        return rows
+    def imagem(self,i,marcar=True,tamanho=(900,1250),vista=0):
+        g=self.faces[i];ref=self.vistas(i)[vista];p=(self.base/ref['arquivo']).resolve()
         if not p.is_relative_to(self.base.resolve()):raise ValueError('Imagem fora do acervo')
         with Image.open(p) as src:
             im=src.convert('RGB');im.thumbnail(tamanho)
-        if marcar:
+        if marcar and vista==0:
             d=ImageDraw.Draw(im);w,h=im.size
             for l in self.linhas.get(g['id'],[]):
                 def xy(b):return tuple(round(v*(w if k%2==0 else h)) for k,v in enumerate(b))
