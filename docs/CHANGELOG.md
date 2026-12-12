@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.6
+- Empacotamento de modelo Qwen2.5-0.5B-Instruct Q4_K_M e runtimes llama.cpp CPU/Vulkan com versões, hashes, licenças e proveniência fixados.
+- Inferência local restrita à fila; fallback automático, modo CPU/desativado, registro de backend e tempo.
+- Novo autoteste de inferência real no aplicativo instalado como condição de publicação; regressão do fallback e das ações inválidas.
+- Três BATs preservados; nenhum modelo ou DLL grande versionado na raiz. 2.4.5 homologada; homologação 2.4.6 acionada. GPU física e tradução real ainda não homologadas.
+
 # ESCRIBA 2.4.5
 - Léxico semântico localizado integrado à tarefa de contexto; fila automática de regiões para revisão, busca de sequências e interpretações concorrentes com proveniência.
 - Indicadores semânticos e coleta das âncoras/transcrição revisada pelo BAT existente; invalidação seletiva de checkpoints.
