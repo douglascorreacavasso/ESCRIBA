@@ -1,4 +1,4 @@
-param([string]$Repositorio=(Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),[string]$OrigemExtra='')
+param([string]$Repositorio=(Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),[string]$OrigemExtra='',[switch]$NaoAbrir)
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path -LiteralPath $Repositorio).Path
 if (!(Test-Path -LiteralPath (Join-Path $repo 'PROGRAMA\main.py')) -or !(Test-Path -LiteralPath (Join-Path $repo 'TREINAMENTO'))) {throw 'Execute na raiz do clone ESCRIBA.'}
@@ -66,6 +66,15 @@ function Copy-Research($file,$rel,$label) {
     }
     $records.Add([ordered]@{origem=$label;arquivo=$rel.Replace('\','/');bytes=$file.Length;sha256=$hash;partes=$parts})
 }
+function Get-ResearchFiles($folder) {
+    if ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint) {return}
+    foreach ($f in (Get-ChildItem -LiteralPath $folder.FullName -Force)) {
+        if ($f.Attributes -band [IO.FileAttributes]::ReparsePoint) {continue}
+        if ($f.PSIsContainer) {
+            if ($f.Name -notin @('.git','.venv','__pycache__','build','dist','_internal','cache-instalacao','logs')) {Get-ResearchFiles $f}
+        } else {$f}
+    }
+}
 foreach ($root in $roots) {
     if (!$root.path -or !(Test-Path -LiteralPath $root.path -PathType Container)) {continue}
     $base=(Resolve-Path -LiteralPath $root.path).Path.TrimEnd('\')
@@ -78,13 +87,15 @@ foreach ($root in $roots) {
     $targets=@()
     if ($isData -or (Split-Path -Leaf $base) -eq '_ESCRIBA_RETROATIVO') {$targets+=Get-Item -LiteralPath $base}
     else {
-        $p=Join-Path $base '_ESCRIBA_RETROATIVO'
-        if (Test-Path -LiteralPath $p -PathType Container) {$targets+=Get-Item -LiteralPath $p}
+        foreach ($sub in @('_ESCRIBA_RETROATIVO','PROCESSAR\_ESCRIBA_RETROATIVO','RESERVA\_ESCRIBA_RETROATIVO')) {
+            $p=Join-Path $base $sub
+            if (Test-Path -LiteralPath $p -PathType Container) {$targets+=Get-Item -LiteralPath $p}
+        }
         $p=Join-Path $base 'REVISOES_FACES.json'
         if (Test-Path -LiteralPath $p -PathType Leaf) {$targets+=Get-Item -LiteralPath $p}
     }
     foreach ($t in $targets) {
-        $files=if ($t.PSIsContainer) {Get-ChildItem -LiteralPath $t.FullName -File -Recurse -Force} else {@($t)}
+        $files=if ($t.PSIsContainer) {Get-ResearchFiles $t} else {@($t)}
         foreach ($f in $files) {
             $rel=$f.FullName.Substring($base.Length).TrimStart('\')
             if ($rel -match '(^|\\)(\.git|\.venv|__pycache__|build|dist|_internal|cache-instalacao|logs)(\\|$)' -or $f.Name -match '(?i)credential|secret|token|password|^\.env') {continue}
@@ -100,6 +111,6 @@ Write-Host "Copiados/verificados: $($records.Count). Avisos: $($warnings.Count).
 Write-Host "Destino: $dest"
 Write-Host 'Revise os arquivos e use Commit + Push no GitHub Desktop. Nenhum push automatico foi realizado.'
 if ($warnings.Count) {$warnings | ForEach-Object {Write-Host $_ -ForegroundColor Yellow}}
-Start-Process explorer.exe -ArgumentList ('"'+$dest+'"')
+if (!$NaoAbrir) {Start-Process explorer.exe -ArgumentList ('"'+$dest+'"')}
 if ($warnings.Count) {exit 3}
 exit 0
