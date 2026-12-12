@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.4
+- Investigação de raízes distribucionais no motor gramatical existente, com formas distintas no treino e contextos inéditos na reserva.
+- Exclusão de lacunas e de formas repetidas entre partições; evidências rastreáveis e indicador na central.
+- Invalidação seletiva do checkpoint gramatical, preservando o restante da investigação.
+- 2.4.3 aprovada em todos os testes automatizados previstos; homologação 2.4.4 acionada. Nenhuma tradução nova confirmada.
+
 # ESCRIBA 2.4.3
 - Biblioteca offline de cinco amostras literárias históricas, com fontes e proveniência.
 - Comparação por janelas de tamanho equivalente; resultado único, sem duplicação do motor de perfis.
