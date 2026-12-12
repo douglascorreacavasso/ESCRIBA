@@ -1,0 +1,347 @@
+{
+  "etapa": 64,
+  "base": "da6b6eeae0bf36b8fe5a410ffd071dd7709c9757",
+  "objetivo": "Segmentar três linhas superiores da primeira coluna visual da página 12 em grupos espaciais neutros e testar repetições sem redução extrema de escala.",
+  "fontes": [
+    {
+      "arquivo": "f277.5.png",
+      "video": "1 a 13.mp4",
+      "instante_s": 277.5,
+      "sha256": "3902d65cb74d6b2f7c6359b9be696b3ea8dbce11aa158e3419e45d99766c1b8c"
+    },
+    {
+      "arquivo": "f277.png",
+      "video": "1 a 13.mp4",
+      "instante_s": 277,
+      "sha256": "5425977680266210eaa4119fdcf6efce217bbdf5fe20fce460600b88e7673c5f"
+    }
+  ],
+  "caixas_px": [
+    {
+      "L1G1": [
+        106,
+        417,
+        126,
+        460
+      ],
+      "L1G2": [
+        126,
+        417,
+        147,
+        460
+      ],
+      "L1G3": [
+        146,
+        417,
+        165,
+        460
+      ],
+      "L1G4": [
+        165,
+        417,
+        207,
+        460
+      ],
+      "L1G5": [
+        215,
+        417,
+        265,
+        460
+      ],
+      "L1G6": [
+        264,
+        417,
+        316,
+        460
+      ],
+      "L2G1": [
+        94,
+        460,
+        120,
+        492
+      ],
+      "L2G2": [
+        121,
+        460,
+        155,
+        492
+      ],
+      "L2G3": [
+        157,
+        460,
+        204,
+        492
+      ],
+      "L2G4": [
+        210,
+        460,
+        255,
+        492
+      ],
+      "L2G5": [
+        258,
+        460,
+        301,
+        492
+      ],
+      "L2G6": [
+        302,
+        460,
+        343,
+        492
+      ],
+      "L3G1": [
+        91,
+        491,
+        113,
+        524
+      ],
+      "L3G2": [
+        118,
+        491,
+        166,
+        524
+      ],
+      "L3G3": [
+        171,
+        491,
+        220,
+        524
+      ],
+      "L3G4": [
+        222,
+        491,
+        250,
+        524
+      ],
+      "L3G5": [
+        250,
+        491,
+        279,
+        524
+      ],
+      "L3G6": [
+        278,
+        491,
+        330,
+        524
+      ]
+    },
+    {
+      "L1G1": [
+        92,
+        417,
+        111,
+        460
+      ],
+      "L1G2": [
+        112,
+        417,
+        131,
+        460
+      ],
+      "L1G3": [
+        131,
+        417,
+        150,
+        460
+      ],
+      "L1G4": [
+        151,
+        417,
+        191,
+        460
+      ],
+      "L1G5": [
+        199,
+        417,
+        246,
+        460
+      ],
+      "L1G6": [
+        245,
+        417,
+        298,
+        460
+      ],
+      "L2G1": [
+        80,
+        458,
+        105,
+        489
+      ],
+      "L2G2": [
+        107,
+        458,
+        140,
+        489
+      ],
+      "L2G3": [
+        143,
+        458,
+        189,
+        489
+      ],
+      "L2G4": [
+        194,
+        458,
+        237,
+        489
+      ],
+      "L2G5": [
+        243,
+        458,
+        284,
+        489
+      ],
+      "L2G6": [
+        285,
+        458,
+        323,
+        489
+      ],
+      "L3G1": [
+        77,
+        489,
+        98,
+        522
+      ],
+      "L3G2": [
+        104,
+        489,
+        150,
+        522
+      ],
+      "L3G3": [
+        156,
+        489,
+        204,
+        522
+      ],
+      "L3G4": [
+        205,
+        489,
+        231,
+        522
+      ],
+      "L3G5": [
+        231,
+        489,
+        261,
+        522
+      ],
+      "L3G6": [
+        260,
+        489,
+        312,
+        522
+      ]
+    }
+  ],
+  "transcricao_posicional": [
+    [
+      "L1G1",
+      "L1G2",
+      "L1G3",
+      "L1G4",
+      "L1G5",
+      "L1G6"
+    ],
+    [
+      "L2G1",
+      "L2G2",
+      "L2G3",
+      "L2G4",
+      "L2G5",
+      "L2G6"
+    ],
+    [
+      "L3G1",
+      "L3G2",
+      "L3G3",
+      "L3G4",
+      "L3G5",
+      "L3G6"
+    ]
+  ],
+  "nota_transcricao": "Inventário posicional da esquerda para a direita, não leitura nem identificação de unidades linguísticas. Seis regiões selecionadas por linha são escolha operacional; algumas caixas se sobrepõem, marcas adjacentes podem ser cortadas ou excluídas.",
+  "tentativa_visual": {
+    "observacoes": [
+      "Inspeção da primeira coluna em ampliação de quatro vezes (não aumenta resolução nativa). Na primeira linha, traços isolados alternam com grupos de curvas, pontos e ligações; nas seguintes, limites dos grupos são ambíguos.",
+      "L3G2 e L3G6, melhor par sob as duas margens, apresentam curvas e marcas inferiores, porém a sequência e as articulações são diferentes. L2G4 e L2G5 compartilham curvas alongadas, mas seus traços centrais e marcas adjacentes diferem. L2G4/L3G2 também não constituem repetição integral inequívoca.",
+      "As nove melhores comparações foram inspecionadas visualmente; nenhuma justifica fundir IDs ou atribuir pronúncia. As pautas horizontais interferem na segmentação."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py e variantes de zoom_simbolos.py",
+    "execucao": "Execução real em Python/OpenCV de perfis e comparar da cópia local de funções da etapa 58. Não executado programa completo/GUI. Orquestração externa.",
+    "motor_sha256": "44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b",
+    "metodo": "18 grupos, 153 pares distintos com duas margens (0 e +2 px), quatro máscaras por perfil, mediana de custo; controle 18x18 com segundo frame da mesma tinta. Menor custo indica proximidade heurística.",
+    "comparacoes_validas": 306,
+    "comparacoes_controle": 324,
+    "controles_top1": "16/18",
+    "ranks_controle": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      10,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "melhores": [
+      {
+        "par": "L3G2/L3G6",
+        "custos": [
+          0.633504,
+          0.694382
+        ]
+      },
+      {
+        "par": "L2G4/L2G5",
+        "custos": [
+          0.611157,
+          0.719266
+        ]
+      },
+      {
+        "par": "L2G4/L3G2",
+        "custos": [
+          0.727142,
+          0.649642
+        ]
+      }
+    ],
+    "limite": "Reconhecimento de mesma tinta em frames adjacentes não é reconhecimento de variantes; dois controles não ficaram em primeiro lugar. Não há limiar validado de identidade."
+  },
+  "comparacao": "Nenhuma repetição integral validada. Os 18 IDs permanecem distintos por precaução, sem afirmar que sejam 18 caracteres diferentes. A transcrição posicional é rastreável, mas não resolve a escrita nem sua gramática.",
+  "resultado": {
+    "faces": 1,
+    "linhas_parciais": 3,
+    "grupos": 18,
+    "palavras_traduzidas": 0,
+    "fonemas_confirmados": 0,
+    "significados_confirmados": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "resultados.json": "f82a115210441802bc12e3231d2d3bcfdcfc7a25fb25a6b05d18a21ec3e9d988",
+    "analisar.py": "123121546b4f27e661f64940a70fcf21249ea3381cb2bbb0a13bb954cbd320dc",
+    "transcricao_posicional.png": "4b664e4d0650d007a0defcb7d1163f536b13c10bb492cbb8880276bc52f31829",
+    "pares.jpg": "393f614b5c4daf5c3fd5f76a0e36b89a9add928b842af3c37864784c4842f016"
+  },
+  "limites": "Amostra pequena, duas capturas da mesma face, recortes de 19 a 52 pixels de largura, segmentação manual não validada, sem referência bilíngue. A falta de alinhamento inscrição-significado impede confirmar tradução. Imagens privadas não publicadas.",
+  "proximo": "Priorizar recuperação de qualquer alinhamento explícito entre inscrição e significado já fornecido pelo autor, em particular os sete males da p21 e a pista final traição. Se nenhuma correspondência localizada puder ser recuperada, solicitar uma única amostra de texto com tradução e localização exata, em vez de repetir comparações gráficas sem ganho lexical."
+}
