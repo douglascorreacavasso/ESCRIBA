@@ -1,0 +1,309 @@
+{
+  "etapa": 63,
+  "base": "d6b485590296b5170a57851117401063f8476ce3",
+  "objetivo": "Testar se cabeçalhos de três colunas das páginas 12 e 24 reaparecem no início do texto correspondente, com comparação a regiões internas de controle.",
+  "fontes": [
+    {
+      "id": "12L",
+      "arquivo": "1 a 13.mp4",
+      "instante_s": 277.5,
+      "sha256_frame": "3902d65cb74d6b2f7c6359b9be696b3ea8dbce11aa158e3419e45d99766c1b8c"
+    },
+    {
+      "id": "12M",
+      "arquivo": "1 a 13.mp4",
+      "instante_s": 275.5,
+      "sha256_frame": "9d2504ce60ae7b446f71b9415a4c64ea8f368fd99ea779a2a73609fb8f391ff5"
+    },
+    {
+      "id": "12R",
+      "arquivo": "1 a 13.mp4",
+      "instante_s": 273,
+      "sha256_frame": "11b6ad2f3958b8b39f75836567eef631b6cc9d014f9a45e2f496b5d892a05d5c"
+    },
+    {
+      "id": "12full",
+      "arquivo": "1 a 13.mp4",
+      "instante_s": 270,
+      "sha256_frame": "c734568c4be0ea45c3014ed448eaa2f1f371540ffa737e6b9fb45d5cc3229b"
+    },
+    {
+      "id": "24",
+      "arquivo": "1000878216.png",
+      "sha256": "3d3e964c985bcbf4f521756b74a996d7caea284c27611292e793483bb3107162",
+      "nota": "Derivado da foto WEBP recuperada na etapa 62, 1000x1333."
+    }
+  ],
+  "caixas_px": {
+    "12/1": [
+      "12L",
+      [
+        108,
+        331,
+        298,
+        405
+      ],
+      [
+        94,
+        424,
+        342,
+        492
+      ],
+      [
+        93,
+        588,
+        328,
+        654
+      ]
+    ],
+    "12/2": [
+      "12M",
+      [
+        205,
+        255,
+        408,
+        345
+      ],
+      [
+        184,
+        361,
+        454,
+        442
+      ],
+      [
+        184,
+        546,
+        448,
+        615
+      ]
+    ],
+    "12/3": [
+      "12R",
+      [
+        153,
+        237,
+        442,
+        348
+      ],
+      [
+        161,
+        377,
+        447,
+        466
+      ],
+      [
+        161,
+        592,
+        445,
+        674
+      ]
+    ],
+    "24/1": [
+      "24",
+      [
+        180,
+        317,
+        340,
+        390
+      ],
+      [
+        120,
+        421,
+        393,
+        491
+      ],
+      [
+        143,
+        688,
+        400,
+        759
+      ]
+    ],
+    "24/2": [
+      "24",
+      [
+        473,
+        279,
+        603,
+        362
+      ],
+      [
+        416,
+        383,
+        710,
+        453
+      ],
+      [
+        423,
+        648,
+        711,
+        719
+      ]
+    ],
+    "24/3": [
+      "24",
+      [
+        762,
+        325,
+        891,
+        388
+      ],
+      [
+        728,
+        410,
+        945,
+        480
+      ],
+      [
+        730,
+        680,
+        942,
+        750
+      ]
+    ]
+  },
+  "ordem_caixas": [
+    "fonte",
+    "cabeçalho",
+    "região inicial",
+    "região interna"
+  ],
+  "controle_caixas_12full": {
+    "12/1": [
+      28,
+      402,
+      148,
+      453
+    ],
+    "12/2": [
+      184,
+      396,
+      308,
+      454
+    ],
+    "12/3": [
+      325,
+      391,
+      457,
+      454
+    ]
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "Na p12 há um emblema radiado e título comum, três linhas introdutórias e três cabeçalhos separados por barras ornamentadas. Na p24 há três desenhos circulares individuais, cada qual acima de um cabeçalho e uma coluna; os separadores são linhas verticais simples com interrupções. Não assumir que as três categorias sejam as mesmas nas duas faces.",
+      "Os três cabeçalhos da p12 diferem visualmente entre si, e os da p24 também. As imagens de aproximação mostram grupos de traços, porém não permitem estabelecer fronteiras de palavras nem direção de leitura.",
+      "Revisão das 12 janelas da coluna correspondente e das seis melhores janelas entre faces: nenhuma reprodução integral inequívoca. O cabeçalho 24/3 aparece como melhor candidato em todas as seis janelas entre faces selecionadas, mas os recortes mostram fragmentos, não a sequência completa."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "rastreio_narrativo.py",
+    "blob_sha": "1061c6a29d2259da4aade3bc08e17cef17cb5019",
+    "funcoes": [
+      "preparar",
+      "extrair",
+      "buscar"
+    ],
+    "execucao": "Executadas funções copiadas do módulo existente, em Python/OpenCV, sobre recortes reais. Importadas da cópia local da etapa 54. Sem execução da GUI ou alteração do motor.",
+    "motor_sha256": "a7db67b83e6c548c08e66b31768b1af6b9e4e5b96bd9be4c4b664385904981e7",
+    "escalas_busca": [
+      0.22,
+      0.28,
+      0.34,
+      0.4,
+      0.46,
+      0.52,
+      0.58,
+      0.64
+    ],
+    "escalas_controle": [
+      0.32,
+      0.4,
+      0.48,
+      0.56,
+      0.64,
+      0.72,
+      0.8
+    ],
+    "comparacoes": 72,
+    "validas": 72,
+    "controles": 9,
+    "validos": 9,
+    "top1_mesma_tinta": "3/3",
+    "correlacoes_controles_diagonais": [
+      0.577163,
+      0.485475,
+      0.58228
+    ],
+    "mediana_inicio": 0.245617,
+    "mediana_interior": 0.243623,
+    "propria_coluna_inicio_supera_interior": "3/6",
+    "correlacoes_propria_coluna": [
+      [
+        "12/1",
+        0.243991,
+        0.272124
+      ],
+      [
+        "12/2",
+        0.270565,
+        0.255608
+      ],
+      [
+        "12/3",
+        0.207611,
+        0.22041
+      ],
+      [
+        "24/1",
+        0.246408,
+        0.229481
+      ],
+      [
+        "24/2",
+        0.250539,
+        0.247196
+      ],
+      [
+        "24/3",
+        0.305679,
+        0.313759
+      ]
+    ],
+    "melhor_entre_faces": {
+      "origem": "24/3",
+      "destino": "12/3",
+      "regiao": "inicio",
+      "correlacao": 0.326982,
+      "escala": 0.4
+    },
+    "escalas_vencedoras": {
+      "0.22": 48,
+      "0.28": 16,
+      "0.34": 4,
+      "0.40": 2,
+      "0.46": 2
+    },
+    "nota": "Pontuações heurísticas não são probabilidades. A preferência pela menor escala em 48/72 comparações e as janelas fragmentárias limitam o reconhecimento de títulos completos. Controles positivos são a mesma tinta em enquadramentos distintos, não variantes independentes. Regiões internas são controles de posição, não negativos lexicais confirmados."
+  },
+  "comparacao": "As duas tentativas não sustentam repetição integral dos cabeçalhos no começo das colunas. A mediana inicial e interna é semelhante, e a própria coluna favorece o início em apenas três de seis casos. Não excluir repetição de termos ou formas reduzidas. Nenhuma identidade semântica entre categorias foi demonstrada.",
+  "resultado": {
+    "faces": 2,
+    "cabecalhos": 6,
+    "regioes_textuais": 12,
+    "buscas": 72,
+    "controles": 9,
+    "palavras_traduzidas": 0,
+    "fonemas_confirmados": 0,
+    "significados_confirmados": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Recortes manuais, escalas extremas, perspectiva e desfoque, região inicial visualmente superior sem assumir direção de leitura. Não há gabarito de escrita independente. Imagens privadas mantidas locais. Sem tradução literal.",
+  "artefatos": {
+    "resultados.json": "e325f4d6813eecd8827ed2e00fcd8b6fd912e14b8bbd3321d5dfd151554347b3",
+    "colunas.jpg": "ee166c453e9b2e04ea7b237860a06cbf1dd155d19e7df1ba0be33c3eaec6a4ff",
+    "janelas.jpg": "16c7394b1b594dbb1ceced88f144d34bfbf00978a27dd5d6836537402a29dd14",
+    "frames.jpg": "e38845fa952613e067cce3b05042b5a600867a8af4c7b301f6fe9a0b9a3ef863"
+  },
+  "proximo": "Etapa 64: interromper busca de títulos inteiros. Priorizar segmentação manual de pequenos grupos em linhas nítidas da p12, construir transcrição neutra com identificadores e testar repetições dentro de uma linha e entre linhas, sem depender de redução extrema de escala. Separar recorrência gráfica de significado e reportar se a ausência de pares texto-tradução impede decifração."
+}
