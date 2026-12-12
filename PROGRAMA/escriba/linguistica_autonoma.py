@@ -10,6 +10,7 @@ from .lingua import perfil,texto_linhas
 from .validacao_transcricao import preparar,separar
 from .decifracao_faces import decifrar
 from .ia_planejador import escolher
+from .gramatica import analisar_unidades
 from .texto_prioritario import VERSAO as V_TEXTO
 
 VERSAO=1
@@ -115,6 +116,56 @@ def contextos(c):
     return dict(estado='executado_exploratorio',rotulos_contextuais_disponiveis=sorted({x for l in c['linhas'] for x in l['rotulos'] if x in temas}),contrastes=rows,
        aviso='Pistas tematicas historicas do autor; rótulos observados nao sao faces validadas. Nenhuma palavra localizada pelo contexto.')
 
+def unidades(c,limiar):
+    # Não atravessar lacunas, sobreposições nem limites detectados.
+    for l in c['linhas']:
+        buf=[];ids=[];prev=None;n=0
+        for i,(t,b) in enumerate(zip(l['tokens'],l['caixas'])):
+            corte=t is None or b is None
+            if not corte and prev is not None:
+                gap=b[0]-prev[2]
+                corte=gap>limiar*max(b[2]-b[0],prev[2]-prev[0]) or gap<0
+            if corte and buf:
+                yield l['face_candidata'],(l['id'],n),tuple(buf),tuple(ids)
+                n+=1;buf=[];ids=[]
+            if t is None or b is None:prev=None;continue
+            buf.append(t);ids.append(str(i));prev=b
+        if buf:yield l['face_candidata'],(l['id'],n),tuple(buf),tuple(ids)
+
+def gramatica_provisoria(c,cancelar):
+    faces=sorted({l['face_candidata'] for l in c['linhas']},key=lambda x:digest(x))
+    if len(faces)<3:return dict(estado='aguarda_evidencia',motivo='Menos de tres grupos candidatos para particao')
+    reserva=set(faces[::5]);cenarios=[]
+    for limiar in (.35,.65,1.0):
+        rows=list(unidades(c,limiar))
+        treino=[r for r in rows if r[0] not in reserva]
+        teste=[r for r in rows if r[0] in reserva]
+        if not treino or not teste:continue
+        for direcao in ('registrada','inversa'):
+            if cancelar():return dict(estado='pausado')
+            g=analisar_unidades(treino,direcao,suporte=2,limite=100)
+            seq=lambda r:r[2] if direcao=='registrada' else r[2][::-1]
+            bases=defaultdict(set)
+            for row in treino:
+                v=seq(row)
+                for n in range(1,min(3,len(v)-1)+1):
+                    bases[('prefixo',v[:n])].add(v[n:])
+                    bases[('sufixo',v[-n:])].add(v[:-n])
+            # Avalia afixos escolhidos exclusivamente no treino em bases inéditas.
+            evid=[]
+            for a in g['afixos_candidatos']:
+                side=a['tipo'];k=tuple(a['grupos']);novas=set();grupos=set();oc=0
+                for row in teste:
+                    v=seq(row);n=len(k)
+                    if len(v)<=n:continue
+                    p,b=(v[:n],v[n:]) if side=='prefixo' else (v[-n:],v[:-n])
+                    if p==k and b not in bases[(side,k)]:
+                        novas.add(b);grupos.add(row[0]);oc+=1
+                evid.append(dict(tipo=side,grupos=list(k),bases_novas=len(novas),grupos_reservados=len(grupos),ocorrencias=oc))
+            cenarios.append(dict(limiar_gap=limiar,direcao=direcao,unidades_treino=len(treino),unidades_reserva=len(teste),gramatica=g,teste_afixos=evid))
+    return dict(estado='executado_exploratorio' if cenarios else 'aguarda_evidencia',grupos_treino=sorted(set(faces)-reserva),grupos_reserva=sorted(reserva),cenarios=cenarios,melhor_direcao=None,
+      aviso='Segmentos por espaco, nao palavras. Reserva por grupo candidato, sem garantia de independencia fisica. Afixos em bases novas sao evidencia exploratoria; nao definem morfemas, direcao ou traducao. Cenarios nao selecionados pelo conjunto reservado.')
+
 def referencias(base):
     # Corpus de referência fornecido localmente com metadados explícitos.
     p=base/'REFERENCIAS_LINGUISTICAS'
@@ -179,7 +230,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     gravar(out/'CORPUS_PROVISORIO.json',c)
     refs=list(referencias(base));rev=base/'TRANSCRICAO_REVISADA.json'
     key=digest([VERSAO,c,[(m,h) for m,_,h in refs],hashfile(rev) if rev.is_file() else None])
-    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'validacao':lambda:validacao(base,c,refs,cancelar)}
+    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'validacao':lambda:validacao(base,c,refs,cancelar)}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL')
@@ -201,6 +252,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
                 with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(key,a,canon(r)))
             feitos[a]=r
     pendencias=[dict(tarefa=a,motivo=r.get('motivo',r['estado'])) for a,r in feitos.items() if r['estado'] in ('aguarda_evidencia','erro')]
-    result=dict(versao=VERSAO,referencias_locais=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
+    cobertura=dict(componentes=c['componentes'],tokens_identificados=sum(t is not None for l in c['linhas'] for t in l['tokens']),lacunas=sum(t is None for l in c['linhas'] for t in l['tokens']),grupos_com_linhas=len({l['face_candidata'] for l in c['linhas']}))
+    result=dict(versao=VERSAO,cobertura=cobertura,referencias_locais=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
     gravar(out/'RELATORIO_LINGUISTICO.json',result)
     return result
