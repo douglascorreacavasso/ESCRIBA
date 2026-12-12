@@ -1,0 +1,163 @@
+{
+  "etapa": 54,
+  "base": "0baa3c69cc2e581db21058d7c06ee986e173f369",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Investigar inscrição inferior e blocos laterais da p21, sem alterar motores nem atribuir traduções não comprovadas.",
+  "fontes": [
+    {
+      "arquivo": "p21.png",
+      "origem": "Biblioteca; imagem PNG de investigação anterior, não o WEBP bruto",
+      "sha256": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef",
+      "dimensoes": [
+        1152,
+        1536
+      ]
+    },
+    {
+      "arquivo": "TREINAMENTO/investigacao_semantica_53.json",
+      "blob_sha": "543925429029ce44ab293d70de52f57ca62ceb0e"
+    },
+    {
+      "arquivo": "TREINAMENTO/investigacao_semantica_52.json"
+    },
+    {
+      "arquivo": "PROGRAMA/escriba/rastreio_narrativo.py",
+      "blob_sha": "1061c6a29d2259da4aade3bc08e17cef17cb5019"
+    }
+  ],
+  "caixas_px": {
+    "I": [
+      462,
+      1352,
+      744,
+      1493
+    ],
+    "L": [
+      146,
+      980,
+      403,
+      1430
+    ],
+    "R": [
+      790,
+      970,
+      1098,
+      1460
+    ]
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "A inscrição inferior apresenta sucessão horizontal de hastes, laços e ganchos. Cinco zonas gráficas candidatas podem ser delimitadas aproximadamente, mas não equivalem a cinco caracteres ou palavras; traços vizinhos se aproximam e sobrepõem.",
+      "Os sete círculos escuros se organizam em três pares laterais aproximadamente à mesma altura e um círculo axial inferior; a disposição é distinta da série linear superior. O contorno claro adicional não é confirmado como tinta intencional.",
+      "A figura central compartilha com as sementes superiores contorno afilado, divisões internas e, particularmente com S6/S7 (figuras, não inscrições), travessão ou divisão transversal e setores; a composição não é cópia inequívoca de nenhuma figura. A legenda inferior pode designar a figura, um conceito coletivo, uma conclusão ou outra unidade; não se demonstrou que enumere os sete males.",
+      "Inspeção dos 21 recortes retornados: não há repetição integral inequívoca. S5/I compartilha um laço parcial mas não a estrutura completa; S6/I é trecho curvo, S6/R é fragmentário e inclui tinta pouco resolvida."
+    ],
+    "ancora": "Relato do autor recuperado: ganância antecede tempestade; sete males posteriores; último possivelmente traição; episódio da esposa tem versões divergentes. Nenhum alinhamento lexical."
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "rastreio_narrativo.py",
+    "funcoes": [
+      "preparar",
+      "extrair",
+      "excluir_estruturas",
+      "buscar"
+    ],
+    "execucao": "Funções copiadas do arquivo recuperado e executadas isoladamente em Python/OpenCV, sem GUI ou módulo integral. Máscara sem filtro de componentes grandes para I; filtro estrutural para L/R. Escalas I .65,.85,1,1.25,1.6,2; L/R escalas originais. Caixas laterais conservadoras, não cobertura integral.",
+    "correlacoes": {
+      "S1": [
+        0.350141,
+        0.383397,
+        0.431905
+      ],
+      "S2": [
+        0.346654,
+        0.323313,
+        0.324825
+      ],
+      "S3": [
+        0.337435,
+        0.420911,
+        0.434205
+      ],
+      "S4": [
+        0.374801,
+        0.400773,
+        0.420209
+      ],
+      "S5": [
+        0.380955,
+        0.447862,
+        0.424331
+      ],
+      "S6": [
+        0.431738,
+        0.428689,
+        0.500626
+      ],
+      "S7": [
+        0.296073,
+        0.347281,
+        0.425687
+      ]
+    },
+    "ordem_colunas": [
+      "I",
+      "L",
+      "R"
+    ],
+    "melhores_janelas": {
+      "I": {
+        "id": "S6",
+        "caixa": [
+          698,
+          1434,
+          733,
+          1493
+        ],
+        "escala": 0.65,
+        "correlacao": 0.431738
+      },
+      "R": {
+        "id": "S6",
+        "caixa": [
+          857,
+          1396,
+          874,
+          1424
+        ],
+        "escala": 0.32,
+        "correlacao": 0.500626
+      }
+    },
+    "controles_mesma_tinta": 7,
+    "correlacoes_controles": [
+      1,
+      1,
+      1,
+      0.999087,
+      1,
+      1,
+      1
+    ],
+    "observacao": "12 das 14 buscas laterais preferiram escala .32; 6 de 7 buscas inferiores preferiram .65, menor escala testada. Melhores escores não são probabilidades, e recortes fragmentários não confirmam variantes."
+  },
+  "comparacao": "Ambas as abordagens não sustentam repetição integral identificável; ausência de correspondência não exclui relação semântica ou composição de componentes. A semelhança numérica dos sete círculos não estabelece pareamento nem direção.",
+  "classificacao": {
+    "confirmado": "Na imagem recuperada: disposição de sete figuras superiores, legenda grande inferior e três pares de círculos escuros laterais mais um axial. Execução de 21 buscas e 7 controles.",
+    "hipotese": "Figura inferior como motivo coletivo, legenda como título/conceito/síntese ou conclusão. Associação das sete sementes aos sete círculos sem correspondência individual.",
+    "inconclusivo": "Leitura, segmentação, sentido da legenda e relação lexical com S1–S7.",
+    "enfraquecido": "Interpretação de que a legenda inferior repita literalmente os sete nomes; nenhum dos sete foi reconhecido integralmente, sem excluir escrita reduzida ou variantes."
+  },
+  "resultado": {
+    "buscas": 21,
+    "controles": 7,
+    "identidades_confirmadas": 0,
+    "simbolos_com_significado_confirmado": 0,
+    "palavras_traduzidas": 0,
+    "fonemas_confirmados": 0,
+    "paginas_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Uma face e regiões parciais; foto PNG coincide com hash da etapa 53, WEBP original não recuperado nesta rodada. Caligrafia pequena e baixo contraste; sem controle de variantes reais. Não há tradução integral. Imagens e recortes mantidos locais.",
+  "proximo": "Abandonar como método principal a busca de legenda inteira reduzida: segmentar manualmente unidades gráficas candidatas de I e de S1–S7, buscar recorrências estruturais em escrita independente, começando por emblemas grandes da p19/face oposta e páginas de temas conhecidos, usar módulos existentes e controles negativos. Não inferir significado a partir de similaridade isolada."
+}
