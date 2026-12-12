@@ -183,7 +183,7 @@ class App(tk.Tk):
             self.stage.configure(values=['original','caixas']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2)
             self.pages.delete(0,'end');self.groups.delete(0,'end');self.members.delete(0,'end');self.canvas.delete('all')
             for i in range(len(self.pesquisado.faces)):self.pages.insert('end',self.pesquisado.nome(i))
-            self.status.configure(text=f'Acervo automático • {len(self.pesquisado.faces)} grupos candidatos / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
+            self.status.configure(text=f'Acervo automático • {self.pesquisado.total_grupos} grupos candidatos + {len(self.pesquisado.pendentes)} detalhes sem referência / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
             if self.pesquisado.faces:self.pages.selection_set(0);self.selpage()
             return
         self.modo_auto=False;self.vistas_auto.pack_forget();self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
