@@ -1,0 +1,4289 @@
+{
+  "versao": "1.3",
+  "data": "2026-12-10",
+  "titulo": "Catálogo de referência de escritas, fonética e notações — ESCRIBA",
+  "escopo": "Dados públicos e hipóteses metodológicas, nenhuma fotografia privada ou leitura confirmada. Intervalos Unicode são blocos de referência, não inventários fonéticos completos; valores de leitura exigem fonte e modo.",
+  "prioridades": {
+    "1": "comparação inicial",
+    "2": "comparação complementar",
+    "3": "controle de diversidade"
+  },
+  "sistemas": [
+    {
+      "id": "tengwar",
+      "nome": "Tengwar",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Hastes, arcos e marcas vocálicas; comparar modo por modo, incluindo escrita plena.",
+      "teste": "Testar mesma base com marcas distintas; não inferir som pelo desenho.",
+      "fontes": [
+        "https://www.tecendil.com/tengwar-handbook/",
+        "https://at.boktypografen.se/teng_modes.htm",
+        "https://www.tecendil.com/?mode=brazilian-portuguese&q=falam"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "sarati",
+      "nome": "Sarati",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Disposição vertical ou horizontal e marcas vocálicas.",
+      "teste": "Testar orientação global e ligação à barra.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/",
+        "https://at.boktypografen.se/sarati_valuations.htm"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "valmaric",
+      "nome": "Valmaric",
+      "tipo": "alfabeto",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Sistema construído de Tolkien, distinto de Tengwar.",
+      "teste": "Consultar transcrição autenticada por modo antes de comparar.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/",
+        "https://glaemscrafu.jrrvf.com/english/glaemscribe.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cirth",
+      "nome": "Cirth",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [],
+      "estrutura": "Família de signos predominantemente angulares.",
+      "teste": "Separar das runas históricas; verificar valores por variante.",
+      "fontes": [
+        "https://www.tolkienestate.com/scholarship/arden-smith-writing-systems/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "duployan",
+      "nome": "Duployan",
+      "tipo": "taquigrafia",
+      "prioridade": 1,
+      "intervalos": [
+        "1BC00-1BC9F",
+        "1BCA0-1BCAF"
+      ],
+      "estrutura": "Consoantes de orientação estável; vogais curvas que se adaptam ao contexto.",
+      "teste": "Testar conexões tangenciais, orientação relativa e sequências inteiras.",
+      "fontes": [
+        "https://www.unicode.org/notes/tn37/tn37-1.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "shavian",
+      "nome": "Shavian",
+      "tipo": "alfabeto fonêmico",
+      "prioridade": 1,
+      "intervalos": [
+        "10450-1047F"
+      ],
+      "estrutura": "Formas altas, baixas e curtas; sem distinção de caixa.",
+      "teste": "Preservar altura relativa à linha; comparar com pronúncias inglesas.",
+      "fontes": [
+        "https://www.shavian.info/alphabet/",
+        "https://www.shavian.info/accents/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "deseret",
+      "nome": "Deseret",
+      "tipo": "alfabeto fonêmico",
+      "prioridade": 2,
+      "intervalos": [
+        "10400-1044F"
+      ],
+      "estrutura": "Alfabeto criado para o inglês.",
+      "teste": "Testar sequências fonêmicas com referência de dialeto.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ipa",
+      "nome": "Alfabeto Fonético Internacional",
+      "tipo": "notação fonética",
+      "prioridade": 1,
+      "intervalos": [
+        "0250-02AF",
+        "02B0-02FF",
+        "1D00-1D7F",
+        "1D80-1DBF",
+        "0300-036F",
+        "1DC0-1DFF"
+      ],
+      "estrutura": "Consoantes, vogais, diacríticos, tons e prosódia.",
+      "teste": "Separar fonemas de acento, duração e tom.",
+      "fontes": [
+        "https://www.internationalphoneticassociation.org/content/chart"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "runic",
+      "nome": "Runas históricas",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "16A0-16FF"
+      ],
+      "estrutura": "Traços angulares e variações históricas.",
+      "teste": "Não combinar valores de futharks diferentes.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ogham",
+      "nome": "Ogham",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "1680-169F"
+      ],
+      "estrutura": "Traços relacionados a uma linha de referência.",
+      "teste": "Medir quantidade e lado dos traços.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "glagolitic",
+      "nome": "Glagolítico",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "2C00-2C5F",
+        "1E000-1E02F"
+      ],
+      "estrutura": "Letras com combinações de curvas e formas fechadas.",
+      "teste": "Comparar contornos e variantes manuscritas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "coptic",
+      "nome": "Copta",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "2C80-2CFF"
+      ],
+      "estrutura": "Alfabeto com formas gregas e outras letras.",
+      "teste": "Usar letras inteiras e distinguir variantes gráficas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "greek",
+      "nome": "Grego",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "0370-03FF",
+        "1F00-1FFF"
+      ],
+      "estrutura": "Letras com marcas combináveis; também usadas como notação científica.",
+      "teste": "Distinguir palavras de variáveis e operadores.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "latin",
+      "nome": "Latino",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "0041-005A",
+        "0061-007A",
+        "00C0-024F",
+        "1E00-1EFF"
+      ],
+      "estrutura": "Sistema usado por muitas línguas.",
+      "teste": "Comparar ortografia, caligrafia e possíveis cifras.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cyrillic",
+      "nome": "Cirílico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "0400-052F",
+        "2DE0-2DFF",
+        "A640-A69F"
+      ],
+      "estrutura": "Letras comuns a várias línguas.",
+      "teste": "Separar caracteres parecidos de valores sonoros.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "armenian",
+      "nome": "Armênio",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "0530-058F"
+      ],
+      "estrutura": "Inventário de letras e sinais.",
+      "teste": "Comparar séries de palavras.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "georgian",
+      "nome": "Georgiano",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "10A0-10FF",
+        "1C90-1CBF",
+        "2D00-2D2F"
+      ],
+      "estrutura": "Formas de diferentes tradições gráficas.",
+      "teste": "Não misturar variantes sem registro.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hebrew",
+      "nome": "Hebraico",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0590-05FF"
+      ],
+      "estrutura": "Consoantes com marcas vocálicas opcionais.",
+      "teste": "Testar direita para esquerda e pontos associados à base.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "arabic",
+      "nome": "Árabe",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0600-06FF",
+        "0750-077F",
+        "08A0-08FF",
+        "FB50-FDFF",
+        "FE70-FEFF"
+      ],
+      "estrutura": "Letras conectadas e pontos distintivos.",
+      "teste": "Comparar formas iniciais, mediais, finais e isoladas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "syriac",
+      "nome": "Siríaco",
+      "tipo": "abjad",
+      "prioridade": 2,
+      "intervalos": [
+        "0700-074F",
+        "0860-086F"
+      ],
+      "estrutura": "Escrita conectada com tradições de vocalização.",
+      "teste": "Medir junções e posição de marcas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "phoenician",
+      "nome": "Fenício",
+      "tipo": "abjad",
+      "prioridade": 3,
+      "intervalos": [
+        "10900-1091F"
+      ],
+      "estrutura": "Escrita consonantal histórica.",
+      "teste": "Verificar direção e formas epigráficas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "avestan",
+      "nome": "Avéstico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10B00-10B3F"
+      ],
+      "estrutura": "Inventário alfabético com distinções fonéticas.",
+      "teste": "Testar sinais individuais em sequência.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "brahmi",
+      "nome": "Brahmi",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "11000-1107F"
+      ],
+      "estrutura": "Consoantes e marcas vocálicas relacionadas.",
+      "teste": "Testar sílabas gráficas e não somente letras isoladas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-14/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "devanagari",
+      "nome": "Devanágari",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "0900-097F",
+        "A8E0-A8FF",
+        "11B00-11B5F"
+      ],
+      "estrutura": "Agrupamentos com barra superior e marcas vocálicas.",
+      "teste": "Preservar ligaduras e posicionamento das marcas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tamil",
+      "nome": "Tâmil",
+      "tipo": "abugida",
+      "prioridade": 3,
+      "intervalos": [
+        "0B80-0BFF"
+      ],
+      "estrutura": "Consoantes e formas vocálicas associadas.",
+      "teste": "Comparar unidades silábicas.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "thai",
+      "nome": "Tailandês",
+      "tipo": "abugida",
+      "prioridade": 3,
+      "intervalos": [
+        "0E00-0E7F"
+      ],
+      "estrutura": "Marcas vocálicas e tonais em várias posições.",
+      "teste": "Registrar posição e ordem lógica.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tibetan",
+      "nome": "Tibetano",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "0F00-0FFF"
+      ],
+      "estrutura": "Empilhamentos e sinais diacríticos.",
+      "teste": "Separar camadas verticais sem perder o conjunto.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "myanmar",
+      "nome": "Myanmar",
+      "tipo": "abugida",
+      "prioridade": 2,
+      "intervalos": [
+        "1000-109F",
+        "AA60-AA7F",
+        "A9E0-A9FF"
+      ],
+      "estrutura": "Curvas e marcas combinadas.",
+      "teste": "Testar conjuntos e partes, não impor rotação livre.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hangul",
+      "nome": "Hangul",
+      "tipo": "silabário featural",
+      "prioridade": 2,
+      "intervalos": [
+        "1100-11FF",
+        "3130-318F",
+        "A960-A97F",
+        "D7B0-D7FF",
+        "AC00-D7AF"
+      ],
+      "estrutura": "Componentes fonéticos organizados em blocos silábicos.",
+      "teste": "Decompor blocos em unidades mantendo o agrupamento.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "hiragana",
+      "nome": "Hiragana",
+      "tipo": "silabário",
+      "prioridade": 2,
+      "intervalos": [
+        "3040-309F"
+      ],
+      "estrutura": "Sílabas/moras, curvas e marcas de sonorização.",
+      "teste": "Testar sinais inteiros e diacríticos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "katakana",
+      "nome": "Katakana",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "30A0-30FF",
+        "31F0-31FF"
+      ],
+      "estrutura": "Moras em outro repertório gráfico.",
+      "teste": "Não equiparar forma a significado.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cherokee",
+      "nome": "Cherokee",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "13A0-13FF",
+        "AB70-ABBF"
+      ],
+      "estrutura": "Unidades silábicas.",
+      "teste": "Formas semelhantes a letras latinas não implicam mesmo valor.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "canadian",
+      "nome": "Silábicos indígenas canadenses",
+      "tipo": "silabário",
+      "prioridade": 1,
+      "intervalos": [
+        "1400-167F",
+        "18B0-18FF",
+        "11AB0-11ABF"
+      ],
+      "estrutura": "Séries de formas orientadas.",
+      "teste": "Testar orientação como distinção fonética em sistemas específicos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "vai",
+      "nome": "Vai",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "A500-A63F"
+      ],
+      "estrutura": "Repertório de sinais silábicos.",
+      "teste": "Testar frequência de unidades e distribuição.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ethiopic",
+      "nome": "Etíope",
+      "tipo": "silabário",
+      "prioridade": 2,
+      "intervalos": [
+        "1200-137F",
+        "1380-139F",
+        "2D80-2DDF",
+        "AB00-AB2F"
+      ],
+      "estrutura": "Famílias gráficas relacionadas a ordens vocálicas.",
+      "teste": "Testar mudanças sistemáticas em bases consonantais.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "linearb",
+      "nome": "Linear B",
+      "tipo": "silabário e ideogramas",
+      "prioridade": 2,
+      "intervalos": [
+        "10000-1007F",
+        "10080-100FF",
+        "10100-1013F"
+      ],
+      "estrutura": "Sinais silábicos, ideogramas e numerais.",
+      "teste": "Separar sinais fonéticos de registros de bens; procurar padrões repetidos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "lineara",
+      "nome": "Linear A",
+      "tipo": "logosilabário",
+      "prioridade": 2,
+      "intervalos": [
+        "10600-1077F"
+      ],
+      "estrutura": "Escrita ainda não decifrada integralmente.",
+      "teste": "Usar somente comparação estrutural; não importar valores de Linear B como certeza.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.repository.cam.ac.uk/items/f50c0df4-f355-4bc0-be2a-8e960b2bb5da"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "egyptian",
+      "nome": "Hieróglifos egípcios",
+      "tipo": "logosilabário",
+      "prioridade": 2,
+      "intervalos": [
+        "13000-1342F",
+        "13430-1345F",
+        "13460-143FF"
+      ],
+      "estrutura": "Sinais fonéticos, logogramas e classificadores.",
+      "teste": "Testar função, direção e agrupamentos; consultar Unikemet.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/reports/tr57/tr57-3.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cuneiform",
+      "nome": "Cuneiforme",
+      "tipo": "logosilabário",
+      "prioridade": 3,
+      "intervalos": [
+        "12000-123FF",
+        "12400-1247F",
+        "12480-1254F"
+      ],
+      "estrutura": "Sinais e repertórios numéricos de várias tradições.",
+      "teste": "Separar sistemas, época e valores.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "han",
+      "nome": "Han",
+      "tipo": "logográfico/morfossilábico",
+      "prioridade": 3,
+      "intervalos": [
+        "2E80-2EFF",
+        "2F00-2FDF",
+        "31C0-31EF",
+        "3400-4DBF",
+        "4E00-9FFF"
+      ],
+      "estrutura": "Radicais e outros componentes.",
+      "teste": "Comparar estrutura e função em contexto; não traduzir radical como palavra automaticamente.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "tifinagh",
+      "nome": "Tifinagh",
+      "tipo": "alfabeto",
+      "prioridade": 2,
+      "intervalos": [
+        "2D30-2D7F"
+      ],
+      "estrutura": "Repertório com linhas, círculos e pontos.",
+      "teste": "Testar relações espaciais e variantes.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "ugaritic",
+      "nome": "Ugarítico",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10380-1039F"
+      ],
+      "estrutura": "Sinais em forma de cunhas.",
+      "teste": "Distinguir do cuneiforme logosilábico.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "olditalic",
+      "nome": "Itálico antigo",
+      "tipo": "alfabeto",
+      "prioridade": 3,
+      "intervalos": [
+        "10300-1032F"
+      ],
+      "estrutura": "Formas epigráficas de tradições distintas.",
+      "teste": "Testar variantes e orientação.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cypriot",
+      "nome": "Silabário cipriota",
+      "tipo": "silabário",
+      "prioridade": 3,
+      "intervalos": [
+        "10800-1083F"
+      ],
+      "estrutura": "Sinais silábicos históricos.",
+      "teste": "Testar sequências sem atribuição imediata.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "alchemy",
+      "nome": "Alquimia histórica",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "1F700-1F77F",
+        "2600-26FF"
+      ],
+      "estrutura": "Sinais de substâncias, instrumentos e operações.",
+      "teste": "Distinguir metal, minério, processo e símbolo astronômico.",
+      "fontes": [
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "math",
+      "nome": "Matemática",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "002B-002B",
+        "002D-002F",
+        "003C-003E",
+        "00D7-00D7",
+        "00F7-00F7",
+        "2070-209F",
+        "2190-22FF",
+        "27C0-27EF",
+        "2980-2AFF"
+      ],
+      "estrutura": "Operadores, relações, índices e delimitadores.",
+      "teste": "Testar alinhamento de fração, radical e igualdade; preservar estrutura 2D.",
+      "fontes": [
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "https://www.unicode.org/reports/tr25/tr25-16.html"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "music",
+      "nome": "Música",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "2669-266F",
+        "1D000-1D0FF",
+        "1D100-1D1FF",
+        "1D200-1D24F",
+        "1CF00-1CFCF"
+      ],
+      "estrutura": "Sinais musicais de tradições diferentes.",
+      "teste": "Separar pauta, altura, ritmo e marcas; não pressupor notação ocidental.",
+      "fontes": [
+        "https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-21/",
+        "https://unicode.org/Public/17.0.0/charts/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "numbers",
+      "nome": "Numerais",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "0030-0039",
+        "0660-0669",
+        "06F0-06F9",
+        "0966-096F",
+        "2160-218F",
+        "1D2E0-1D2FF",
+        "1D360-1D37F",
+        "1D2C0-1D2DF"
+      ],
+      "estrutura": "Sistemas numéricos posicionais e não posicionais.",
+      "teste": "Testar valor numérico, ordem, separadores e repetições.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "geometry",
+      "nome": "Geometria e setas",
+      "tipo": "notação especializada",
+      "prioridade": 1,
+      "intervalos": [
+        "2190-21FF",
+        "25A0-25FF",
+        "27F0-27FF",
+        "2900-297F",
+        "2B00-2BFF"
+      ],
+      "estrutura": "Conectores, molduras e marcadores.",
+      "teste": "Não transformar molduras em letras; analisar topologia e relações.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/",
+        "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "braille",
+      "nome": "Braille",
+      "tipo": "notação tátil",
+      "prioridade": 3,
+      "intervalos": [
+        "2800-28FF"
+      ],
+      "estrutura": "Células de pontos; repertório de padrões, não valores universais.",
+      "teste": "Detectar grade e separar código linguístico de configuração de pontos.",
+      "fontes": [
+        "https://unicode.org/Public/17.0.0/charts/"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "cipher",
+      "nome": "Cifra de substituição",
+      "tipo": "hipótese estrutural",
+      "prioridade": 1,
+      "intervalos": [],
+      "estrutura": "Pode codificar língua conhecida sem relação visual com o alfabeto original.",
+      "teste": "Testar frequência, padrões de palavras e correspondências bijetivas; conservar hipótese nula.",
+      "fontes": [
+        "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    },
+    {
+      "id": "voynich",
+      "nome": "Manuscrito Voynich",
+      "tipo": "controle não decifrado",
+      "prioridade": 2,
+      "intervalos": [],
+      "estrutura": "Exemplo documental de escrita ainda não decifrada.",
+      "teste": "Usar como controle de método; ilustração temática não prova tradução.",
+      "fontes": [
+        "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript"
+      ],
+      "estado": "referencia_catalogada_sem_validacao_no_manuscrito"
+    }
+  ],
+  "quimica": {
+    "fonte": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+    "nota": "Nomes portugueses para busca; número atômico e sigla não implicam correspondência gráfica. Manter alternativa desconhecida.",
+    "elementos": [
+      {
+        "z": 1,
+        "sigla": "H",
+        "nome_pt": "Hidrogênio"
+      },
+      {
+        "z": 2,
+        "sigla": "He",
+        "nome_pt": "Hélio"
+      },
+      {
+        "z": 3,
+        "sigla": "Li",
+        "nome_pt": "Lítio"
+      },
+      {
+        "z": 4,
+        "sigla": "Be",
+        "nome_pt": "Berílio"
+      },
+      {
+        "z": 5,
+        "sigla": "B",
+        "nome_pt": "Boro"
+      },
+      {
+        "z": 6,
+        "sigla": "C",
+        "nome_pt": "Carbono"
+      },
+      {
+        "z": 7,
+        "sigla": "N",
+        "nome_pt": "Nitrogênio"
+      },
+      {
+        "z": 8,
+        "sigla": "O",
+        "nome_pt": "Oxigênio"
+      },
+      {
+        "z": 9,
+        "sigla": "F",
+        "nome_pt": "Flúor"
+      },
+      {
+        "z": 10,
+        "sigla": "Ne",
+        "nome_pt": "Neônio"
+      },
+      {
+        "z": 11,
+        "sigla": "Na",
+        "nome_pt": "Sódio"
+      },
+      {
+        "z": 12,
+        "sigla": "Mg",
+        "nome_pt": "Magnésio"
+      },
+      {
+        "z": 13,
+        "sigla": "Al",
+        "nome_pt": "Alumínio"
+      },
+      {
+        "z": 14,
+        "sigla": "Si",
+        "nome_pt": "Silício"
+      },
+      {
+        "z": 15,
+        "sigla": "P",
+        "nome_pt": "Fósforo"
+      },
+      {
+        "z": 16,
+        "sigla": "S",
+        "nome_pt": "Enxofre"
+      },
+      {
+        "z": 17,
+        "sigla": "Cl",
+        "nome_pt": "Cloro"
+      },
+      {
+        "z": 18,
+        "sigla": "Ar",
+        "nome_pt": "Argônio"
+      },
+      {
+        "z": 19,
+        "sigla": "K",
+        "nome_pt": "Potássio"
+      },
+      {
+        "z": 20,
+        "sigla": "Ca",
+        "nome_pt": "Cálcio"
+      },
+      {
+        "z": 21,
+        "sigla": "Sc",
+        "nome_pt": "Escândio"
+      },
+      {
+        "z": 22,
+        "sigla": "Ti",
+        "nome_pt": "Titânio"
+      },
+      {
+        "z": 23,
+        "sigla": "V",
+        "nome_pt": "Vanádio"
+      },
+      {
+        "z": 24,
+        "sigla": "Cr",
+        "nome_pt": "Cromo"
+      },
+      {
+        "z": 25,
+        "sigla": "Mn",
+        "nome_pt": "Manganês"
+      },
+      {
+        "z": 26,
+        "sigla": "Fe",
+        "nome_pt": "Ferro"
+      },
+      {
+        "z": 27,
+        "sigla": "Co",
+        "nome_pt": "Cobalto"
+      },
+      {
+        "z": 28,
+        "sigla": "Ni",
+        "nome_pt": "Níquel"
+      },
+      {
+        "z": 29,
+        "sigla": "Cu",
+        "nome_pt": "Cobre"
+      },
+      {
+        "z": 30,
+        "sigla": "Zn",
+        "nome_pt": "Zinco"
+      },
+      {
+        "z": 31,
+        "sigla": "Ga",
+        "nome_pt": "Gálio"
+      },
+      {
+        "z": 32,
+        "sigla": "Ge",
+        "nome_pt": "Germânio"
+      },
+      {
+        "z": 33,
+        "sigla": "As",
+        "nome_pt": "Arsênio"
+      },
+      {
+        "z": 34,
+        "sigla": "Se",
+        "nome_pt": "Selênio"
+      },
+      {
+        "z": 35,
+        "sigla": "Br",
+        "nome_pt": "Bromo"
+      },
+      {
+        "z": 36,
+        "sigla": "Kr",
+        "nome_pt": "Criptônio"
+      },
+      {
+        "z": 37,
+        "sigla": "Rb",
+        "nome_pt": "Rubídio"
+      },
+      {
+        "z": 38,
+        "sigla": "Sr",
+        "nome_pt": "Estrôncio"
+      },
+      {
+        "z": 39,
+        "sigla": "Y",
+        "nome_pt": "Ítrio"
+      },
+      {
+        "z": 40,
+        "sigla": "Zr",
+        "nome_pt": "Zircônio"
+      },
+      {
+        "z": 41,
+        "sigla": "Nb",
+        "nome_pt": "Nióbio"
+      },
+      {
+        "z": 42,
+        "sigla": "Mo",
+        "nome_pt": "Molibdênio"
+      },
+      {
+        "z": 43,
+        "sigla": "Tc",
+        "nome_pt": "Tecnécio"
+      },
+      {
+        "z": 44,
+        "sigla": "Ru",
+        "nome_pt": "Rutênio"
+      },
+      {
+        "z": 45,
+        "sigla": "Rh",
+        "nome_pt": "Ródio"
+      },
+      {
+        "z": 46,
+        "sigla": "Pd",
+        "nome_pt": "Paládio"
+      },
+      {
+        "z": 47,
+        "sigla": "Ag",
+        "nome_pt": "Prata"
+      },
+      {
+        "z": 48,
+        "sigla": "Cd",
+        "nome_pt": "Cádmio"
+      },
+      {
+        "z": 49,
+        "sigla": "In",
+        "nome_pt": "Índio"
+      },
+      {
+        "z": 50,
+        "sigla": "Sn",
+        "nome_pt": "Estanho"
+      },
+      {
+        "z": 51,
+        "sigla": "Sb",
+        "nome_pt": "Antimônio"
+      },
+      {
+        "z": 52,
+        "sigla": "Te",
+        "nome_pt": "Telúrio"
+      },
+      {
+        "z": 53,
+        "sigla": "I",
+        "nome_pt": "Iodo"
+      },
+      {
+        "z": 54,
+        "sigla": "Xe",
+        "nome_pt": "Xenônio"
+      },
+      {
+        "z": 55,
+        "sigla": "Cs",
+        "nome_pt": "Césio"
+      },
+      {
+        "z": 56,
+        "sigla": "Ba",
+        "nome_pt": "Bário"
+      },
+      {
+        "z": 57,
+        "sigla": "La",
+        "nome_pt": "Lantânio"
+      },
+      {
+        "z": 58,
+        "sigla": "Ce",
+        "nome_pt": "Cério"
+      },
+      {
+        "z": 59,
+        "sigla": "Pr",
+        "nome_pt": "Praseodímio"
+      },
+      {
+        "z": 60,
+        "sigla": "Nd",
+        "nome_pt": "Neodímio"
+      },
+      {
+        "z": 61,
+        "sigla": "Pm",
+        "nome_pt": "Promécio"
+      },
+      {
+        "z": 62,
+        "sigla": "Sm",
+        "nome_pt": "Samário"
+      },
+      {
+        "z": 63,
+        "sigla": "Eu",
+        "nome_pt": "Európio"
+      },
+      {
+        "z": 64,
+        "sigla": "Gd",
+        "nome_pt": "Gadolínio"
+      },
+      {
+        "z": 65,
+        "sigla": "Tb",
+        "nome_pt": "Térbio"
+      },
+      {
+        "z": 66,
+        "sigla": "Dy",
+        "nome_pt": "Disprósio"
+      },
+      {
+        "z": 67,
+        "sigla": "Ho",
+        "nome_pt": "Hólmio"
+      },
+      {
+        "z": 68,
+        "sigla": "Er",
+        "nome_pt": "Érbio"
+      },
+      {
+        "z": 69,
+        "sigla": "Tm",
+        "nome_pt": "Túlio"
+      },
+      {
+        "z": 70,
+        "sigla": "Yb",
+        "nome_pt": "Itérbio"
+      },
+      {
+        "z": 71,
+        "sigla": "Lu",
+        "nome_pt": "Lutécio"
+      },
+      {
+        "z": 72,
+        "sigla": "Hf",
+        "nome_pt": "Háfnio"
+      },
+      {
+        "z": 73,
+        "sigla": "Ta",
+        "nome_pt": "Tântalo"
+      },
+      {
+        "z": 74,
+        "sigla": "W",
+        "nome_pt": "Tungstênio"
+      },
+      {
+        "z": 75,
+        "sigla": "Re",
+        "nome_pt": "Rênio"
+      },
+      {
+        "z": 76,
+        "sigla": "Os",
+        "nome_pt": "Ósmio"
+      },
+      {
+        "z": 77,
+        "sigla": "Ir",
+        "nome_pt": "Irídio"
+      },
+      {
+        "z": 78,
+        "sigla": "Pt",
+        "nome_pt": "Platina"
+      },
+      {
+        "z": 79,
+        "sigla": "Au",
+        "nome_pt": "Ouro"
+      },
+      {
+        "z": 80,
+        "sigla": "Hg",
+        "nome_pt": "Mercúrio"
+      },
+      {
+        "z": 81,
+        "sigla": "Tl",
+        "nome_pt": "Tálio"
+      },
+      {
+        "z": 82,
+        "sigla": "Pb",
+        "nome_pt": "Chumbo"
+      },
+      {
+        "z": 83,
+        "sigla": "Bi",
+        "nome_pt": "Bismuto"
+      },
+      {
+        "z": 84,
+        "sigla": "Po",
+        "nome_pt": "Polônio"
+      },
+      {
+        "z": 85,
+        "sigla": "At",
+        "nome_pt": "Astato"
+      },
+      {
+        "z": 86,
+        "sigla": "Rn",
+        "nome_pt": "Radônio"
+      },
+      {
+        "z": 87,
+        "sigla": "Fr",
+        "nome_pt": "Frâncio"
+      },
+      {
+        "z": 88,
+        "sigla": "Ra",
+        "nome_pt": "Rádio"
+      },
+      {
+        "z": 89,
+        "sigla": "Ac",
+        "nome_pt": "Actínio"
+      },
+      {
+        "z": 90,
+        "sigla": "Th",
+        "nome_pt": "Tório"
+      },
+      {
+        "z": 91,
+        "sigla": "Pa",
+        "nome_pt": "Protactínio"
+      },
+      {
+        "z": 92,
+        "sigla": "U",
+        "nome_pt": "Urânio"
+      },
+      {
+        "z": 93,
+        "sigla": "Np",
+        "nome_pt": "Neptúnio"
+      },
+      {
+        "z": 94,
+        "sigla": "Pu",
+        "nome_pt": "Plutônio"
+      },
+      {
+        "z": 95,
+        "sigla": "Am",
+        "nome_pt": "Amerício"
+      },
+      {
+        "z": 96,
+        "sigla": "Cm",
+        "nome_pt": "Cúrio"
+      },
+      {
+        "z": 97,
+        "sigla": "Bk",
+        "nome_pt": "Berquélio"
+      },
+      {
+        "z": 98,
+        "sigla": "Cf",
+        "nome_pt": "Califórnio"
+      },
+      {
+        "z": 99,
+        "sigla": "Es",
+        "nome_pt": "Einstênio"
+      },
+      {
+        "z": 100,
+        "sigla": "Fm",
+        "nome_pt": "Férmio"
+      },
+      {
+        "z": 101,
+        "sigla": "Md",
+        "nome_pt": "Mendelévio"
+      },
+      {
+        "z": 102,
+        "sigla": "No",
+        "nome_pt": "Nobélio"
+      },
+      {
+        "z": 103,
+        "sigla": "Lr",
+        "nome_pt": "Laurêncio"
+      },
+      {
+        "z": 104,
+        "sigla": "Rf",
+        "nome_pt": "Rutherfórdio"
+      },
+      {
+        "z": 105,
+        "sigla": "Db",
+        "nome_pt": "Dúbnio"
+      },
+      {
+        "z": 106,
+        "sigla": "Sg",
+        "nome_pt": "Seabórgio"
+      },
+      {
+        "z": 107,
+        "sigla": "Bh",
+        "nome_pt": "Bóhrio"
+      },
+      {
+        "z": 108,
+        "sigla": "Hs",
+        "nome_pt": "Hássio"
+      },
+      {
+        "z": 109,
+        "sigla": "Mt",
+        "nome_pt": "Meitnério"
+      },
+      {
+        "z": 110,
+        "sigla": "Ds",
+        "nome_pt": "Darmstádtio"
+      },
+      {
+        "z": 111,
+        "sigla": "Rg",
+        "nome_pt": "Roentgênio"
+      },
+      {
+        "z": 112,
+        "sigla": "Cn",
+        "nome_pt": "Copernício"
+      },
+      {
+        "z": 113,
+        "sigla": "Nh",
+        "nome_pt": "Nihônio"
+      },
+      {
+        "z": 114,
+        "sigla": "Fl",
+        "nome_pt": "Fleróvio"
+      },
+      {
+        "z": 115,
+        "sigla": "Mc",
+        "nome_pt": "Moscóvio"
+      },
+      {
+        "z": 116,
+        "sigla": "Lv",
+        "nome_pt": "Livermório"
+      },
+      {
+        "z": 117,
+        "sigla": "Ts",
+        "nome_pt": "Tenessino"
+      },
+      {
+        "z": 118,
+        "sigla": "Og",
+        "nome_pt": "Oganessônio"
+      }
+    ],
+    "simbolos_historicos": [
+      {
+        "codigo": "U+2609",
+        "caractere": "☉",
+        "conceito": "ouro",
+        "tipo": "metal",
+        "elemento": "Au",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+263D",
+        "caractere": "☽",
+        "conceito": "prata",
+        "tipo": "metal",
+        "elemento": "Ag",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+263F",
+        "caractere": "☿",
+        "conceito": "mercúrio",
+        "tipo": "metal",
+        "elemento": "Hg",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2640",
+        "caractere": "♀",
+        "conceito": "cobre",
+        "tipo": "metal",
+        "elemento": "Cu",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2642",
+        "caractere": "♂",
+        "conceito": "ferro",
+        "tipo": "metal",
+        "elemento": "Fe",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2643",
+        "caractere": "♃",
+        "conceito": "estanho",
+        "tipo": "metal",
+        "elemento": "Sn",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+2644",
+        "caractere": "♄",
+        "conceito": "chumbo",
+        "tipo": "metal",
+        "elemento": "Pb",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F70D",
+        "caractere": "🜍",
+        "conceito": "enxofre",
+        "tipo": "substância",
+        "elemento": "S",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F714",
+        "caractere": "🜔",
+        "conceito": "sal",
+        "tipo": "substância",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F71C",
+        "caractere": "🜜",
+        "conceito": "minério de ferro",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F720",
+        "caractere": "🜠",
+        "conceito": "minério de cobre",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F729",
+        "caractere": "🜩",
+        "conceito": "minério de estanho",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F72A",
+        "caractere": "🜪",
+        "conceito": "minério de chumbo",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F73A",
+        "caractere": "🜺",
+        "conceito": "arsênio",
+        "tipo": "substância",
+        "elemento": "As",
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F742",
+        "caractere": "🝂",
+        "conceito": "bórax",
+        "tipo": "composto",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F75E",
+        "caractere": "🝞",
+        "conceito": "sublimação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F760",
+        "caractere": "🝠",
+        "conceito": "destilação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F761",
+        "caractere": "🝡",
+        "conceito": "dissolução",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F765",
+        "caractere": "🝥",
+        "conceito": "cadinho",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+        "nota": "Valor histórico dependente do contexto; não é leitura do manuscrito."
+      },
+      {
+        "codigo": "U+1F700",
+        "caractere": "🜀",
+        "conceito": "quintessência",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F701",
+        "caractere": "🜁",
+        "conceito": "ar",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F702",
+        "caractere": "🜂",
+        "conceito": "fogo",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F703",
+        "caractere": "🜃",
+        "conceito": "terra",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F704",
+        "caractere": "🜄",
+        "conceito": "água",
+        "tipo": "conceito",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F71A",
+        "caractere": "🜚",
+        "conceito": "ouro",
+        "tipo": "metal",
+        "elemento": "Au",
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F71B",
+        "caractere": "🜛",
+        "conceito": "prata",
+        "tipo": "metal",
+        "elemento": "Ag",
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F713",
+        "caractere": "🜓",
+        "conceito": "cinábrio",
+        "tipo": "mineral",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F72B",
+        "caractere": "🜫",
+        "conceito": "minério de antimônio",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F73E",
+        "caractere": "🜾",
+        "conceito": "minério de bismuto",
+        "tipo": "minério",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F75B",
+        "caractere": "🝛",
+        "conceito": "amálgama",
+        "tipo": "mistura",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F75F",
+        "caractere": "🝟",
+        "conceito": "precipitado",
+        "tipo": "processo/produto",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F763",
+        "caractere": "🝣",
+        "conceito": "purificação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F764",
+        "caractere": "🝤",
+        "conceito": "putrefação",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76A",
+        "caractere": "🝪",
+        "conceito": "alambique",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76B",
+        "caractere": "🝫",
+        "conceito": "banho-maria",
+        "tipo": "processo",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      },
+      {
+        "codigo": "U+1F76D",
+        "caractere": "🝭",
+        "conceito": "retorta",
+        "tipo": "instrumento",
+        "elemento": null,
+        "fonte": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1f700/",
+        "nota": "Referência histórica; não identifica um símbolo do manuscrito."
+      }
+    ]
+  },
+  "regras": [
+    "Não confundir língua, alfabeto, modo e notação.",
+    "Não converter distância gráfica em probabilidade de tradução.",
+    "Registrar direção, relação base-marca, proporção, junções, lacunas e posição na linha; comparar unidades completas e partes separadamente.",
+    "Não aplicar rotação/reflexão invariantes sem testar se alteram identidade.",
+    "Comparar com controles negativos e preservar candidatos desconhecidos.",
+    "Para hipótese fonética exigir mapeamento explícito de modo, dialeto e sequência de sons.",
+    "Para nomes químicos testar sigla, número, nome escrito, nome fonético e aliases independentemente.",
+    "Uma receita exige correspondências localizadas e não sobrepostas; restrição de quantidade não comprova identidades.",
+    "Manter evidências, objeções e alternativas com proveniência; nenhuma promoção automática a tradução confirmada.",
+    "Uma unidade repetida na mesma fotografia aproximada não é evidência independente."
+  ],
+  "fontes_metodo": [
+    "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/",
+    "https://www.unicode.org/reports/tr57/tr57-3.html",
+    "https://www.unicode.org/notes/tn37/tn37-1.html",
+    "https://www.internationalphoneticassociation.org/content/chart",
+    "https://www.tecendil.com/tengwar-handbook/",
+    "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-22/",
+    "https://beinecke.library.yale.edu/beinecke/collections/beinecke-cipher-voynich-manuscript",
+    "https://www.repository.cam.ac.uk/items/f50c0df4-f355-4bc0-be2a-8e960b2bb5da"
+  ],
+  "restricoes": "Catálogo contém metadados e caracteres Unicode, não distribui fontes, mapas privados, imagens de glifos autenticadas nem pronúncias não verificadas.",
+  "valores_foneticos": [
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10450",
+      "caractere": "𐑐",
+      "ipa": "p",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10451",
+      "caractere": "𐑑",
+      "ipa": "t",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10452",
+      "caractere": "𐑒",
+      "ipa": "k",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10453",
+      "caractere": "𐑓",
+      "ipa": "f",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10454",
+      "caractere": "𐑔",
+      "ipa": "θ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10455",
+      "caractere": "𐑕",
+      "ipa": "s",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10456",
+      "caractere": "𐑖",
+      "ipa": "ʃ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10457",
+      "caractere": "𐑗",
+      "ipa": "tʃ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10458",
+      "caractere": "𐑘",
+      "ipa": "j",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10459",
+      "caractere": "𐑙",
+      "ipa": "ŋ",
+      "classe": "alta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045A",
+      "caractere": "𐑚",
+      "ipa": "b",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045B",
+      "caractere": "𐑛",
+      "ipa": "d",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045C",
+      "caractere": "𐑜",
+      "ipa": "ɡ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045D",
+      "caractere": "𐑝",
+      "ipa": "v",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045E",
+      "caractere": "𐑞",
+      "ipa": "ð",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1045F",
+      "caractere": "𐑟",
+      "ipa": "z",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10460",
+      "caractere": "𐑠",
+      "ipa": "ʒ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10461",
+      "caractere": "𐑡",
+      "ipa": "dʒ",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10462",
+      "caractere": "𐑢",
+      "ipa": "w",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10463",
+      "caractere": "𐑣",
+      "ipa": "h",
+      "classe": "baixa",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10464",
+      "caractere": "𐑤",
+      "ipa": "l",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10465",
+      "caractere": "𐑥",
+      "ipa": "m",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ~i",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "ɛ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɒ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ~u",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046E",
+      "caractere": "𐑮",
+      "ipa": "r",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1046F",
+      "caractere": "𐑯",
+      "ipa": "n",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "iː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "əʊ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "u(ː)",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔː",
+      "classe": "curta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜː(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪə(r)",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047E",
+      "caractere": "𐑾",
+      "ipa": "ɪə",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_referencia_dialetal",
+      "codigo": "U+1047F",
+      "caractere": "𐑿",
+      "ipa": "juː",
+      "classe": "composta",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "nota": "Valor de referência; variantes dialetais devem permanecer separadas."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10466",
+      "caractere": "𐑦",
+      "ipa": "ɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "e",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10467",
+      "caractere": "𐑧",
+      "ipa": "ɛ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10468",
+      "caractere": "𐑨",
+      "ipa": "æ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10469",
+      "caractere": "𐑩",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "iː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10470",
+      "caractere": "𐑰",
+      "ipa": "i",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10471",
+      "caractere": "𐑱",
+      "ipa": "eɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10472",
+      "caractere": "𐑲",
+      "ipa": "aɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10473",
+      "caractere": "𐑳",
+      "ipa": "ʌ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "əʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10474",
+      "caractere": "𐑴",
+      "ipa": "oʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "uː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10475",
+      "caractere": "𐑵",
+      "ipa": "u",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10476",
+      "caractere": "𐑶",
+      "ipa": "ɔɪ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10477",
+      "caractere": "𐑷",
+      "ipa": "ɔ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10478",
+      "caractere": "𐑸",
+      "ipa": "ɑr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+10479",
+      "caractere": "𐑹",
+      "ipa": "ɔr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɒ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046A",
+      "caractere": "𐑪",
+      "ipa": "ɑ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046B",
+      "caractere": "𐑫",
+      "ipa": "ʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046C",
+      "caractere": "𐑬",
+      "ipa": "aʊ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1046D",
+      "caractere": "𐑭",
+      "ipa": "ɑ",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047A",
+      "caractere": "𐑺",
+      "ipa": "ɛr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜː",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047B",
+      "caractere": "𐑻",
+      "ipa": "ɜr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047C",
+      "caractere": "𐑼",
+      "ipa": "ər",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_RP",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪə",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "shavian",
+      "modo": "ingles_GA",
+      "codigo": "U+1047D",
+      "caractere": "𐑽",
+      "ipa": "ɪr",
+      "fonte": "https://www.shavian.info/accents/",
+      "nota": "Valor lexical de referência, não necessariamente a única realização."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10000",
+      "caractere": "𐀀",
+      "ipa": "a",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10001",
+      "caractere": "𐀁",
+      "ipa": "e",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10002",
+      "caractere": "𐀂",
+      "ipa": "i",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10003",
+      "caractere": "𐀃",
+      "ipa": "o",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10004",
+      "caractere": "𐀄",
+      "ipa": "u",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10005",
+      "caractere": "𐀅",
+      "ipa": "da",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10006",
+      "caractere": "𐀆",
+      "ipa": "de",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10007",
+      "caractere": "𐀇",
+      "ipa": "di",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10008",
+      "caractere": "𐀈",
+      "ipa": "do",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10009",
+      "caractere": "𐀉",
+      "ipa": "du",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000A",
+      "caractere": "𐀊",
+      "ipa": "ja",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000B",
+      "caractere": "𐀋",
+      "ipa": "je",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000D",
+      "caractere": "𐀍",
+      "ipa": "jo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000E",
+      "caractere": "𐀎",
+      "ipa": "ju",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1000F",
+      "caractere": "𐀏",
+      "ipa": "ka",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10010",
+      "caractere": "𐀐",
+      "ipa": "ke",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10011",
+      "caractere": "𐀑",
+      "ipa": "ki",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10012",
+      "caractere": "𐀒",
+      "ipa": "ko",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10013",
+      "caractere": "𐀓",
+      "ipa": "ku",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10014",
+      "caractere": "𐀔",
+      "ipa": "ma",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10015",
+      "caractere": "𐀕",
+      "ipa": "me",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10016",
+      "caractere": "𐀖",
+      "ipa": "mi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10017",
+      "caractere": "𐀗",
+      "ipa": "mo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10018",
+      "caractere": "𐀘",
+      "ipa": "mu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10019",
+      "caractere": "𐀙",
+      "ipa": "na",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001A",
+      "caractere": "𐀚",
+      "ipa": "ne",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001B",
+      "caractere": "𐀛",
+      "ipa": "ni",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001C",
+      "caractere": "𐀜",
+      "ipa": "no",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001D",
+      "caractere": "𐀝",
+      "ipa": "nu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001E",
+      "caractere": "𐀞",
+      "ipa": "pa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1001F",
+      "caractere": "𐀟",
+      "ipa": "pe",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10020",
+      "caractere": "𐀠",
+      "ipa": "pi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10021",
+      "caractere": "𐀡",
+      "ipa": "po",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10022",
+      "caractere": "𐀢",
+      "ipa": "pu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10023",
+      "caractere": "𐀣",
+      "ipa": "qa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10024",
+      "caractere": "𐀤",
+      "ipa": "qe",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10025",
+      "caractere": "𐀥",
+      "ipa": "qi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10026",
+      "caractere": "𐀦",
+      "ipa": "qo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10028",
+      "caractere": "𐀨",
+      "ipa": "ra",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10029",
+      "caractere": "𐀩",
+      "ipa": "re",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002A",
+      "caractere": "𐀪",
+      "ipa": "ri",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002B",
+      "caractere": "𐀫",
+      "ipa": "ro",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002C",
+      "caractere": "𐀬",
+      "ipa": "ru",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002D",
+      "caractere": "𐀭",
+      "ipa": "sa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002E",
+      "caractere": "𐀮",
+      "ipa": "se",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1002F",
+      "caractere": "𐀯",
+      "ipa": "si",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10030",
+      "caractere": "𐀰",
+      "ipa": "so",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10031",
+      "caractere": "𐀱",
+      "ipa": "su",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10032",
+      "caractere": "𐀲",
+      "ipa": "ta",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10033",
+      "caractere": "𐀳",
+      "ipa": "te",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10034",
+      "caractere": "𐀴",
+      "ipa": "ti",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10035",
+      "caractere": "𐀵",
+      "ipa": "to",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10036",
+      "caractere": "𐀶",
+      "ipa": "tu",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10037",
+      "caractere": "𐀷",
+      "ipa": "wa",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10038",
+      "caractere": "𐀸",
+      "ipa": "we",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+10039",
+      "caractere": "𐀹",
+      "ipa": "wi",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003A",
+      "caractere": "𐀺",
+      "ipa": "wo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003C",
+      "caractere": "𐀼",
+      "ipa": "za",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003D",
+      "caractere": "𐀽",
+      "ipa": "ze",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "linearb",
+      "modo": "transliteracao_micênica",
+      "codigo": "U+1003F",
+      "caractere": "𐀿",
+      "ipa": "zo",
+      "classe": "silaba",
+      "tipo_valor": "transliteracao_convencional_nao_IPA",
+      "fonte": "https://unicode.org/Public/18.0.0/charts/nameslist/10000/",
+      "nota": "Transliteração convencional, não reconstrução exata da pronúncia."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10400",
+      "caractere": "𐐀",
+      "ipa": "i",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10401",
+      "caractere": "𐐁",
+      "ipa": "e~eɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10402",
+      "caractere": "𐐂",
+      "ipa": "ɑ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10403",
+      "caractere": "𐐃",
+      "ipa": "ɔ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10404",
+      "caractere": "𐐄",
+      "ipa": "o~oʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10405",
+      "caractere": "𐐅",
+      "ipa": "u",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10406",
+      "caractere": "𐐆",
+      "ipa": "ɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10407",
+      "caractere": "𐐇",
+      "ipa": "ɛ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10408",
+      "caractere": "𐐈",
+      "ipa": "æ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10409",
+      "caractere": "𐐉",
+      "ipa": "ɒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040A",
+      "caractere": "𐐊",
+      "ipa": "ʌ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040B",
+      "caractere": "𐐋",
+      "ipa": "ʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040C",
+      "caractere": "𐐌",
+      "ipa": "aɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040D",
+      "caractere": "𐐍",
+      "ipa": "aʊ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040E",
+      "caractere": "𐐎",
+      "ipa": "w",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1040F",
+      "caractere": "𐐏",
+      "ipa": "j",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10410",
+      "caractere": "𐐐",
+      "ipa": "h",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10411",
+      "caractere": "𐐑",
+      "ipa": "p",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10412",
+      "caractere": "𐐒",
+      "ipa": "b",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10413",
+      "caractere": "𐐓",
+      "ipa": "t",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10414",
+      "caractere": "𐐔",
+      "ipa": "d",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10415",
+      "caractere": "𐐕",
+      "ipa": "tʃ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10416",
+      "caractere": "𐐖",
+      "ipa": "dʒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10417",
+      "caractere": "𐐗",
+      "ipa": "k",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10418",
+      "caractere": "𐐘",
+      "ipa": "ɡ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10419",
+      "caractere": "𐐙",
+      "ipa": "f",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041A",
+      "caractere": "𐐚",
+      "ipa": "v",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041B",
+      "caractere": "𐐛",
+      "ipa": "θ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041C",
+      "caractere": "𐐜",
+      "ipa": "ð",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041D",
+      "caractere": "𐐝",
+      "ipa": "s",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041E",
+      "caractere": "𐐞",
+      "ipa": "z",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1041F",
+      "caractere": "𐐟",
+      "ipa": "ʃ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10420",
+      "caractere": "𐐠",
+      "ipa": "ʒ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10421",
+      "caractere": "𐐡",
+      "ipa": "r",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10422",
+      "caractere": "𐐢",
+      "ipa": "l",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10423",
+      "caractere": "𐐣",
+      "ipa": "m",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10424",
+      "caractere": "𐐤",
+      "ipa": "n",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10425",
+      "caractere": "𐐥",
+      "ipa": "ŋ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10426",
+      "caractere": "𐐦",
+      "ipa": "ɔɪ",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10427",
+      "caractere": "𐐧",
+      "ipa": "ju",
+      "classe": "maiúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10428",
+      "caractere": "𐐨",
+      "ipa": "i",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10429",
+      "caractere": "𐐩",
+      "ipa": "e~eɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042A",
+      "caractere": "𐐪",
+      "ipa": "ɑ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042B",
+      "caractere": "𐐫",
+      "ipa": "ɔ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042C",
+      "caractere": "𐐬",
+      "ipa": "o~oʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042D",
+      "caractere": "𐐭",
+      "ipa": "u",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042E",
+      "caractere": "𐐮",
+      "ipa": "ɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1042F",
+      "caractere": "𐐯",
+      "ipa": "ɛ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10430",
+      "caractere": "𐐰",
+      "ipa": "æ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10431",
+      "caractere": "𐐱",
+      "ipa": "ɒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10432",
+      "caractere": "𐐲",
+      "ipa": "ʌ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10433",
+      "caractere": "𐐳",
+      "ipa": "ʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10434",
+      "caractere": "𐐴",
+      "ipa": "aɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10435",
+      "caractere": "𐐵",
+      "ipa": "aʊ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10436",
+      "caractere": "𐐶",
+      "ipa": "w",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10437",
+      "caractere": "𐐷",
+      "ipa": "j",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10438",
+      "caractere": "𐐸",
+      "ipa": "h",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10439",
+      "caractere": "𐐹",
+      "ipa": "p",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043A",
+      "caractere": "𐐺",
+      "ipa": "b",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043B",
+      "caractere": "𐐻",
+      "ipa": "t",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043C",
+      "caractere": "𐐼",
+      "ipa": "d",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043D",
+      "caractere": "𐐽",
+      "ipa": "tʃ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043E",
+      "caractere": "𐐾",
+      "ipa": "dʒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1043F",
+      "caractere": "𐐿",
+      "ipa": "k",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10440",
+      "caractere": "𐑀",
+      "ipa": "ɡ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10441",
+      "caractere": "𐑁",
+      "ipa": "f",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10442",
+      "caractere": "𐑂",
+      "ipa": "v",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10443",
+      "caractere": "𐑃",
+      "ipa": "θ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10444",
+      "caractere": "𐑄",
+      "ipa": "ð",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10445",
+      "caractere": "𐑅",
+      "ipa": "s",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10446",
+      "caractere": "𐑆",
+      "ipa": "z",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10447",
+      "caractere": "𐑇",
+      "ipa": "ʃ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10448",
+      "caractere": "𐑈",
+      "ipa": "ʒ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+10449",
+      "caractere": "𐑉",
+      "ipa": "r",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044A",
+      "caractere": "𐑊",
+      "ipa": "l",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044B",
+      "caractere": "𐑋",
+      "ipa": "m",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044C",
+      "caractere": "𐑌",
+      "ipa": "n",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044D",
+      "caractere": "𐑍",
+      "ipa": "ŋ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044E",
+      "caractere": "𐑎",
+      "ipa": "ɔɪ",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "codigo": "U+1044F",
+      "caractere": "𐑏",
+      "ipa": "ju",
+      "classe": "minúscula",
+      "fonte": "https://faculty.las.illinois.edu/rshosted/des-how-to-read.html",
+      "nota": "Referência aproximada; variações históricas e dialetais possíveis. Maiúsculas e minúsculas não são fonemas distintos."
+    }
+  ],
+  "modelos_composicao": [
+    {
+      "sistema": "tengwar",
+      "modo": "familia_geral",
+      "fonte": "https://at.boktypografen.se/tengwar.htm",
+      "observaveis": [
+        "comprimento e posição da haste",
+        "lado do arco",
+        "arco aberto/fechado",
+        "arco único/duplo",
+        "diacrítico superior/inferior",
+        "portador vocálico"
+      ],
+      "testes": [
+        "Comparar bases sem diacríticos e manter versão com diacríticos.",
+        "Testar se a posição da marca distingue a leitura e se depende do modo.",
+        "Não tratar todos os arcos como vogais."
+      ]
+    },
+    {
+      "sistema": "sarati",
+      "modo": "valorações distintas",
+      "fonte": "https://at.boktypografen.se/sarati_valuations.htm",
+      "observaveis": [
+        "barra",
+        "orientação da linha",
+        "marcas"
+      ],
+      "testes": [
+        "Testar orientações por sequência.",
+        "Separar versões históricas da escrita."
+      ]
+    },
+    {
+      "sistema": "duployan",
+      "modo": "família taquigráfica",
+      "fonte": "https://www.unicode.org/notes/tn37/tn37-1.html",
+      "observaveis": [
+        "ângulos de consoantes",
+        "arcos vocálicos",
+        "tangentes",
+        "continuidade",
+        "posição relativa"
+      ],
+      "testes": [
+        "Comparar palavras como caminhos conectados.",
+        "Testar rotação de vogais apenas quando prevista no modo.",
+        "Não deduzir ordem da caneta de uma foto estática."
+      ]
+    },
+    {
+      "sistema": "shavian",
+      "modo": "inglês",
+      "fonte": "https://www.shavian.info/alphabet/",
+      "observaveis": [
+        "altura da letra",
+        "posição acima/abaixo da linha",
+        "pares de formas"
+      ],
+      "testes": [
+        "Normalizar escala global sem perder altura relativa.",
+        "Comparar pares surdos/sonoros com valores explicitados."
+      ]
+    },
+    {
+      "sistema": "egyptian",
+      "modo": "funções de signos",
+      "fonte": "https://www.unicode.org/reports/tr57/tr57-3.html",
+      "observaveis": [
+        "agrupamento",
+        "orientação",
+        "repetição",
+        "posição final"
+      ],
+      "testes": [
+        "Manter hipóteses fonograma, logograma e determinativo concorrentes."
+      ]
+    },
+    {
+      "sistema": "deseret",
+      "modo": "ingles_historico_aproximado",
+      "fonte": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-20/",
+      "observaveis": [
+        "pares maiúscula/minúscula por tamanho",
+        "formas consonantais relacionadas",
+        "sequência fonêmica"
+      ],
+      "testes": [
+        "Comparar escala sem contar a caixa como um fonema novo.",
+        "Separar grafia histórica de pronúncia moderna."
+      ]
+    },
+    {
+      "sistema": "tengwar",
+      "modo": "portugues_brasileiro_adaptacao",
+      "fonte": "https://www.tecendil.com/?mode=brazilian-portuguese&q=falam",
+      "observaveis": [
+        "posição de vogais",
+        "nasalização",
+        "dígrafos",
+        "variação de modo"
+      ],
+      "testes": [
+        "Consultar transcrição específica em português do Brasil; não reutilizar automaticamente o modo Quenya.",
+        "Registrar se o mapa é ortográfico ou fonético.",
+        "Comparar palavras inteiras e manter variantes."
+      ]
+    }
+  ]
+}
