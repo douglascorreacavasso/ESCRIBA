@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/windows-release.yml'
+      - 'PROGRAMA/escriba/tema.py'
   workflow_dispatch:
 permissions:
   contents: write
