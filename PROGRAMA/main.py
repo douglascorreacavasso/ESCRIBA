@@ -60,6 +60,7 @@ class App(tk.Tk):
         menu=tk.Menu(self); investigacao=tk.Menu(menu,tearoff=False)
         investigacao.add_command(label='Conceitos e relações',command=self.conceitos_contextuais)
         investigacao.add_command(label='Grafo e fila de investigação',command=self.grafo_investigativo)
+        investigacao.add_command(label='Executar investigação automática completa',command=self.retroativo)
         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
         menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
@@ -89,6 +90,9 @@ class App(tk.Tk):
         from escriba.tela_grafos_cruzados import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
         self.safe(lambda:abrir(self,self.lab.base/self.b))
+    def retroativo(self):
+        from retroativo_main import abrir
+        self.safe(lambda:abrir(self,self.lab.base/self.b if self.b else self.lab.base))
     def grafo_investigativo(self):
         from escriba.tela_grafo_investigativo import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
