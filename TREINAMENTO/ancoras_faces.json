@@ -1,0 +1,77 @@
+{
+  "aviso": "Rótulos observados, não confirmação de 200 faces físicas nem ordem frente/verso.",
+  "ancoras": [
+    {
+      "sha256": "b980826daedbe57b39bdf405a3ac65cee09a6dc32f2c2b6c183b1fc751185459",
+      "rotulo": "7",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "8ed33cd01e118ae2784e43183f9b2e6feb431d53939f7563d88981c2213e479f",
+      "rotulo": "9",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "41385dde8c9b9b806a9cb121522da416e1e6a70e7081cdcb5809b311938870ff",
+      "rotulo": "10",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "ae675eb044d224dd45d819a31adbb0b73c6197cdc3c3d14cb0e39cacf509c5d0",
+      "rotulo": "15",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "7bb2709cbec1e81ce0d3ec1d0a38a7096a453655d1ded1eb6a3d6bc9e249769b",
+      "rotulo": "16",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "3e1d5324e4968e14e2a0aef1a6deddf2c8de7530ab2df241d3cd221a6ef3db74",
+      "rotulo": "17",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "d0ce002fe7d407036b33f90d7a1856d9985a53fe3de64c7be96ceff09e5fd747",
+      "rotulo": "18",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "08e02c803450a414fd68f961b1bf2fd112211b1bbceaaf104f008e3212eebaeb",
+      "rotulo": "20",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "1d8ec7fc6150509dc75a5f68979980bb2627aab744ec19733888816da14989dc",
+      "rotulo": "21",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "576117bea56ea0d321ee4d62136f490961ff06553af41555b397b8c45270a858",
+      "rotulo": "23",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "85c6bd673ffcfcb90ee5d3c663a987314de6edde8024dc0b19156a8ecc452266",
+      "rotulo": "24",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    },
+    {
+      "sha256": "cc4cd12b0dd3d61e5897cf8d5242e7a2053d62c3a155032c63efca8cc6c84546",
+      "rotulo": "25",
+      "origem": "numero convencional observado visualmente na etapa 68",
+      "revisado_usuario": false
+    }
+  ]
+}

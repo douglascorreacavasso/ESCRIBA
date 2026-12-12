@@ -1,13 +1,15 @@
 import tkinter as tk
 from tkinter import ttk, filedialog, simpledialog, messagebox
 from pathlib import Path
+import sys, os, json, traceback, logging
+from escriba.runtime_paths import dados, icone, logs
 from PIL import Image, ImageTk
 from escriba.laboratorio import Laboratorio
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('Escriba • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
-        self.configure(bg='#e6eaf0'); self.lab=Laboratorio(Path(__file__).parent/'DADOS'/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
+        super().__init__(); self.title('ESCRIBA 2.1 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        self.configure(bg='#e6eaf0'); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
         style=ttk.Style(self);style.theme_use('clam');style.configure('TButton',padding=8,background='#f4dce4');style.configure('TFrame',background='#e6eaf0')
         bar=ttk.Frame(self,padding=8);bar.pack(fill='x')
         ttk.Label(bar,text='ESCRIBA   /   Laboratório local',font=('Arial',19,'bold')).pack(side='left')
@@ -17,6 +19,15 @@ class App(tk.Tk):
         tools=ttk.Frame(self,padding=(8,0));tools.pack(fill='x')
         for text,cmd in [('Novo livro',self.novo),('Importar fotos',self.importar),('Agrupar',self.agrupar),('Desfazer',self.undo),('Tutorial',self.ajuda),('Estrutura',self.estrutura),('Fotos da página',self.fotos),('Quadros',self.quadros)]:
             ttk.Button(tools,text=text,command=cmd).pack(side='left',padx=2)
+        if icone():
+            try:self.iconbitmap(default=str(icone()))
+            except tk.TclError:pass
+        style.configure('Continuar.TButton',font=('Segoe UI',12,'bold'),foreground='#ffffff',background='#126c66',padding=12)
+        style.map('Continuar.TButton',background=[('active','#0c8179')],foreground=[('active','#ffffff')])
+        faixa=ttk.Frame(self,padding=(8,8));faixa.pack(fill='x')
+        self.btn_continuar=ttk.Button(faixa,text='CONTINUAR ANÁLISE',style='Continuar.TButton',command=self.retroativo)
+        self.btn_continuar.pack(side='left',padx=(0,12))
+        ttk.Label(faixa,text='Reconciliação de faces • investigação automática • retomada por checkpoints',wraplength=710).pack(side='left',fill='x',expand=True)
         body=ttk.Panedwindow(self,orient='horizontal');body.pack(fill='both',expand=True,padx=8,pady=8)
         left=ttk.Frame(body,padding=8);body.add(left,weight=1)
         ttk.Label(left,text='Livros').pack(anchor='w');self.books=tk.Listbox(left,exportselection=False,height=8);self.books.pack(fill='x');self.books.bind('<<ListboxSelect>>',self.selbook)
@@ -92,7 +103,9 @@ class App(tk.Tk):
         self.safe(lambda:abrir(self,self.lab.base/self.b))
     def retroativo(self):
         from retroativo_main import abrir
-        self.safe(lambda:abrir(self,self.lab.base/self.b if self.b else self.lab.base))
+        if getattr(self,'_investigador',None) is not None and self._investigador.winfo_exists():
+            self._investigador.lift();self._investigador.focus_force();return
+        self._investigador=abrir(self,self.lab.base/self.b if self.b else self.lab.base)
     def grafo_investigativo(self):
         from escriba.tela_grafo_investigativo import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
@@ -341,4 +354,35 @@ class App(tk.Tk):
         from escriba.tela_investigacao import abrir
         self.safe(lambda:abrir(self))
     def ajuda(self):messagebox.showinfo('Tutorial','1. Crie um livro.\n2. Importe fotografias.\n3. Compare as etapas de preparação.\n4. Agrupe símbolos.\n5. Revise os recortes e ensine leituras.\n6. Analise frequências e vizinhanças.\nOs dados ficam neste computador.')
-if __name__=='__main__':App().mainloop()
+def principal():
+    logging.basicConfig(filename=str(logs()/'escriba.log'),level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',encoding='utf-8')
+    try:
+        if len(sys.argv)>2 and sys.argv[1]=='--analisar':
+            from retroativo_main import executar
+            r=executar(sys.argv[2],progresso=logging.info)
+            return 1 if r['erros'] or r['estados_capturas'].get('erro') or r['estados_grafos'].get('erro') else 0
+        app=App()
+        def erro_tk(tipo,valor,tb):
+            logging.error('Erro na interface',exc_info=(tipo,valor,tb))
+            messagebox.showerror('ESCRIBA',f'{valor}\n\nDetalhes em {logs() / "escriba.log"}',parent=app)
+        app.report_callback_exception=erro_tk
+        if len(sys.argv)>2 and sys.argv[1]=='--self-test-ui':
+            app.update()
+            assert app.btn_continuar.winfo_ismapped()
+            app.btn_continuar.invoke();app.update()
+            w=app._investigador
+            assert w.winfo_exists() and 'Investigação automática' in w.title()
+            assert w.btn_iniciar.winfo_exists() and w.btn_preparar.winfo_exists()
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'versao':'2.1.0'}),encoding='utf8')
+            app.destroy();return 0
+        app.mainloop();return 0
+    except Exception as e:
+        logging.exception('Falha ao abrir o ESCRIBA')
+        if '--self-test-ui' not in sys.argv and '--analisar' not in sys.argv:
+            try:
+                root=tk.Tk();root.withdraw();messagebox.showerror('ESCRIBA — falha na abertura',f'{e}\n\nConsulte {logs() / "escriba.log"}',parent=root);root.destroy()
+            except Exception:pass
+        return 1
+
+if __name__=='__main__':sys.exit(principal())
+
