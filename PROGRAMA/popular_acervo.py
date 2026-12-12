@@ -55,8 +55,9 @@ def preparar(origem):
         if stage.exists():raise ValueError('Staging anterior presente; revise-o antes de continuar.')
         shutil.copytree(base,stage)
         if DESTINO.exists():
-            if set(p.name for p in DESTINO.iterdir())-{'README.md'}:raise ValueError('Destino nao vazio; staging preservado')
-            if (DESTINO/'README.md').exists():shutil.copy2(DESTINO/'README.md',stage/'README.md');(DESTINO/'README.md').unlink()
+            if set(p.name for p in DESTINO.iterdir())-{'README.md','.gitignore'}:raise ValueError('Destino nao vazio; staging preservado')
+            for n in ('README.md','.gitignore'):
+                if (DESTINO/n).exists():shutil.copy2(DESTINO/n,stage/n);(DESTINO/n).unlink()
             DESTINO.rmdir()
         stage.rename(DESTINO)
     print('Base preparada:',DESTINO,flush=True)
