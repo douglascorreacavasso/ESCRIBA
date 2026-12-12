@@ -7,7 +7,7 @@ PROG=P.parent
 RAIZ=PROG.parent
 DIST=PROG/'dist'/'ESCRIBA'
 SEED=PROG/'dist'/'ACERVO_OFICIAL'
-VERSAO='2.2.1'
+VERSAO='2.3.0'
 EXT={'.jpg','.jpeg','.png','.webp','.bmp','.tif','.tiff'}
 
 def hash_file(p):
