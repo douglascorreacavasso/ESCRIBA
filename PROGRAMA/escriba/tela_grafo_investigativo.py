@@ -3,6 +3,7 @@ from tkinter import ttk,messagebox
 from pathlib import Path
 from .grafo_investigativo import reconstruir,guardar,compativel
 from .lexico_evidencial import listar
+from .navegacao import navegar
 
 
 def abrir(parent,pasta):
@@ -43,7 +44,7 @@ def abrir(parent,pasta):
     def executar():
         if dados['resultado'] is None:raise ValueError('Recalcule antes de executar.')
         from .tela_executor_investigativo import abrir as abrir_executor
-        abrir_executor(w,pasta,dados['resultado'])
+        navegar(w,lambda:abrir_executor(w,pasta,dados['resultado']))
     def ciclo():
         if cb.current()<0:raise ValueError('Selecione uma investigação léxica.')
         ident=dados['lexicos'][cb.current()][0]
@@ -55,7 +56,7 @@ def abrir(parent,pasta):
             r=json.loads(a[0].read_text(encoding='utf8')) if a and a[0].exists() else None
             return reconstruir(pasta,ident,r if compativel(l,r) else None)
         from .tela_ciclo_investigativo import abrir as abrir_ciclo
-        abrir_ciclo(w,pasta,fonte)
+        navegar(w,lambda:abrir_ciclo(w,pasta,fonte))
     cb.bind('<<ComboboxSelected>>',lambda e:safe(escolher));ac.bind('<<ComboboxSelected>>',lambda e:dados.update(resultado=None))
     bar=ttk.Frame(w);bar.pack(fill='x',before=txt)
     for t,f in [('Atualizar fontes',atualizar),('Recalcular fila',run),('Salvar grafo JSON',gravar),('Executar fila',executar),('Ciclo automático',ciclo)]:ttk.Button(bar,text=t,command=lambda f=f:safe(f)).pack(side='left',expand=True,fill='x')
