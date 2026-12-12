@@ -1,0 +1,216 @@
+{
+  "etapa": 68,
+  "base": "ee540e1e0e5513d8e3bcdfaaad194938b37180bb",
+  "objetivo": "Verificar se inscrições da série das sete sementes podem ser índices numéricos convencionais e distinguir sinais internos semelhantes a números da paginação conhecida.",
+  "fontes": {
+    "8200": "b980826daedbe57b39bdf405a3ac65cee09a6dc32f2c2b6c183b1fc751185459",
+    "8202": "8ed33cd01e118ae2784e43183f9b2e6feb431d53939f7563d88981c2213e479f",
+    "8203": "41385dde8c9b9b806a9cb121522da416e1e6a70e7081cdcb5809b311938870ff",
+    "8205": "ae675eb044d224dd45d819a31adbb0b73c6197cdc3c3d14cb0e39cacf509c5d0",
+    "8206": "7bb2709cbec1e81ce0d3ec1d0a38a7096a453655d1ded1eb6a3d6bc9e249769b",
+    "8207": "3e1d5324e4968e14e2a0aef1a6deddf2c8de7530ab2df241d3cd221a6ef3db74",
+    "8208": "d0ce002fe7d407036b33f90d7a1856d9985a53fe3de64c7be96ceff09e5fd747",
+    "8212": "08e02c803450a414fd68f961b1bf2fd112211b1bbceaaf104f008e3212eebaeb",
+    "8213": "1d8ec7fc6150509dc75a5f68979980bb2627aab744ec19733888816da14989dc",
+    "8215": "576117bea56ea0d321ee4d62136f490961ff06553af41555b397b8c45270a858",
+    "8216": "85c6bd673ffcfcb90ee5d3c663a987314de6edde8024dc0b19156a8ecc452266",
+    "8217": "cc4cd12b0dd3d61e5897cf8d5242e7a2053d62c3a155032c63efca8cc6c84546"
+  },
+  "nota_fontes": "Chaves correspondem a sufixos dos arquivos 100087{chave}.webp. Doze fotografias de páginas numeradas 7,9,10,15,16,17,18,20,21,23,24,25; nenhuma nova tradução decorre da numeração convencional.",
+  "tentativa_visual": {
+    "observacoes": [
+      "Algarismos convencionais nos cantos das doze páginas são legíveis como números de página, com estilo gráfico mais uniforme do que as inscrições internas. Não se presume autoria ou relação linguística entre paginação e escrita.",
+      "P7 possui motivo angular no triângulo, com semelhança parcial de construção com motivo grande da P20. P9 possui traço semelhante a 7 no desenho central; P20 possui motivo curvo dentro do losango que lembra 3. Nenhum desses sinais equivale inequivocamente ao algarismo correspondente.",
+      "S1–S7 da P21 são grupos de múltiplos traços, não uma série visual inequívoca dos algarismos 1–7. Não há seta, índice convencional ou marcador explícito de ordem junto à série que permita escolher a extremidade cronológica."
+    ],
+    "caixas_alvos_px_750x1000": {
+      "P7_angular": [
+        325,
+        404,
+        425,
+        458
+      ],
+      "P9_central": [
+        351,
+        266,
+        408,
+        376
+      ],
+      "P20_angular": [
+        53,
+        45,
+        371,
+        367
+      ],
+      "P20_curvo": [
+        321,
+        399,
+        436,
+        510
+      ],
+      "S1": [
+        86,
+        123,
+        128,
+        178
+      ],
+      "S2": [
+        196,
+        124,
+        227,
+        176
+      ],
+      "S3": [
+        303,
+        119,
+        338,
+        173
+      ],
+      "S4": [
+        404,
+        119,
+        450,
+        172
+      ],
+      "S5": [
+        487,
+        115,
+        532,
+        173
+      ],
+      "S6": [
+        587,
+        115,
+        621,
+        175
+      ],
+      "S7": [
+        657,
+        115,
+        703,
+        181
+      ]
+    }
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/mesa_traducao.py",
+    "blob_sha": "557eb4817dcf5972565e9f39af2e54ae5f0bca85",
+    "funcoes": [
+      "caixa",
+      "assinatura"
+    ],
+    "execucao": "Funções copiadas do código recuperado e executadas em Python/OpenCV sobre recortes reais. Distância L1 normalizada conforme fórmula de sugerir; ranking por algarismo e exclusão da página de origem são orquestração externa, não classificador numérico original. Sem GUI e sem modificar motores.",
+    "referencias": 22,
+    "referencias_validas": 22,
+    "referencias_elegiveis_com_mesmo_digito_em_outra_pagina": 17,
+    "alvos": 11,
+    "comparacoes_controles_por_passagem": 442,
+    "comparacoes_alvos_por_passagem": 222,
+    "passagens": 2,
+    "comparacoes_totais": 1328,
+    "primeira_passagem": {
+      "acertos": 13,
+      "total": 17
+    },
+    "segunda_passagem": {
+      "acertos": 16,
+      "total": 17,
+      "distancias_acertos": [
+        0.160631,
+        0.389734
+      ]
+    },
+    "nota_revisao": "Recortes dos números 18 e 25 corrigidos após inspeção de cortes; caixas S1–S7 ajustadas às coordenadas da etapa 52. Segunda passagem não é teste cego independente. Cinco dígitos de controle não têm exemplar de mesma classe em outra página.",
+    "melhores_alvos_final": [
+      [
+        "P7-angular",
+        "5",
+        0.754046
+      ],
+      [
+        "P9-central",
+        "7",
+        0.683399
+      ],
+      [
+        "P20-angular",
+        "6",
+        0.755684
+      ],
+      [
+        "P20-curvo",
+        "6",
+        0.689776
+      ],
+      [
+        "S1",
+        "4",
+        0.644306
+      ],
+      [
+        "S2",
+        "0",
+        0.545238
+      ],
+      [
+        "S3",
+        "9",
+        0.577075
+      ],
+      [
+        "S4",
+        "2",
+        0.602841
+      ],
+      [
+        "S5",
+        "4",
+        0.574012
+      ],
+      [
+        "S6",
+        "1",
+        0.554272
+      ],
+      [
+        "S7",
+        "4",
+        0.464737
+      ]
+    ],
+    "teste_ordem": {
+      "sequencia_melhores": [
+        "4",
+        "0",
+        "9",
+        "2",
+        "4",
+        "1",
+        "4"
+      ],
+      "posicoes_compativeis_1a7": 0,
+      "posicoes_compativeis_7a1": 0,
+      "nota": "Apenas diagnóstico de ranking; nenhum rótulo numérico atribuído aos alvos. A distância não é probabilidade e não há limiar calibrado para inscrições manuscritas; não exclui numeração própria ou estilizada."
+    }
+  },
+  "comparacao": "O motor recupera a maior parte dos algarismos conhecidos em recortes corrigidos, mas não sustenta equivalência dos sinais internos com a paginação. O melhor custo dos 11 alvos é maior que o maior custo entre controles corretos, sem estabelecer separação universal. A série S1–S7 não foi validada como índice convencional, e a direção continua indeterminada.",
+  "resultado": {
+    "faces": 12,
+    "referencias_numericas_convencionais": 22,
+    "novos_algarismos_da_lingua_confirmados": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "49055b7af91283b6e4c7a43ff4c346c6f28e45afbec1daded5a8bb41f9c8c638",
+    "resultados.json": "623cd50f79107539e20b75013ff6ef79425aa707f382713087e6d40178c3cbe2",
+    "numeros_controle.jpg": "d9837348596902c5a9ba6fe69624af29c25e9d29095edf243103918138c6af2f",
+    "sinais_internos.jpg": "ab1490a481db86c4a23e2cce78bd0a60e25179c474dd7a8634595905096e1a9b",
+    "resultados_primeira_passagem.json": "2df1f8836a800807c05bd83c2f2b849d467d7e63930fbb2ebc62ef08bda4c078"
+  },
+  "limites": "Recortes manuais, diferenças de tamanho, espessura, iluminação e estilo entre sinais e paginação, contaminação de bordas e pauta. Amostra pequena, não representativa. Controles de algarismos conhecidos não validam reconhecimento da língua. Nenhuma associação S1/S7=traição confirmada. Fotografias privadas mantidas locais.",
+  "proximo": "Investigar motivos angulares da P7 e P20 e a variação de contexto (título/emblema versus operador), com segmentação explícita dos traços e controles de numerais; se não for discriminativo, abandonar a semelhança com algarismos como pista lexical e priorizar âncora localizada fornecida pelo autor."
+}
