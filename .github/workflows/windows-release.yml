@@ -1,4 +1,4 @@
-name: ESCRIBA instalador Windows 2.4.7
+name: ESCRIBA instalador Windows 2.4.8
 on:
   push:
     paths:
@@ -74,7 +74,7 @@ jobs:
           Set-Content (Join-Path $preservar 'preservar-upgrade.txt') 'dados anteriores'
           # Sem /DIR: a atualização deve reutilizar a pasta registrada pela 2.1.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese') -Wait -PassThru
-          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.4.6 -> 2.4.7'}
+          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.4.6 -> 2.4.8'}
           if ((Get-FileHash (Join-Path $dest 'ESCRIBA.exe')).Hash -eq $oldHash) {throw 'Executável anterior não atualizado'}
           if ((Get-Content (Join-Path $preservar 'preservar-upgrade.txt')) -ne 'dados anteriores') {throw 'Dados anteriores alterados'}
           $seed=Join-Path $env:LOCALAPPDATA 'ESCRIBA\ACERVO_OFICIAL'
@@ -85,7 +85,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw 'Integridade da instalação/acervo falhou'}
           $sample=Get-ChildItem (Join-Path $seed 'PROCESSAR/QUADROS') -File | Select-Object -First 1
           $stamp=$sample.LastWriteTimeUtc
-          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.4.7.txt'
+          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.4.8.txt'
           Copy-Item $log PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt
           # Reinstalar a mesma versão: nenhum arquivo do manifesto deve ser copiado.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
@@ -99,7 +99,7 @@ jobs:
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
           if ($p.ExitCode -ne 0) {throw 'Falha ao reparar arquivo'}
           if ((Get-Content $log -Raw) -notmatch '(?m)^arquivos_a_copiar=1\s*$') {throw 'Reparo não seletivo'}
-          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.4.7') {throw 'Arquivo não reparado'}
+          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.4.8') {throw 'Arquivo não reparado'}
           Copy-Item $log PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt
           Copy-Item 'PROGRAMA/empacotamento/manifesto_instalacao.json' PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json
           if ($p.ExitCode -ne 0) {throw 'Falha instalação'}
@@ -137,6 +137,7 @@ jobs:
           }
           $r=Get-Content (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO.json') -Raw | ConvertFrom-Json
           if ($r.capturas -ne 2 -or $r.retomadas -ne 2 -or $r.novas_traducoes_confirmadas -ne 0) {throw 'Falha de checkpoint'}
+          if ($null -eq $r.texto_prioritario.variantes_caligraficas -or $r.texto_prioritario.variantes_caligraficas.estado -ne 'executado_exploratorio') {throw 'Investigação de variantes ausente'}
           if (!$r.texto_prioritario.correlacao_retomada) {throw 'Correlação prioritária não reaproveitada'}
           if ($null -eq $r.linguistica.cobertura.componentes_sem_grupo -or $null -eq $r.linguistica.cobertura.quebras_espaciais) {throw 'Cobertura linguística incompleta'}
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
@@ -176,9 +177,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag='v2.4.7-windows'
+          $tag='v2.4.8-windows'
           $exe='PROGRAMA/dist/installer/ESCRIBA-Setup-Windows-x64.exe'
           gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'A versão já possui release; não sobrescrever sem incrementar versão.' }
-          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-IA-LOCAL.json' 'PROGRAMA/dist/installer/TESTE-BIBLIOTECA.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.4.7 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.4.6 para 2.4.7, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, fila linguística com corpus provisório, gramática compartilhada com investigação de raízes em formas inéditas, segmentação concorrente por motivos aprendidos, controles por permutação, léxico de pistas localizadas, fila de revisão contextual, biblioteca histórica de cinco idiomas e comparação por amostras equivalentes, planejador offline Qwen2.5-0.5B-Instruct Q4_K_M incorporado, runtime llama.cpp CPU e Vulkan, inferência CPU real testada (GPU física ainda não homologada), cache por lote, biblioteca automática com fotografias, marcações interativas, ocorrências e registro de pistas, retomada da correlação final, destino externo persistente, avisos separados e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
+          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-IA-LOCAL.json' 'PROGRAMA/dist/installer/TESTE-BIBLIOTECA.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.4.8 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.4.6 para 2.4.8, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, fila linguística com corpus provisório, gramática compartilhada com investigação de raízes em formas inéditas, segmentação concorrente por motivos aprendidos, controles por permutação, léxico de pistas localizadas, fila de revisão contextual, biblioteca histórica de cinco idiomas e comparação por amostras equivalentes, planejador offline Qwen2.5-0.5B-Instruct Q4_K_M incorporado, runtime llama.cpp CPU e Vulkan, inferência CPU real testada (GPU física ainda não homologada), cache por lote, biblioteca automática com fotografias, marcações interativas, ocorrências e registro de pistas, retomada da correlação final, variantes caligráficas candidatas com dois suportes e checkpoints por alvo, destino externo persistente, avisos separados e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
           if ($LASTEXITCODE -ne 0) {throw 'Publicação da release falhou'}
