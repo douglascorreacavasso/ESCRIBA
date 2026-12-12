@@ -1,1 +1,10 @@
-@echo off\ncd /d "%~dp0PROGRAMA"\nif not exist .venv\\Scripts\\python.exe (echo Execute INSTALAR_WINDOWS.bat primeiro & pause & exit /b 1)\n.venv\\Scripts\\python.exe main.py\nif errorlevel 1 pause\n
+@echo off
+setlocal
+set "EXE=%LOCALAPPDATA%\Programs\ESCRIBA\ESCRIBA.exe"
+if exist "%EXE%" (
+  start "" "%EXE%"
+  exit /b 0
+)
+echo ESCRIBA instalado nao foi localizado. Executando o instalador oficial.
+call "%~dp0INSTALAR_WINDOWS.bat"
+exit /b %errorlevel%
