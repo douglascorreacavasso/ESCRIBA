@@ -1,26 +1,37 @@
 """Entrada desktop e CLI para a investigação automática."""
-import argparse, json, sys, threading
+import argparse, json, sys, threading, sqlite3
+from contextlib import closing
 from pathlib import Path
 from queue import Queue, Empty
 from escriba.retroativo import executar as executar_motor, SAIDA
-from escriba.reconciliacao_automatica import reconciliar, fontes
+from escriba.reconciliacao_automatica import reconciliar, fontes, atomic
 
 def base_padrao():
     origens=[Path(__file__).resolve(),Path(sys.executable).resolve()]
     for origem in origens:
         for p in origem.parents:
             base=p/'TREINAMENTO'/'ACERVO'
-            if (base/'PROCESSAR').is_dir():return base
+            if (base/'PROCESSAR').is_dir() and next(fontes(base),None) is not None:return base
     return None
 
 def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repetir=False):
     pasta=Path(pasta).resolve()
     if not pasta.is_dir():raise ValueError('Pasta inexistente')
-    progresso('Etapa 1/2 — reconciliando capturas e faces candidatas')
-    r=reconciliar(pasta,cancelar,progresso)
-    if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
-    progresso('Etapa 2/2 — investigando as imagens e filas existentes')
-    return executar_motor(pasta,intervalo,cancelar,progresso,repetir)
+    out=pasta/SAIDA;out.mkdir(exist_ok=True)
+    with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
+        try:lock.execute('BEGIN IMMEDIATE')
+        except sqlite3.OperationalError as e:raise RuntimeError('A análise já está em execução nesta pasta.') from e
+        progresso('Etapa 1/2 — reconciliando capturas e faces candidatas')
+        r=reconciliar(pasta,cancelar,progresso)
+        if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
+        progresso('Etapa 2/2 — investigando as imagens e filas existentes')
+        z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
+        z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados') if k in r}
+        if r.get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
+            z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
+            if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
+        atomic(out/'RELATORIO.json',z)
+        return z
 
 
 def abrir(parent=None, pasta=None):
@@ -69,7 +80,7 @@ def abrir(parent=None, pasta=None):
                 for b in (start,ent,pick,spin,chk):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='erro':status.configure(text='Erro: '+v);messagebox.showerror('ESCRIBA',v,parent=w)
-                else:status.configure(text=f"{v['estado']} | {v['capturas']} capturas | {v['retomadas']} retomadas | {v['pares_candidatos']} pares candidatos.\nRelatório: {Path(origem.get())/SAIDA/'RELATORIO.json'}")
+                else:status.configure(text=f"{v['estado']} | {v['capturas']} capturas | {v['retomadas']} retomadas | {v['pares_candidatos']} pares candidatos.\nFaces candidatas: {v.get('reconciliacao',{}).get('grupos_candidatos','—')} (não confirmadas).\nRelatório: {Path(origem.get())/SAIDA/'RELATORIO.json'}")
         except Empty:pass
         w.after(150,poll)
     actions=ttk.Frame(box);actions.pack(fill='x',pady=10)
