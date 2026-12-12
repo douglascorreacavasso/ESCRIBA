@@ -63,3 +63,52 @@ def fonetica(lab,livro):
         if p['grupo'] not in grupos: obsoletas.append(p); continue
         out[p['grupo']].append(p)
     return dict(grupos=[dict(grupo=g,pistas=ps,alternativas_distintas=len({p['som'].strip().casefold() for p in ps}),estado='alternativas' if len({p['som'].strip().casefold() for p in ps})>1 else 'experimental') for g,ps in sorted(out.items())],obsoletas=obsoletas,nota='Pistas humanas não são pronúncias confirmadas. Sons, vogais e consoantes não podem ser determinados por frequência isolada.')
+
+
+def investigar_raizes(treino, reserva, cancelar=lambda:False, limite=200):
+    """Subsequências internas produtivas, sem atribuição de significado.
+    Recebe as mesmas unidades candidatas do motor gramatical.
+    """
+    if not 1<=limite<=1000:raise ValueError('Limite inválido')
+    def elegiveis(rows):
+        return [r for r in rows if 3<=len(r[2])<=64 and None not in r[2]]
+    tr=elegiveis(treino);te=elegiveis(reserva)
+    if {r[0] for r in tr}&{r[0] for r in te}:
+        raise ValueError('Grupos de treino e reserva misturados')
+    formas={tuple(r[2]) for r in tr}
+    novos=[r for r in te if tuple(r[2]) not in formas]
+    def trechos(v):
+        for n in range(2,min(6,len(v)-1)+1):
+            for i in range(len(v)-n+1):
+                yield tuple(v[i:i+n]),(tuple(v[:i]),tuple(v[i+n:])),i
+    # Primeira passagem: contar formas distintas, sem multiplicar ocorrências de uma foto.
+    suporte=Counter()
+    for v in sorted(formas):
+        if cancelar():return dict(estado='pausado')
+        suporte.update({k for k,_,_ in trechos(v)})
+    potenciais={k for k,n in suporte.items() if n>=3}
+    docs=defaultdict(set);contextos=defaultdict(set);exemplos=defaultdict(list)
+    for p,pos,v,ids in tr:
+        if cancelar():return dict(estado='pausado')
+        for k,ctx,i in trechos(v):
+            if k not in potenciais:continue
+            docs[k].add(p);contextos[k].add(ctx)
+            if len(exemplos[k])<3:
+                exemplos[k].append(dict(face_candidata=p,linha=pos[0],posicao=i,simbolos=list(ids[i:i+len(k)])))
+    candidatos=[k for k in potenciais if len(docs[k])>=2 and len(contextos[k])>=3]
+    candidatos.sort(key=lambda k:(-len(docs[k]),-suporte[k],-len(k),k))
+    retidos=set(candidatos[:limite])
+    novos_contextos=defaultdict(set);novas_formas=defaultdict(set);novos_docs=defaultdict(set);evidencias=defaultdict(list)
+    for p,pos,v,ids in novos:
+        if cancelar():return dict(estado='pausado')
+        for k,ctx,i in trechos(v):
+            if k not in retidos or ctx in contextos[k]:continue
+            novos_contextos[k].add(ctx);novas_formas[k].add(tuple(v));novos_docs[k].add(p)
+            if len(evidencias[k])<5:
+                evidencias[k].append(dict(face_candidata=p,linha=pos[0],posicao=i,simbolos=list(ids[i:i+len(k)]),contexto=[list(x) for x in ctx]))
+    rows=[dict(grupos=list(k),formas_treino=suporte[k],grupos_treino=len(docs[k]),contextos_treino=len(contextos[k]),formas_novas=len(novas_formas[k]),grupos_reserva=len(novos_docs[k]),contextos_novos=len(novos_contextos[k]),exemplos_treino=exemplos[k],evidencias_reserva=evidencias[k],significado=None,confirmado=False) for k in candidatos[:limite]]
+    return dict(estado='executado_exploratorio' if tr and novos else 'aguarda_evidencia',
+      unidades_treino=len(tr),unidades_reserva=len(te),formas_reserva_excluidas=len(te)-len(novos),
+      unidades_reserva_novas=len(novos),candidatos_elegiveis=len(candidatos),candidatos_testados=len(rows),
+      candidatos_com_repeticao_nova=sum(x['formas_novas']>0 for x in rows),candidatos=rows,
+      aviso='Subsequências gráficas em segmentos espaciais; não são raízes ou morfemas confirmados. Treino exige três formas distintas e dois grupos candidatos. Reserva exclui formas idênticas ao treino. Grupos ainda podem representar a mesma face. Não há seleção de parâmetros pela reserva.')
