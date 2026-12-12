@@ -1,0 +1,196 @@
+"""Ciclo linguístico local, com lacunas explícitas e tarefas retomáveis."""
+import hashlib,json,math,random,sqlite3,re
+from pathlib import Path
+from collections import Counter,defaultdict
+from contextlib import closing
+from .retroativo import gravar
+from .correlacao_textual import caixa
+from .investigacao import entropia,condicional
+from .lingua import perfil,texto_linhas
+from .validacao_transcricao import preparar,separar
+from .decifracao_faces import decifrar
+from .ia_planejador import escolher
+from .texto_prioritario import VERSAO as V_TEXTO
+
+VERSAO=1
+def load(p):return json.loads(p.read_text(encoding='utf8'))
+def hashfile(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+    return h.hexdigest()
+def canon(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+def digest(x):return hashlib.sha256(canon(x).encode()).hexdigest()
+
+def corpus(rr,prior,registros,cancelar=lambda:False):
+    grupos={g['id']:g for g in rr['grupos']}
+    donos={}
+    for g in prior['grupos']:
+        for m in g['membros']:
+            k=(m['captura'],caixa(m['caixa']))
+            if k in donos and donos[k]!=g['id']:raise ValueError('Glifo candidato em grupos conflitantes')
+            donos[k]=g['id']
+    linhas=[];total=0;ignoradas=0
+    for ident,r in sorted(registros.items()):
+        if cancelar():return None
+        h=ident.split(':')[1]
+        g=next((g for g in grupos.values() if g['referencia']['sha256']==h),None)
+        if g is None:continue
+        fs=[caixa(x['caixa']) for x in r['candidatos'] if x['tipo']=='texto'];fs=sorted(set(x for x in fs if x))
+        # Inclui todos os componentes candidatos, inclusive os que não receberam descritor.
+        # Assim uma lacuna detectada não vira uma falsa adjacência.
+        by=defaultdict(list)
+        for b in sorted(set(caixa(x['caixa']) for x in r['candidatos'] if x['tipo']=='indefinido')-{None}):
+            x,y=(b[0]+b[2])/2,(b[1]+b[3])/2
+            opts=[l for l in fs if l[0]<=x<=l[2] and l[1]<=y<=l[3] and b[3]-b[1]<=1.25*(l[3]-l[1])]
+            if not opts:continue
+            l=min(opts,key=lambda l:((l[2]-l[0])*(l[3]-l[1]),l))
+            by[l].append((b,donos.get((ident,b))))
+        for l,items in sorted(by.items()):
+            items.sort(key=lambda x:(x[0][0]+x[0][2],x[0][1]))
+            if len(items)<2:ignoradas+=1;continue
+            tokens=[];boxes=[];prev=None
+            for b,k in items:
+                if prev is not None:
+                    gap=b[0]-prev[2]
+                    if gap>1.5*max(b[2]-b[0],prev[2]-prev[0]) or gap<-.2*min(b[2]-b[0],prev[2]-prev[0]):
+                        tokens.append(None);boxes.append(None)
+                tokens.append(k);boxes.append(list(b));prev=b
+            total+=len(items)
+            linhas.append(dict(id=digest([ident,l])[:20],captura=ident,face_candidata=g['id'],rotulos=g.get('rotulos_candidatos',[]),faixa=list(l),tokens=tokens,caixas=boxes,ordem_validada=False))
+    return dict(linhas=linhas,componentes=total,linhas_curtas_excluidas=ignoradas,estado='provisorio',aviso='Componentes graficos e faixas candidatas; null representa lacuna ou sobreposicao. Ordem espacial esquerda-direita nao e ordem linguistica comprovada.')
+
+def segmentos(linhas):
+    for l in linhas:
+        seq=[]
+        for t in l['tokens']+[None]:
+            if t is None:
+                if seq:yield l,seq
+                seq=[]
+            else:seq.append(t)
+
+def frequencias(c):
+    seq=list(segmentos(c['linhas']))
+    cnt=Counter(t for _,s in seq for t in s)
+    suporte=defaultdict(set);pos=defaultdict(Counter);gram=defaultdict(set);oc=Counter()
+    for l,s in seq:
+        for t in s:suporte[t].add(l['face_candidata'])
+        # Os extremos são da sequência observada, não necessariamente da palavra.
+        pos[s[0]]['inicio']+=1;pos[s[-1]]['fim']+=1
+        for n in range(2,5):
+            for i in range(len(s)-n+1):
+                k=tuple(s[i:i+n]);gram[k].add(l['face_candidata']);oc[k]+=1
+    return dict(estado='executado_exploratorio',unidades=sum(cnt.values()),tipos=len(cnt),entropia=entropia(cnt),
+      grupos=[dict(id=t,n=n,faces_candidatas=len(suporte[t]),extremos=dict(pos[t])) for t,n in cnt.most_common()],
+      motivos=[dict(seq=list(k),ocorrencias=oc[k],faces_candidatas=len(gram[k])) for k in sorted(gram,key=lambda k:(-len(gram[k]),-oc[k],k)) if len(gram[k])>=2],
+      aviso='Frequencia de grupos graficos, nao inventario fonetico; faces candidatas podem repetir a mesma face real.')
+
+def estrutura(c,cancelar):
+    ss=[s for _,s in segmentos(c['linhas']) if len(s)>=2]
+    # Limite determinístico de trabalho por rodada, explicitado no relatório.
+    rng=random.Random(42);rng.shuffle(ss);total=len(ss);ss=ss[:4000]
+    n=sum(len(s)-1 for s in ss)
+    if n<30:return dict(estado='aguarda_evidencia',motivo='Menos de 30 pares contiguos candidatos',pares=n)
+    obs=condicional(ss);null=[]
+    for _ in range(99):
+        if cancelar():return dict(estado='pausado')
+        shuffled=[s[:] for s in ss]
+        for s in shuffled:rng.shuffle(s)
+        null.append(condicional(shuffled))
+    return dict(estado='executado_exploratorio',pares=n,segmentos=len(ss),segmentos_disponiveis=total,entropia_condicional=obs,
+       controle_media=sum(null)/len(null),p_exploratorio=(1+sum(x<=obs+1e-9 for x in null))/100,permutacoes=99,
+       direcao='indeterminada',aviso='Permutacoes dentro dos segmentos preservam frequencia e comprimento. Dependencia grafica nao identifica idioma; amostra nao canonica, p nao e prova linguistica.')
+
+def contextos(c):
+    # Temas fornecidos pelo autor são pistas da página, não rótulos de palavras.
+    temas={'12':'divindade equivalente ao Sol','21':'sete sementes e males; traicao no final','27':'portal','58':'alquimia','68':'projecao mental','81':'mundos','82':'holograma solido','85':'processador','88':'pontos dos dedos'}
+    d=defaultdict(set);count=Counter()
+    for l,s in segmentos(c['linhas']):
+        for label in l['rotulos']:
+            if label not in temas:continue
+            for k in set(tuple(s[i:i+2]) for i in range(len(s)-1)):
+                d[k].add(label);count[k]+=1
+    rows=[dict(seq=list(k),rotulos=sorted(v),ocorrencias=count[k],temas=[temas[x] for x in sorted(v)],significado=None) for k,v in d.items() if len(v)>=2]
+    rows.sort(key=lambda x:(-len(x['rotulos']),-x['ocorrencias'],x['seq']))
+    return dict(estado='executado_exploratorio',rotulos_contextuais_disponiveis=sorted({x for l in c['linhas'] for x in l['rotulos'] if x in temas}),contrastes=rows,
+       aviso='Pistas tematicas historicas do autor; rótulos observados nao sao faces validadas. Nenhuma palavra localizada pelo contexto.')
+
+def referencias(base):
+    # Corpus de referência fornecido localmente com metadados explícitos.
+    p=base/'REFERENCIAS_LINGUISTICAS'
+    for f in sorted(p.glob('*.json')):
+        if f.stat().st_size>100000:continue
+        try:
+            m=load(f)
+            if not all(isinstance(m.get(k),str) and m[k].strip() for k in ('idioma','escrita','fonte','licenca','arquivo')):continue
+            q=(p/m['arquivo']).resolve()
+            if not q.is_relative_to(p.resolve()) or not q.is_file() or q.stat().st_size>2_000_000:continue
+            yield m,q.read_text(encoding='utf-8-sig'),hashfile(q)
+        except (ValueError,OSError,TypeError):continue
+
+def validacao(base,c,refs,cancelar):
+    p=base/'TRANSCRICAO_REVISADA.json'
+    if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.')
+    try:
+        can=preparar(load(p));div=separar(can)
+    except (ValueError,KeyError,TypeError) as e:return dict(estado='aguarda_evidencia',motivo=str(e))
+    if not refs:return dict(estado='aguarda_evidencia',motivo='Nenhum corpus linguistico de referencia local com fonte/licenca.')
+    comparacoes=[];tests=[]
+    # Um máximo explícito por rodada; não usa dados reservados na otimização.
+    q=perfil(div['treino'])
+    for meta,txt,h in refs[:8]:
+        if cancelar():return dict(estado='pausado')
+        try:
+            v=perfil(texto_linhas(txt))
+            comparacoes.append(dict(idioma=meta['idioma'],escrita=meta['escrita'],sha256=h,distancia_perfil=sum(abs(a-b) for a,b in zip(q['faixas'],v['faixas']))/2))
+            d=decifrar(can['faces'],div['faces_validacao'],txt,passos=1000,semente=42)
+            tests.append(dict(idioma=meta['idioma'],sha256=h,resultado=d,estado='hipotese_monoalfabetica'))
+        except ValueError as e:tests.append(dict(idioma=meta['idioma'],sha256=h,estado='incompativel_ou_insuficiente',motivo=str(e)))
+    return dict(estado='executado_exploratorio',comparacoes=comparacoes,testes=tests,referencias_disponiveis=len(refs),referencias_testadas=min(8,len(refs)),aviso='Comparacao de perfil e hipotese de substituicao apenas; nao confirma idioma. Resultados nao promovidos a dicionario.')
+
+def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
+    base=Path(base);out=Path(out)
+    paths=[out/n for n in ('RECONCILIACAO_FACES.json','TEXTOS_PRIORITARIOS.json','texto_prioritario.sqlite3','checkpoint.sqlite3')]
+    if not all(p.is_file() for p in paths):return dict(estado='aguarda_evidencia',motivo='Aprofundamento textual ainda nao disponivel.')
+    rr,prior=map(load,paths[:2])
+    if prior.get('estado')!='concluido_com_revisao':return dict(estado='aguarda_evidencia',motivo='Fase textual incompleta.')
+    registros={}
+    with closing(sqlite3.connect(paths[3])) as old,closing(sqlite3.connect(paths[2])) as db:
+        for g in rr['grupos']:
+            if cancelar():return dict(estado='pausado')
+            ident='1:'+g['referencia']['sha256']+':imagem'
+            row=old.execute('SELECT resultado FROM tarefas WHERE id=?',(ident,)).fetchone()
+            if not row:continue
+            key=f'{V_TEXTO}:{ident}:'+hashlib.sha256(row[0].encode()).hexdigest()
+            r=db.execute('SELECT resultado FROM extracao WHERE chave=?',(key,)).fetchone()
+            if r:registros[ident]=json.loads(r[0])
+    c=corpus(rr,prior,registros,cancelar)
+    if c is None:return dict(estado='pausado')
+    gravar(out/'CORPUS_PROVISORIO.json',c)
+    refs=list(referencias(base));rev=base/'TRANSCRICAO_REVISADA.json'
+    key=digest([VERSAO,c,[(m,h) for m,_,h in refs],hashfile(rev) if rev.is_file() else None])
+    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'validacao':lambda:validacao(base,c,refs,cancelar)}
+    feitos={};decisoes=[];cache=0
+    with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
+        db.execute('PRAGMA journal_mode=WAL')
+        db.execute('CREATE TABLE IF NOT EXISTS etapas(chave TEXT,tarefa TEXT,r TEXT,PRIMARY KEY(chave,tarefa))')
+        while len(feitos)<len(tasks) and not cancelar():
+            pendentes=[a for a in tasks if a not in feitos]
+            # Aproveitar resultados antes de consultar o modelo.
+            for a in pendentes[:]:
+                row=db.execute('SELECT r FROM etapas WHERE chave=? AND tarefa=?',(key,a)).fetchone()
+                if row:feitos[a]=json.loads(row[0]);pendentes.remove(a);cache+=1
+            if not pendentes:break
+            a,d=escolher(pendentes,{'linhas':len(c['linhas']),'componentes':c['componentes'],'concluidas':list(feitos)},cancelar)
+            if cancelar():break
+            decisoes.append(d);progresso('Linguistica: '+a)
+            try:r=tasks[a]()
+            except Exception as e:r=dict(estado='erro',motivo=str(e))
+            if r.get('estado')=='pausado' or cancelar():break
+            if r.get('estado')!='erro':
+                with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(key,a,canon(r)))
+            feitos[a]=r
+    pendencias=[dict(tarefa=a,motivo=r.get('motivo',r['estado'])) for a,r in feitos.items() if r['estado'] in ('aguarda_evidencia','erro')]
+    result=dict(versao=VERSAO,estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
+    gravar(out/'RELATORIO_LINGUISTICO.json',result)
+    return result
