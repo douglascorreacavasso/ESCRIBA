@@ -1,0 +1,35 @@
+ESCRIBA — ACERVO LOCAL PREPARADO
+
+1. Extraia este ZIP em uma pasta no seu computador.
+2. Abra INICIAR_INVESTIGACAO_AUTOMATICA.bat no ESCRIBA atualizado.
+3. Selecione apenas a pasta PROCESSAR dentro deste pacote e clique Executar tudo / retomar.
+   Não selecione a raiz do pacote: isso também processaria miniaturas e reservas.
+4. A pasta RESERVA contém 28 quadros alternativos que foram agrupados por semelhança.
+   Para examiná-los posteriormente, selecione RESERVA em uma execução separada.
+
+RESULTADO: 9 vídeos distintos, 973 amostras a cada 2 segundos, 2 quadros agrupados na primeira
+seleção e 28 quadros alternativos na segunda. 943 quadros prioritários + 35 imagens originais
+= 978 entradas na pasta PROCESSAR. 1006 imagens preservadas no total, sem contar miniaturas.
+
+MANIFESTO.json registra arquivo, hash, tempo nominal e qualidade relativa. PRIORIDADE.json
+registra os grupos e alternativas. SELECAO_RAPIDA.json é apenas uma lista opcional de
+246 quadros, com um candidato por janela de 8 s, e as fotos originais; não é uma pasta.
+AMOSTRAS contém folhas de contato para inspeção humana.
+
+IMPORTANTE: quadros não são páginas físicas distintas. Zoom, enquadramento, reflexos e
+mudanças de perspectiva dificultam a deduplicação. A seleção é conservadora e preserva
+aproximações. Ainda é necessário reconciliar as 200 faces, verificar orientação e legibilidade.
+A imagem de 4K original foi incluída na amostragem sem reduzir resolução espacial; os quadros
+são JPEG extraídos na resolução do vídeo, não fotografias originais sem compressão.
+O pacote não inclui os vídeos, que permanecem nos arquivos originais.
+
+Para novos vídeos (opcional, utilize uma pasta de destino NOVA e vazia):
+  python preparar_acervo.py "PASTA_ORIGEM" "NOVO_ACERVO" --intervalo 2
+  python selecionar_quadros.py "NOVO_ACERVO"
+Requer ffmpeg no PATH, numpy, opencv-python-headless e Pillow. A primeira etapa gera
+IMAGENS e ORIGINAIS, a segunda gera PRIORIDADE (cópias); a estrutura PROCESSAR/RESERVA deste
+pacote foi reorganizada e verificada após essas etapas. Para uma nova execução, copie PRIORIDADE
+e ORIGINAIS para uma pasta de processamento separada, sem incluir miniaturas.
+
+Privacidade: o repositório ESCRIBA é público. Este pacote contém imagens privadas, não foi
+publicado no GitHub. Nenhuma tradução confirmada decorre desta preparação.
