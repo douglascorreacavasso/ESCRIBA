@@ -27,3 +27,7 @@ Dentro de PROGRAMA: `py -3 -m venv .venv`, `.venv\Scripts\python.exe -m pip inst
 ## Linux/macOS
 
 Os scripts existentes `instalar.sh` e `iniciar.sh` são modo fonte e exigem Python/Tk/venv. Não são instaladores nativos homologados. Tesseract, Argos Translate e pacotes linguísticos opcionais continuam externos. Não execute diretamente de um ZIP.
+
+## IA local a partir da distribuição 2.4.6
+
+Após a homologação e publicação da 2.4.6, o mesmo INSTALAR_WINDOWS.bat instalará a distribuição completa, incluindo modelo Qwen2.5-0.5B-Instruct Q4_K_M e runtimes CPU/Vulkan. Não é necessário baixar o modelo separadamente nem possuir chave. O instalador fica maior; os arquivos iguais continuam preservados na atualização. Na pasta %LOCALAPPDATA%/ESCRIBA/IA_LOCAL, config.json opcional com {"modo":"cpu"} força CPU; {"modo":"desativado"} mantém apenas o planejador determinístico; modo auto (padrão) tenta Vulkan e fallback. A GPU requer driver Vulkan compatível e ainda não foi homologada em hardware físico. O modelo planeja tarefas; não traduz automaticamente uma escrita desconhecida. Consulte TESTE-IA-LOCAL.json na release publicada para comprovação da inferência CPU.
