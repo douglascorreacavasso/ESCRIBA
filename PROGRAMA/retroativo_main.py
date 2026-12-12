@@ -8,6 +8,7 @@ from escriba.reconciliacao_automatica import reconciliar, fontes, atomic
 from escriba.runtime_paths import acervos, raiz_usuario, icone, logs
 from escriba.tema import aplicar,GOLD
 from escriba.correlacao_textual import executar as aprofundar
+from escriba.texto_prioritario import executar as priorizar
 from escriba.exportacao import exportar,repositorio
 import os
 
@@ -24,17 +25,17 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
     with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
         try:lock.execute('BEGIN IMMEDIATE')
         except sqlite3.OperationalError as e:raise RuntimeError('A análise já está em execução nesta pasta.') from e
-        progresso('Etapa 1/3 — reconciliando capturas e faces candidatas')
+        progresso('Etapa 1/4 — reconciliando capturas e faces candidatas')
         r=reconciliar(pasta,cancelar,progresso)
         if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
-        progresso('Etapa 2/3 — investigando as imagens e filas existentes')
+        progresso('Etapa 2/4 — investigando as imagens e filas existentes')
         z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
         z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados') if k in r}
         if r.get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
             z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
             if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
         if not cancelar():
-            progresso('Etapa 3/3 — correlacionando sequências gráficas e referências de faces')
+            progresso('Etapa 3/4 — correlacionando sequências gráficas e referências de faces')
             try:
                 c=aprofundar(out,cancelar,progresso)
                 z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
@@ -42,10 +43,23 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
             except Exception as e:
                 z['erros'].append({'fase':'correlacao_textual','motivo':str(e)})
                 z['estado']='fila_esgotada_com_pendencias'
+        if not cancelar():
+            fase_textos(pasta,out,z,cancelar,progresso)
         if cancelar():z['estado']='pausado'
         atomic(out/'RELATORIO.json',z)
         return z
 
+
+def fase_textos(base,out,z,cancelar,progresso):
+    progresso('Etapa 4/4 — aprofundamento textual seletivo com checkpoints')
+    try:
+        r=priorizar(base,out,cancelar,progresso)
+        z['texto_prioritario']={k:v for k,v in r.items() if k not in ('grupos','sequencias')}
+        if r.get('estado')=='aguarda_evidencia' or r.get('erros'):z['estado']='fila_esgotada_com_pendencias'
+    except Exception as e:
+        z['erros'].append({'fase':'texto_prioritario','motivo':str(e)})
+        z['estado']='fila_esgotada_com_pendencias'
+    if cancelar():z['estado']='pausado'
 
 def abrir(parent=None, pasta=None):
     import tkinter as tk
@@ -82,7 +96,7 @@ def abrir(parent=None, pasta=None):
         ttk.Label(card,textvariable=v,style='Metric.TLabel').pack(anchor='w')
         ttk.Label(card,text=label,style='Card.TLabel').pack(anchor='w')
     def atualizar_metricas(v):
-        rec=v.get('reconciliacao',{});corr=v.get('correlacao_textual',{})
+        rec=v.get('reconciliacao',{});corr=v.get('texto_prioritario') or v.get('correlacao_textual',{})
         for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
             metricas[label].set(str(valor) if valor is not None else '—')
     status=ttk.Label(box,text='Acervo pronto para iniciar.' if base_padrao() else 'Se a base ainda não contém fotos, prepare o acervo de vídeos ou selecione a pasta original.',wraplength=790);status.pack(anchor='w',pady=8)
@@ -124,7 +138,7 @@ def abrir(parent=None, pasta=None):
             bar.configure(mode='determinate',maximum=100,value=0 if v['estado']=='pausado' else 100)
         except (OSError,ValueError,KeyError):pass
 
-    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens e correlacionar sequências.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
+    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens, correlacionar e aprofundar textos.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
     def iniciar(apenas_correlacao=False):
         if st['rodando']:return
         try:
@@ -145,6 +159,7 @@ def abrir(parent=None, pasta=None):
                         z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
                         if stop.is_set():z['estado']='pausado'
                         elif c['estado']=='aguarda_evidencia':z['estado']='fila_esgotada_com_pendencias'
+                        if not stop.is_set():fase_textos(p,out,z,stop.is_set,lambda s:q.put(('status',s)))
                         atomic(out/'RELATORIO.json',z)
                 else:z=executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r)
                 if z['estado']!='pausado' and repositorio() is not None:
@@ -223,7 +238,7 @@ def abrir(parent=None, pasta=None):
     voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
     w.btn_voltar=voltar
     extras=ttk.Frame(box);extras.pack(fill='x',pady=4)
-    deep=ttk.Button(extras,text='Aprofundar resultados existentes',command=lambda:iniciar(True));deep.pack(side='left')
+    deep=ttk.Button(extras,text='Aprofundar textos existentes',command=lambda:iniciar(True));deep.pack(side='left')
     ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
     exp=ttk.Button(extras,text='Exportar resultados para o GitHub local',command=exportar_resultados);exp.pack(side='left')
     w.btn_exportar=exp;w.btn_aprofundar=deep
