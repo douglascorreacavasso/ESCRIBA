@@ -4,16 +4,20 @@ from pathlib import Path
 import sys, os, json, traceback, logging
 from escriba.runtime_paths import dados, icone, logs
 from escriba.navegacao import navegar
+from escriba.tema import aplicar,INK,PAPER,PANEL,GOLD,TEAL
 from PIL import Image, ImageTk
 from escriba.laboratorio import Laboratorio
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.2.1 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
-        self.configure(bg='#e6eaf0'); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
-        style=ttk.Style(self);style.theme_use('clam');style.configure('TButton',padding=8,background='#f4dce4');style.configure('TFrame',background='#e6eaf0')
-        bar=ttk.Frame(self,padding=8);bar.pack(fill='x')
-        ttk.Label(bar,text='ESCRIBA   /   Laboratório local',font=('Arial',19,'bold')).pack(side='left')
+        super().__init__(); self.title('ESCRIBA 2.3.0 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
+        style=aplicar(self)
+        bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
+        marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
+        ttk.Label(marca,text='ESCRIBA',style='Mast.TLabel').pack(anchor='w')
+        ttk.Label(marca,text='LABORATÓRIO DE LÍNGUAS, MANUSCRITOS E SÍMBOLOS',style='MastSub.TLabel').pack(anchor='w')
+        tk.Frame(self,bg=GOLD,height=3).pack(fill='x')
         ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
         ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
         ttk.Button(bar,text='Retomar mesa',command=self.retomar_mesa).pack(side='right',padx=4)
@@ -23,52 +27,52 @@ class App(tk.Tk):
         if icone():
             try:self.iconbitmap(default=str(icone()))
             except tk.TclError:pass
-        style.configure('Continuar.TButton',font=('Segoe UI',12,'bold'),foreground='#ffffff',background='#126c66',padding=12)
-        style.map('Continuar.TButton',background=[('active','#0c8179')],foreground=[('active','#ffffff')])
         faixa=ttk.Frame(self,padding=(8,8));faixa.pack(fill='x')
         self.btn_continuar=ttk.Button(faixa,text='CONTINUAR ANÁLISE',style='Continuar.TButton',command=self.retroativo)
         self.btn_continuar.pack(side='left',padx=(0,12))
-        ttk.Label(faixa,text='Reconciliação de faces • investigação automática • retomada por checkpoints',wraplength=710).pack(side='left',fill='x',expand=True)
+        ttk.Label(faixa,text='Reconciliação de faces  /  Correlação textual  /  Evidências',style='Section.TLabel',wraplength=610).pack(side='left',fill='x',expand=True)
+        ttk.Button(faixa,text='Resultados e exportação',command=self.retroativo).pack(side='right',padx=4)
         body=ttk.Panedwindow(self,orient='horizontal');body.pack(fill='both',expand=True,padx=8,pady=8)
         left=ttk.Frame(body,padding=8);body.add(left,weight=1)
-        ttk.Label(left,text='Livros').pack(anchor='w');self.books=tk.Listbox(left,exportselection=False,height=8);self.books.pack(fill='x');self.books.bind('<<ListboxSelect>>',self.selbook)
-        ttk.Label(left,text='Páginas').pack(anchor='w');self.pages=tk.Listbox(left,exportselection=False,height=12);self.pages.pack(fill='both',expand=True);self.pages.bind('<<ListboxSelect>>',self.selpage)
+        ttk.Label(left,text='01  Biblioteca',style='Section.TLabel').pack(anchor='w');self.books=tk.Listbox(left,exportselection=False,height=8);self.books.pack(fill='x');self.books.bind('<<ListboxSelect>>',self.selbook)
+        ttk.Label(left,text='02  Faces e páginas',style='Section.TLabel').pack(anchor='w');self.pages=tk.Listbox(left,exportselection=False,height=12);self.pages.pack(fill='both',expand=True);self.pages.bind('<<ListboxSelect>>',self.selpage)
         mid=ttk.Frame(body);body.add(mid,weight=4);self.tabs=ttk.Notebook(mid);self.tabs.pack(fill='both',expand=True)
-        page=ttk.Frame(self.tabs);self.tabs.add(page,text='Páginas e recorte')
+        page=ttk.Frame(self.tabs);self.tabs.add(page,text='Documento original')
         controls=ttk.Frame(page);controls.pack(fill='x');self.stage=ttk.Combobox(controls,state='readonly',values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.stage.set('caixas');self.stage.pack(side='left');self.stage.bind('<<ComboboxSelected>>',lambda e:self.preview())
         for name,delta in [('−',-0.2),('+',0.2)]:ttk.Button(controls,text=name,command=lambda d=delta:self.changezoom(d)).pack(side='left')
         ttk.Button(controls,text='Identificar página',command=self.identificar_pagina).pack(side='left',padx=3)
         ttk.Button(controls,text='Plano de novas fotos',command=self.plano_fotos).pack(side='left',padx=3)
-        self.canvas=tk.Canvas(page,bg='#cbd2dc');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
+        self.canvas=tk.Canvas(page,bg='#d9cbb1');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
         sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
-        alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Alfabeto e correções')
+        alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Léxico e símbolos')
         self.groups=tk.Listbox(alpha,exportselection=False,width=32);self.groups.pack(side='left',fill='y');self.groups.bind('<<ListboxSelect>>',self.selgroup)
         right=ttk.Frame(alpha,padding=8);right.pack(fill='both',expand=True)
         self.glabel=ttk.Label(right,text='Selecione um grupo');self.glabel.pack(anchor='w');self.members=tk.Listbox(right,exportselection=False,height=10);self.members.pack(fill='x');self.members.bind('<<ListboxSelect>>',self.selmember)
         self.crop=ttk.Label(right);self.crop.pack(pady=8)
         ttk.Button(right,text='Definir leitura / pista',command=self.corrigir).pack(fill='x');ttk.Button(right,text='Mover símbolo para grupo',command=self.mover).pack(fill='x')
-        ana=ttk.Frame(self.tabs);self.tabs.add(ana,text='Hipóteses e grafo');self.result=tk.Text(ana,wrap='word');self.result.pack(fill='both',expand=True)
+        ana=ttk.Frame(self.tabs);self.tabs.add(ana,text='Análise e tradução');self.result=tk.Text(ana,wrap='word',height=9,padx=12,pady=12,font=('Georgia',11));self.result.pack(fill='both',expand=True)
         actions=ttk.Frame(ana);actions.pack(fill='x')
-        ttk.Button(actions,text='Atualizar análise',command=self.analise).grid(row=0,column=0,sticky='ew')
-        ttk.Button(actions,text='Biblioteca linguística',command=self.linguas).grid(row=0,column=1,sticky='ew')
-        ttk.Button(actions,text='Morfologia e fonética',command=self.morfologia).grid(row=1,column=0,sticky='ew')
-        ttk.Button(actions,text='Decifração experimental',command=self.decifracao).grid(row=1,column=1,sticky='ew')
-        ttk.Button(actions,text='Composições experimentais',command=self.semantica).grid(row=2,column=0,sticky='ew')
-        ttk.Button(actions,text='OCR e tradução local',command=self.ocr_local).grid(row=2,column=1,sticky='ew')
-        ttk.Button(actions,text='Memória e grafo',command=self.memoria).grid(row=3,column=0,sticky='ew')
-        ttk.Button(actions,text='Corpus e duplicatas',command=self.corpus).grid(row=3,column=1,sticky='ew')
-        ttk.Button(actions,text='Auditar alfabeto global',command=self.auditar_alfabeto).grid(row=4,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Variantes e temas',command=self.variantes).grid(row=5,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Gramática experimental',command=self.gramatica).grid(row=6,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Partituras e notações',command=self.notacao).grid(row=7,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Dicionário e tradução parcial',command=self.dicionario).grid(row=8,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Segmentação alternativa',command=self.segmentacao).grid(row=9,column=0,columnspan=2,sticky='ew')
-        ttk.Button(actions,text='Atlas visual e referências',command=self.atlas_visual).grid(row=10,column=0,sticky='ew')
-        ttk.Button(actions,text='Nomes, emblemas e legendas',command=self.nomes).grid(row=10,column=1,sticky='ew')
-        ttk.Button(actions,text='Comparar emblemas em fotos',command=self.emblemas_cruzados).grid(row=11,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Atualizar análise',command=self.analise).grid(row=0,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Biblioteca linguística',command=self.linguas).grid(row=0,column=1,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Morfologia e fonética',command=self.morfologia).grid(row=0,column=2,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Decifração experimental',command=self.decifracao).grid(row=1,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Composições experimentais',command=self.semantica).grid(row=1,column=1,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='OCR e tradução local',command=self.ocr_local).grid(row=1,column=2,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Memória e grafo',command=self.memoria).grid(row=2,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Corpus e duplicatas',command=self.corpus).grid(row=2,column=1,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Auditar alfabeto global',command=self.auditar_alfabeto).grid(row=2,column=2,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Variantes e temas',command=self.variantes).grid(row=3,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Gramática experimental',command=self.gramatica).grid(row=3,column=1,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Partituras e notações',command=self.notacao).grid(row=3,column=2,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Dicionário e tradução parcial',command=self.dicionario).grid(row=4,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Segmentação alternativa',command=self.segmentacao).grid(row=4,column=1,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Atlas visual e referências',command=self.atlas_visual).grid(row=4,column=2,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Nomes, emblemas e legendas',command=self.nomes).grid(row=5,column=0,sticky='ew',padx=2,pady=2)
+        ttk.Button(actions,text='Comparar emblemas em fotos',command=self.emblemas_cruzados).grid(row=5,column=1,sticky='ew',padx=2,pady=2)
         ttk.Button(actions,text="Séries e narrativas",command=self.narrativas).grid(row=12,column=0,sticky="ew")
         ttk.Button(actions,text="Zoom isolado",command=self.zoom_isolado).grid(row=12,column=1,sticky="ew")
-        ttk.Button(actions,text='Contraste semântico entre páginas',command=self.contextos_cruzados).grid(row=13,column=0,columnspan=2,sticky='ew')
+        ttk.Button(actions,text='Contraste semântico entre páginas',command=self.contextos_cruzados).grid(row=5,column=2,sticky='ew',padx=2,pady=2)
+        for col in range(3):actions.columnconfigure(col,weight=1)
         menu=tk.Menu(self); investigacao=tk.Menu(menu,tearoff=False)
         investigacao.add_command(label='Conceitos e relações',command=self.conceitos_contextuais)
         investigacao.add_command(label='Grafo e fila de investigação',command=self.grafo_investigativo)
@@ -76,7 +80,7 @@ class App(tk.Tk):
         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
         menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
-        self.status=ttk.Label(self,text='Pronto • dados exclusivamente locais',padding=6);self.status.pack(fill='x')
+        self.status=ttk.Label(self,text='ESCRIBA 2.3  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
         self.refresh()
     def retomar_mesa(self):
         from escriba.tela_mesa_traducao import abrir
@@ -379,7 +383,7 @@ def principal():
                 user.IsWindowVisible.argtypes=[ctypes.c_void_p]
                 user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int]
                 user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
-                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.2.1 • Laboratório de símbolos'):
+                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.3.0 • Laboratório de símbolos'):
                     h=user.FindWindowW(None,title)
                     if h and user.IsWindowVisible(h):
                         user.ShowWindow(h,9);user.SetForegroundWindow(h);break
@@ -416,7 +420,7 @@ def principal():
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'versao':'2.2.1'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'versao':'2.3.0'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
