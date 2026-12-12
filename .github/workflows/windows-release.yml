@@ -1,4 +1,4 @@
-name: ESCRIBA instalador Windows 2.3.1
+name: ESCRIBA instalador Windows 2.4.0
 on:
   push:
     paths:
@@ -24,6 +24,7 @@ jobs:
           python PROGRAMA/tests/smoke_reconciliacao.py
           python PROGRAMA/tests/smoke_correlacao.py
           python PROGRAMA/tests/smoke_texto_prioritario.py
+          python PROGRAMA/tests/smoke_linguistica_autonoma.py
           powershell.exe -NoProfile -ExecutionPolicy Bypass -File PROGRAMA/tests/smoke_coletor.ps1
           if ($LASTEXITCODE -ne 0) {throw 'Falha no coletor'}
           python PROGRAMA/empacotamento/gerar_icone.py
@@ -51,9 +52,9 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $dest = Join-Path $env:RUNNER_TEMP 'ESCRIBA-installed'
           $setup = (Resolve-Path 'PROGRAMA\dist\installer\ESCRIBA-Setup-Windows-x64.exe').Path
-          $old=Join-Path $env:RUNNER_TEMP 'ESCRIBA-2.3.0.exe'
-          Invoke-WebRequest -Uri 'https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.3.0-windows/ESCRIBA-Setup-Windows-x64.exe' -OutFile $old
-          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '60bb2468b967c6e9c91d6707fcadc16e8361c605466400da423f1b5fd23c6656') {throw 'Hash do instalador anterior divergente'}
+          $old=Join-Path $env:RUNNER_TEMP 'ESCRIBA-2.3.1.exe'
+          Invoke-WebRequest -Uri 'https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.3.1-windows/ESCRIBA-Setup-Windows-x64.exe' -OutFile $old
+          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '6f6255c52611d2804513734c6fc2cdcf70ab971b422c65eb1d1afb6c829b31b5') {throw 'Hash do instalador anterior divergente'}
           $p=Start-Process $old -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese',('/DIR="'+$dest+'"'),'/TASKS=desktopicon') -Wait -PassThru
           if ($p.ExitCode -ne 0) {throw 'Falha ao instalar versão anterior'}
           $oldHash=(Get-FileHash (Join-Path $dest 'ESCRIBA.exe')).Hash
@@ -62,7 +63,7 @@ jobs:
           Set-Content (Join-Path $preservar 'preservar-upgrade.txt') 'dados anteriores'
           # Sem /DIR: a atualização deve reutilizar a pasta registrada pela 2.1.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese') -Wait -PassThru
-          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.3.0 -> 2.3.1'}
+          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.3.1 -> 2.4.0'}
           if ((Get-FileHash (Join-Path $dest 'ESCRIBA.exe')).Hash -eq $oldHash) {throw 'Executável anterior não atualizado'}
           if ((Get-Content (Join-Path $preservar 'preservar-upgrade.txt')) -ne 'dados anteriores') {throw 'Dados anteriores alterados'}
           $seed=Join-Path $env:LOCALAPPDATA 'ESCRIBA\ACERVO_OFICIAL'
@@ -73,7 +74,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw 'Integridade da instalação/acervo falhou'}
           $sample=Get-ChildItem (Join-Path $seed 'PROCESSAR/QUADROS') -File | Select-Object -First 1
           $stamp=$sample.LastWriteTimeUtc
-          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.3.1.txt'
+          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.4.0.txt'
           Copy-Item $log PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt
           # Reinstalar a mesma versão: nenhum arquivo do manifesto deve ser copiado.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
@@ -87,7 +88,7 @@ jobs:
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
           if ($p.ExitCode -ne 0) {throw 'Falha ao reparar arquivo'}
           if ((Get-Content $log -Raw) -notmatch '(?m)^arquivos_a_copiar=1\s*$') {throw 'Reparo não seletivo'}
-          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.3.1') {throw 'Arquivo não reparado'}
+          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.4.0') {throw 'Arquivo não reparado'}
           Copy-Item $log PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt
           Copy-Item 'PROGRAMA/empacotamento/manifesto_instalacao.json' PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json
           if ($p.ExitCode -ne 0) {throw 'Falha instalação'}
@@ -111,6 +112,7 @@ jobs:
           }
           $r=Get-Content (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO.json') -Raw | ConvertFrom-Json
           if ($r.capturas -ne 2 -or $r.retomadas -ne 2 -or $r.novas_traducoes_confirmadas -ne 0) {throw 'Falha de checkpoint'}
+          if (!$r.linguistica -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO_LINGUISTICO.json'))) {throw 'Fila linguística ausente'}
           if (!$r.texto_prioritario -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\TEXTOS_PRIORITARIOS.json'))) {throw 'Aprofundamento textual ausente'}
           if (!$r.correlacao_textual -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\CORRELACOES_TEXTUAIS.json'))) {throw 'Nova fase ausente'}
           Set-Content (Join-Path $env:ESCRIBA_DADOS 'preservar.txt') 'dados do usuario'
@@ -137,9 +139,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag='v2.3.1-windows'
+          $tag='v2.4.0-windows'
           $exe='PROGRAMA/dist/installer/ESCRIBA-Setup-Windows-x64.exe'
           gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'A versão já possui release; não sobrescrever sem incrementar versão.' }
-          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.3.1 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.3.0 para 2.3.1, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, cache por lote, exportação local e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
+          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.4.0 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.3.1 para 2.4.0, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, fila linguística com corpus provisório e controles, planejador opcional offline (modelo e runtime não incluídos), cache por lote, exportação local e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
           if ($LASTEXITCODE -ne 0) {throw 'Publicação da release falhou'}
