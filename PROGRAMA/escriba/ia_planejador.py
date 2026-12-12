@@ -3,7 +3,7 @@ import json,subprocess,os,time
 from pathlib import Path
 from .runtime_paths import raiz_usuario
 
-ACOES=('frequencias','estrutura','contextos','gramatica','validacao')
+ACOES=('frequencias','estrutura','contextos','gramatica','segmentacao','validacao')
 def escolher(pendentes,metricas,cancelar=lambda:False):
     disponiveis=[a for a in pendentes if a in ACOES]
     if not disponiveis:return None,{'estado':'sem_tarefas'}
