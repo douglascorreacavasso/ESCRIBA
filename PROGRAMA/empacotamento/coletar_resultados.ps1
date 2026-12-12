@@ -91,8 +91,10 @@ foreach ($root in $roots) {
             $p=Join-Path $base $sub
             if (Test-Path -LiteralPath $p -PathType Container) {$targets+=Get-Item -LiteralPath $p}
         }
-        $p=Join-Path $base 'REVISOES_FACES.json'
-        if (Test-Path -LiteralPath $p -PathType Leaf) {$targets+=Get-Item -LiteralPath $p}
+        foreach ($nome in @('REVISOES_FACES.json','ANCORAS_SEMANTICAS.json','TRANSCRICAO_REVISADA.json')) {
+            $p=Join-Path $base $nome
+            if (Test-Path -LiteralPath $p -PathType Leaf) {$targets+=Get-Item -LiteralPath $p}
+        }
     }
     foreach ($t in $targets) {
         $files=if ($t.PSIsContainer) {Get-ResearchFiles $t} else {@($t)}
