@@ -1,0 +1,96 @@
+name: ESCRIBA instalador Windows 2.1
+on:
+  push:
+    paths:
+      - '.github/workflows/windows-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Dependências e testes de código
+        run: |
+          python -m pip install -r PROGRAMA/requirements.txt pyinstaller
+          python -m compileall -q PROGRAMA
+          python PROGRAMA/tests/smoke_reconciliacao.py
+          python PROGRAMA/empacotamento/gerar_icone.py
+      - name: Compilar aplicativo inteiro
+        working-directory: PROGRAMA
+        run: |
+          python -m PyInstaller --noconfirm --clean --onedir --windowed --name ESCRIBA --icon empacotamento/escriba.ico --collect-submodules escriba --add-data "escriba/catalogo_escritas.json;escriba" --add-data "empacotamento/escriba.ico;empacotamento" --add-data "../TREINAMENTO/ancoras_faces.json;TREINAMENTO" main.py
+      - name: Compilar instalador gráfico nativo
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar Inno Setup' }
+          }
+          if (!(Test-Path $iscc)) { throw 'Compilador ISCC ausente' }
+          & $iscc 'PROGRAMA\empacotamento\windows.iss'
+          if ($LASTEXITCODE -ne 0) { throw 'Falha na compilação do instalador' }
+      - name: Instalar, abrir e verificar botão e processamento
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dest = Join-Path $env:RUNNER_TEMP 'ESCRIBA-installed'
+          $setup = (Resolve-Path 'PROGRAMA\dist\installer\ESCRIBA-Setup-Windows-x64.exe').Path
+          $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese',('/DIR="'+$dest+'"'),'/TASKS=desktopicon') -Wait -PassThru
+          if ($p.ExitCode -ne 0) {throw 'Falha instalação'}
+          $exe=Join-Path $dest 'ESCRIBA.exe'
+          if (!(Test-Path $exe)) {throw 'Executável não instalado'}
+          $env:ESCRIBA_DADOS=Join-Path $env:RUNNER_TEMP 'escriba-dados-teste'
+          $report=Join-Path $env:RUNNER_TEMP 'escriba-ui.json'
+          $p=Start-Process $exe -ArgumentList @('--self-test-ui',('"'+$report+'"')) -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path $report)) {throw 'Falha na abertura do aplicativo ou no botão'}
+          Get-Content $report
+          $ui=Get-Content $report -Raw | ConvertFrom-Json
+          if (!$ui.botao_visivel -or !$ui.investigador_aberto -or !$ui.iniciar -or !$ui.preparar) {throw 'Interface incompleta'}
+          $desktop=[Environment]::GetFolderPath('Desktop')
+          if (!(Test-Path (Join-Path $desktop 'ESCRIBA.lnk'))) {throw 'Atalho ausente'}
+          $base=Join-Path $env:RUNNER_TEMP 'escriba-smoke'
+          $env:ESCRIBA_SMOKE=$base
+          python -c "import os,cv2,numpy as np; from pathlib import Path; p=Path(os.environ['ESCRIBA_SMOKE']); p.mkdir(exist_ok=True); a=np.full((240,320,3),255,np.uint8); cv2.putText(a,'ABC',(10,100),0,1,(0,0,0),2); cv2.imwrite(str(p/'a.png'),a); cv2.putText(a,'DEF',(10,170),0,1,(0,0,0),2); cv2.imwrite(str(p/'b.png'),a)"
+          foreach ($i in 1..2) {
+            $p=Start-Process $exe -ArgumentList @('--analisar',('"'+$base+'"')) -Wait -PassThru
+            if ($p.ExitCode -ne 0) {throw 'Falha no processamento instalado'}
+          }
+          $r=Get-Content (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO.json') -Raw | ConvertFrom-Json
+          if ($r.capturas -ne 2 -or $r.retomadas -ne 2 -or $r.novas_traducoes_confirmadas -ne 0) {throw 'Falha de checkpoint'}
+          Set-Content (Join-Path $env:ESCRIBA_DADOS 'preservar.txt') 'dados do usuario'
+          $uninstaller=Get-ChildItem $dest -Filter 'unins*.exe' | Select-Object -First 1
+          if (!$uninstaller) {throw 'Desinstalador ausente'}
+          $p=Start-Process $uninstaller.FullName -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
+          if ($p.ExitCode -ne 0 -or !(Test-Path (Join-Path $env:ESCRIBA_DADOS 'preservar.txt'))) {throw 'Falha de desinstalação segura'}
+          Copy-Item $report PROGRAMA/dist/installer/TESTE-INTERFACE.json
+          Copy-Item (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO.json') PROGRAMA/dist/installer/TESTE-RETOMADA.json
+      - name: Gerar SHA256
+        shell: pwsh
+        working-directory: PROGRAMA/dist/installer
+        run: |
+          $h=(Get-FileHash -Algorithm SHA256 ESCRIBA-Setup-Windows-x64.exe).Hash.ToLower()
+          Set-Content SHA256.txt "$h  ESCRIBA-Setup-Windows-x64.exe" -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESCRIBA-Setup-Windows-x64
+          path: PROGRAMA/dist/installer/
+          if-no-files-found: error
+      - name: Publicar release oficial
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag='v2.1.0-windows'
+          $exe='PROGRAMA/dist/installer/ESCRIBA-Setup-Windows-x64.exe'
+          gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0) { throw 'A versão já possui release; não sobrescrever sem incrementar versão.' }
+          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.1.0 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo binário ainda não incluído; preparação integrada disponível. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
+          if ($LASTEXITCODE -ne 0) {throw 'Publicação da release falhou'}
