@@ -83,4 +83,23 @@ with tempfile.TemporaryDirectory() as td:
     except ValueError:pass
     else:raise AssertionError('Vazamento entre partições')
     assert 'raizes_distribucionais' in g
+    from escriba.lexico_evidencial import investigar_corpus as investigar_lexico
+    h1='1'*64;h2='2'*64;h3='3'*64
+    cc={'linhas':[dict(id='L1',captura='1:'+h1+':imagem',face_candidata='F1',rotulos=['12'],tokens=['A','B','C'],caixas=[A,B,C]),
+        dict(id='L2',captura='1:'+h2+':imagem',face_candidata='F2',rotulos=['21'],tokens=['A','B','C'],caixas=[A,B,C]),
+        dict(id='L3',captura='1:'+h3+':imagem',face_candidata='F3',rotulos=[],tokens=['A',None,'B'],caixas=[A,None,C])]}
+    a=dict(sha256=h1,caixas=[A,B],conceito='Sol',fonte='Pista de teste',revisado_usuario=True)
+    alt=dict(a,conceito='luz')
+    bad=dict(a,caixas=[A,C])
+    result=investigar_lexico(cc,[a,a,alt,bad,dict(a,revisado_usuario=False)])
+    assert result['ancoras_aceitas']==2 and len(result['rejeitadas'])==2
+    x=result['hipoteses'][0]
+    assert x['interpretacoes_concorrentes'] and x['ocorrencias_em_outros_grupos']==1 and x['significado'] is None and not x['confirmado']
+    assert x['ocorrencias'][0]['sha256']==h2
+    assert investigar_lexico(cc,[],lambda:True)['estado']=='pausado'
+    assert la.contextos(cc)['candidatos_revisao_total']==2
+    assert la.contextos(cc,[a])['lexico_localizado']['sequencias_ancoradas']==1
+    (base/'ANCORAS_SEMANTICAS.json').write_text(json.dumps([a]),encoding='utf8')
+    assert la.executar(base,out)['retomadas']==5
+    assert la.executar(base,out)['retomadas']==6
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
