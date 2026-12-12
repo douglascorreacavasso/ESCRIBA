@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.1
+- Motor gramatical compartilhado na fila autônoma: três segmentações espaciais, duas orientações, afixos e avaliação em grupos candidatos reservados.
+- Cobertura linguística, lacunas e bloqueios na central. Prevenção de consumo de resultados obsoletos quando uma etapa anterior falha.
+- Três BATs de usuário e uma compilação oficial Windows. Dados, motores e CLI preservados.
+- Homologação da 2.4.0 concluída; testes da 2.4.1 acionados. Nenhuma tradução nova confirmada.
+
 ## Mesa de Tradução V3
 - Agrupamentos candidatos por faixa selecionada e método visível na lista.
 - Comparação real da varredura cega e guiada; nenhuma tradução literal confirmada.
