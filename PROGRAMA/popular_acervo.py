@@ -12,7 +12,9 @@ VIDEOS={'.mp4','.avi','.mov','.mkv'}
 RAIZ=Path(__file__).resolve().parent.parent
 DESTINO=RAIZ/'TREINAMENTO'/'ACERVO'
 
-def preparar(origem):
+def preparar(origem,destino=None,progresso=print,cancelar=lambda:False):
+    DESTINO=Path(destino or globals()['DESTINO']).resolve()
+    DESTINO.parent.mkdir(parents=True,exist_ok=True)
     origem=Path(origem).resolve()
     if not origem.is_dir():raise ValueError('Selecione a pasta de videos e fotos.')
     if (DESTINO/'PROCESSAR').exists():raise ValueError('Acervo ja existe. Preserve-o; nao sobrescreva a base.')
@@ -24,9 +26,10 @@ def preparar(origem):
         videos=[];originais=[];vistos=set();grupos=[]
         for f in sorted(origem.iterdir()):
             if not f.is_file() or f.is_symlink() or f.suffix.lower() not in EXT:continue
+            if cancelar():raise InterruptedError('Preparação interrompida; os originais estão preservados.')
             h=sha(f)
             if h in vistos:continue
-            vistos.add(h);print('Preparando',f.name,flush=True)
+            vistos.add(h);progresso('Preparando '+f.name)
             if f.suffix.lower() in VIDEOS:
                 r=processar(f,tmp,2.);g=[];ref=None
                 def flush():
@@ -60,7 +63,8 @@ def preparar(origem):
                 if (DESTINO/n).exists():shutil.copy2(DESTINO/n,stage/n);(DESTINO/n).unlink()
             DESTINO.rmdir()
         stage.rename(DESTINO)
-    print('Base preparada:',DESTINO,flush=True)
+    progresso('Base preparada: '+str(DESTINO))
+    return DESTINO
 
 def git(*args,capture=False):
     r=subprocess.run(['git','-C',str(RAIZ),*args],check=True,text=True,capture_output=capture)
