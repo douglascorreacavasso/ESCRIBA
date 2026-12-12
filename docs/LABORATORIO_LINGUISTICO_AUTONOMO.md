@@ -18,15 +18,16 @@ Commit de entrada 4bc73ce09f2ee70ebfd72b3b4699d708770e5243: 1.006 imagens, 23.06
 | Contrastes entre temas históricos de páginas rotuladas | Integrado, sem transferência de significado |
 | Perfis de referências locais com metadados | Integrado, quando disponíveis |
 | Substituição monoalfabética com faces reservadas | Motor existente acionado quando há corpus revisado elegível e referências |
-| Planejador local opcional, seleção entre quatro tarefas | Adaptador integrado, modelo/runtime ainda não empacotados |
+| Planejador local opcional, seleção entre cinco tarefas | Adaptador integrado, modelo/runtime ainda não empacotados |
 | Identidade de faces e direção confirmadas | Pendente de evidência/revisão |
-| Segmentação concorrente, morfologia, gramática, cifra polialfabética, silabário, logografia e sistemas mistos | Motores parciais existentes; integrar e validar cada hipótese |
+| Segmentação concorrente por espaço e gramática distribucional | Integradas em 2.4.1, reutilizando o motor existente; três limiares, duas orientações e avaliação de afixos em bases novas por grupos reservados |
+| Morfologia gráfica aprofundada, cifra polialfabética, silabário, logografia e sistemas mistos | Motores parciais existentes; integrar e validar cada hipótese |
 | Biblioteca multilíngue redistribuível, benchmark com corpus conhecido | Pendente |
 | Âncoras semânticas localizadas e fonética com áudio alinhado | Pendente de evidência |
 | Léxico validado e tradução independente | Pendente |
 | GPU para visão, aceleração Rust e modelos locais treinados no manuscrito | Não implementados nesta versão |
 
-O ciclo atual executa quatro tarefas com checkpoints SQLite por hash de conteúdo, sem repetir etapas quando não há novos dados. A validação é bloqueada se faltam transcrição revisada e corpora de referência. Os resultados de cada etapa e pendências são registrados em RELATORIO_LINGUISTICO.json; CORPUS_PROVISORIO.json conserva caixas e lacunas. Nenhuma confirmação de idioma ou de palavra é criada automaticamente. A próxima rodada precisa de novos dados, novo algoritmo ou hipótese testável, não de repetição indefinida.
+O ciclo atual executa cinco tarefas com checkpoints SQLite por hash de conteúdo, sem repetir etapas quando não há novos dados. A validação é bloqueada se faltam transcrição revisada e corpora de referência. Os resultados de cada etapa e pendências são registrados em RELATORIO_LINGUISTICO.json; CORPUS_PROVISORIO.json conserva caixas e lacunas. Nenhuma confirmação de idioma ou de palavra é criada automaticamente. A próxima rodada precisa de novos dados, novo algoritmo ou hipótese testável, não de repetição indefinida.
 
 ## IA local proposta
 
@@ -51,3 +52,9 @@ Atualizar via INSTALAR_WINDOWS.bat quando 2.4 estiver homologada. Abrir CONTINUA
 5. Testar hipóteses fonéticas só com evidência alinhada; manter fonemas desconhecidos quando não há áudio associado.
 6. Validar em faces reservadas, congelando parâmetros antes da avaliação. Construir léxico com proveniência, revisão e refutação.
 7. Adicionar IA local opcional empacotada e comparar desempenho com o planejador determinístico. Uma IA pequena deve escolher estratégias, não inventar uma tradução.
+
+## 2.4.1 — distribuição unificada e gramática autônoma
+
+O motor gramatical existente agora recebe diretamente as unidades do corpus provisório. Três limiares de distância espacial (0,35; 0,65; 1,0) e duas orientações são examinados, sem unir lacunas. As hipóteses de afixos são extraídas do treino e avaliadas em bases novas nos grupos reservados. Não há escolha de direção pelo resultado reservado nem garantia de independência física. O relatório passa a mostrar cobertura, lacunas, grupos com linhas e os cenários avaliados. Checkpoints das quatro tarefas anteriores são preservados quando o conteúdo não muda; a quinta tarefa é executada uma vez por chave. Falha no aprofundamento bloqueia o consumo de resultados linguísticos antigos. O planejador local permanece opcional; pesos e runtime não foram empacotados nesta versão.
+
+A raiz possui apenas INSTALAR_WINDOWS.bat, INICIAR_ESCRIBA.bat e COLETAR_RESULTADOS_LOCAIS.bat. A compilação separada do investigador foi aposentada; o módulo e CLI continuam disponíveis. Nenhum acervo ou banco de pesquisa foi removido.
