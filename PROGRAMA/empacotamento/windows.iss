@@ -93,10 +93,18 @@ end;
 
 procedure InitializeWizard();
 begin
+  if (PastaAnterior <> '') and FileExists(AddBackslash(PastaAnterior) + 'ESCRIBA.exe') then
+    WizardForm.DirEdit.Text := PastaAnterior;
   Verificados := TStringList.Create;
   Verificados.CaseSensitive := False;
   WizardForm.WelcomeLabel2.Caption := Modo + #13#10#13#10 +
     'O instalador verifica o SHA-256 dos arquivos existentes e copia somente arquivos novos ou diferentes. O acervo e os dados de investigacao permanecem na pasta do usuario.';
+end;
+
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := (PageID = wpSelectDir) and (PastaAnterior <> '') and
+    FileExists(AddBackslash(PastaAnterior) + 'ESCRIBA.exe');
 end;
 
 function PrecisaCopiar(Destino, Esperado, Tipo: String): Boolean;
