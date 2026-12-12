@@ -79,6 +79,78 @@ def buscar(caps,faces,cancelar,progresso,db):
         progresso(f'Textos: {n}/{len(refs)} consultas de vizinhanca')
     return pares,n
 
+
+def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s:None):
+    """Propostas de variantes, sem modificar grupos, tokens ou âncoras existentes.
+
+    Usa descritores 12x12 já extraídos: pequenas deformações afins e
+    variações de espessura. Exige suporte direto em duas faces candidatas
+    distintas e margem sobre o segundo grupo. Não usa propostas como treino.
+    """
+    descr={};faces={}
+    for c in caps:
+        ident=c['id'];faces[ident]=c.get('face_candidata',ident)
+        for d in c['resultado'].get('descritores',[]):
+            b=caixa(d['caixa']);a=np.asarray(d['descritor'],dtype=np.float32)
+            if b and a.shape==(144,) and np.isfinite(a).all() and (a>=0).all() and (a<=1).all() and a.sum()>0:
+                descr[(ident,b)]=a
+    donos={};refs=[]
+    for g in grupos:
+        for m in g['membros']:
+            k=(m['captura'],caixa(m['caixa']))
+            donos[k]=g['id']
+            if k in descr:refs.append((k,g['id'],m['face_candidata']))
+    alvos=sorted(set(descr)-set(donos))
+    total=len(alvos)
+    if not refs or not alvos:return dict(estado='executado_exploratorio',alvos=total,avaliados=0,propostas=[],ambiguos=0,sem_suporte=0,nota='Sem alvos ou referências elegíveis.')
+    refs.sort()
+    mat=np.ascontiguousarray([descr[k] for k,_,_ in refs])
+    # A mesma transformação vale para ambas as comparações de suporte.
+    transforms=[('original',lambda z:z)]
+    for ang in (-7,7):
+        def rot(z,a=ang):
+            return cv2.warpAffine(z,cv2.getRotationMatrix2D((5.5,5.5),a,1),(12,12),flags=cv2.INTER_LINEAR)
+        transforms.append(('rotacao_'+str(ang),rot))
+    for sh in (-.12,.12):
+        def shear(z,s=sh):
+            return cv2.warpAffine(z,np.float32([[1,s,-s*5.5],[0,1,0]]),(12,12),flags=cv2.INTER_LINEAR)
+        transforms.append(('inclinacao_'+str(sh),shear))
+    kernel=cv2.getStructuringElement(cv2.MORPH_CROSS,(3,3))
+    transforms.extend([('traco_mais_grosso',lambda z:.8*z+.2*cv2.dilate(z,kernel)),('traco_mais_fino',lambda z:.8*z+.2*cv2.erode(z,kernel))])
+    # Custos exploratórios fixados; não representam probabilidades.
+    limiar=.24;margem=.05
+    propostas=[];ambiguos=0;sem_suporte=0;avaliados=0
+    for k in alvos:
+        if cancelar():return dict(estado='pausado',alvos=total,avaliados=avaliados)
+        z=descr[k].reshape(12,12);best={}
+        for nome,fn in transforms:
+            q=fn(z).ravel()
+            dist=np.abs(mat-q).sum(axis=1)/np.maximum(1e-6,np.maximum(mat,q).sum(axis=1))
+            # Retém dois suportes de faces diferentes para cada grupo, por transformação.
+            by=defaultdict(dict)
+            for idx in np.flatnonzero(dist<=limiar+margem):
+                ref,g,f=refs[int(idx)]
+                if f==faces[k[0]] or ref[0]==k[0]:continue
+                d=float(dist[idx]);old=by[g].get(f)
+                if old is None or d<old[0]:by[g][f]=(d,ref,f)
+            for g,fs in by.items():
+                if len(fs)<2:continue
+                a,b=sorted(fs.values())[:2];cost=b[0]
+                if g not in best or cost<best[g][0]:best[g]=(cost,nome,a,b)
+        rank=sorted(best.items(),key=lambda p:(p[1][0],p[0]))
+        avaliados+=1
+        if not rank or rank[0][1][0]>limiar:sem_suporte+=1
+        elif len(rank)>1 and rank[1][1][0]-rank[0][1][0]<margem:ambiguos+=1
+        else:
+            g,(d,nome,a,b)=rank[0]
+            propostas.append(dict(captura=k[0],caixa=list(k[1]),grupo_candidato=g,transformacao=nome,custo=round(d,6),
+                margem=round(rank[1][1][0]-d,6) if len(rank)>1 else None,
+                suportes=[dict(captura=v[1][0],caixa=list(v[1][1]),face_candidata=v[2],custo=round(v[0],6)) for v in (a,b)],confirmado=False,significado=None))
+        if avaliados%64==0:progresso(f'Variantes caligráficas: {avaliados}/{total} componentes')
+    return dict(estado='executado_exploratorio',alvos=total,avaliados=avaliados,propostas=propostas,ambiguos=ambiguos,sem_suporte=sem_suporte,
+        limiar=limiar,margem_minima=margem,transformacoes=[n for n,_ in transforms],
+        nota='Candidatos de semelhança gráfica em descritores de baixa resolução; não são novos tokens confirmados. Margem apenas entre grupos com dois suportes. Não inclui componentes sem descritor. Faces candidatas não garantem independência física.')
+
 def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     base=Path(base).resolve();out=Path(out)
     if not (out/'RECONCILIACAO_FACES.json').is_file() or not (out/'checkpoint.sqlite3').is_file():
@@ -151,5 +223,13 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
         seq['prioridade']='contraste_rotulos_distintos' if len(labels)>=2 else 'revisao_de_faces'
     r['sequencias'].sort(key=lambda x:(x['prioridade']!='contraste_rotulos_distintos',-x['faces_candidatas'],-x['ocorrencias']))
     r.update(versao_prioritaria=VERSAO,referencias=len(caps),retomadas=cache,descritores_textuais=sum(len(c['resultado']['descritores']) for c in caps),descritores_reaproveitados=sum(c['resultado']['reuso'] for c in caps),consultas=n,pares_candidatos=len(pares),workers_cpu=workers,erros=erros,nota='Faixas automaticas e componentes graficos, nao palavras ou traducoes. Nenhuma GPU usada; busca aproximada e limiar exploratorio.')
+    # Cache separado: o resultado exploratório não altera grupos nem corpus canônico.
+    vkey='1:'+chave_correlacao
+    vr=r.get('variantes_caligraficas',{})
+    if vr.get('chave')!=vkey or vr.get('estado')!='executado_exploratorio':
+        vr=investigar_variantes([dict(c,face_candidata=faces[c['id']]) for c in caps],r['grupos'],cancelar,progresso)
+        if cancelar() or vr.get('estado')=='pausado':return dict(estado='pausado')
+        vr['chave']=vkey
+    r['variantes_caligraficas']=vr
     gravar(out/'TEXTOS_PRIORITARIOS.json',r)
     return r
