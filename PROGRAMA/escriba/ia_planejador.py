@@ -1,5 +1,5 @@
 """Planejador offline com modelo incorporado ou instalação local personalizada."""
-import json,subprocess,os,time,sys
+import json,subprocess,os,time,sys,re
 from pathlib import Path
 from .runtime_paths import raiz_usuario
 
@@ -42,7 +42,7 @@ def inferir(exe,modelo,layers,disponiveis,metricas,cancelar=lambda:False):
     # Template explícito para Qwen; modelos personalizados ainda recebem a lista limitada.
     prompt='<|im_start|>system\nYou are a research scheduler.<|im_end|>\n<|im_start|>user\n'+prompt+'<|im_end|>\n<|im_start|>assistant\n'
     grammar='root ::= '+' | '.join(json.dumps(a) for a in disponiveis)
-    cmd=[str(exe),'-m',str(modelo),'-p',prompt,'--no-conversation','--no-display-prompt','--grammar',grammar,'-n','32','-c','2048','--temp','0','-ngl',str(layers),'-t',str(min(4,max(1,os.cpu_count() or 2)))]
+    cmd=[str(exe),'-m',str(modelo),'-p',prompt,'--no-conversation','--no-display-prompt','--simple-io','--color','off','--grammar',grammar,'-n','32','-c','2048','--temp','0','-ngl',str(layers),'-t',str(min(4,max(1,os.cpu_count() or 2)))]
     env={k:v for k,v in os.environ.items() if not k.upper().startswith(('LLAMA_ARG_','LLAMA_SERVER_','GGML_BACKEND_PATH'))}
     inicio=time.monotonic()
     try:
@@ -53,7 +53,24 @@ def inferir(exe,modelo,layers,disponiveis,metricas,cancelar=lambda:False):
                     if cancelar() or time.monotonic()-inicio>90:
                         p.kill();p.communicate()
                         return None,dict(estado='cancelado' if cancelar() else 'timeout')
-            a=out.strip()
+            a=re.sub(r'\s*\[end of text\]\s*
+            if p.returncode==0 and a in disponiveis and not cancelar():
+                m=re.search(r'offloaded\s+(\d+)\s*/\s*(\d+)\s+layers',err,re.I)
+                return a,dict(estado='ia_local',acao=a,gpu_layers_solicitadas=layers,gpu_layers_reportadas=int(m[1]) if m else None,segundos=round(time.monotonic()-inicio,3))
+            return None,dict(estado='resposta_invalida',codigo=p.returncode,diagnostico=err[-600:])
+    except (OSError,ValueError) as e:return None,dict(estado='runtime_indisponivel',motivo=str(e))
+
+def escolher(pendentes,metricas,cancelar=lambda:False):
+    disponiveis=[a for a in pendentes if a in ACOES]
+    if not disponiveis:return None,{'estado':'sem_tarefas'}
+    tentativas=[]
+    for exe,modelo,layers,backend in opcoes():
+        if cancelar():break
+        a,d=inferir(exe,modelo,layers,disponiveis,metricas,cancelar)
+        d['backend']=backend;tentativas.append(d)
+        if a in disponiveis:return a,dict(d,tentativas=tentativas)
+    return disponiveis[0],{'estado':'motor_deterministico','motivo':'IA desativada, ausente ou sem resposta elegível','tentativas':tentativas}
+, '', out).strip()
             if p.returncode==0 and a in disponiveis and not cancelar():
                 return a,dict(estado='ia_local',acao=a,gpu_layers_solicitadas=layers,segundos=round(time.monotonic()-inicio,3))
             return None,dict(estado='resposta_invalida',codigo=p.returncode,diagnostico=err[-600:])
@@ -69,3 +86,16 @@ def escolher(pendentes,metricas,cancelar=lambda:False):
         d['backend']=backend;tentativas.append(d)
         if a in disponiveis:return a,dict(d,tentativas=tentativas)
     return disponiveis[0],{'estado':'motor_deterministico','motivo':'IA desativada, ausente ou sem resposta elegível','tentativas':tentativas}
+
+
+def autoteste(destino):
+    """Exige resposta de um modelo real do pacote CPU. Não aceita fallback."""
+    p=incorporado()
+    exe=p/'runtime'/'cpu'/('llama-completion.exe' if os.name=='nt' else 'llama-completion')
+    modelo=p/'modelo.gguf'
+    if not exe.is_file() or not modelo.is_file():raise ValueError('IA incorporada ausente')
+    a,r=inferir(exe,modelo,0,['frequencias','estrutura'],{'linhas':100,'componentes':550,'concluidas':[]})
+    result=dict(r,backend='cpu',modelo_bytes=modelo.stat().st_size,teste='inferencia_real',acao_aceita=a in ('frequencias','estrutura'))
+    Path(destino).write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
+    if not result['acao_aceita'] or r['estado']!='ia_local':raise RuntimeError('Inferência CPU não homologada: '+str(r))
+    return result
