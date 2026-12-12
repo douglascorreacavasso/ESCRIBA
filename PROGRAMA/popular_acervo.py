@@ -15,7 +15,6 @@ DESTINO=RAIZ/'TREINAMENTO'/'ACERVO'
 def preparar(origem):
     origem=Path(origem).resolve()
     if not origem.is_dir():raise ValueError('Selecione a pasta de videos e fotos.')
-    if not shutil.which('ffmpeg'):raise RuntimeError('FFmpeg nao encontrado no PATH. Instale FFmpeg antes de preparar videos.')
     if (DESTINO/'PROCESSAR').exists():raise ValueError('Acervo ja existe. Preserve-o; nao sobrescreva a base.')
     cv2.setNumThreads(2)
     with tempfile.TemporaryDirectory(prefix='escriba-acervo-') as td:
@@ -72,7 +71,7 @@ def publicar():
     remote=git('remote','get-url','origin',capture=True).rstrip('/')
     if remote.removesuffix('.git') not in ('https://github.com/douglascorreacavasso/ESCRIBA','git@github.com:douglascorreacavasso/ESCRIBA','ssh://git@github.com/douglascorreacavasso/ESCRIBA'):raise ValueError('Remote origin nao corresponde ao ESCRIBA oficial.')
     git('fetch','origin','main')
-    if git('rev-list','HEAD..origin/main',capture=True):raise ValueError('Repositorio local atrasado; atualize antes de publicar.')
+    if git('rev-parse','HEAD',capture=True)!=git('rev-parse','origin/main',capture=True):raise ValueError('HEAD diverge de origin/main; sincronize antes de publicar para nao enviar commits alheios.')
     # Somente manifesto e imagens do acervo; jamais bancos, resultados ou credenciais.
     paths=['TREINAMENTO/ACERVO/PROCESSAR','TREINAMENTO/ACERVO/RESERVA','TREINAMENTO/ACERVO/MANIFESTO.json','TREINAMENTO/ACERVO/PRIORIDADE.json']
     paths=[x for x in paths if (RAIZ/x).exists()]
