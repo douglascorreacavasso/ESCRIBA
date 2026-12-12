@@ -1,0 +1,497 @@
+{
+  "etapa": 49,
+  "base": "1349dd65120e71a3f5a4602b218232f56f0ec46b",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Confrontar cinco inscrições da p88 com referências de outras faces temáticas",
+  "fontes": {
+    "27": "823e5ddf03bdcc7d614697866e82b02963ca32e868f5b5acf1bd07b541a0dca0",
+    "68": "814ee4404da47ca700a953265a0bd789c21c3bb21ed464e67449ff753fab99e4",
+    "81": "d073852b9dec693eb736281d696717a21f95d161507ff5d866364c4246082048",
+    "82": "c9b8d91ffa9174fc41e92f429fd0996fa27375fb2238d778788cbcfa0a270f92",
+    "85": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+    "88": "abfc68a91550215c52e692576ca7ea26aaa34ef015176dd3a2f44cef7821856e",
+    "U": "33378dd2d72beba692aecf4a0e8eadbdd696c7610a75888fafda5c5ea5a33015"
+  },
+  "origem_U": "WhatsApp Image 2026-12-09 at 10.17.25 (2)(1).jpeg, rotacionada 90 graus anti-horário e redimensionada a 1000x1333; número não identificado",
+  "dimensoes": [
+    1000,
+    1333
+  ],
+  "consultas": [
+    {
+      "id": "C1",
+      "pagina": 88,
+      "caixa": [
+        217,
+        392,
+        278,
+        459
+      ]
+    },
+    {
+      "id": "C2",
+      "pagina": 88,
+      "caixa": [
+        353,
+        511,
+        412,
+        579
+      ]
+    },
+    {
+      "id": "C3",
+      "pagina": 88,
+      "caixa": [
+        458,
+        666,
+        510,
+        721
+      ]
+    },
+    {
+      "id": "C4",
+      "pagina": 88,
+      "caixa": [
+        502,
+        862,
+        564,
+        932
+      ]
+    },
+    {
+      "id": "C5",
+      "pagina": 88,
+      "caixa": [
+        320,
+        1080,
+        377,
+        1136
+      ]
+    }
+  ],
+  "referencias": [
+    {
+      "id": "R01",
+      "pagina": "82",
+      "caixa": [
+        428,
+        1017,
+        483,
+        1077
+      ]
+    },
+    {
+      "id": "R02",
+      "pagina": "82",
+      "caixa": [
+        175,
+        354,
+        209,
+        405
+      ]
+    },
+    {
+      "id": "R03",
+      "pagina": "82",
+      "caixa": [
+        229,
+        351,
+        269,
+        390
+      ]
+    },
+    {
+      "id": "R04",
+      "pagina": "82",
+      "caixa": [
+        605,
+        1014,
+        637,
+        1062
+      ]
+    },
+    {
+      "id": "R05",
+      "pagina": "82",
+      "caixa": [
+        674,
+        1020,
+        708,
+        1065
+      ]
+    },
+    {
+      "id": "R06",
+      "pagina": "82",
+      "caixa": [
+        749,
+        1089,
+        793,
+        1136
+      ]
+    },
+    {
+      "id": "R07",
+      "pagina": "82",
+      "caixa": [
+        676,
+        1141,
+        715,
+        1178
+      ]
+    },
+    {
+      "id": "R08",
+      "pagina": "85",
+      "caixa": [
+        665,
+        1112,
+        720,
+        1183
+      ]
+    },
+    {
+      "id": "R09",
+      "pagina": "85",
+      "caixa": [
+        477,
+        913,
+        515,
+        946
+      ]
+    },
+    {
+      "id": "R10",
+      "pagina": "85",
+      "caixa": [
+        247,
+        685,
+        283,
+        727
+      ]
+    },
+    {
+      "id": "R11",
+      "pagina": "85",
+      "caixa": [
+        635,
+        255,
+        672,
+        295
+      ]
+    },
+    {
+      "id": "R12",
+      "pagina": "85",
+      "caixa": [
+        593,
+        359,
+        630,
+        405
+      ]
+    },
+    {
+      "id": "R13",
+      "pagina": "85",
+      "caixa": [
+        565,
+        410,
+        599,
+        450
+      ]
+    },
+    {
+      "id": "R14",
+      "pagina": "85",
+      "caixa": [
+        127,
+        901,
+        168,
+        949
+      ]
+    },
+    {
+      "id": "R15",
+      "pagina": "85",
+      "caixa": [
+        183,
+        901,
+        226,
+        956
+      ]
+    },
+    {
+      "id": "R16",
+      "pagina": "85",
+      "caixa": [
+        250,
+        906,
+        291,
+        959
+      ]
+    },
+    {
+      "id": "R17",
+      "pagina": "85",
+      "caixa": [
+        311,
+        913,
+        351,
+        960
+      ]
+    },
+    {
+      "id": "R18",
+      "pagina": "85",
+      "caixa": [
+        736,
+        718,
+        791,
+        785
+      ]
+    },
+    {
+      "id": "R19",
+      "pagina": "85",
+      "caixa": [
+        834,
+        722,
+        884,
+        776
+      ]
+    },
+    {
+      "id": "R20",
+      "pagina": "68",
+      "caixa": [
+        270,
+        213,
+        327,
+        272
+      ]
+    },
+    {
+      "id": "R21",
+      "pagina": "68",
+      "caixa": [
+        520,
+        214,
+        580,
+        313
+      ]
+    },
+    {
+      "id": "R22",
+      "pagina": "68",
+      "caixa": [
+        139,
+        336,
+        179,
+        375
+      ]
+    },
+    {
+      "id": "R23",
+      "pagina": "68",
+      "caixa": [
+        730,
+        101,
+        789,
+        160
+      ]
+    },
+    {
+      "id": "R24",
+      "pagina": "68",
+      "caixa": [
+        500,
+        333,
+        562,
+        391
+      ]
+    },
+    {
+      "id": "R25",
+      "pagina": "68",
+      "caixa": [
+        423,
+        408,
+        462,
+        439
+      ]
+    },
+    {
+      "id": "R26",
+      "pagina": "68",
+      "caixa": [
+        548,
+        397,
+        583,
+        430
+      ]
+    },
+    {
+      "id": "R27",
+      "pagina": "81",
+      "caixa": [
+        255,
+        284,
+        308,
+        345
+      ]
+    },
+    {
+      "id": "R28",
+      "pagina": "81",
+      "caixa": [
+        314,
+        280,
+        354,
+        338
+      ]
+    },
+    {
+      "id": "R29",
+      "pagina": "81",
+      "caixa": [
+        418,
+        916,
+        471,
+        991
+      ]
+    },
+    {
+      "id": "R30",
+      "pagina": "81",
+      "caixa": [
+        481,
+        909,
+        530,
+        997
+      ]
+    },
+    {
+      "id": "R31",
+      "pagina": "81",
+      "caixa": [
+        550,
+        1187,
+        607,
+        1274
+      ]
+    },
+    {
+      "id": "R32",
+      "pagina": "27",
+      "caixa": [
+        821,
+        1076,
+        883,
+        1149
+      ]
+    },
+    {
+      "id": "R33",
+      "pagina": "27",
+      "caixa": [
+        814,
+        1192,
+        920,
+        1295
+      ]
+    },
+    {
+      "id": "R34",
+      "pagina": "U",
+      "caixa": [
+        158,
+        918,
+        211,
+        976
+      ]
+    },
+    {
+      "id": "R35",
+      "pagina": "U",
+      "caixa": [
+        159,
+        1008,
+        204,
+        1068
+      ]
+    },
+    {
+      "id": "R36",
+      "pagina": "U",
+      "caixa": [
+        153,
+        1100,
+        209,
+        1164
+      ]
+    }
+  ],
+  "metodo": "Recortes manuais dirigidos. Dimensão máxima 48px, contraste local positivo Gauss sigma3 menos cinza e magnitude Sobel; normalização percentil 95, canvas 64x64 e correlação simétrica com deslocamento até 5px. Revisão visual dos três melhores por descritor.",
+  "ranking": [
+    [
+      "C1",
+      "R10",
+      "R10",
+      0.4235803783,
+      0.6701908112
+    ],
+    [
+      "C2",
+      "R18",
+      "R15",
+      0.3623253107,
+      0.6188051105
+    ],
+    [
+      "C3",
+      "R28",
+      "R19",
+      0.4575376809,
+      0.7107815742
+    ],
+    [
+      "C4",
+      "R21",
+      "R15",
+      0.3813545406,
+      0.6329433322
+    ],
+    [
+      "C5",
+      "R30",
+      "R15",
+      0.4565048516,
+      0.67513901
+    ]
+  ],
+  "revisao": [
+    "C1/R10: prolongamentos inferiores curvos, mas C1 tem dois laços superiores fechados à esquerda e R10 bifurcação superior aberta; identidade não confirmada.",
+    "C3/R05: cruzamento superior e prolongamentos inferiores parcialmente semelhantes; junções e contornos diferentes.",
+    "R15 aparece como primeiro em gradiente de C2, C4 e C5, apesar de centros distintos; baixa discriminação neste conjunto.",
+    "Círculos com inscrições também aparecem nas páginas 82,85,27 e face U (três círculos alinhados a linhas de escrita). A moldura circular não é exclusiva do contexto anatômico."
+  ],
+  "resultado": {
+    "consultas": 5,
+    "referencias": 36,
+    "pares": 180,
+    "avaliacoes": 360,
+    "concordancias_top1": 1,
+    "identidades_confirmadas": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Amostra dirigida; recortes podem incluir pauta, moldura ou cortar traços. Descritores correlatos, sem calibração independente. O aplicativo ESCRIBA não foi executado separadamente nesta rodada; análise computacional auxiliar e revisão visual. Não há busca integral das 200 faces nem tradução. Relatório textual publicado; matrizes e imagens locais.",
+  "proximo": "Examinar a face U de melhor legibilidade, três círculos e linhas adjacentes; testar relação entre rótulos e texto sem presumir identidade.",
+  "artefatos": {
+    "resultados.json": "16045bd2ec235104d05387c6c774217c06d64e664267f29f3735a794ec2de80b",
+    "comparacao.jpg": "0ee1905d67e8bac406769dec36b6406f7384950ec4649c51398afaa408781936",
+    "referencias.jpg": "09974f819c089e6422b1e50b12d68e47a18a2d38e63cd63a66a271ed56b88991",
+    "analisar.py": "35877723b0bb867e562e4c505085624e76fc96c428c0b5f00019f465542d73ba"
+  }
+}
