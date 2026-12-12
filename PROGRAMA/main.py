@@ -10,7 +10,7 @@ from escriba.laboratorio import Laboratorio
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.4.3 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        super().__init__(); self.title('ESCRIBA 2.4.4 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
         self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
@@ -79,7 +79,7 @@ class App(tk.Tk):
         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
         menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
-        self.status=ttk.Label(self,text='ESCRIBA 2.4.3  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+        self.status=ttk.Label(self,text='ESCRIBA 2.4.4  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
         self.refresh()
     def retomar_mesa(self):
         from escriba.tela_mesa_traducao import abrir
@@ -382,7 +382,7 @@ def principal():
                 user.IsWindowVisible.argtypes=[ctypes.c_void_p]
                 user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int]
                 user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
-                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.4.3 • Laboratório de símbolos'):
+                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.4.4 • Laboratório de símbolos'):
                     h=user.FindWindowW(None,title)
                     if h and user.IsWindowVisible(h):
                         user.ShowWindow(h,9);user.SetForegroundWindow(h);break
@@ -420,7 +420,7 @@ def principal():
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.4.3'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.4.4'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
