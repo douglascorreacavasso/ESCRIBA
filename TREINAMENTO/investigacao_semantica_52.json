@@ -1,0 +1,213 @@
+{
+  "etapa": 52,
+  "base": "6bc8eac3eaf29ff767f2c1fdaf477071cebac884",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Recuperar a face da narrativa das sete sementes douradas e testar alinhamento ordinal sem inventar traduções.",
+  "fonte": {
+    "arquivo": "1000878213.webp",
+    "sha256": "1d8ec7fc6150509dc75a5f68979980bb2627aab744ec19733888816da14989dc",
+    "dimensoes": [
+      1152,
+      1536
+    ],
+    "pagina_impressa": 21
+  },
+  "ancora_autor": {
+    "origem": "contexto recuperado das declarações anteriores do autor, 09/12/2026; não transcrição literal",
+    "conteudo": "Sete figuras com sete inscrições dos males, em ordem dos acontecimentos após a tempestade de ouro. Ganância é antecedente; último mal possivelmente traição. Sentido visual de leitura não estabelecido.",
+    "cautela": "Relatos recuperados divergem sobre o desfecho envolvendo a esposa. Não escolher uma versão nem completar os sete males. Quatro eventos candidatos: invasão, rejeição pelo povo, tentativa de roubo na família, morte do filho. Episódio da esposa tratado como quinto candidato de conteúdo ainda incerto."
+  },
+  "tentativa_visual": {
+    "registros": [
+      {
+        "id": "S1",
+        "figura": [
+          140,
+          91,
+          190,
+          190
+        ],
+        "legenda": [
+          133,
+          189,
+          196,
+          273
+        ],
+        "sobreposicao_horizontal_fracao_figura": 1,
+        "distancia_vertical_px": -1,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S2",
+        "figura": [
+          286,
+          90,
+          342,
+          182
+        ],
+        "legenda": [
+          302,
+          190,
+          349,
+          270
+        ],
+        "sobreposicao_horizontal_fracao_figura": 0.714,
+        "distancia_vertical_px": 8,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S3",
+        "figura": [
+          455,
+          86,
+          511,
+          181
+        ],
+        "legenda": [
+          466,
+          183,
+          518,
+          265
+        ],
+        "sobreposicao_horizontal_fracao_figura": 0.804,
+        "distancia_vertical_px": 2,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S4",
+        "figura": [
+          614,
+          82,
+          676,
+          180
+        ],
+        "legenda": [
+          620,
+          183,
+          690,
+          264
+        ],
+        "sobreposicao_horizontal_fracao_figura": 0.903,
+        "distancia_vertical_px": 3,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S5",
+        "figura": [
+          760,
+          82,
+          816,
+          173
+        ],
+        "legenda": [
+          748,
+          176,
+          817,
+          266
+        ],
+        "sobreposicao_horizontal_fracao_figura": 1,
+        "distancia_vertical_px": 3,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S6",
+        "figura": [
+          899,
+          78,
+          956,
+          174
+        ],
+        "legenda": [
+          901,
+          176,
+          954,
+          269
+        ],
+        "sobreposicao_horizontal_fracao_figura": 0.93,
+        "distancia_vertical_px": 2,
+        "significado": null,
+        "pronuncia": null
+      },
+      {
+        "id": "S7",
+        "figura": [
+          1007,
+          65,
+          1068,
+          175
+        ],
+        "legenda": [
+          1009,
+          176,
+          1080,
+          278
+        ],
+        "sobreposicao_horizontal_fracao_figura": 0.967,
+        "distancia_vertical_px": 1,
+        "significado": null,
+        "pronuncia": null
+      }
+    ],
+    "observacoes": [
+      "Sete figuras em forma de semente, com preenchimentos internos diferentes, e sete inscrições inferiores. Todas as caixas de inscrição sobrepõem horizontalmente mais de 70% da largura da figura correspondente; separação vertical de -1 a 8 px, em caixas manuais aproximadas. Sustenta associação espacial candidata, não demonstra que cada inscrição seja uma palavra.",
+      "S4 tem um risco diagonal separado candidato à direita; S1 tem pequeno ponto inferior; S2, S3 e S7 apresentam combinações de curvas e hastes. Não segmentar automaticamente esses componentes em fonemas.",
+      "S1 e S7 são os extremos visuais possíveis da última posição cronológica, se a ordem for monotônica. Não atribuir traição a nenhum deles sem confirmação de direção e significado."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/alinhamento_narrativo.py",
+    "funcao": "alinhar",
+    "execucao": "Função copiada literalmente do código recuperado no commit-base, executada isoladamente com import lru_cache. Não executados o módulo integral, GUI ou outros motores.",
+    "metodo": "Duas listas de eventos candidatos (4 e 5), modelos lacuna e desdobramento, direções direta e inversa, sem restrições semânticas. Controle independente por enumeração de combinações; verificadas contagens globais e distribuição por posição.",
+    "cenarios": [
+      {
+        "eventos": 4,
+        "modelo": "lacuna",
+        "direta": 35,
+        "inversa": 35
+      },
+      {
+        "eventos": 4,
+        "modelo": "desdobramento",
+        "direta": 20,
+        "inversa": 20
+      },
+      {
+        "eventos": 5,
+        "modelo": "lacuna",
+        "direta": 21,
+        "inversa": 21
+      },
+      {
+        "eventos": 5,
+        "modelo": "desdobramento",
+        "direta": 15,
+        "inversa": 15
+      }
+    ],
+    "controles_concordantes": 8,
+    "conclusao": "O motor confirma indeterminação combinatória sob hipóteses restritas, não o significado dos glifos. Contagens não são probabilidades. Modelos não exaustivos; grupos narrativos não equivalem aos sete males."
+  },
+  "resultado": {
+    "figuras": 7,
+    "legendas": 7,
+    "cenarios_executados": 8,
+    "controles_concordantes": 8,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "resultados.json": "27fc6b6d832b960d5f250c5615b3ea930cf59661fd48430eaecfa11fad2f9320",
+    "sete_sementes_marcadas.png": "ea47fa563d76eddf3b5ac14d209de332e7bdce172711d7dd74c3f651d00c142a",
+    "alinhamento_funcao.py": "f81c4ca0b6c9dedb67df8f622f07711ce8e4b5f4869d44f1d001f7982ff5b5d3",
+    "analisar.py": "d19b45581da53c48269cdb96e4ddbdf35855f5e96ae892604267466fcfc963bb"
+  },
+  "limites": "Não há ordem visual confirmada, sequência completa dos sete males ou tradução lexical. Associação da página 21 à narrativa é fortemente compatível com a descrição recuperada, não confirmação independente do autor nesta sessão. Uma foto, anotação manual. 200 faces ainda não reconciliadas. Relatório no GitHub, fotografia e dados detalhados na conversa.",
+  "proximo": "Rastrear as sete inscrições completas no texto corrido da própria página 21, com preferência por recorrências internas, e contrastar com páginas adjacentes; separar candidatos de correspondências efetivamente verificadas."
+}
