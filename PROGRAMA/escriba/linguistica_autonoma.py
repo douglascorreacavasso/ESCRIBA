@@ -296,6 +296,9 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     lex=feitos.get('contextos',{}).get('lexico_localizado',{})
     if lex.get('estado')=='aguarda_evidencia':pendencias.append(dict(tarefa='lexico_localizado',motivo=lex['motivo']))
     cobertura=dict(componentes=c['componentes'],tokens_identificados=sum(t is not None for l in c['linhas'] for t in l['tokens']),lacunas=sum(t is None for l in c['linhas'] for t in l['tokens']),grupos_com_linhas=len({l['face_candidata'] for l in c['linhas']}))
+    cobertura['componentes_sem_grupo']=sum(t is None and b is not None for l in c['linhas'] for t,b in zip(l['tokens'],l['caixas']))
+    cobertura['quebras_espaciais']=sum(b is None for l in c['linhas'] for b in l['caixas'])
+    cobertura['percentual_agrupado']=round(100*cobertura['tokens_identificados']/max(1,c['componentes']),2)
     result=dict(versao=VERSAO,cobertura=cobertura,referencias_locais=len(locais),referencias_embutidas=len(embutidas),referencias_unicas=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
     gravar(out/'RELATORIO_LINGUISTICO.json',result)
     return result
