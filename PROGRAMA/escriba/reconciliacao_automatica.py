@@ -6,8 +6,9 @@ from contextlib import closing
 import cv2
 import numpy as np
 from .fotografias import alinhar
+from .identidade_faces import inventariar
 
-VERSAO=1
+VERSAO=2
 EXT={'.jpg','.jpeg','.png','.webp','.bmp','.tif','.tiff'}
 
 def digest(p):
@@ -108,6 +109,31 @@ def candidatos(perfis,nomes):
 def atomic(p,x):
     tmp=p.with_suffix('.tmp');tmp.write_text(json.dumps(x,ensure_ascii=False,indent=2,allow_nan=False),encoding='utf8');tmp.replace(p)
 
+def rotulos(base,reg):
+    # Ancoras antigas e revisoes novas nao sao sobrescritas pela automacao.
+    encontrados={x['sha256'] for x in reg};observados={};revisados={}
+    for p in [*[(d/'TREINAMENTO'/'ancoras_faces.json') for d in Path(__file__).resolve().parents],base/'ancoras_faces.json']:
+        if p.is_file():
+            for a in json.loads(p.read_text(encoding='utf8')).get('ancoras',[]):
+                if a['sha256'] in encontrados:observados[a['sha256']]=a['rotulo']
+    for f in base.rglob('identificacao_pagina.json'):
+        if any(x.startswith('_ESCRIBA') for x in f.relative_to(base).parts):continue
+        raw=f.parent/'original.bin'
+        if raw.is_file():
+            h=digest(raw);a=json.loads(f.read_text(encoding='utf8'))
+            if h in encontrados and a.get('origem')=='informado_pelo_usuario':observados[h]=a['rotulo']
+    p=base/'REVISOES_FACES.json'
+    if p.is_file():
+        rows=json.loads(p.read_text(encoding='utf8'))
+        if not isinstance(rows,list) or len(rows)>1000:raise ValueError('Revisoes invalidas ou acima de 1000 registros')
+        valid=[]
+        for i,a in enumerate(rows):
+            if a['sha256'] in encontrados:
+                valid.append(dict(id=str(i),sha256=a['sha256'],face=a['face'],ordem=a.get('ordem'),revisado=True))
+        inv=inventariar(valid)
+        revisados={g['sha256']:g['face_revisada'] for g in inv['grupos_exatos'] if g['face_revisada']}
+    return observados,revisados
+
 def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None):
     base=Path(base).resolve();out=base/'_ESCRIBA_RETROATIVO';out.mkdir(exist_ok=True)
     cv2.setNumThreads(2)
@@ -121,6 +147,9 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None):
             reg.append(dict(sha256=h,arquivo=nome,qualidade=round(p['qualidade'],3),pixels=p['pixels']));perfis.append(p)
             if len(reg)%20==0:progresso(f'Reconciliacao: {len(reg)} imagens indexadas')
         except Exception as e:erros.append(dict(arquivo=str(f),erro=str(e)))
+    observados,revisados=rotulos(base,reg)
+    for x in reg:
+        x['rotulo_observado']=observados.get(x['sha256']);x['face_revisada']=revisados.get(x['sha256'])
     pares=candidatos(perfis,[x['arquivo'] for x in reg]);links=[];cache=0;medidos=0
     with closing(sqlite3.connect(out/'reconciliacao.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA synchronous=FULL')
@@ -153,17 +182,32 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None):
         if det[i] and not eq[i]:adiados.append(i);continue
         g=dict(id='CAND_'+reg[i]['sha256'][:16],referencia=reg[i],vistas=[reg[i]],detalhes=[],face_fisica_confirmada=False,ordem=None);grupos.append(g);dono[i]=len(grupos)-1
         for j in sorted(eq[i]):
-            if j not in dono:dono[j]=dono[i];g['vistas'].append(reg[j])
+            if j not in dono:
+                atuais={v['face_revisada'] for v in g['vistas'] if v['face_revisada']}
+                robs={v['rotulo_observado'] for v in g['vistas'] if v['rotulo_observado']}
+                if (atuais and reg[j]['face_revisada'] and reg[j]['face_revisada'] not in atuais) or (robs and reg[j]['rotulo_observado'] and reg[j]['rotulo_observado'] not in robs):continue
+                dono[j]=dono[i];g['vistas'].append(reg[j])
     pendentes=[]
     for i in adiados:
         if i in dono:continue
         destinos={dono[j] for j in det[i] if j in dono and grupos[dono[j]]['referencia']['sha256']==reg[j]['sha256']}
-        if len(destinos)==1:grupos[next(iter(destinos))]['detalhes'].append(reg[i])
+        if len(destinos)==1:
+            g=grupos[next(iter(destinos))]
+            atuais={v['face_revisada'] for v in g['vistas']+g['detalhes'] if v['face_revisada']}
+            robs={v['rotulo_observado'] for v in g['vistas']+g['detalhes'] if v['rotulo_observado']}
+            if (atuais and reg[i]['face_revisada'] and reg[i]['face_revisada'] not in atuais) or (robs and reg[i]['rotulo_observado'] and reg[i]['rotulo_observado'] not in robs):
+                pendentes.append(dict(**reg[i],motivo='Conflito com rotulo de referencia'))
+            else:g['detalhes'].append(reg[i])
         else:pendentes.append(dict(**reg[i],motivo='Sem referencia unica de maior cobertura'))
     # Conflitos intergrupos permanecem explicitos; nao fundir automaticamente.
     ambiguos=[dict(a=reg[r['a']]['sha256'],b=reg[r['b']]['sha256']) for r in links if r['estado']=='vista_equivalente' and r['a'] in dono and r['b'] in dono and dono[r['a']]!=dono[r['b']]]
+    for g in grupos:
+        membros=g['vistas']+g['detalhes']
+        g['rotulos_candidatos']=sorted({v['rotulo_observado'] for v in membros if v['rotulo_observado']})
+        g['faces_revisadas_nas_fontes']=sorted({v['face_revisada'] for v in membros if v['face_revisada']})
+        # Nenhuma revisao e propagada automaticamente para todos os membros.
     outlinks=[dict(**r,sha_a=reg[r['a']]['sha256'],sha_b=reg[r['b']]['sha256']) for r in links]
     estado='pausado' if cancelar() else 'sem_fontes' if not reg else 'concluido_com_revisao'
-    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=0,grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=len(pares),pares_medidos=medidos,pares_retomados=cache,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. Busca aproximada, nao comparacao exaustiva.')
+    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=len(pares),pares_medidos=medidos,pares_retomados=cache,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. Busca aproximada, nao comparacao exaustiva.')
     atomic(out/'RECONCILIACAO_FACES.json',result);progresso(f'Reconciliacao: {len(grupos)} grupos candidatos, {len(pendentes)} detalhes pendentes')
     return result
