@@ -121,9 +121,10 @@ def abrir(parent=None, pasta=None):
             p=resultado_pasta()/'RELATORIO.json'
             v=json.loads(p.read_text(encoding='utf8'));atualizar_metricas(v)
             status.configure(text='Resultado anterior: '+v['estado'])
+            bar.configure(mode='determinate',maximum=100,value=0 if v['estado']=='pausado' else 100)
         except (OSError,ValueError,KeyError):pass
 
-    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens e executar filas existentes.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
+    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens e correlacionar sequências.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
     def iniciar(apenas_correlacao=False):
         if st['rodando']:return
         try:
@@ -163,8 +164,8 @@ def abrir(parent=None, pasta=None):
         if (dst/'PROCESSAR').exists():
             messagebox.showinfo('ESCRIBA','Já existe um acervo local preparado. Ele será reutilizado.',parent=w)
             origem.set(str(dst));return
-        stop.clear();st['rodando']=True;bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk):b.configure(state='disabled')
+        stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
+        for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='disabled')
         pause.configure(state='normal')
         def run():
             try:
@@ -189,7 +190,7 @@ def abrir(parent=None, pasta=None):
                 t,v=q.get_nowait()
                 if t=='status':registrar_status(v);continue
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
-                for b in (start,prep,ent,pick,spin,chk):b.configure(state='normal')
+                for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
