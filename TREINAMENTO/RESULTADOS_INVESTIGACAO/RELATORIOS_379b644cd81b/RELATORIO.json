@@ -48,11 +48,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
-      "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0147_0296.00s.jpg",
       "sha256": "0ab7576c83274c1f829351538e6199d574cc2b118c92206e71157a37a680b6f0",
       "tipo": "imagem"
@@ -78,6 +73,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
+      "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0062_0122.00s.jpg",
       "sha256": "683e468e23b8af189e8a14f842b86745fc6f5fde1c3ac5fcbea271845d9ad17d",
       "tipo": "imagem"
@@ -98,6 +98,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
+      "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0139_0280.00s.jpg",
       "sha256": "c0942b1829a6fe4627b1f1725b30cd9e04fb211d4ae117a0f47a1644029b0ff4",
       "tipo": "imagem"
@@ -110,11 +115,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0055_0108.00s.jpg",
       "sha256": "eb6b3d126d590cd418429837faf66615dc2158f3532f8efae52c1649dd3f356e",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
-      "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
       "tipo": "imagem"
     },
     {
@@ -165,6 +165,11 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0056_0110.00s.jpg",
       "sha256": "abc620f63df6f87c3d4f3b35a19409538f11b57cbb15c6fe54cbf99bcf139c48",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
+      "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
       "tipo": "imagem"
     },
     {
@@ -298,18 +303,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
-      "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0029_0056.00s.jpg",
       "sha256": "f06b40c3abd0a6fbb5767f99be06f38493858c423334205237e4f59358ee21aa",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
-      "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
       "tipo": "imagem"
     },
     {
@@ -458,11 +453,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0005_0008.00s.jpg",
-      "sha256": "6b64f87eb329dfaada468b914e897c6a11ec67cf56b5f6d571a61c7cde94da8b",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0069_0136.00s.jpg",
       "sha256": "382c6d056598c52f1eb5c4de0484ad34c390f3953ea1717874e7560595af3e7f",
       "tipo": "imagem"
@@ -485,11 +475,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0005_0008.00s.jpg",
       "sha256": "1922dc6c0f391959752880ddad693a66438b69ba0d72a88a312251d350d99649",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
-      "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
       "tipo": "imagem"
     },
     {
@@ -588,11 +573,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0001_0000.00s.jpg",
-      "sha256": "83112557bb5435d5762afb01bc0c28d7197321348c3cbf5bf9929fec94098a7a",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0085_0168.00s.jpg",
       "sha256": "6257856c3721cc5268b11731f6d298fd76b3516b12246a4429e76b1b60fb3c25",
       "tipo": "imagem"
@@ -613,11 +593,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0009_0016.00s.jpg",
-      "sha256": "0f9b869094cd1fd1ae1c7c49f774de5346807b03b0822fdd2d416facc9aa9295",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\e6a412f8420a_WhatsApp Image 2026-12-09 at 10.17.26 (1).jpeg",
       "sha256": "e6a412f8420ae56c4b8f9ef435f15f2af84fe5ae311c4164e97d32ab5cb2ffab",
       "tipo": "imagem"
@@ -625,11 +600,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0092_0182.00s.jpg",
       "sha256": "1166eb00ba877b687cbfb8aa55f1bfff8799dfcfd7cac7abaf63d082a117ad0a",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0003_0004.00s.jpg",
-      "sha256": "129bf9cb5b482febe53c3ffcd431afcf2b79010279ba4436a0bfaf3f7c77d533",
       "tipo": "imagem"
     },
     {
@@ -645,11 +615,6 @@
     {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\794ed30120a0_WhatsApp Image 2026-12-09 at 10.17.25 (1).jpeg",
       "sha256": "794ed30120a06b851594cfaedea86fc0c47acd1f04a205be126c2907336569b5",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0054_0106.00s.jpg",
-      "sha256": "49635f4107c0e2df121c8d057039442761d22796340035f67410d5ae08f4a02e",
       "tipo": "imagem"
     },
     {
@@ -675,11 +640,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0065_0128.00s.jpg",
       "sha256": "3dcb2df9aaf65f51d150ac2cee2b200774092e8189504ed984889bd88ed2041c",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0052_0102.00s.jpg",
-      "sha256": "3859a3f4952463c6ee4c5034537dc529e3b2b8232e5006768b0edaa30d615b97",
       "tipo": "imagem"
     },
     {
@@ -758,18 +718,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0058_0114.00s.jpg",
-      "sha256": "165d1cf19dd68927f1c1756f7de21076b4c85499aebafe393a8b61db0030a478",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\fc740b34e0d7_1000878211.webp",
       "sha256": "fc740b34e0d700382ba6389962772e9645ef8a516c685381f80a947582f70f5d",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0002_0002.00s.jpg",
-      "sha256": "97e166d29257e0c4dc22371fd3a60f9217d1db637e68d726e34e46196450d270",
       "tipo": "imagem"
     },
     {
@@ -808,11 +758,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0059_0116.00s.jpg",
-      "sha256": "175d88867a2afae3b7bd77c8d1268d90a75a44dcef5b3bc62a91585752e9482b",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\ae675eb044d2_1000878205.webp",
       "sha256": "ae675eb044d224dd45d819a31adbb0b73c6197cdc3c3d14cb0e39cacf509c5d0",
       "tipo": "imagem"
@@ -838,28 +783,13 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0046_0090.00s.jpg",
-      "sha256": "124d639fedb2345aaa4c83e07fe24011aad6f061f4e2f2091874dea51536364a",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0103_0204.00s.jpg",
       "sha256": "073da3b5e32fa3072820ba719918e894397d8bd86d97cbc068c931dfa9a33bdc",
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0008_0014.00s.jpg",
-      "sha256": "09f2bb3f4b734439be53ff13f4077e034f61424f58f28150ae7ae2f1d2bf6c17",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0054_0106.00s.jpg",
       "sha256": "43c3d525b7c28afc6e2cdac2819f96242a67b26f080dc71d9835dfdb45150706",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0010_0018.00s.jpg",
-      "sha256": "b6c3f2387f7dfeb451d3ac07fda9adbc9ea2cfc4251fdcf59b2a4f6be7cbd1bc",
       "tipo": "imagem"
     },
     {
@@ -880,21 +810,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0003_0004.00s.jpg",
       "sha256": "4f361bb71879140425e8af5c16b44fcd288cb374b4f384fa6bf69065585dacdb",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0022_0042.00s.jpg",
-      "sha256": "56983167774f4146421abc3535851609f1dad38497c8ceb70b8d22a1b86be18f",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0012_0022.00s.jpg",
-      "sha256": "e15926da0d7ea5775c56f281c3a0ba150c4f43e316ff313d8c275f636ce42fe0",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0060_0118.00s.jpg",
-      "sha256": "2526f9f90c423761a5a4b07a43ab2c9e1803f688485ffe7766164428b1fcafd0",
       "tipo": "imagem"
     },
     {
@@ -928,16 +843,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0038_0074.00s.jpg",
-      "sha256": "c3fc2f9290e76b7a014f0aced1b3cd7cd344a7ab085fd83e384d2423eee2d502",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0151_0304.00s.jpg",
-      "sha256": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0016_0030.00s.jpg",
       "sha256": "3cf2592a55b501eba2c93f3f18438ed17f3857a023555b44fcb16e1418069558",
       "tipo": "imagem"
@@ -963,11 +868,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0030_0058.00s.jpg",
-      "sha256": "f93ec5206bdb945e1b8caf55c37fe99f1cd4e14977cbf1305e5425a6d9640f45",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0172_0342.00s.jpg",
       "sha256": "f068bab3ec75fad26fcc304c8c541cb63874ac7229b65027078975f8731fdff8",
       "tipo": "imagem"
@@ -978,11 +878,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0024_0046.00s.jpg",
-      "sha256": "bd681f243661f25381014ab4613ed2b1af8d06a12ce51b0fb8aad409cf8f3166",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0066_0130.00s.jpg",
       "sha256": "ac76a100b0e2924d8ce97c0a66ce8f96ee3c3b71c1fa763c5e34ac6b02e65aa8",
       "tipo": "imagem"
@@ -990,11 +885,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0075_0148.00s.jpg",
       "sha256": "127f2a9b42f2e96080fd4cda0567f2f01b24d9b25818a74f717fae141eea3d7a",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0056_0110.00s.jpg",
-      "sha256": "c0569e4caea43f1b254041e59cd91a2f0a664ae9120cecf3ddd6e310a4f0d456",
       "tipo": "imagem"
     },
     {
@@ -1063,11 +953,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0004_0006.00s.jpg",
-      "sha256": "44d3cca6045339a453d267c631ba41b67ea59540907f74c3c0f85aa4240ebd1c",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0094_0186.00s.jpg",
       "sha256": "8a9f512b406f6eb9ca1e5cddb61fbf7b7dea5b3ec8990af75e6a9e61f71d890d",
       "tipo": "imagem"
@@ -1123,11 +1008,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0003_0004.00s.jpg",
-      "sha256": "a88a8c5cf265afe6145e28e10febfa074d102180bc2552fcadd14731b63d8af7",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0133_0264.00s.jpg",
       "sha256": "0c7b553b3169a16ef5014d79c81701d509af7265201cd9a3b1326c1076c173e4",
       "tipo": "imagem"
@@ -1153,16 +1033,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0057_0112.00s.jpg",
-      "sha256": "6ca7d7bff01af10234f594cfc2ef58ddb386a42f991cc0b4b97bd9f067ab1e9c",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0010_0018.00s.jpg",
-      "sha256": "c65432d1fe5e14e3780c26e4de486cb65a8840ff94f6609b2064c1e4c4f285ef",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0094_0186.00s.jpg",
       "sha256": "a5cc0dd345e92b17e4d9480296d106bdc7297e68f65a5c9361335cec0d140a71",
       "tipo": "imagem"
@@ -1175,16 +1045,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0177_0352.00s.jpg",
       "sha256": "95ab1c2d2bfd5545cc744e80d24d60453cb6af1382c8b53b021cb04992f16212",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0019_0036.00s.jpg",
-      "sha256": "eba7bc9a6c728ee2d3399edeb711a9b57519a3ba931a0f74ccf099ed09544827",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0005_0008.00s.jpg",
-      "sha256": "44eb25bca30a738bb7ad6a3563d213a3500336a0a94eda0b53df49a767b6d08f",
       "tipo": "imagem"
     },
     {
@@ -1243,11 +1103,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0053_0104.00s.jpg",
-      "sha256": "64e673cdebe385195df8a54449217605b26d96537369744ea4b9ffdca47430e6",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0039_0076.00s.jpg",
       "sha256": "50f3d2d22aafbb1dcb8adae6535ee31c9db7b98a7c46f6da990453e8d92976fe",
       "tipo": "imagem"
@@ -1265,16 +1120,6 @@
     {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\db98a1890086_1000878199.webp",
       "sha256": "db98a1890086d530375e1c3ceed724b4db7bef325d9176aa2922218bf1e4c609",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0018_0034.00s.jpg",
-      "sha256": "bc0560989804d69bb8034aee687f4f9a92eb9040c352024964ce3a339891ec21",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0012_0022.00s.jpg",
-      "sha256": "d3fd38497c685a5e067f8b38aee560b2d294452d87e07c9aa1a87a3d858ce74b",
       "tipo": "imagem"
     },
     {
@@ -1325,16 +1170,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0063_0124.00s.jpg",
       "sha256": "321d7c734158e4493dfaab2adfce6f9cc11a7c851ab028665574700b5c1ee3eb",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0015_0028.00s.jpg",
-      "sha256": "16ef206239be495759c766dc455ced6c32cfc41b32282588abd838f1a107d5cb",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0047_0092.00s.jpg",
-      "sha256": "d0a4a8dc9a793540f5d1caa789df92d2f8f96a070a89839b7baa3bf8e3d7e14d",
       "tipo": "imagem"
     },
     {
@@ -1413,16 +1248,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0002_0002.00s.jpg",
-      "sha256": "ea89d6e554cea4dace4cb1804ff3d299ddb5ef20aff42fe1b53121fc8ed2c694",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0042_0082.00s.jpg",
-      "sha256": "eb0fe9d7f61f65996656b72fba3899c990f03ba0cbd472bdb392813b5ccb407b",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0067_0132.00s.jpg",
       "sha256": "c07e62d3a191246be95a825e164ce6b6c694736c75d48d8ff708a363731fb30e",
       "tipo": "imagem"
@@ -1430,11 +1255,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0071_0140.00s.jpg",
       "sha256": "220405819b60560249ec1b9eedf4fc726cbe602bc0a014d2890bccbe74428306",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0007_0012.00s.jpg",
-      "sha256": "d8f14e088f9269e3cc156cb25e35d3e5b4ef495f7617e2521e18fb6e78a7ae7a",
       "tipo": "imagem"
     },
     {
@@ -1493,11 +1313,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0049_0096.00s.jpg",
-      "sha256": "e121d64ee5d758cdaad9a97c01c9c235344b335d1d771cd69cd3e92292ce8ecd",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0046_0090.00s.jpg",
       "sha256": "ba3dc29884b8b42460942d9835f1f4db2c779a042c5dfb32f7edf49137047f2e",
       "tipo": "imagem"
@@ -1543,18 +1358,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0001_0000.00s.jpg",
-      "sha256": "325816d8e33c0ad0234ba6c26b190f6445d3f08033b599ddc2f6b9d0b2a81e13",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0031_0060.00s.jpg",
       "sha256": "28c638fa2742aa89ee37f5e272ddffee41caf9a5a931cb8984019aefbd34416f",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0008_0014.00s.jpg",
-      "sha256": "c6df191211eb6f7d549b58c9c63d1a26ba0d8499132226d98aff37a6e4ddf2e6",
       "tipo": "imagem"
     },
     {
@@ -1603,11 +1408,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0031_0060.00s.jpg",
-      "sha256": "5fc99ec423838efd182f05fd4a84c54d418e29653e34f3b8a9c70c264626e295",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0074_0146.00s.jpg",
       "sha256": "13844e4da9eb6610008d2055539ab4f3f63b5a2cc602df9f626982353f882182",
       "tipo": "imagem"
@@ -1625,11 +1425,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0175_0348.00s.jpg",
       "sha256": "e41e28f49c123c94046f1fb90c7e75427e2e66599c7d966085c06b6a06cde78e",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0039_0076.00s.jpg",
-      "sha256": "9df9c00126e824661b5e83a02138a170f87f2ccfef86e516decb1c27cf6f3e4b",
       "tipo": "imagem"
     },
     {
@@ -1675,11 +1470,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0060_0118.00s.jpg",
       "sha256": "a11c921331168bf14d780df39ee48c89284afd5bff75cfc3174af7bff997a21c",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0035_0068.00s.jpg",
-      "sha256": "3c495b3ed6f2b9fe6dd21e8e2e70cf699f91edd3ab771bcc33000b4762aeb2eb",
       "tipo": "imagem"
     },
     {
@@ -1823,16 +1613,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0027_0052.00s.jpg",
-      "sha256": "763ef537c836dc446f715102fb4c6668f3428f97ab2b3ab52092dceca5f2dca9",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0028_0054.00s.jpg",
-      "sha256": "3a07813960e3f0de876597867a79ec77b485567f7fdc63fbbf19c0f4d129bdf8",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0090_0178.00s.jpg",
       "sha256": "e5a72d521679ffbf624355a55149e617b70f18e42d62402cb1d24fb3d040bc6e",
       "tipo": "imagem"
@@ -1900,16 +1680,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0116_0230.00s.jpg",
       "sha256": "fe1b13ac52a798c74f98ace66dd534cb572c106d09539fa6dbf0de5be98352e5",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0043_0084.00s.jpg",
-      "sha256": "8ae2921e97137ca5e7da8c690abfed20a93eeaa09decfe067649b140c3d646dc",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0013_0024.00s.jpg",
-      "sha256": "a05748950cb6181e81ff48ea707abaaf6346fffe8f70154b0352d68fa24a2c5b",
       "tipo": "imagem"
     },
     {
@@ -1993,18 +1763,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0041_0080.00s.jpg",
-      "sha256": "00cafcb3da5cfd5383162624e4adad7d4f473923f16c41ce58f2fa67140fde33",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0098_0194.00s.jpg",
       "sha256": "180f1fd37aad121d3b8462a0252465d267d72f5f63e7dced7394935e120fd512",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0055_0108.00s.jpg",
-      "sha256": "b089c3741f880f56c78b7f9ea899b91aad3d3242e5733d883b8e7c1ee1fa0dd5",
       "tipo": "imagem"
     },
     {
@@ -2038,11 +1798,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0044_0086.00s.jpg",
-      "sha256": "fbcaaaadf800be5567fc961e85c71a078aa082ab720e0d9bfb7686ff63c47215",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0037_0072.00s.jpg",
       "sha256": "e4215786090bf7a00ffbf86108e480fbdfbb8c8ac7981d0da611614959ecdde4",
       "tipo": "imagem"
@@ -2065,11 +1820,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0099_0196.00s.jpg",
       "sha256": "c411c37941d754c5914956e168fb2abbaee1da71cc34d851049dd099287506e6",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0006_0010.00s.jpg",
-      "sha256": "7d6557faa2aaf748fdaf8457451e2c8d02ebb6efadb24bbc595465c6d9a40c23",
       "tipo": "imagem"
     },
     {
@@ -2118,18 +1868,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0020_0038.00s.jpg",
-      "sha256": "d17476fd0bd0a5b816224893c87d0bfc1e94ddbb861d3a8aabc5ebddcede8bf2",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0078_0154.00s.jpg",
       "sha256": "0b15adf56e42157377762342c52da22b49dcd1df94457bbff6e6d1b7ff4cd6a1",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0045_0088.00s.jpg",
-      "sha256": "9fd7b24e401917ef2f9ff013ae1839351c2d37ce06947025e067153012ceb70e",
       "tipo": "imagem"
     },
     {
@@ -2140,11 +1880,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0073_0144.00s.jpg",
       "sha256": "c802576eaf5b0d8867bc1e0267a6d364d4e2de90d01705b967137f8998404231",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0009_0016.00s.jpg",
-      "sha256": "e4157e7960a5a8fc8b593b5a3c81d259e4db6d8232b20d651a980cf36a09506a",
       "tipo": "imagem"
     },
     {
@@ -2185,16 +1920,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0067_0132.00s.jpg",
       "sha256": "dfd0e79d115fa918b4c9c5f21d4d3911e7f6af5aef6c441bdd5d6e3d29dc34d9",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0023_0044.00s.jpg",
-      "sha256": "99a49798cae6a6683da4937d2b51d7c1fb56d832d17b7b8d0f842cb5ddfe096b",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0026_0050.00s.jpg",
-      "sha256": "b4678f0f0d48ba0b7e27281534d761a22b5ae04ef1853da8f27819d3672603b7",
       "tipo": "imagem"
     },
     {
@@ -2288,6 +2013,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
+      "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0023_0044.00s.jpg",
       "sha256": "d6705acdb1e7e9576deb64c10843c8e0cdd325447fce73f501c61bb6fb998ea9",
       "tipo": "imagem"
@@ -2300,11 +2030,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0149_0296.00s.jpg",
       "sha256": "a22742318f2dbec9246081aceb933df94a001e304e9fb616f7c7ee303aac9dba",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0040_0078.00s.jpg",
-      "sha256": "cdf2c79f6110d6cbb1ad5a3589038bc97950b16de65d2896e76b600e47068bed",
       "tipo": "imagem"
     },
     {
@@ -2345,11 +2070,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0082_0162.00s.jpg",
       "sha256": "718f1c977dd73683d067e7c8b18cde17b3d3bbe3acb117e6501f39f521daa4d3",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0051_0100.00s.jpg",
-      "sha256": "ceeb97c835175e04d8e1b10711092c4a507746e1170708768937bc11e53464f3",
       "tipo": "imagem"
     },
     {
@@ -2398,11 +2118,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0093_0184.00s.jpg",
-      "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0047_0092.00s.jpg",
       "sha256": "08aa0f71e16bd5e35fa4c3521da64d8ac393c96337b5365b7a2aa059bbc485c2",
       "tipo": "imagem"
@@ -2435,11 +2150,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0007_0012.00s.jpg",
       "sha256": "f6b874b02ea4fcba9c53a0bf00812d067b7745c20b744e2dd55cf5e80a0e009c",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0006_0010.00s.jpg",
-      "sha256": "f9e11a47022e8a7a8436b5aa9ddf980c1c91305f87e17c2cafa31518a4e4e56d",
       "tipo": "imagem"
     },
     {
@@ -2553,6 +2263,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\de596d913b30_image(20261209-055200).webp",
+      "sha256": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0036_0070.00s.jpg",
       "sha256": "07fdc61d3cc6818b2c6a474dfbbe3cc5814581a9bba80b0e21ed060a9701ba22",
       "tipo": "imagem"
@@ -2560,11 +2275,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0062_0122.00s.jpg",
       "sha256": "5b6d9a8991245c23354c4273788fe909864cc23b405343b879d7778f95c99258",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0017_0032.00s.jpg",
-      "sha256": "b2f681ea68d0a3d51c95c4e20ff082581bf73c6be9f087afd47ab9de97c87fe8",
       "tipo": "imagem"
     },
     {
@@ -2683,11 +2393,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0029_0056.00s.jpg",
-      "sha256": "12b1ed9070c7f48b616800137d5633bfa674792b86d9333720fa403186ee9364",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0035_0068.00s.jpg",
       "sha256": "664f3198ce61fff055f3924c343ee21617b581b54a86ee31c019cf06788b94cf",
       "tipo": "imagem"
@@ -2790,11 +2495,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0117_0232.00s.jpg",
       "sha256": "ad82de28dfc0069e1dddc8bddbaa3c23a93e65cb643b7abf403eae0cf2225654",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0050_0098.00s.jpg",
-      "sha256": "6a139eb8652701e5fba9efad8d4ebae417a3d8cb76f742ade4c5d377c4f34646",
       "tipo": "imagem"
     },
     {
@@ -2933,11 +2633,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0011_0020.00s.jpg",
-      "sha256": "99af3a05130adddb861639966ab730d160fd60a3bce9f0dc2241938990319ee4",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0001_0000.00s.jpg",
       "sha256": "ec0cc19b7a617eb8793f384d71643d5e48428fb7555ecef6b77fd96e86fc2573",
       "tipo": "imagem"
@@ -3068,11 +2763,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0007_0012.00s.jpg",
-      "sha256": "8cc89bf0ab1a8482cebb6120f3a5ffc1c2be0c8e45f91230a7d93223fc186a3f",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0052_0102.00s.jpg",
       "sha256": "246cb1d75051537b03d81f162aaec0d40361859bb5f8495d7af4f777528bc113",
       "tipo": "imagem"
@@ -3080,11 +2770,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0032_0062.00s.jpg",
       "sha256": "2b407241587aa7f180642425ab587de598c59e30713b96290873aae429c2031e",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0025_0048.00s.jpg",
-      "sha256": "990789ceb270175678537f302796829a7ce44afb973276eab62ac525d322edc3",
       "tipo": "imagem"
     },
     {
@@ -3165,11 +2850,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0033_0064.00s.jpg",
       "sha256": "b73b9d8d0f27d92293eea849bb25f8212cb9426df3aaf7bb857988072611c457",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0032_0062.00s.jpg",
-      "sha256": "f865062a57063faaf9065636923757b5387c91c4cdba48454a2b09fac7f7d217",
       "tipo": "imagem"
     },
     {
@@ -3303,11 +2983,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0036_0070.00s.jpg",
-      "sha256": "8dda9e473791f8aba11a5e4cd1ace4ce605ccbc91bd020280c7e38872de86d30",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0001_0000.00s.jpg",
       "sha256": "d6db7558dc7c5434dddb4b74187bc7d8785df5f9d7d241bd8c0a4bb21e517f14",
       "tipo": "imagem"
@@ -3413,11 +3088,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0011_0020.00s.jpg",
-      "sha256": "0566172d4e60728aa99f8aa0e61dad85fe9d2f5a6e497fcd61c4eeaddfd6dd0c",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0155_0308.00s.jpg",
       "sha256": "3e6e6154f189a0f94142a81ac28cad468609486851a9400b948265c2cba0d999",
       "tipo": "imagem"
@@ -3430,11 +3100,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0030_0058.00s.jpg",
       "sha256": "cbd2e89b69353d86cdde41310a8a14fb3c2d0eba9bae827940b8b7a7c7971aa9",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0048_0094.00s.jpg",
-      "sha256": "cdd9a3a4cf1ccdb0e6e34c7b9817e9e32eea396e54ad06e5c4ea215d953edb68",
       "tipo": "imagem"
     },
     {
@@ -3453,8 +3118,8 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0014_0026.00s.jpg",
-      "sha256": "0201b2ae3e42268acd38969b3df45e72a352373fe0809e6a07adee90a1fc601e",
+      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
+      "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
       "tipo": "imagem"
     },
     {
@@ -3470,6 +3135,11 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0080_0158.00s.jpg",
       "sha256": "6791e561c673597b2e447c4d63bd063497b26e3f6a7039c765a212e3ab9f3708",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0138_0274.00s.jpg",
+      "sha256": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016",
       "tipo": "imagem"
     },
     {
@@ -3520,11 +3190,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0063_0124.00s.jpg",
       "sha256": "46f422ba550e67e1ad7d85ba13f23ba77d886bcdff19d873558f3356a6bbf75d",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0016_0030.00s.jpg",
-      "sha256": "028aca69d4bb11ba8943802993d0365df4abaa79c27e8a72f19f5eca3eefcc06",
       "tipo": "imagem"
     },
     {
@@ -3633,11 +3298,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0033_0064.00s.jpg",
-      "sha256": "b15fcebb619b96aab695e259552ebc09310ef4e216223b769a25229390748551",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0149_0296.00s.jpg",
       "sha256": "ba2a7fbbfdc4df9da34bd64379f137accaed4ce818126ed5f8a083524de4d6c0",
       "tipo": "imagem"
@@ -3645,16 +3305,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0107_0212.00s.jpg",
       "sha256": "232abffd3a01b1d97d323bdfaeed4d4078ffb3ee5df39314fc74f1f3de5b30ca",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0037_0072.00s.jpg",
-      "sha256": "4f5d793f293e0684777bb11cd39264612e18d2f5b01e0fad2ff2731e026058ac",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0021_0040.00s.jpg",
-      "sha256": "cfc3e73f251841f3ac021e8f9664e5061e7061f2fd07d262d86f653dc1ec1c66",
       "tipo": "imagem"
     },
     {
@@ -3768,6 +3418,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0089_0176.00s.jpg",
+      "sha256": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0063_0124.00s.jpg",
       "sha256": "891632f53baf0e05daec685caf3fd52a5929d3b41704cfda0e5f53f53fc16914",
       "tipo": "imagem"
@@ -3835,11 +3490,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0013_0024.00s.jpg",
       "sha256": "8b757285db8140a1f1d8216f5e026c72813de19a4a93a378984895c148a37e50",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0034_0066.00s.jpg",
-      "sha256": "c02a4152b42be021d4416a54685cca02816b2e9b5cd847b90cb1cd436f2e14ee",
       "tipo": "imagem"
     },
     {
@@ -4248,11 +3898,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0076_0150.00s.jpg",
-      "sha256": "72d16a593fe728b64ae7003370bba968dddf22d11add52d07669703cce6dc26c",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\99c75b805e13_WhatsApp Image 2026-12-09 at 10.12.52.jpeg",
       "sha256": "99c75b805e13c6209400680f9fe756240d957a396fe8ee98c02808fe5772cf8a",
       "tipo": "imagem"
@@ -4353,21 +3998,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\4d4a691b80b9_image(20261209-055210).webp",
-      "sha256": "4d4a691b80b9b346de3dc80ac5f1c8c0b143d4c030fce22df4b6553462b5470d",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\de596d913b30_image(20261209-055200).webp",
-      "sha256": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0153_0304.00s.jpg",
-      "sha256": "7f57f15b652b5f3f92dfa394381f0f4d9d459d88d98be5293cf2546a7e763df7",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\4af006c25120_1000878204.webp",
       "sha256": "4af006c25120bba27ad986784b8a8deb7c2e21f84155109ddbc4a4af7ee79305",
       "tipo": "imagem"
@@ -4433,6 +4063,16 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\4d4a691b80b9_image(20261209-055210).webp",
+      "sha256": "4d4a691b80b9b346de3dc80ac5f1c8c0b143d4c030fce22df4b6553462b5470d",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0153_0304.00s.jpg",
+      "sha256": "7f57f15b652b5f3f92dfa394381f0f4d9d459d88d98be5293cf2546a7e763df7",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0063_0124.00s.jpg",
       "sha256": "a84c901980b3652bd751f8c9c1dfda5e2bff70fcc9c9bd4b7ee17bcc808b9621",
       "tipo": "imagem"
@@ -4493,6 +4133,26 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0080_0158.00s.jpg",
+      "sha256": "c7d2f52fcbe6c80b00778e44f3e42d128b0332e3244b3e4c4e3022c1c754b1d8",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0081_0160.00s.jpg",
+      "sha256": "92d3026e219f6fa90249a57a4808993aac02d377a1d47ae421dafe3d25857d19",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0082_0162.00s.jpg",
+      "sha256": "11c5005f23058d6136412609a35fb41b6167a49893761f9a779da27459277d26",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0093_0184.00s.jpg",
+      "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0142_0286.00s.jpg",
       "sha256": "27940dbdfb8f2be2ad5ca1279ae6ad5c052eb5e6fabf2f44ef745363d8c63766",
       "tipo": "imagem"
@@ -4535,21 +4195,6 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0061_0120.00s.jpg",
       "sha256": "6c8e8d7ab140ec7d6cccf3c4b435eb6e5c43d6e8dfda6c5fba4f0b9b57bc7a2e",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0080_0158.00s.jpg",
-      "sha256": "c7d2f52fcbe6c80b00778e44f3e42d128b0332e3244b3e4c4e3022c1c754b1d8",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0081_0160.00s.jpg",
-      "sha256": "92d3026e219f6fa90249a57a4808993aac02d377a1d47ae421dafe3d25857d19",
-      "tipo": "imagem"
-    },
-    {
-      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0082_0162.00s.jpg",
-      "sha256": "11c5005f23058d6136412609a35fb41b6167a49893761f9a779da27459277d26",
       "tipo": "imagem"
     },
     {
@@ -4773,11 +4418,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0089_0176.00s.jpg",
-      "sha256": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0030_0058.00s.jpg",
       "sha256": "093deccb806ba5e072c10033ee3781e0e5800279e9bd96e6bd1c90ecb10e0681",
       "tipo": "imagem"
@@ -4958,11 +4598,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0004_0006.00s.jpg",
-      "sha256": "da68ece378174e60362c865fae9c671861a6d340cc003fa5773b371b1418e554",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0068_0134.00s.jpg",
       "sha256": "adc64fe0b14bb1362a4a03cdc5dea76d05be7c33c4e0ade2832c306a1909d8fb",
       "tipo": "imagem"
@@ -4988,11 +4623,6 @@
       "tipo": "imagem"
     },
     {
-      "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0138_0274.00s.jpg",
-      "sha256": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016",
-      "tipo": "imagem"
-    },
-    {
       "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\e849ab2f443f_image(20261209-055214).webp",
       "sha256": "e849ab2f443f6c796ce84761425064fedfda37f1aedd1156ea72830313807a85",
       "tipo": "imagem"
@@ -5008,6 +4638,11 @@
       "tipo": "imagem"
     },
     {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0076_0150.00s.jpg",
+      "sha256": "72d16a593fe728b64ae7003370bba968dddf22d11add52d07669703cce6dc26c",
+      "tipo": "imagem"
+    },
+    {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0077_0152.00s.jpg",
       "sha256": "63de337a01b5bdc6a6c62db7a5c1bb95c5e1f3d634cb540288f0eef565b66175",
       "tipo": "imagem"
@@ -5015,6 +4650,11 @@
     {
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0137_0276.00s.jpg",
       "sha256": "3717c4ce0eb484bf6c1371391f5a4e94764ab80a70b12f9e78aeb2966b97d2ea",
+      "tipo": "imagem"
+    },
+    {
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0151_0304.00s.jpg",
+      "sha256": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4",
       "tipo": "imagem"
     },
     {
@@ -5033,17 +4673,17 @@
       "tipo": "imagem"
     }
   ],
-  "capturas": 1006,
+  "capturas": 934,
   "estados_capturas": {
-    "preanalise_concluida": 1006
+    "preanalise_concluida": 934
   },
-  "retomadas": 1006,
+  "retomadas": 934,
   "livros": 0,
   "grafos": 0,
   "estados_grafos": {},
-  "descritores": 23065,
-  "consultas_recorrencia": 23065,
-  "pares_candidatos": 69195,
+  "descritores": 21473,
+  "consultas_recorrencia": 21473,
+  "pares_candidatos": 64419,
   "erros": [],
   "novas_traducoes_confirmadas": 0,
   "revisao_necessaria": true,
@@ -5052,65 +4692,125 @@
     "estado": "concluido_com_revisao",
     "faces_fisicas_esperadas": 200,
     "faces_confirmadas": 0,
-    "grupos_candidatos": 830,
-    "capturas": 1006,
-    "pares_planejados": 22500,
-    "pares_medidos": 22500,
-    "pares_retomados": 22500
+    "grupos_candidatos": 760,
+    "capturas": 934,
+    "pares_planejados": 21216,
+    "pares_medidos": 21216,
+    "pares_retomados": 11328
   },
   "correlacao_textual": {
     "versao": 1,
     "estado": "concluido_com_revisao",
-    "referencias_analisadas": 827,
-    "regioes": 18897,
-    "pares_reciprocos": 4521,
+    "referencias_analisadas": 757,
+    "regioes": 17350,
+    "pares_reciprocos": 3804,
     "limiar_exploratorio": 0.28,
-    "grupos_graficos": 1893,
+    "grupos_graficos": 1607,
     "sequencias_recorrentes": 1,
     "traducoes_confirmadas": 0,
     "aviso": "Correspondencias de forma e ordem espacial, nao palavras nem fonemas. Uma referencia por grupo candidato; grupos de faces e segmentacao ainda nao confirmados. Busca restrita aos descritores e recorrencias da fase anterior; limiar exploratorio nao calibrado linguisticamente.",
     "fontes": {
-      "capturas.json": "d24ff9b60285115ae8d1fd0e3772d56c18d0c9944d14dbe1681ce97a8c1c6175",
-      "recorrencias.json": "619ebedb559023ebfaa5c1bfbf301dfd010956ad5ff6faac9d00b9aab19913ca",
-      "RECONCILIACAO_FACES.json": "77b83e83300214a7b9ce8f1dfe89798393c6f2cc2df25d52354a4a0b838bee94"
+      "capturas.json": "95da0001d77b6b46a66ad7a9235d904e45acffdd89b9be9f0cd32064b3eba7ad",
+      "recorrencias.json": "8e14046f1784ee99d501b4bf527267d1ccb7c8b29e2fb000eb7f339816e11294",
+      "RECONCILIACAO_FACES.json": "95f0ed4c66727a2c9df241284bc4ebd6574c62e1cdbffcd3f5be9dff9f8d4e63"
     }
   },
   "texto_prioritario": {
     "versao": 1,
     "estado": "concluido_com_revisao",
-    "referencias_analisadas": 827,
-    "regioes": 5309,
-    "pares_reciprocos": 6180,
+    "referencias_analisadas": 757,
+    "regioes": 5044,
+    "pares_reciprocos": 5769,
     "limiar_exploratorio": 0.28,
-    "grupos_graficos": 707,
-    "sequencias_recorrentes": 5,
+    "grupos_graficos": 643,
+    "sequencias_recorrentes": 3,
     "traducoes_confirmadas": 0,
     "aviso": "Correspondencias de forma e ordem espacial, nao palavras nem fonemas. Uma referencia por grupo candidato; grupos de faces e segmentacao ainda nao confirmados. Busca restrita aos descritores e recorrencias da fase anterior; limiar exploratorio nao calibrado linguisticamente.",
+    "chave_correlacao": "1:1:719cb157e88f021b82f99c61a429fa71667c641270eb2779d07582a145b0382c",
+    "correlacao_retomada": true,
     "versao_prioritaria": 1,
-    "referencias": 827,
-    "retomadas": 827,
-    "descritores_textuais": 5309,
-    "descritores_reaproveitados": 856,
-    "consultas": 5309,
-    "pares_candidatos": 23081,
+    "referencias": 757,
+    "retomadas": 757,
+    "descritores_textuais": 5044,
+    "descritores_reaproveitados": 833,
+    "consultas": 5044,
+    "pares_candidatos": 21228,
     "workers_cpu": 4,
     "erros": [],
-    "nota": "Faixas automaticas e componentes graficos, nao palavras ou traducoes. Nenhuma GPU usada; busca aproximada e limiar exploratorio."
+    "nota": "Faixas automaticas e componentes graficos, nao palavras ou traducoes. Nenhuma GPU usada; busca aproximada e limiar exploratorio.",
+    "variantes_caligraficas": {
+      "estado": "executado_exploratorio",
+      "alvos": 2403,
+      "avaliados": 2403,
+      "retomadas": 0,
+      "ambiguos": 259,
+      "sem_suporte": 2105,
+      "limiar": 0.24,
+      "margem_minima": 0.05,
+      "transformacoes": [
+        "original",
+        "rotacao_-7",
+        "rotacao_7",
+        "inclinacao_-0.12",
+        "inclinacao_0.12",
+        "traco_mais_grosso",
+        "traco_mais_fino"
+      ],
+      "nota": "Candidatos de semelhança gráfica em descritores de baixa resolução; não são novos tokens confirmados. Margem apenas entre grupos com dois suportes. Não inclui componentes sem descritor. Faces candidatas não garantem independência física.",
+      "chave": "1:1:1:719cb157e88f021b82f99c61a429fa71667c641270eb2779d07582a145b0382c",
+      "propostas": 39
+    },
+    "recuperacao_descritores": {
+      "estado": "executado_exploratorio",
+      "alvos": 1001,
+      "avaliados": 1001,
+      "retomadas": 1001,
+      "recuperados": 51,
+      "estados": {
+        "binarizacoes_divergentes": 500,
+        "resolucao_insuficiente": 395,
+        "ocupacao_inadequada": 54,
+        "descritor_candidato": 51,
+        "contraste_insuficiente": 1
+      },
+      "erros": [],
+      "nota": "Descritores candidatos isolados; não alteram grupos, corpus ou traduções. Contagem inclui caixas textuais amplas, não apenas linhas com dois componentes."
+    },
+    "segmentacao_grafica": {
+      "estado": "executado_exploratorio",
+      "alvos": 6045,
+      "avaliados": 6045,
+      "retomadas": 6045,
+      "estados": {
+        "resolucao_insuficiente": 3269,
+        "binarizacoes_divergentes": 1499,
+        "nao_alongado_horizontal": 1011,
+        "sem_vale_consensual": 217,
+        "cortes_candidatos": 49
+      },
+      "regioes_com_propostas": 49,
+      "alternativas": 67,
+      "erros": [],
+      "nota": "Cortes verticais candidatos em regiões alongadas horizontalmente; sem alteração de caixas, grupos ou corpus. Limiares exploratórios; não determina direção da escrita, fonemas ou traduções."
+    }
   },
   "linguistica": {
     "versao": 1,
     "cobertura": {
-      "componentes": 4989,
-      "tokens_identificados": 2255,
-      "lacunas": 4144,
-      "grupos_com_linhas": 457
+      "componentes": 4706,
+      "tokens_identificados": 2097,
+      "lacunas": 3976,
+      "grupos_com_linhas": 407,
+      "componentes_sem_grupo": 2609,
+      "quebras_espaciais": 1367,
+      "percentual_agrupado": 44.56
     },
     "referencias_locais": 0,
     "referencias_embutidas": 5,
     "referencias_unicas": 5,
     "estado": "fila_linguistica_com_pendencias",
-    "linhas_provisorias": 1445,
-    "componentes": 4989,
+    "linhas_provisorias": 1358,
+    "componentes": 4706,
     "retomadas": 6,
     "planejador": [],
     "pendencias": [
@@ -5141,9 +4841,9 @@
       "candidatos_testados": 0,
       "estado": "executado_exploratorio",
       "formas_reserva_excluidas": 0,
-      "unidades_reserva": 12,
-      "unidades_reserva_novas": 12,
-      "unidades_treino": 38
+      "unidades_reserva": 11,
+      "unidades_reserva_novas": 11,
+      "unidades_treino": 37
     },
     "semantica": {
       "candidatos_revisao": 0,

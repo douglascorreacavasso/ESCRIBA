@@ -17,13 +17,13 @@
     "7",
     "9"
   ],
-  "grupos_candidatos": 830,
-  "capturas": 1006,
+  "grupos_candidatos": 760,
+  "capturas": 934,
   "duplicatas_exatas": [],
-  "pares_planejados": 22500,
-  "pares_medidos": 22500,
-  "pares_retomados": 22500,
-  "perfis_retomados": 1006,
+  "pares_planejados": 21216,
+  "pares_medidos": 21216,
+  "pares_retomados": 11328,
+  "perfis_retomados": 934,
   "grupos": [
     {
       "id": "CAND_46ce89fec8258bc0",
@@ -275,14 +275,6 @@
           "sha256": "941777cd9c6af42310edf6d9fc66570aacbfaf4f306f1e1fc2be2b6b1b14b11c",
           "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0072_0142.00s.jpg",
           "qualidade": 49.864,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "72d16a593fe728b64ae7003370bba968dddf22d11add52d07669703cce6dc26c",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0076_0150.00s.jpg",
-          "qualidade": 27.752,
           "pixels": 414720,
           "rotulo_observado": null,
           "face_revisada": null
@@ -589,57 +581,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_40f92e7e6e1bf117",
-      "referencia": {
-        "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
-        "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
-        "qualidade": 315.997,
-        "pixels": 1437501,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
-          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
-          "qualidade": 315.997,
-          "pixels": 1437501,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [
-        {
-          "sha256": "7f57f15b652b5f3f92dfa394381f0f4d9d459d88d98be5293cf2546a7e763df7",
-          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0153_0304.00s.jpg",
-          "qualidade": 170.037,
-          "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0",
-          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\de596d913b30_image(20261209-055200).webp",
-          "qualidade": 64.066,
-          "pixels": 1437501,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "4d4a691b80b9b346de3dc80ac5f1c8c0b143d4c030fce22df4b6553462b5470d",
-          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\4d4a691b80b9_image(20261209-055210).webp",
-          "qualidade": 60.017,
-          "pixels": 1437501,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_0ab7576c83274c1f",
       "referencia": {
         "sha256": "0ab7576c83274c1f829351538e6199d574cc2b118c92206e71157a37a680b6f0",
@@ -878,6 +819,49 @@
       "faces_revisadas_nas_fontes": []
     },
     {
+      "id": "CAND_40f92e7e6e1bf117",
+      "referencia": {
+        "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
+        "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
+        "qualidade": 315.997,
+        "pixels": 1437501,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
+          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\40f92e7e6e1b_image(20261209-055152).webp",
+          "qualidade": 315.997,
+          "pixels": 1437501,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [
+        {
+          "sha256": "7f57f15b652b5f3f92dfa394381f0f4d9d459d88d98be5293cf2546a7e763df7",
+          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0153_0304.00s.jpg",
+          "qualidade": 170.037,
+          "pixels": 428544,
+          "rotulo_observado": null,
+          "face_revisada": null
+        },
+        {
+          "sha256": "4d4a691b80b9b346de3dc80ac5f1c8c0b143d4c030fce22df4b6553462b5470d",
+          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\4d4a691b80b9_image(20261209-055210).webp",
+          "qualidade": 60.017,
+          "pixels": 1437501,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
       "id": "CAND_683e468e23b8af18",
       "referencia": {
         "sha256": "683e468e23b8af189e8a14f842b86745fc6f5fde1c3ac5fcbea271845d9ad17d",
@@ -1082,6 +1066,65 @@
       "faces_revisadas_nas_fontes": []
     },
     {
+      "id": "CAND_fa3e1ec51d1230f8",
+      "referencia": {
+        "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
+        "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
+        "qualidade": 85.487,
+        "pixels": 414720,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
+          "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
+          "qualidade": 85.487,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        },
+        {
+          "sha256": "c7d2f52fcbe6c80b00778e44f3e42d128b0332e3244b3e4c4e3022c1c754b1d8",
+          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0080_0158.00s.jpg",
+          "qualidade": 118.96,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        },
+        {
+          "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
+          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0093_0184.00s.jpg",
+          "qualidade": 68.732,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [
+        {
+          "sha256": "11c5005f23058d6136412609a35fb41b6167a49893761f9a779da27459277d26",
+          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0082_0162.00s.jpg",
+          "qualidade": 106.313,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        },
+        {
+          "sha256": "92d3026e219f6fa90249a57a4808993aac02d377a1d47ae421dafe3d25857d19",
+          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0081_0160.00s.jpg",
+          "qualidade": 72.293,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
       "id": "CAND_c0942b1829a6fe46",
       "referencia": {
         "sha256": "c0942b1829a6fe4627b1f1725b30cd9e04fb211d4ae117a0f47a1644029b0ff4",
@@ -1224,57 +1267,6 @@
           "sha256": "c0763968f4a1d6e0315aa0268af5122ea4880b6aaaf49c1c0535c61c209fe80b",
           "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0056_0110.00s.jpg",
           "qualidade": 19.788,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_fa3e1ec51d1230f8",
-      "referencia": {
-        "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
-        "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
-        "qualidade": 85.487,
-        "pixels": 414720,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a",
-          "arquivo": "RESERVA\\01b3f5897aee_0079_0156.00s.jpg",
-          "qualidade": 85.487,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "c7d2f52fcbe6c80b00778e44f3e42d128b0332e3244b3e4c4e3022c1c754b1d8",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0080_0158.00s.jpg",
-          "qualidade": 118.96,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [
-        {
-          "sha256": "11c5005f23058d6136412609a35fb41b6167a49893761f9a779da27459277d26",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0082_0162.00s.jpg",
-          "qualidade": 106.313,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "92d3026e219f6fa90249a57a4808993aac02d377a1d47ae421dafe3d25857d19",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0081_0160.00s.jpg",
-          "qualidade": 72.293,
           "pixels": 414720,
           "rotulo_observado": null,
           "face_revisada": null
@@ -1710,6 +1702,32 @@
           "face_revisada": null
         }
       ],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
+      "id": "CAND_5c05c90bdf84a5d1",
+      "referencia": {
+        "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
+        "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
+        "qualidade": 50.918,
+        "pixels": 414720,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
+          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
+          "qualidade": 50.918,
+          "pixels": 414720,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [],
       "face_fisica_confirmada": false,
       "ordem": null,
       "rotulos_candidatos": [],
@@ -2605,41 +2623,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_9e51c555c6b22a62",
-      "referencia": {
-        "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
-        "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
-        "qualidade": 72.557,
-        "pixels": 589824,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
-          "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
-          "qualidade": 72.557,
-          "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [
-        {
-          "sha256": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60",
-          "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0089_0176.00s.jpg",
-          "qualidade": 20.322,
-          "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_f06b40c3abd0a6fb",
       "referencia": {
         "sha256": "f06b40c3abd0a6fbb5767f99be06f38493858c423334205237e4f59358ee21aa",
@@ -2669,32 +2652,6 @@
           "face_revisada": null
         }
       ],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_5c05c90bdf84a5d1",
-      "referencia": {
-        "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
-        "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
-        "qualidade": 50.918,
-        "pixels": 414720,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0063_0124.00s.jpg",
-          "qualidade": 50.918,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
       "face_fisica_confirmada": false,
       "ordem": null,
       "rotulos_candidatos": [],
@@ -3743,40 +3700,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_6b64f87eb329dfaa",
-      "referencia": {
-        "sha256": "6b64f87eb329dfaada468b914e897c6a11ec67cf56b5f6d571a61c7cde94da8b",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0005_0008.00s.jpg",
-        "qualidade": 145.557,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "6b64f87eb329dfaada468b914e897c6a11ec67cf56b5f6d571a61c7cde94da8b",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0005_0008.00s.jpg",
-          "qualidade": 145.557,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "da68ece378174e60362c865fae9c671861a6d340cc003fa5773b371b1418e554",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0004_0006.00s.jpg",
-          "qualidade": 128.52,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_382c6d056598c52f",
       "referencia": {
         "sha256": "382c6d056598c52f1eb5c4de0484ad34c390f3953ea1717874e7560595af3e7f",
@@ -3936,40 +3859,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0004_0006.00s.jpg",
           "qualidade": 27.615,
           "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_9c21b44f4b0c09dd",
-      "referencia": {
-        "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
-        "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
-        "qualidade": 30.778,
-        "pixels": 428544,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
-          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
-          "qualidade": 30.778,
-          "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        },
-        {
-          "sha256": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016",
-          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0138_0274.00s.jpg",
-          "qualidade": 29.095,
-          "pixels": 428544,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -4475,32 +4364,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_83112557bb5435d5",
-      "referencia": {
-        "sha256": "83112557bb5435d5762afb01bc0c28d7197321348c3cbf5bf9929fec94098a7a",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0001_0000.00s.jpg",
-        "qualidade": 452.073,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "83112557bb5435d5762afb01bc0c28d7197321348c3cbf5bf9929fec94098a7a",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0001_0000.00s.jpg",
-          "qualidade": 452.073,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_6257856c3721cc52",
       "referencia": {
         "sha256": "6257856c3721cc5268b11731f6d298fd76b3516b12246a4429e76b1b60fb3c25",
@@ -4605,32 +4468,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_0f9b869094cd1fd1",
-      "referencia": {
-        "sha256": "0f9b869094cd1fd1ae1c7c49f774de5346807b03b0822fdd2d416facc9aa9295",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0009_0016.00s.jpg",
-        "qualidade": 439.071,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "0f9b869094cd1fd1ae1c7c49f774de5346807b03b0822fdd2d416facc9aa9295",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0009_0016.00s.jpg",
-          "qualidade": 439.071,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_e6a412f8420ae56c",
       "referencia": {
         "sha256": "e6a412f8420ae56c4b8f9ef435f15f2af84fe5ae311c4164e97d32ab5cb2ffab",
@@ -4672,32 +4509,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0092_0182.00s.jpg",
           "qualidade": 413.112,
           "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_129bf9cb5b482feb",
-      "referencia": {
-        "sha256": "129bf9cb5b482febe53c3ffcd431afcf2b79010279ba4436a0bfaf3f7c77d533",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0003_0004.00s.jpg",
-        "qualidade": 411.506,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "129bf9cb5b482febe53c3ffcd431afcf2b79010279ba4436a0bfaf3f7c77d533",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0003_0004.00s.jpg",
-          "qualidade": 411.506,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -4776,32 +4587,6 @@
           "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\794ed30120a0_WhatsApp Image 2026-12-09 at 10.17.25 (1).jpeg",
           "qualidade": 393.478,
           "pixels": 1920000,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_49635f4107c0e2df",
-      "referencia": {
-        "sha256": "49635f4107c0e2df121c8d057039442761d22796340035f67410d5ae08f4a02e",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0054_0106.00s.jpg",
-        "qualidade": 389.382,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "49635f4107c0e2df121c8d057039442761d22796340035f67410d5ae08f4a02e",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0054_0106.00s.jpg",
-          "qualidade": 389.382,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -4932,32 +4717,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0065_0128.00s.jpg",
           "qualidade": 381.184,
           "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_3859a3f4952463c6",
-      "referencia": {
-        "sha256": "3859a3f4952463c6ee4c5034537dc529e3b2b8232e5006768b0edaa30d615b97",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0052_0102.00s.jpg",
-        "qualidade": 375.366,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "3859a3f4952463c6ee4c5034537dc529e3b2b8232e5006768b0edaa30d615b97",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0052_0102.00s.jpg",
-          "qualidade": 375.366,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -5361,32 +5120,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_165d1cf19dd68927",
-      "referencia": {
-        "sha256": "165d1cf19dd68927f1c1756f7de21076b4c85499aebafe393a8b61db0030a478",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0058_0114.00s.jpg",
-        "qualidade": 318.599,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "165d1cf19dd68927f1c1756f7de21076b4c85499aebafe393a8b61db0030a478",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0058_0114.00s.jpg",
-          "qualidade": 318.599,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_fc740b34e0d70038",
       "referencia": {
         "sha256": "fc740b34e0d700382ba6389962772e9645ef8a516c685381f80a947582f70f5d",
@@ -5402,32 +5135,6 @@
           "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\fc740b34e0d7_1000878211.webp",
           "qualidade": 315.29,
           "pixels": 1769472,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_97e166d29257e0c4",
-      "referencia": {
-        "sha256": "97e166d29257e0c4dc22371fd3a60f9217d1db637e68d726e34e46196450d270",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0002_0002.00s.jpg",
-        "qualidade": 311.242,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "97e166d29257e0c4dc22371fd3a60f9217d1db637e68d726e34e46196450d270",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0002_0002.00s.jpg",
-          "qualidade": 311.242,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -5621,32 +5328,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_175d88867a2afae3",
-      "referencia": {
-        "sha256": "175d88867a2afae3b7bd77c8d1268d90a75a44dcef5b3bc62a91585752e9482b",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0059_0116.00s.jpg",
-        "qualidade": 282.95,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "175d88867a2afae3b7bd77c8d1268d90a75a44dcef5b3bc62a91585752e9482b",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0059_0116.00s.jpg",
-          "qualidade": 282.95,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_ae675eb044d224dd",
       "referencia": {
         "sha256": "ae675eb044d224dd45d819a31adbb0b73c6197cdc3c3d14cb0e39cacf509c5d0",
@@ -5781,32 +5462,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_124d639fedb2345a",
-      "referencia": {
-        "sha256": "124d639fedb2345aaa4c83e07fe24011aad6f061f4e2f2091874dea51536364a",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0046_0090.00s.jpg",
-        "qualidade": 268.215,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "124d639fedb2345aaa4c83e07fe24011aad6f061f4e2f2091874dea51536364a",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0046_0090.00s.jpg",
-          "qualidade": 268.215,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_073da3b5e32fa307",
       "referencia": {
         "sha256": "073da3b5e32fa3072820ba719918e894397d8bd86d97cbc068c931dfa9a33bdc",
@@ -5833,32 +5488,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_09f2bb3f4b734439",
-      "referencia": {
-        "sha256": "09f2bb3f4b734439be53ff13f4077e034f61424f58f28150ae7ae2f1d2bf6c17",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0008_0014.00s.jpg",
-        "qualidade": 263.859,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "09f2bb3f4b734439be53ff13f4077e034f61424f58f28150ae7ae2f1d2bf6c17",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0008_0014.00s.jpg",
-          "qualidade": 263.859,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_43c3d525b7c28afc",
       "referencia": {
         "sha256": "43c3d525b7c28afc6e2cdac2819f96242a67b26f080dc71d9835dfdb45150706",
@@ -5874,32 +5503,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\36cc39d4c9a8_0054_0106.00s.jpg",
           "qualidade": 262.443,
           "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_b6c3f2387f7dfeb4",
-      "referencia": {
-        "sha256": "b6c3f2387f7dfeb451d3ac07fda9adbc9ea2cfc4251fdcf59b2a4f6be7cbd1bc",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0010_0018.00s.jpg",
-        "qualidade": 253.974,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "b6c3f2387f7dfeb451d3ac07fda9adbc9ea2cfc4251fdcf59b2a4f6be7cbd1bc",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0010_0018.00s.jpg",
-          "qualidade": 253.974,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -6003,84 +5606,6 @@
           "sha256": "4f361bb71879140425e8af5c16b44fcd288cb374b4f384fa6bf69065585dacdb",
           "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0003_0004.00s.jpg",
           "qualidade": 246.937,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_56983167774f4146",
-      "referencia": {
-        "sha256": "56983167774f4146421abc3535851609f1dad38497c8ceb70b8d22a1b86be18f",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0022_0042.00s.jpg",
-        "qualidade": 245.322,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "56983167774f4146421abc3535851609f1dad38497c8ceb70b8d22a1b86be18f",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0022_0042.00s.jpg",
-          "qualidade": 245.322,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_e15926da0d7ea577",
-      "referencia": {
-        "sha256": "e15926da0d7ea5775c56f281c3a0ba150c4f43e316ff313d8c275f636ce42fe0",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0012_0022.00s.jpg",
-        "qualidade": 238.467,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "e15926da0d7ea5775c56f281c3a0ba150c4f43e316ff313d8c275f636ce42fe0",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0012_0022.00s.jpg",
-          "qualidade": 238.467,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_2526f9f90c423761",
-      "referencia": {
-        "sha256": "2526f9f90c423761a5a4b07a43ab2c9e1803f688485ffe7766164428b1fcafd0",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0060_0118.00s.jpg",
-        "qualidade": 233.542,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "2526f9f90c423761a5a4b07a43ab2c9e1803f688485ffe7766164428b1fcafd0",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0060_0118.00s.jpg",
-          "qualidade": 233.542,
           "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
@@ -6251,58 +5776,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_c3fc2f9290e76b7a",
-      "referencia": {
-        "sha256": "c3fc2f9290e76b7a014f0aced1b3cd7cd344a7ab085fd83e384d2423eee2d502",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0038_0074.00s.jpg",
-        "qualidade": 226.218,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "c3fc2f9290e76b7a014f0aced1b3cd7cd344a7ab085fd83e384d2423eee2d502",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0038_0074.00s.jpg",
-          "qualidade": 226.218,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_4e877d38782563e7",
-      "referencia": {
-        "sha256": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4",
-        "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0151_0304.00s.jpg",
-        "qualidade": 225.977,
-        "pixels": 414720,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0151_0304.00s.jpg",
-          "qualidade": 225.977,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_3cf2592a55b501eb",
       "referencia": {
         "sha256": "3cf2592a55b501eba2c93f3f18438ed17f3857a023555b44fcb16e1418069558",
@@ -6433,32 +5906,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_f93ec5206bdb945e",
-      "referencia": {
-        "sha256": "f93ec5206bdb945e1b8caf55c37fe99f1cd4e14977cbf1305e5425a6d9640f45",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0030_0058.00s.jpg",
-        "qualidade": 209.156,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "f93ec5206bdb945e1b8caf55c37fe99f1cd4e14977cbf1305e5425a6d9640f45",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0030_0058.00s.jpg",
-          "qualidade": 209.156,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_f068bab3ec75fad2",
       "referencia": {
         "sha256": "f068bab3ec75fad26fcc304c8c541cb63874ac7229b65027078975f8731fdff8",
@@ -6511,32 +5958,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_bd681f243661f253",
-      "referencia": {
-        "sha256": "bd681f243661f25381014ab4613ed2b1af8d06a12ce51b0fb8aad409cf8f3166",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0024_0046.00s.jpg",
-        "qualidade": 201.781,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "bd681f243661f25381014ab4613ed2b1af8d06a12ce51b0fb8aad409cf8f3166",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0024_0046.00s.jpg",
-          "qualidade": 201.781,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_ac76a100b0e2924d",
       "referencia": {
         "sha256": "ac76a100b0e2924d8ce97c0a66ce8f96ee3c3b71c1fa763c5e34ac6b02e65aa8",
@@ -6578,32 +5999,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0075_0148.00s.jpg",
           "qualidade": 192.194,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_c0569e4caea43f1b",
-      "referencia": {
-        "sha256": "c0569e4caea43f1b254041e59cd91a2f0a664ae9120cecf3ddd6e310a4f0d456",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0056_0110.00s.jpg",
-        "qualidade": 191.24,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "c0569e4caea43f1b254041e59cd91a2f0a664ae9120cecf3ddd6e310a4f0d456",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0056_0110.00s.jpg",
-          "qualidade": 191.24,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -6957,32 +6352,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_44d3cca6045339a4",
-      "referencia": {
-        "sha256": "44d3cca6045339a453d267c631ba41b67ea59540907f74c3c0f85aa4240ebd1c",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0004_0006.00s.jpg",
-        "qualidade": 177.302,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "44d3cca6045339a453d267c631ba41b67ea59540907f74c3c0f85aa4240ebd1c",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0004_0006.00s.jpg",
-          "qualidade": 177.302,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_8a9f512b406f6eb9",
       "referencia": {
         "sha256": "8a9f512b406f6eb9ca1e5cddb61fbf7b7dea5b3ec8990af75e6a9e61f71d890d",
@@ -7269,32 +6638,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_a88a8c5cf265afe6",
-      "referencia": {
-        "sha256": "a88a8c5cf265afe6145e28e10febfa074d102180bc2552fcadd14731b63d8af7",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0003_0004.00s.jpg",
-        "qualidade": 163.191,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "a88a8c5cf265afe6145e28e10febfa074d102180bc2552fcadd14731b63d8af7",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0003_0004.00s.jpg",
-          "qualidade": 163.191,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_0c7b553b3169a16e",
       "referencia": {
         "sha256": "0c7b553b3169a16ef5014d79c81701d509af7265201cd9a3b1326c1076c173e4",
@@ -7427,58 +6770,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_6ca7d7bff01af102",
-      "referencia": {
-        "sha256": "6ca7d7bff01af10234f594cfc2ef58ddb386a42f991cc0b4b97bd9f067ab1e9c",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0057_0112.00s.jpg",
-        "qualidade": 156.31,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "6ca7d7bff01af10234f594cfc2ef58ddb386a42f991cc0b4b97bd9f067ab1e9c",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0057_0112.00s.jpg",
-          "qualidade": 156.31,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_c65432d1fe5e14e3",
-      "referencia": {
-        "sha256": "c65432d1fe5e14e3780c26e4de486cb65a8840ff94f6609b2064c1e4c4f285ef",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0010_0018.00s.jpg",
-        "qualidade": 156.289,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "c65432d1fe5e14e3780c26e4de486cb65a8840ff94f6609b2064c1e4c4f285ef",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0010_0018.00s.jpg",
-          "qualidade": 156.289,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_a5cc0dd345e92b17",
       "referencia": {
         "sha256": "a5cc0dd345e92b17e4d9480296d106bdc7297e68f65a5c9361335cec0d140a71",
@@ -7546,58 +6837,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0177_0352.00s.jpg",
           "qualidade": 153.542,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_eba7bc9a6c728ee2",
-      "referencia": {
-        "sha256": "eba7bc9a6c728ee2d3399edeb711a9b57519a3ba931a0f74ccf099ed09544827",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0019_0036.00s.jpg",
-        "qualidade": 150.099,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "eba7bc9a6c728ee2d3399edeb711a9b57519a3ba931a0f74ccf099ed09544827",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0019_0036.00s.jpg",
-          "qualidade": 150.099,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_44eb25bca30a738b",
-      "referencia": {
-        "sha256": "44eb25bca30a738bb7ad6a3563d213a3500336a0a94eda0b53df49a767b6d08f",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0005_0008.00s.jpg",
-        "qualidade": 148.949,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "44eb25bca30a738bb7ad6a3563d213a3500336a0a94eda0b53df49a767b6d08f",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0005_0008.00s.jpg",
-          "qualidade": 148.949,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -7897,32 +7136,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_64e673cdebe38519",
-      "referencia": {
-        "sha256": "64e673cdebe385195df8a54449217605b26d96537369744ea4b9ffdca47430e6",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0053_0104.00s.jpg",
-        "qualidade": 142.558,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "64e673cdebe385195df8a54449217605b26d96537369744ea4b9ffdca47430e6",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0053_0104.00s.jpg",
-          "qualidade": 142.558,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_50f3d2d22aafbb1d",
       "referencia": {
         "sha256": "50f3d2d22aafbb1dcb8adae6535ee31c9db7b98a7c46f6da990453e8d92976fe",
@@ -8016,58 +7229,6 @@
           "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\db98a1890086_1000878199.webp",
           "qualidade": 139.211,
           "pixels": 1769472,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_bc0560989804d69b",
-      "referencia": {
-        "sha256": "bc0560989804d69bb8034aee687f4f9a92eb9040c352024964ce3a339891ec21",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0018_0034.00s.jpg",
-        "qualidade": 138.256,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "bc0560989804d69bb8034aee687f4f9a92eb9040c352024964ce3a339891ec21",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0018_0034.00s.jpg",
-          "qualidade": 138.256,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_d3fd38497c685a5e",
-      "referencia": {
-        "sha256": "d3fd38497c685a5e067f8b38aee560b2d294452d87e07c9aa1a87a3d858ce74b",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0012_0022.00s.jpg",
-        "qualidade": 137.904,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "d3fd38497c685a5e067f8b38aee560b2d294452d87e07c9aa1a87a3d858ce74b",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0012_0022.00s.jpg",
-          "qualidade": 137.904,
-          "pixels": 8294400,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -8330,58 +7491,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0063_0124.00s.jpg",
           "qualidade": 130.737,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_16ef206239be4957",
-      "referencia": {
-        "sha256": "16ef206239be495759c766dc455ced6c32cfc41b32282588abd838f1a107d5cb",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0015_0028.00s.jpg",
-        "qualidade": 128.9,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "16ef206239be495759c766dc455ced6c32cfc41b32282588abd838f1a107d5cb",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0015_0028.00s.jpg",
-          "qualidade": 128.9,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_d0a4a8dc9a793540",
-      "referencia": {
-        "sha256": "d0a4a8dc9a793540f5d1caa789df92d2f8f96a070a89839b7baa3bf8e3d7e14d",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0047_0092.00s.jpg",
-        "qualidade": 127.882,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "d0a4a8dc9a793540f5d1caa789df92d2f8f96a070a89839b7baa3bf8e3d7e14d",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0047_0092.00s.jpg",
-          "qualidade": 127.882,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -8783,58 +7892,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_ea89d6e554cea4da",
-      "referencia": {
-        "sha256": "ea89d6e554cea4dace4cb1804ff3d299ddb5ef20aff42fe1b53121fc8ed2c694",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0002_0002.00s.jpg",
-        "qualidade": 123.738,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "ea89d6e554cea4dace4cb1804ff3d299ddb5ef20aff42fe1b53121fc8ed2c694",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0002_0002.00s.jpg",
-          "qualidade": 123.738,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_eb0fe9d7f61f6599",
-      "referencia": {
-        "sha256": "eb0fe9d7f61f65996656b72fba3899c990f03ba0cbd472bdb392813b5ccb407b",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0042_0082.00s.jpg",
-        "qualidade": 123.232,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "eb0fe9d7f61f65996656b72fba3899c990f03ba0cbd472bdb392813b5ccb407b",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0042_0082.00s.jpg",
-          "qualidade": 123.232,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_c07e62d3a191246b",
       "referencia": {
         "sha256": "c07e62d3a191246be95a825e164ce6b6c694736c75d48d8ff708a363731fb30e",
@@ -8876,32 +7933,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0071_0140.00s.jpg",
           "qualidade": 123.025,
           "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_d8f14e088f9269e3",
-      "referencia": {
-        "sha256": "d8f14e088f9269e3cc156cb25e35d3e5b4ef495f7617e2521e18fb6e78a7ae7a",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0007_0012.00s.jpg",
-        "qualidade": 122.6,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "d8f14e088f9269e3cc156cb25e35d3e5b4ef495f7617e2521e18fb6e78a7ae7a",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0007_0012.00s.jpg",
-          "qualidade": 122.6,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -9199,32 +8230,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_e121d64ee5d758cd",
-      "referencia": {
-        "sha256": "e121d64ee5d758cdaad9a97c01c9c235344b335d1d771cd69cd3e92292ce8ecd",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0049_0096.00s.jpg",
-        "qualidade": 116.68,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "e121d64ee5d758cdaad9a97c01c9c235344b335d1d771cd69cd3e92292ce8ecd",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0049_0096.00s.jpg",
-          "qualidade": 116.68,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_ba3dc29884b8b424",
       "referencia": {
         "sha256": "ba3dc29884b8b42460942d9835f1f4db2c779a042c5dfb32f7edf49137047f2e",
@@ -9459,32 +8464,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_325816d8e33c0ad0",
-      "referencia": {
-        "sha256": "325816d8e33c0ad0234ba6c26b190f6445d3f08033b599ddc2f6b9d0b2a81e13",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0001_0000.00s.jpg",
-        "qualidade": 111.989,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "325816d8e33c0ad0234ba6c26b190f6445d3f08033b599ddc2f6b9d0b2a81e13",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0001_0000.00s.jpg",
-          "qualidade": 111.989,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_28c638fa2742aa89",
       "referencia": {
         "sha256": "28c638fa2742aa89ee37f5e272ddffee41caf9a5a931cb8984019aefbd34416f",
@@ -9500,32 +8479,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0031_0060.00s.jpg",
           "qualidade": 111.106,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_c6df191211eb6f7d",
-      "referencia": {
-        "sha256": "c6df191211eb6f7d549b58c9c63d1a26ba0d8499132226d98aff37a6e4ddf2e6",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0008_0014.00s.jpg",
-        "qualidade": 110.275,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "c6df191211eb6f7d549b58c9c63d1a26ba0d8499132226d98aff37a6e4ddf2e6",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0008_0014.00s.jpg",
-          "qualidade": 110.275,
-          "pixels": 8294400,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -9771,32 +8724,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_5fc99ec423838efd",
-      "referencia": {
-        "sha256": "5fc99ec423838efd182f05fd4a84c54d418e29653e34f3b8a9c70c264626e295",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0031_0060.00s.jpg",
-        "qualidade": 107.491,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "5fc99ec423838efd182f05fd4a84c54d418e29653e34f3b8a9c70c264626e295",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0031_0060.00s.jpg",
-          "qualidade": 107.491,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_13844e4da9eb6610",
       "referencia": {
         "sha256": "13844e4da9eb6610008d2055539ab4f3f63b5a2cc602df9f626982353f882182",
@@ -9890,32 +8817,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0175_0348.00s.jpg",
           "qualidade": 106.385,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_9df9c00126e82466",
-      "referencia": {
-        "sha256": "9df9c00126e824661b5e83a02138a170f87f2ccfef86e516decb1c27cf6f3e4b",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0039_0076.00s.jpg",
-        "qualidade": 106.235,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "9df9c00126e824661b5e83a02138a170f87f2ccfef86e516decb1c27cf6f3e4b",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0039_0076.00s.jpg",
-          "qualidade": 106.235,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -10150,32 +9051,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0060_0118.00s.jpg",
           "qualidade": 102.731,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_3c495b3ed6f2b9fe",
-      "referencia": {
-        "sha256": "3c495b3ed6f2b9fe6dd21e8e2e70cf699f91edd3ab771bcc33000b4762aeb2eb",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0035_0068.00s.jpg",
-        "qualidade": 102.554,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "3c495b3ed6f2b9fe6dd21e8e2e70cf699f91edd3ab771bcc33000b4762aeb2eb",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0035_0068.00s.jpg",
-          "qualidade": 102.554,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -10917,58 +9792,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_763ef537c836dc44",
-      "referencia": {
-        "sha256": "763ef537c836dc446f715102fb4c6668f3428f97ab2b3ab52092dceca5f2dca9",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0027_0052.00s.jpg",
-        "qualidade": 93.616,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "763ef537c836dc446f715102fb4c6668f3428f97ab2b3ab52092dceca5f2dca9",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0027_0052.00s.jpg",
-          "qualidade": 93.616,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_3a07813960e3f0de",
-      "referencia": {
-        "sha256": "3a07813960e3f0de876597867a79ec77b485567f7fdc63fbbf19c0f4d129bdf8",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0028_0054.00s.jpg",
-        "qualidade": 93.478,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "3a07813960e3f0de876597867a79ec77b485567f7fdc63fbbf19c0f4d129bdf8",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0028_0054.00s.jpg",
-          "qualidade": 93.478,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_e5a72d521679ffbf",
       "referencia": {
         "sha256": "e5a72d521679ffbf624355a55149e617b70f18e42d62402cb1d24fb3d040bc6e",
@@ -11322,58 +10145,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0116_0230.00s.jpg",
           "qualidade": 91.055,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_8ae2921e97137ca5",
-      "referencia": {
-        "sha256": "8ae2921e97137ca5e7da8c690abfed20a93eeaa09decfe067649b140c3d646dc",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0043_0084.00s.jpg",
-        "qualidade": 91.024,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "8ae2921e97137ca5e7da8c690abfed20a93eeaa09decfe067649b140c3d646dc",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0043_0084.00s.jpg",
-          "qualidade": 91.024,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_a05748950cb6181e",
-      "referencia": {
-        "sha256": "a05748950cb6181e81ff48ea707abaaf6346fffe8f70154b0352d68fa24a2c5b",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0013_0024.00s.jpg",
-        "qualidade": 90.604,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "a05748950cb6181e81ff48ea707abaaf6346fffe8f70154b0352d68fa24a2c5b",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0013_0024.00s.jpg",
-          "qualidade": 90.604,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -11801,32 +10572,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_00cafcb3da5cfd53",
-      "referencia": {
-        "sha256": "00cafcb3da5cfd5383162624e4adad7d4f473923f16c41ce58f2fa67140fde33",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0041_0080.00s.jpg",
-        "qualidade": 87.351,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "00cafcb3da5cfd5383162624e4adad7d4f473923f16c41ce58f2fa67140fde33",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0041_0080.00s.jpg",
-          "qualidade": 87.351,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_180f1fd37aad121d",
       "referencia": {
         "sha256": "180f1fd37aad121d3b8462a0252465d267d72f5f63e7dced7394935e120fd512",
@@ -11842,32 +10587,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0098_0194.00s.jpg",
           "qualidade": 87.21,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_b089c3741f880f56",
-      "referencia": {
-        "sha256": "b089c3741f880f56c78b7f9ea899b91aad3d3242e5733d883b8e7c1ee1fa0dd5",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0055_0108.00s.jpg",
-        "qualidade": 87.169,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "b089c3741f880f56c78b7f9ea899b91aad3d3242e5733d883b8e7c1ee1fa0dd5",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0055_0108.00s.jpg",
-          "qualidade": 87.169,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -12035,32 +10754,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_fbcaaaadf800be55",
-      "referencia": {
-        "sha256": "fbcaaaadf800be5567fc961e85c71a078aa082ab720e0d9bfb7686ff63c47215",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0044_0086.00s.jpg",
-        "qualidade": 86.061,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "fbcaaaadf800be5567fc961e85c71a078aa082ab720e0d9bfb7686ff63c47215",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0044_0086.00s.jpg",
-          "qualidade": 86.061,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_e4215786090bf7a0",
       "referencia": {
         "sha256": "e4215786090bf7a00ffbf86108e480fbdfbb8c8ac7981d0da611614959ecdde4",
@@ -12180,32 +10873,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0099_0196.00s.jpg",
           "qualidade": 84.16,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_7d6557faa2aaf748",
-      "referencia": {
-        "sha256": "7d6557faa2aaf748fdaf8457451e2c8d02ebb6efadb24bbc595465c6d9a40c23",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0006_0010.00s.jpg",
-        "qualidade": 84.111,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "7d6557faa2aaf748fdaf8457451e2c8d02ebb6efadb24bbc595465c6d9a40c23",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0006_0010.00s.jpg",
-          "qualidade": 84.111,
-          "pixels": 8294400,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -12451,32 +11118,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_d17476fd0bd0a5b8",
-      "referencia": {
-        "sha256": "d17476fd0bd0a5b816224893c87d0bfc1e94ddbb861d3a8aabc5ebddcede8bf2",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0020_0038.00s.jpg",
-        "qualidade": 81.512,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "d17476fd0bd0a5b816224893c87d0bfc1e94ddbb861d3a8aabc5ebddcede8bf2",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0020_0038.00s.jpg",
-          "qualidade": 81.512,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_0b15adf56e421573",
       "referencia": {
         "sha256": "0b15adf56e42157377762342c52da22b49dcd1df94457bbff6e6d1b7ff4cd6a1",
@@ -12492,32 +11133,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0078_0154.00s.jpg",
           "qualidade": 81.315,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_9fd7b24e401917ef",
-      "referencia": {
-        "sha256": "9fd7b24e401917ef2f9ff013ae1839351c2d37ce06947025e067153012ceb70e",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0045_0088.00s.jpg",
-        "qualidade": 80.747,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "9fd7b24e401917ef2f9ff013ae1839351c2d37ce06947025e067153012ceb70e",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0045_0088.00s.jpg",
-          "qualidade": 80.747,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -12570,32 +11185,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0073_0144.00s.jpg",
           "qualidade": 80.225,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_e4157e7960a5a8fc",
-      "referencia": {
-        "sha256": "e4157e7960a5a8fc8b593b5a3c81d259e4db6d8232b20d651a980cf36a09506a",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0009_0016.00s.jpg",
-        "qualidade": 80.202,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "e4157e7960a5a8fc8b593b5a3c81d259e4db6d8232b20d651a980cf36a09506a",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0009_0016.00s.jpg",
-          "qualidade": 80.202,
-          "pixels": 8294400,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -12804,58 +11393,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0067_0132.00s.jpg",
           "qualidade": 78.113,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_99a49798cae6a668",
-      "referencia": {
-        "sha256": "99a49798cae6a6683da4937d2b51d7c1fb56d832d17b7b8d0f842cb5ddfe096b",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0023_0044.00s.jpg",
-        "qualidade": 77.997,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "99a49798cae6a6683da4937d2b51d7c1fb56d832d17b7b8d0f842cb5ddfe096b",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0023_0044.00s.jpg",
-          "qualidade": 77.997,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_b4678f0f0d48ba0b",
-      "referencia": {
-        "sha256": "b4678f0f0d48ba0b7e27281534d761a22b5ae04ef1853da8f27819d3672603b7",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0026_0050.00s.jpg",
-        "qualidade": 77.324,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "b4678f0f0d48ba0b7e27281534d761a22b5ae04ef1853da8f27819d3672603b7",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0026_0050.00s.jpg",
-          "qualidade": 77.324,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -13335,6 +11872,32 @@
       "faces_revisadas_nas_fontes": []
     },
     {
+      "id": "CAND_9e51c555c6b22a62",
+      "referencia": {
+        "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
+        "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
+        "qualidade": 72.557,
+        "pixels": 589824,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
+          "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0082_0162.00s.jpg",
+          "qualidade": 72.557,
+          "pixels": 589824,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
       "id": "CAND_d6705acdb1e7e957",
       "referencia": {
         "sha256": "d6705acdb1e7e9576deb64c10843c8e0cdd325447fce73f501c61bb6fb998ea9",
@@ -13402,32 +11965,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0149_0296.00s.jpg",
           "qualidade": 72.142,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_cdf2c79f6110d6cb",
-      "referencia": {
-        "sha256": "cdf2c79f6110d6cbb1ad5a3589038bc97950b16de65d2896e76b600e47068bed",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0040_0078.00s.jpg",
-        "qualidade": 72.007,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "cdf2c79f6110d6cbb1ad5a3589038bc97950b16de65d2896e76b600e47068bed",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0040_0078.00s.jpg",
-          "qualidade": 72.007,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -13636,32 +12173,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0082_0162.00s.jpg",
           "qualidade": 70.936,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_ceeb97c835175e04",
-      "referencia": {
-        "sha256": "ceeb97c835175e04d8e1b10711092c4a507746e1170708768937bc11e53464f3",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0051_0100.00s.jpg",
-        "qualidade": 70.92,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "ceeb97c835175e04d8e1b10711092c4a507746e1170708768937bc11e53464f3",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0051_0100.00s.jpg",
-          "qualidade": 70.92,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -13907,32 +12418,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_7490ae88a46e9a28",
-      "referencia": {
-        "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
-        "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0093_0184.00s.jpg",
-        "qualidade": 68.732,
-        "pixels": 414720,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
-          "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0093_0184.00s.jpg",
-          "qualidade": 68.732,
-          "pixels": 414720,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_08aa0f71e16bd5e3",
       "referencia": {
         "sha256": "08aa0f71e16bd5e35fa4c3521da64d8ac393c96337b5365b7a2aa059bbc485c2",
@@ -14103,32 +12588,6 @@
           "sha256": "f6b874b02ea4fcba9c53a0bf00812d067b7745c20b744e2dd55cf5e80a0e009c",
           "arquivo": "PROCESSAR\\QUADROS\\24bc214239ef_0007_0012.00s.jpg",
           "qualidade": 68.159,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_f9e11a47022e8a7a",
-      "referencia": {
-        "sha256": "f9e11a47022e8a7a8436b5aa9ddf980c1c91305f87e17c2cafa31518a4e4e56d",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0006_0010.00s.jpg",
-        "qualidade": 67.547,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "f9e11a47022e8a7a8436b5aa9ddf980c1c91305f87e17c2cafa31518a4e4e56d",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0006_0010.00s.jpg",
-          "qualidade": 67.547,
           "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
@@ -14713,6 +13172,32 @@
       "faces_revisadas_nas_fontes": []
     },
     {
+      "id": "CAND_de596d913b30b40e",
+      "referencia": {
+        "sha256": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0",
+        "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\de596d913b30_image(20261209-055200).webp",
+        "qualidade": 64.066,
+        "pixels": 1437501,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0",
+          "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\de596d913b30_image(20261209-055200).webp",
+          "qualidade": 64.066,
+          "pixels": 1437501,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
       "id": "CAND_07fdc61d3cc6818b",
       "referencia": {
         "sha256": "07fdc61d3cc6818b2c6a474dfbbe3cc5814581a9bba80b0e21ed060a9701ba22",
@@ -14754,32 +13239,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0062_0122.00s.jpg",
           "qualidade": 63.846,
           "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_b2f681ea68d0a3d5",
-      "referencia": {
-        "sha256": "b2f681ea68d0a3d51c95c4e20ff082581bf73c6be9f087afd47ab9de97c87fe8",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0017_0032.00s.jpg",
-        "qualidade": 63.762,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "b2f681ea68d0a3d51c95c4e20ff082581bf73c6be9f087afd47ab9de97c87fe8",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0017_0032.00s.jpg",
-          "qualidade": 63.762,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -15389,32 +13848,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_12b1ed9070c7f48b",
-      "referencia": {
-        "sha256": "12b1ed9070c7f48b616800137d5633bfa674792b86d9333720fa403186ee9364",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0029_0056.00s.jpg",
-        "qualidade": 59.955,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "12b1ed9070c7f48b616800137d5633bfa674792b86d9333720fa403186ee9364",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0029_0056.00s.jpg",
-          "qualidade": 59.955,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_664f3198ce61fff0",
       "referencia": {
         "sha256": "664f3198ce61fff055f3924c343ee21617b581b54a86ee31c019cf06788b94cf",
@@ -15950,32 +14383,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0117_0232.00s.jpg",
           "qualidade": 55.222,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_6a139eb8652701e5",
-      "referencia": {
-        "sha256": "6a139eb8652701e5fba9efad8d4ebae417a3d8cb76f742ade4c5d377c4f34646",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0050_0098.00s.jpg",
-        "qualidade": 54.541,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "6a139eb8652701e5fba9efad8d4ebae417a3d8cb76f742ade4c5d377c4f34646",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0050_0098.00s.jpg",
-          "qualidade": 54.541,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -16689,32 +15096,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_99af3a05130adddb",
-      "referencia": {
-        "sha256": "99af3a05130adddb861639966ab730d160fd60a3bce9f0dc2241938990319ee4",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0011_0020.00s.jpg",
-        "qualidade": 49.798,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "99af3a05130adddb861639966ab730d160fd60a3bce9f0dc2241938990319ee4",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0011_0020.00s.jpg",
-          "qualidade": 49.798,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_ec0cc19b7a617eb8",
       "referencia": {
         "sha256": "ec0cc19b7a617eb8793f384d71643d5e48428fb7555ecef6b77fd96e86fc2573",
@@ -17391,32 +15772,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_8cc89bf0ab1a8482",
-      "referencia": {
-        "sha256": "8cc89bf0ab1a8482cebb6120f3a5ffc1c2be0c8e45f91230a7d93223fc186a3f",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0007_0012.00s.jpg",
-        "qualidade": 43.498,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "8cc89bf0ab1a8482cebb6120f3a5ffc1c2be0c8e45f91230a7d93223fc186a3f",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0007_0012.00s.jpg",
-          "qualidade": 43.498,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_246cb1d75051537b",
       "referencia": {
         "sha256": "246cb1d75051537b03d81f162aaec0d40361859bb5f8495d7af4f777528bc113",
@@ -17458,32 +15813,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0032_0062.00s.jpg",
           "qualidade": 43.418,
           "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_990789ceb2701756",
-      "referencia": {
-        "sha256": "990789ceb270175678537f302796829a7ce44afb973276eab62ac525d322edc3",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0025_0048.00s.jpg",
-        "qualidade": 43.39,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "990789ceb270175678537f302796829a7ce44afb973276eab62ac525d322edc3",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0025_0048.00s.jpg",
-          "qualidade": 43.39,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -17900,32 +16229,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0033_0064.00s.jpg",
           "qualidade": 40.464,
           "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_f865062a57063faa",
-      "referencia": {
-        "sha256": "f865062a57063faaf9065636923757b5387c91c4cdba48454a2b09fac7f7d217",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0032_0062.00s.jpg",
-        "qualidade": 40.418,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "f865062a57063faaf9065636923757b5387c91c4cdba48454a2b09fac7f7d217",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0032_0062.00s.jpg",
-          "qualidade": 40.418,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -18613,32 +16916,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_8dda9e473791f8ab",
-      "referencia": {
-        "sha256": "8dda9e473791f8aba11a5e4cd1ace4ce605ccbc91bd020280c7e38872de86d30",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0036_0070.00s.jpg",
-        "qualidade": 36.703,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "8dda9e473791f8aba11a5e4cd1ace4ce605ccbc91bd020280c7e38872de86d30",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0036_0070.00s.jpg",
-          "qualidade": 36.703,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_d6db7558dc7c5434",
       "referencia": {
         "sha256": "d6db7558dc7c5434dddb4b74187bc7d8785df5f9d7d241bd8c0a4bb21e517f14",
@@ -19185,32 +17462,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_0566172d4e60728a",
-      "referencia": {
-        "sha256": "0566172d4e60728aa99f8aa0e61dad85fe9d2f5a6e497fcd61c4eeaddfd6dd0c",
-        "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0011_0020.00s.jpg",
-        "qualidade": 32.04,
-        "pixels": 8294400,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "0566172d4e60728aa99f8aa0e61dad85fe9d2f5a6e497fcd61c4eeaddfd6dd0c",
-          "arquivo": "PROCESSAR\\QUADROS\\c157ed54fe10_0011_0020.00s.jpg",
-          "qualidade": 32.04,
-          "pixels": 8294400,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_3e6e6154f189a0f9",
       "referencia": {
         "sha256": "3e6e6154f189a0f94142a81ac28cad468609486851a9400b948265c2cba0d999",
@@ -19278,32 +17529,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0030_0058.00s.jpg",
           "qualidade": 31.321,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_cdd9a3a4cf1ccdb0",
-      "referencia": {
-        "sha256": "cdd9a3a4cf1ccdb0e6e34c7b9817e9e32eea396e54ad06e5c4ea215d953edb68",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0048_0094.00s.jpg",
-        "qualidade": 31.271,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "cdd9a3a4cf1ccdb0e6e34c7b9817e9e32eea396e54ad06e5c4ea215d953edb68",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0048_0094.00s.jpg",
-          "qualidade": 31.271,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -19393,21 +17618,21 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_0201b2ae3e42268a",
+      "id": "CAND_9c21b44f4b0c09dd",
       "referencia": {
-        "sha256": "0201b2ae3e42268acd38969b3df45e72a352373fe0809e6a07adee90a1fc601e",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0014_0026.00s.jpg",
-        "qualidade": 30.865,
-        "pixels": 407040,
+        "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
+        "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
+        "qualidade": 30.778,
+        "pixels": 428544,
         "rotulo_observado": null,
         "face_revisada": null
       },
       "vistas": [
         {
-          "sha256": "0201b2ae3e42268acd38969b3df45e72a352373fe0809e6a07adee90a1fc601e",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0014_0026.00s.jpg",
-          "qualidade": 30.865,
-          "pixels": 407040,
+          "sha256": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
+          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0130_0258.00s.jpg",
+          "qualidade": 30.778,
+          "pixels": 428544,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -19486,6 +17711,32 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0080_0158.00s.jpg",
           "qualidade": 29.396,
           "pixels": 589824,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
+      "id": "CAND_aa765cfe222f0238",
+      "referencia": {
+        "sha256": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016",
+        "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0138_0274.00s.jpg",
+        "qualidade": 29.095,
+        "pixels": 428544,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016",
+          "arquivo": "PROCESSAR\\QUADROS\\977a74550367_0138_0274.00s.jpg",
+          "qualidade": 29.095,
+          "pixels": 428544,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -19746,32 +17997,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\eb0386f382b3_0063_0124.00s.jpg",
           "qualidade": 27.739,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_028aca69d4bb11ba",
-      "referencia": {
-        "sha256": "028aca69d4bb11ba8943802993d0365df4abaa79c27e8a72f19f5eca3eefcc06",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0016_0030.00s.jpg",
-        "qualidade": 27.663,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "028aca69d4bb11ba8943802993d0365df4abaa79c27e8a72f19f5eca3eefcc06",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0016_0030.00s.jpg",
-          "qualidade": 27.663,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -20329,32 +18554,6 @@
       "faces_revisadas_nas_fontes": []
     },
     {
-      "id": "CAND_b15fcebb619b96aa",
-      "referencia": {
-        "sha256": "b15fcebb619b96aab695e259552ebc09310ef4e216223b769a25229390748551",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0033_0064.00s.jpg",
-        "qualidade": 24.633,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "b15fcebb619b96aab695e259552ebc09310ef4e216223b769a25229390748551",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0033_0064.00s.jpg",
-          "qualidade": 24.633,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
       "id": "CAND_ba2a7fbbfdc4df9d",
       "referencia": {
         "sha256": "ba2a7fbbfdc4df9da34bd64379f137accaed4ce818126ed5f8a083524de4d6c0",
@@ -20396,58 +18595,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0107_0212.00s.jpg",
           "qualidade": 24.528,
           "pixels": 589824,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_4f5d793f293e0684",
-      "referencia": {
-        "sha256": "4f5d793f293e0684777bb11cd39264612e18d2f5b01e0fad2ff2731e026058ac",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0037_0072.00s.jpg",
-        "qualidade": 24.517,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "4f5d793f293e0684777bb11cd39264612e18d2f5b01e0fad2ff2731e026058ac",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0037_0072.00s.jpg",
-          "qualidade": 24.517,
-          "pixels": 407040,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_cfc3e73f251841f3",
-      "referencia": {
-        "sha256": "cfc3e73f251841f3ac021e8f9664e5061e7061f2fd07d262d86f653dc1ec1c66",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0021_0040.00s.jpg",
-        "qualidade": 24.192,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "cfc3e73f251841f3ac021e8f9664e5061e7061f2fd07d262d86f653dc1ec1c66",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0021_0040.00s.jpg",
-          "qualidade": 24.192,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -21031,6 +19178,32 @@
       "faces_revisadas_nas_fontes": []
     },
     {
+      "id": "CAND_beb72b9c94c231f0",
+      "referencia": {
+        "sha256": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60",
+        "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0089_0176.00s.jpg",
+        "qualidade": 20.322,
+        "pixels": 589824,
+        "rotulo_observado": null,
+        "face_revisada": null
+      },
+      "vistas": [
+        {
+          "sha256": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60",
+          "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0089_0176.00s.jpg",
+          "qualidade": 20.322,
+          "pixels": 589824,
+          "rotulo_observado": null,
+          "face_revisada": null
+        }
+      ],
+      "detalhes": [],
+      "face_fisica_confirmada": false,
+      "ordem": null,
+      "rotulos_candidatos": [],
+      "faces_revisadas_nas_fontes": []
+    },
+    {
       "id": "CAND_891632f53baf0e05",
       "referencia": {
         "sha256": "891632f53baf0e05daec685caf3fd52a5929d3b41704cfda0e5f53f53fc16914",
@@ -21384,32 +19557,6 @@
           "arquivo": "PROCESSAR\\QUADROS\\4cff25ff7de8_0013_0024.00s.jpg",
           "qualidade": 17.98,
           "pixels": 428544,
-          "rotulo_observado": null,
-          "face_revisada": null
-        }
-      ],
-      "detalhes": [],
-      "face_fisica_confirmada": false,
-      "ordem": null,
-      "rotulos_candidatos": [],
-      "faces_revisadas_nas_fontes": []
-    },
-    {
-      "id": "CAND_c02a4152b42be021",
-      "referencia": {
-        "sha256": "c02a4152b42be021d4416a54685cca02816b2e9b5cd847b90cb1cd436f2e14ee",
-        "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0034_0066.00s.jpg",
-        "qualidade": 17.924,
-        "pixels": 407040,
-        "rotulo_observado": null,
-        "face_revisada": null
-      },
-      "vistas": [
-        {
-          "sha256": "c02a4152b42be021d4416a54685cca02816b2e9b5cd847b90cb1cd436f2e14ee",
-          "arquivo": "PROCESSAR\\QUADROS\\652c7d6f368a_0034_0066.00s.jpg",
-          "qualidade": 17.924,
-          "pixels": 407040,
           "rotulo_observado": null,
           "face_revisada": null
         }
@@ -23044,6 +21191,15 @@
       "motivo": "Sem referencia unica de maior cobertura"
     },
     {
+      "sha256": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4",
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0151_0304.00s.jpg",
+      "qualidade": 225.977,
+      "pixels": 414720,
+      "rotulo_observado": null,
+      "face_revisada": null,
+      "motivo": "Sem referencia unica de maior cobertura"
+    },
+    {
       "sha256": "d526d9aab6f4f379f19d268543ead9fd715229ff383c1289960f0fc7807f2400",
       "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0175_0352.00s.jpg",
       "qualidade": 206.313,
@@ -23102,6 +21258,15 @@
       "arquivo": "PROCESSAR\\QUADROS\\583a1f87946e_0093_0184.00s.jpg",
       "qualidade": 32.537,
       "pixels": 589824,
+      "rotulo_observado": null,
+      "face_revisada": null,
+      "motivo": "Sem referencia unica de maior cobertura"
+    },
+    {
+      "sha256": "72d16a593fe728b64ae7003370bba968dddf22d11add52d07669703cce6dc26c",
+      "arquivo": "PROCESSAR\\QUADROS\\01b3f5897aee_0076_0150.00s.jpg",
+      "qualidade": 27.752,
+      "pixels": 414720,
       "rotulo_observado": null,
       "face_revisada": null,
       "motivo": "Sem referencia unica de maior cobertura"
@@ -23168,27 +21333,7 @@
     },
     {
       "a": 4,
-      "b": 295,
-      "estado": "detalhe_candidato",
-      "cobertura_a": 0.3201,
-      "cobertura_b": 0.9393,
-      "correlacao": 0.6541,
-      "tinta": 0.399,
-      "geometria": {
-        "aceito": true,
-        "pares": 75,
-        "inliers": 63,
-        "proporcao": 0.84,
-        "cobertura_pontos": 0.411,
-        "erro_mediano_px": 0.971,
-        "motivo": "Geometria consistente"
-      },
-      "sha_a": "3e1d5324e4968e14e2a0aef1a6deddf2c8de7530ab2df241d3cd221a6ef3db74",
-      "sha_b": "7ecf2264f221141d526b2c81a1f24e6c4ca62e9bb1841a260ccff8b1f14690a4"
-    },
-    {
-      "a": 4,
-      "b": 1002,
+      "b": 930,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8833,
       "cobertura_b": 0.8278,
@@ -23228,26 +21373,6 @@
     },
     {
       "a": 5,
-      "b": 28,
-      "estado": "detalhe_candidato",
-      "cobertura_a": 0.1522,
-      "cobertura_b": 1.0,
-      "correlacao": 0.8768,
-      "tinta": 0.6357,
-      "geometria": {
-        "aceito": true,
-        "pares": 104,
-        "inliers": 99,
-        "proporcao": 0.952,
-        "cobertura_pontos": 0.643,
-        "erro_mediano_px": 0.673,
-        "motivo": "Geometria consistente"
-      },
-      "sha_a": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
-      "sha_b": "de596d913b30b40e5d1bbfe7d83734844c9dd9cb93b36dc5a8175169a266d6d0"
-    },
-    {
-      "a": 5,
       "b": 32,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1294,
@@ -23268,7 +21393,7 @@
     },
     {
       "a": 5,
-      "b": 849,
+      "b": 789,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.3948,
       "cobertura_b": 0.8206,
@@ -23325,6 +21450,26 @@
       },
       "sha_a": "4af006c25120bba27ad986784b8a8deb7c2e21f84155109ddbc4a4af7ee79305",
       "sha_b": "0ab7576c83274c1f829351538e6199d574cc2b118c92206e71157a37a680b6f0"
+    },
+    {
+      "a": 8,
+      "b": 167,
+      "estado": "detalhe_candidato",
+      "cobertura_a": 0.4057,
+      "cobertura_b": 0.8917,
+      "correlacao": 0.741,
+      "tinta": 0.4777,
+      "geometria": {
+        "aceito": true,
+        "pares": 60,
+        "inliers": 51,
+        "proporcao": 0.85,
+        "cobertura_pontos": 0.474,
+        "erro_mediano_px": 1.316,
+        "motivo": "Geometria consistente"
+      },
+      "sha_a": "4af006c25120bba27ad986784b8a8deb7c2e21f84155109ddbc4a4af7ee79305",
+      "sha_b": "4e877d38782563e752d18ea2825a6c2572e835576c105f76d0ca811bc5b5bcd4"
     },
     {
       "a": 18,
@@ -23408,7 +21553,7 @@
     },
     {
       "a": 18,
-      "b": 993,
+      "b": 921,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9932,
       "cobertura_b": 0.8099,
@@ -23728,7 +21873,7 @@
     },
     {
       "a": 55,
-      "b": 979,
+      "b": 907,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9487,
       "cobertura_b": 0.949,
@@ -23748,7 +21893,7 @@
     },
     {
       "a": 56,
-      "b": 979,
+      "b": 907,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.3615,
@@ -23768,7 +21913,7 @@
     },
     {
       "a": 57,
-      "b": 979,
+      "b": 907,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.2918,
@@ -23788,7 +21933,7 @@
     },
     {
       "a": 58,
-      "b": 979,
+      "b": 907,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.4209,
@@ -23808,7 +21953,7 @@
     },
     {
       "a": 59,
-      "b": 979,
+      "b": 907,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.847,
       "cobertura_b": 0.4602,
@@ -24048,7 +22193,7 @@
     },
     {
       "a": 75,
-      "b": 980,
+      "b": 908,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9302,
       "cobertura_b": 0.6777,
@@ -24128,7 +22273,7 @@
     },
     {
       "a": 79,
-      "b": 981,
+      "b": 909,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7071,
       "cobertura_b": 0.7797,
@@ -24148,7 +22293,7 @@
     },
     {
       "a": 80,
-      "b": 981,
+      "b": 909,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8884,
       "cobertura_b": 0.7628,
@@ -24348,6 +22493,26 @@
     },
     {
       "a": 93,
+      "b": 106,
+      "estado": "detalhe_candidato",
+      "cobertura_a": 0.2267,
+      "cobertura_b": 0.9999,
+      "correlacao": 0.7726,
+      "tinta": 0.434,
+      "geometria": {
+        "aceito": true,
+        "pares": 51,
+        "inliers": 45,
+        "proporcao": 0.882,
+        "cobertura_pontos": 0.484,
+        "erro_mediano_px": 1.04,
+        "motivo": "Geometria consistente"
+      },
+      "sha_a": "5c05c90bdf84a5d1b4ab0d5b0677b452db9619a573c2b53b3315d38b8ba0c70e",
+      "sha_b": "72d16a593fe728b64ae7003370bba968dddf22d11add52d07669703cce6dc26c"
+    },
+    {
+      "a": 93,
       "b": 107,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.3134,
@@ -24508,7 +22673,7 @@
     },
     {
       "a": 109,
-      "b": 982,
+      "b": 910,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9958,
       "cobertura_b": 0.8286,
@@ -24528,7 +22693,7 @@
     },
     {
       "a": 110,
-      "b": 982,
+      "b": 910,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.9965,
       "cobertura_b": 0.3452,
@@ -24548,7 +22713,27 @@
     },
     {
       "a": 111,
-      "b": 982,
+      "b": 121,
+      "estado": "detalhe_candidato",
+      "cobertura_a": 0.9391,
+      "cobertura_b": 0.5672,
+      "correlacao": 0.9185,
+      "tinta": 0.4903,
+      "geometria": {
+        "aceito": true,
+        "pares": 48,
+        "inliers": 44,
+        "proporcao": 0.917,
+        "cobertura_pontos": 0.177,
+        "erro_mediano_px": 1.06,
+        "motivo": "Geometria consistente"
+      },
+      "sha_a": "11c5005f23058d6136412609a35fb41b6167a49893761f9a779da27459277d26",
+      "sha_b": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6"
+    },
+    {
+      "a": 111,
+      "b": 910,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.8298,
       "cobertura_b": 0.449,
@@ -24668,7 +22853,7 @@
     },
     {
       "a": 114,
-      "b": 983,
+      "b": 911,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8374,
       "cobertura_b": 0.9737,
@@ -24688,7 +22873,7 @@
     },
     {
       "a": 118,
-      "b": 983,
+      "b": 911,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.3052,
@@ -24708,7 +22893,7 @@
     },
     {
       "a": 119,
-      "b": 983,
+      "b": 911,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.9814,
       "cobertura_b": 0.3484,
@@ -24725,6 +22910,26 @@
       },
       "sha_a": "1cf23f7662cd480d07e79632960ddb75f3ba2883ca78db73e3579048b649a144",
       "sha_b": "848061c39ec2c38f38b64d7a11b8b4e5494d09e56ae5f0ca2522a7d3e03c2189"
+    },
+    {
+      "a": 121,
+      "b": 910,
+      "estado": "vista_equivalente",
+      "cobertura_a": 0.7479,
+      "cobertura_b": 0.6744,
+      "correlacao": 0.8967,
+      "tinta": 0.4197,
+      "geometria": {
+        "aceito": true,
+        "pares": 62,
+        "inliers": 55,
+        "proporcao": 0.887,
+        "cobertura_pontos": 0.356,
+        "erro_mediano_px": 0.928,
+        "motivo": "Geometria consistente"
+      },
+      "sha_a": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6",
+      "sha_b": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a"
     },
     {
       "a": 122,
@@ -24768,7 +22973,7 @@
     },
     {
       "a": 122,
-      "b": 984,
+      "b": 912,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9813,
       "cobertura_b": 0.777,
@@ -24788,7 +22993,7 @@
     },
     {
       "a": 123,
-      "b": 984,
+      "b": 912,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.8902,
       "cobertura_b": 0.2326,
@@ -24808,7 +23013,7 @@
     },
     {
       "a": 124,
-      "b": 984,
+      "b": 912,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.4429,
@@ -24868,7 +23073,7 @@
     },
     {
       "a": 126,
-      "b": 985,
+      "b": 913,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.3464,
       "cobertura_b": 0.9216,
@@ -24888,7 +23093,7 @@
     },
     {
       "a": 127,
-      "b": 985,
+      "b": 913,
       "estado": "vista_equivalente",
       "cobertura_a": 0.906,
       "cobertura_b": 0.9412,
@@ -24968,7 +23173,7 @@
     },
     {
       "a": 135,
-      "b": 986,
+      "b": 914,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9946,
       "cobertura_b": 0.9488,
@@ -25028,7 +23233,7 @@
     },
     {
       "a": 137,
-      "b": 987,
+      "b": 915,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.4658,
       "cobertura_b": 1.0,
@@ -25068,7 +23273,7 @@
     },
     {
       "a": 138,
-      "b": 987,
+      "b": 915,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8539,
       "cobertura_b": 0.8392,
@@ -25108,7 +23313,7 @@
     },
     {
       "a": 139,
-      "b": 987,
+      "b": 915,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7915,
       "cobertura_b": 0.9949,
@@ -25128,7 +23333,7 @@
     },
     {
       "a": 141,
-      "b": 988,
+      "b": 916,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7628,
       "cobertura_b": 0.9102,
@@ -25148,7 +23353,7 @@
     },
     {
       "a": 143,
-      "b": 988,
+      "b": 916,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7836,
       "cobertura_b": 0.764,
@@ -25188,7 +23393,7 @@
     },
     {
       "a": 145,
-      "b": 989,
+      "b": 917,
       "estado": "vista_equivalente",
       "cobertura_a": 1.0,
       "cobertura_b": 0.7507,
@@ -25208,7 +23413,7 @@
     },
     {
       "a": 145,
-      "b": 990,
+      "b": 918,
       "estado": "vista_equivalente",
       "cobertura_a": 0.966,
       "cobertura_b": 0.9644,
@@ -25228,7 +23433,7 @@
     },
     {
       "a": 146,
-      "b": 989,
+      "b": 917,
       "estado": "vista_equivalente",
       "cobertura_a": 1.0,
       "cobertura_b": 0.737,
@@ -25248,7 +23453,7 @@
     },
     {
       "a": 146,
-      "b": 990,
+      "b": 918,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9839,
       "cobertura_b": 0.9756,
@@ -25328,7 +23533,7 @@
     },
     {
       "a": 147,
-      "b": 991,
+      "b": 919,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9016,
       "cobertura_b": 0.9608,
@@ -25348,7 +23553,7 @@
     },
     {
       "a": 147,
-      "b": 992,
+      "b": 920,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7707,
       "cobertura_b": 1.0,
@@ -25388,7 +23593,7 @@
     },
     {
       "a": 148,
-      "b": 992,
+      "b": 920,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.9665,
       "cobertura_b": 0.3641,
@@ -25408,7 +23613,7 @@
     },
     {
       "a": 150,
-      "b": 991,
+      "b": 919,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8982,
       "cobertura_b": 0.6988,
@@ -25428,7 +23633,7 @@
     },
     {
       "a": 150,
-      "b": 992,
+      "b": 920,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8283,
       "cobertura_b": 0.7886,
@@ -25528,7 +23733,7 @@
     },
     {
       "a": 151,
-      "b": 993,
+      "b": 921,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9635,
       "cobertura_b": 0.8567,
@@ -25568,7 +23773,7 @@
     },
     {
       "a": 152,
-      "b": 993,
+      "b": 921,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.2331,
@@ -25588,7 +23793,7 @@
     },
     {
       "a": 153,
-      "b": 993,
+      "b": 921,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.1837,
@@ -25608,7 +23813,7 @@
     },
     {
       "a": 154,
-      "b": 993,
+      "b": 921,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.262,
@@ -25628,7 +23833,7 @@
     },
     {
       "a": 155,
-      "b": 993,
+      "b": 921,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.8769,
       "cobertura_b": 0.2583,
@@ -25688,7 +23893,7 @@
     },
     {
       "a": 156,
-      "b": 994,
+      "b": 922,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7878,
       "cobertura_b": 0.9268,
@@ -25708,7 +23913,7 @@
     },
     {
       "a": 157,
-      "b": 995,
+      "b": 923,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8116,
       "cobertura_b": 0.942,
@@ -25728,7 +23933,7 @@
     },
     {
       "a": 158,
-      "b": 994,
+      "b": 922,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.8567,
       "cobertura_b": 0.4137,
@@ -25768,7 +23973,7 @@
     },
     {
       "a": 161,
-      "b": 994,
+      "b": 922,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.3265,
@@ -25948,7 +24153,7 @@
     },
     {
       "a": 177,
-      "b": 996,
+      "b": 924,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9587,
       "cobertura_b": 0.9737,
@@ -25988,7 +24193,7 @@
     },
     {
       "a": 182,
-      "b": 997,
+      "b": 925,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8464,
       "cobertura_b": 0.9273,
@@ -26028,7 +24233,7 @@
     },
     {
       "a": 186,
-      "b": 998,
+      "b": 926,
       "estado": "vista_equivalente",
       "cobertura_a": 0.879,
       "cobertura_b": 0.8579,
@@ -26208,7 +24413,7 @@
     },
     {
       "a": 263,
-      "b": 999,
+      "b": 927,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7579,
       "cobertura_b": 0.848,
@@ -26228,7 +24433,7 @@
     },
     {
       "a": 263,
-      "b": 1000,
+      "b": 928,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9894,
       "cobertura_b": 0.9373,
@@ -26308,7 +24513,7 @@
     },
     {
       "a": 288,
-      "b": 1001,
+      "b": 929,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8054,
       "cobertura_b": 0.9879,
@@ -26368,7 +24573,7 @@
     },
     {
       "a": 293,
-      "b": 1002,
+      "b": 930,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9705,
       "cobertura_b": 0.9199,
@@ -26388,7 +24593,7 @@
     },
     {
       "a": 295,
-      "b": 1002,
+      "b": 930,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.3466,
@@ -26528,7 +24733,7 @@
     },
     {
       "a": 325,
-      "b": 1003,
+      "b": 931,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9647,
       "cobertura_b": 0.9883,
@@ -26548,7 +24753,7 @@
     },
     {
       "a": 329,
-      "b": 1003,
+      "b": 931,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.1925,
@@ -26668,7 +24873,7 @@
     },
     {
       "a": 349,
-      "b": 1005,
+      "b": 933,
       "estado": "vista_equivalente",
       "cobertura_a": 0.9203,
       "cobertura_b": 0.9289,
@@ -27047,26 +25252,6 @@
       "sha_b": "0d690e712f8b018c14cbd64ef8e6d9b5ed48d26e896e153c75118ad8f3f4d3cb"
     },
     {
-      "a": 606,
-      "b": 613,
-      "estado": "detalhe_candidato",
-      "cobertura_a": 0.1906,
-      "cobertura_b": 1.0,
-      "correlacao": 0.8079,
-      "tinta": 0.3756,
-      "geometria": {
-        "aceito": true,
-        "pares": 88,
-        "inliers": 59,
-        "proporcao": 0.67,
-        "cobertura_pontos": 0.261,
-        "erro_mediano_px": 1.465,
-        "motivo": "Geometria consistente"
-      },
-      "sha_a": "9e51c555c6b22a62cf5c5693c59918e29a01a5dfedb93f89d83b8caafe4ed32d",
-      "sha_b": "beb72b9c94c231f061c363a8c6a05df40f939735e1616f8ff044051a015a6c60"
-    },
-    {
       "a": 614,
       "b": 617,
       "estado": "detalhe_candidato",
@@ -27107,8 +25292,8 @@
       "sha_b": "28aeaf705da480d940afc8637a9f030be365060d74ec1339602fe9706c3f826b"
     },
     {
-      "a": 747,
-      "b": 749,
+      "a": 687,
+      "b": 689,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8464,
       "cobertura_b": 0.6777,
@@ -27127,8 +25312,8 @@
       "sha_b": "9e3a4d3589538b1ffd5b742b037ed4033eafe96bfbdc5dfd8d382a2268e91a8d"
     },
     {
-      "a": 755,
-      "b": 757,
+      "a": 695,
+      "b": 697,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1508,
       "cobertura_b": 1.0,
@@ -27147,8 +25332,8 @@
       "sha_b": "d3d8034b9111fbe9dfbea97a184c3d666ef5b6e6b503972001d4b0b2602f7eba"
     },
     {
-      "a": 755,
-      "b": 758,
+      "a": 695,
+      "b": 698,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1038,
       "cobertura_b": 1.0,
@@ -27167,8 +25352,8 @@
       "sha_b": "836debf226897b0e46294cc9d319928e51035cc1205946a04e8798c132999a53"
     },
     {
-      "a": 755,
-      "b": 760,
+      "a": 695,
+      "b": 700,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1768,
       "cobertura_b": 1.0,
@@ -27187,8 +25372,8 @@
       "sha_b": "313bbe5432fef12339b7754a6a9844e10233ca06fdc1dd24b02bf1ac491abd6c"
     },
     {
-      "a": 763,
-      "b": 768,
+      "a": 703,
+      "b": 708,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.2392,
       "cobertura_b": 1.0,
@@ -27207,8 +25392,8 @@
       "sha_b": "5446aa3cf18ac38d3d428a20750fe10cfdb063ed8996aec7dea889dc199a67fa"
     },
     {
-      "a": 763,
-      "b": 769,
+      "a": 703,
+      "b": 709,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.2832,
       "cobertura_b": 0.9908,
@@ -27227,8 +25412,8 @@
       "sha_b": "f94da1fb28e5b4a1b5ac8cb46b7700637b40688ec14130781e198c7db7227904"
     },
     {
-      "a": 771,
-      "b": 774,
+      "a": 711,
+      "b": 714,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1267,
       "cobertura_b": 1.0,
@@ -27247,8 +25432,8 @@
       "sha_b": "9e651514e37fcf60a9bdc4b958c32e7712735456c397217680a6ee5553a941a9"
     },
     {
-      "a": 771,
-      "b": 777,
+      "a": 711,
+      "b": 717,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1566,
       "cobertura_b": 1.0,
@@ -27267,8 +25452,8 @@
       "sha_b": "fed71bf6b449c43f7062fd3ccae79b684f667ec96f9ac3446b7a48b455c40d10"
     },
     {
-      "a": 779,
-      "b": 782,
+      "a": 719,
+      "b": 722,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1512,
       "cobertura_b": 1.0,
@@ -27287,8 +25472,8 @@
       "sha_b": "cceab00cf5b631e1e8980ed9682aad8ac601a118a884a7cf877c0b14614b1ddd"
     },
     {
-      "a": 779,
-      "b": 783,
+      "a": 719,
+      "b": 723,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1419,
       "cobertura_b": 1.0,
@@ -27307,8 +25492,8 @@
       "sha_b": "bd56f4e9043d6ff20e1a7e8e7e7cd6b15a6d23381cbf669b0824096205d27572"
     },
     {
-      "a": 789,
-      "b": 792,
+      "a": 729,
+      "b": 732,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1366,
       "cobertura_b": 1.0,
@@ -27327,8 +25512,8 @@
       "sha_b": "74c3322b25779f7b8590ac97c8358814df6c401e3d66e251d376306d3bca0194"
     },
     {
-      "a": 797,
-      "b": 799,
+      "a": 737,
+      "b": 739,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1313,
       "cobertura_b": 1.0,
@@ -27347,8 +25532,8 @@
       "sha_b": "738f9ee215fa3812a653238d8db1ab19f49b09045c2edabd081b9e6ff9dd02f5"
     },
     {
-      "a": 797,
-      "b": 800,
+      "a": 737,
+      "b": 740,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1266,
       "cobertura_b": 1.0,
@@ -27367,8 +25552,8 @@
       "sha_b": "41af46e774e50756d966c36175d58f283d49918516b71e3a08c13cd1f7ccafdf"
     },
     {
-      "a": 797,
-      "b": 802,
+      "a": 737,
+      "b": 742,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1796,
       "cobertura_b": 1.0,
@@ -27387,8 +25572,8 @@
       "sha_b": "17667a7fc43cb8e83e13762bbf81a28ec08dc9ef13db67278e2baf919bea9bda"
     },
     {
-      "a": 806,
-      "b": 810,
+      "a": 746,
+      "b": 750,
       "estado": "detalhe_candidato",
       "cobertura_a": 1.0,
       "cobertura_b": 0.2177,
@@ -27407,8 +25592,8 @@
       "sha_b": "c88c9adcc24ab4aaa4c4ff304cdbf5df9f250c800136a31a34a7366f788f818f"
     },
     {
-      "a": 811,
-      "b": 815,
+      "a": 751,
+      "b": 755,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1875,
       "cobertura_b": 1.0,
@@ -27427,28 +25612,8 @@
       "sha_b": "6a6f9c5550e2575c4ac95c41351609ba6a6d6bbf5df82847b2d876d8224ca758"
     },
     {
-      "a": 826,
-      "b": 834,
-      "estado": "vista_equivalente",
-      "cobertura_a": 0.7332,
-      "cobertura_b": 0.8252,
-      "correlacao": 0.9459,
-      "tinta": 0.4792,
-      "geometria": {
-        "aceito": true,
-        "pares": 86,
-        "inliers": 70,
-        "proporcao": 0.814,
-        "cobertura_pontos": 0.31,
-        "erro_mediano_px": 1.27,
-        "motivo": "Geometria consistente"
-      },
-      "sha_a": "9c21b44f4b0c09dde41d8dbddff838a5abb6d35eab34f64ec8234251e60c6de9",
-      "sha_b": "aa765cfe222f023851b11ba2e236b39658cad0306d8d26edccb9dec268635016"
-    },
-    {
-      "a": 835,
-      "b": 840,
+      "a": 775,
+      "b": 780,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1674,
       "cobertura_b": 1.0,
@@ -27467,8 +25632,8 @@
       "sha_b": "799aa44041fc4db9deee94708ddadc1e6957b9d6662c9413f247a736f7c94115"
     },
     {
-      "a": 843,
-      "b": 847,
+      "a": 783,
+      "b": 787,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1523,
       "cobertura_b": 1.0,
@@ -27487,8 +25652,8 @@
       "sha_b": "606d7dfe8da1324067b0a6913a7f22781de69a95098817a8146e7f86694843d0"
     },
     {
-      "a": 849,
-      "b": 850,
+      "a": 789,
+      "b": 790,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.4034,
       "cobertura_b": 1.0,
@@ -27507,28 +25672,8 @@
       "sha_b": "046b5166766f24682e86d52688c74dcde462d5f0d343e8328af88019bd700c64"
     },
     {
-      "a": 879,
-      "b": 880,
-      "estado": "vista_equivalente",
-      "cobertura_a": 0.99,
-      "cobertura_b": 0.9732,
-      "correlacao": 0.7136,
-      "tinta": 0.5271,
-      "geometria": {
-        "aceito": true,
-        "pares": 82,
-        "inliers": 61,
-        "proporcao": 0.744,
-        "cobertura_pontos": 0.647,
-        "erro_mediano_px": 0.574,
-        "motivo": "Geometria consistente"
-      },
-      "sha_a": "da68ece378174e60362c865fae9c671861a6d340cc003fa5773b371b1418e554",
-      "sha_b": "6b64f87eb329dfaada468b914e897c6a11ec67cf56b5f6d571a61c7cde94da8b"
-    },
-    {
-      "a": 888,
-      "b": 890,
+      "a": 816,
+      "b": 818,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1868,
       "cobertura_b": 1.0,
@@ -27547,8 +25692,8 @@
       "sha_b": "8f3718b06190d1c5faa687a92f66742995d4887a20bdd211595b1379b027b089"
     },
     {
-      "a": 888,
-      "b": 891,
+      "a": 816,
+      "b": 819,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.2156,
       "cobertura_b": 0.9004,
@@ -27567,8 +25712,8 @@
       "sha_b": "093c5b1cc07a123910b107189b0c846ed21d635c5c63f7bc944f55862be42895"
     },
     {
-      "a": 918,
-      "b": 921,
+      "a": 846,
+      "b": 849,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1016,
       "cobertura_b": 1.0,
@@ -27587,8 +25732,8 @@
       "sha_b": "a6f8fc1e5d0f88e44fb193dd74010e800433a2e7f5c7be71913e61ae7ebab8b2"
     },
     {
-      "a": 943,
-      "b": 944,
+      "a": 871,
+      "b": 872,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.2057,
       "cobertura_b": 1.0,
@@ -27607,8 +25752,8 @@
       "sha_b": "e0f8c957c8707fcaca75a63044e7b7a9dd3458f0261c928098e130459e8fa55e"
     },
     {
-      "a": 943,
-      "b": 945,
+      "a": 871,
+      "b": 873,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.1553,
       "cobertura_b": 1.0,
@@ -27627,8 +25772,8 @@
       "sha_b": "b2a8b3531bc801301c19214f9c2d255f3922692bef0fdbaff76a1a065ce066db"
     },
     {
-      "a": 951,
-      "b": 958,
+      "a": 879,
+      "b": 886,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.2087,
       "cobertura_b": 0.9953,
@@ -27647,8 +25792,8 @@
       "sha_b": "96f5016b34fb09f159d201e9da1c7f82242f0ae9970058eee8e0c3265baa5d22"
     },
     {
-      "a": 955,
-      "b": 956,
+      "a": 883,
+      "b": 884,
       "estado": "vista_equivalente",
       "cobertura_a": 0.763,
       "cobertura_b": 0.7106,
@@ -27667,8 +25812,8 @@
       "sha_b": "382c6d056598c52f1eb5c4de0484ad34c390f3953ea1717874e7560595af3e7f"
     },
     {
-      "a": 957,
-      "b": 958,
+      "a": 885,
+      "b": 886,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7336,
       "cobertura_b": 0.9653,
@@ -27687,8 +25832,8 @@
       "sha_b": "96f5016b34fb09f159d201e9da1c7f82242f0ae9970058eee8e0c3265baa5d22"
     },
     {
-      "a": 957,
-      "b": 959,
+      "a": 885,
+      "b": 887,
       "estado": "detalhe_candidato",
       "cobertura_a": 0.4872,
       "cobertura_b": 0.8205,
@@ -27707,8 +25852,8 @@
       "sha_b": "32bd05268a472136d2a5181b8010d6f9652f96466b8a4cfecfdfbe24f296c0fd"
     },
     {
-      "a": 989,
-      "b": 990,
+      "a": 917,
+      "b": 918,
       "estado": "vista_equivalente",
       "cobertura_a": 0.7456,
       "cobertura_b": 1.0,
@@ -27727,8 +25872,8 @@
       "sha_b": "56fa9bed8f5e27722a62411af0e75d75281f4a65a9f7726a4f95a474e19cc6e9"
     },
     {
-      "a": 991,
-      "b": 992,
+      "a": 919,
+      "b": 920,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8067,
       "cobertura_b": 0.981,
@@ -27747,8 +25892,8 @@
       "sha_b": "d7cc575c033c812d3f7c796c0c76450f719a6e6a8690fde7297f2cb1de8b4f98"
     },
     {
-      "a": 999,
-      "b": 1000,
+      "a": 927,
+      "b": 928,
       "estado": "vista_equivalente",
       "cobertura_a": 0.8706,
       "cobertura_b": 0.738,

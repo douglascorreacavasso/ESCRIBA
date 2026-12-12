@@ -2,24 +2,24 @@
   "arquivos": [
     {
       "arquivo": "RELATORIO.json",
-      "bytes": 202353,
-      "sha256": "0524b032ab570a9567891ba6fabcad80ff1737b20c7825fd274618150c3de473",
+      "bytes": 190613,
+      "sha256": "a59058579bea4445240588641559a79d0b9a7164e7d993fad9cef87231e42521",
       "partes": [
         "RELATORIO.json"
       ]
     },
     {
       "arquivo": "RECONCILIACAO_FACES.json",
-      "bytes": 927786,
-      "sha256": "77b83e83300214a7b9ce8f1dfe89798393c6f2cc2df25d52354a4a0b838bee94",
+      "bytes": 865271,
+      "sha256": "95f0ed4c66727a2c9df241284bc4ebd6574c62e1cdbffcd3f5be9dff9f8d4e63",
       "partes": [
         "RECONCILIACAO_FACES.json"
       ]
     },
     {
       "arquivo": "capturas.json",
-      "bytes": 116693181,
-      "sha256": "d24ff9b60285115ae8d1fd0e3772d56c18d0c9944d14dbe1681ce97a8c1c6175",
+      "bytes": 108968492,
+      "sha256": "95da0001d77b6b46a66ad7a9235d904e45acffdd89b9be9f0cd32064b3eba7ad",
       "partes": [
         "capturas.json.parte-0001.bin",
         "capturas.json.parte-0002.bin"
@@ -27,8 +27,8 @@
     },
     {
       "arquivo": "recorrencias.json",
-      "bytes": 36611918,
-      "sha256": "619ebedb559023ebfaa5c1bfbf301dfd010956ad5ff6faac9d00b9aab19913ca",
+      "bytes": 34091711,
+      "sha256": "8e14046f1784ee99d501b4bf527267d1ccb7c8b29e2fb000eb7f339816e11294",
       "partes": [
         "recorrencias.json"
       ]
@@ -43,32 +43,32 @@
     },
     {
       "arquivo": "CORRELACOES_TEXTUAIS.json",
-      "bytes": 2043158,
-      "sha256": "57967de9c09fc1f107220a6963c736bfb661feb20513fe3d76918119f420f936",
+      "bytes": 1737428,
+      "sha256": "a276eeaff26fbdffd0e30388f72d711c4ab48a1537c21e2bb09ac941d0333606",
       "partes": [
         "CORRELACOES_TEXTUAIS.json"
       ]
     },
     {
       "arquivo": "TEXTOS_PRIORITARIOS.json",
-      "bytes": 1102083,
-      "sha256": "c8d57e83eb00c12e7d8738b50a4792695ca48214072e423fdc9525f1e19af6d8",
+      "bytes": 1656155,
+      "sha256": "026caa692bad69516e068155d57ad696ca2d6eab8d6f1da532d0f3077d51e270",
       "partes": [
         "TEXTOS_PRIORITARIOS.json"
       ]
     },
     {
       "arquivo": "CORPUS_PROVISORIO.json",
-      "bytes": 1276239,
-      "sha256": "dc0b6421e0dd282071dd126cc30ec454a143427598f19fb9264768cc8d5f4dd5",
+      "bytes": 1202656,
+      "sha256": "647a1fca5586f5af3f4858c1e5b447dd88f366fd7159644758f60a192b7ee640",
       "partes": [
         "CORPUS_PROVISORIO.json"
       ]
     },
     {
       "arquivo": "RELATORIO_LINGUISTICO.json",
-      "bytes": 1873748,
-      "sha256": "bc775830fbdcb203644fa17013ad88d15a37d96c551dea4666e883e593a86be6",
+      "bytes": 1801677,
+      "sha256": "6ad7e5b8097148a509e90d5818b736d0859a3a5776726b07cd12159801ecb20c",
       "partes": [
         "RELATORIO_LINGUISTICO.json"
       ]
