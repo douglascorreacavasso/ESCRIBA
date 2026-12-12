@@ -1,0 +1,414 @@
+{
+  "etapa": 67,
+  "base": "2c342a2245198ef9ef7e82b4114490795fefc146",
+  "objetivo": "Testar generalização do indício direcional da p21 em outras faces, sem selecionar somente finais favoráveis e sem atribuir significado a S7.",
+  "fontes": [
+    [
+      "8",
+      "1000878201.webp",
+      "79d833fc2e618a1af2927d081f857f78bc2e14d50d5948ccdb96415dc178f171"
+    ],
+    [
+      "9",
+      "1000878202.webp",
+      "8ed33cd01e118ae2784e43183f9b2e6feb431d53939f7563d88981c2213e479f"
+    ],
+    [
+      "12",
+      "frame270.png",
+      "c734568c4be0ea45c3014ed448eaa2f1f371540ffa737e6b9fb45d5cc3229b"
+    ],
+    [
+      "15",
+      "1000878205.webp",
+      "ae675eb044d224dd45d819a31adbb0b73c6197cdc3c3d14cb0e39cacf509c5d0"
+    ],
+    [
+      "16",
+      "1000878206.webp",
+      "7bb2709cbec1e81ce0d3ec1d0a38a7096a453655d1ded1eb6a3d6bc9e249769b"
+    ],
+    [
+      "20",
+      "1000878212.webp",
+      "08e02c803450a414fd68f961b1bf2fd112211b1bbceaaf104f008e3212eebaeb"
+    ],
+    [
+      "24",
+      "1000878216.webp",
+      "85c6bd673ffcfcb90ee5d3c663a987314de6edde8024dc0b19156a8ecc452266"
+    ]
+  ],
+  "caixas_quadrilateros_visualizacao": [
+    [
+      "8-E",
+      [
+        [
+          72,
+          826
+        ],
+        [
+          365,
+          815
+        ],
+        [
+          363,
+          942
+        ],
+        [
+          76,
+          945
+        ]
+      ]
+    ],
+    [
+      "9",
+      [
+        [
+          80,
+          646
+        ],
+        [
+          712,
+          645
+        ],
+        [
+          728,
+          957
+        ],
+        [
+          89,
+          951
+        ]
+      ]
+    ],
+    [
+      "12-E",
+      [
+        [
+          25,
+          624
+        ],
+        [
+          153,
+          622
+        ],
+        [
+          148,
+          704
+        ],
+        [
+          23,
+          705
+        ]
+      ]
+    ],
+    [
+      "12-M",
+      [
+        [
+          173,
+          615
+        ],
+        [
+          315,
+          611
+        ],
+        [
+          310,
+          696
+        ],
+        [
+          168,
+          699
+        ]
+      ]
+    ],
+    [
+      "12-D",
+      [
+        [
+          332,
+          609
+        ],
+        [
+          451,
+          606
+        ],
+        [
+          459,
+          689
+        ],
+        [
+          335,
+          694
+        ]
+      ]
+    ],
+    [
+      "15",
+      [
+        [
+          90,
+          853
+        ],
+        [
+          718,
+          876
+        ],
+        [
+          719,
+          977
+        ],
+        [
+          91,
+          953
+        ]
+      ]
+    ],
+    [
+      "16",
+      [
+        [
+          61,
+          857
+        ],
+        [
+          671,
+          864
+        ],
+        [
+          678,
+          967
+        ],
+        [
+          62,
+          956
+        ]
+      ]
+    ],
+    [
+      "20-E",
+      [
+        [
+          106,
+          793
+        ],
+        [
+          401,
+          791
+        ],
+        [
+          409,
+          911
+        ],
+        [
+          115,
+          908
+        ]
+      ]
+    ],
+    [
+      "20-D",
+      [
+        [
+          413,
+          791
+        ],
+        [
+          718,
+          789
+        ],
+        [
+          726,
+          914
+        ],
+        [
+          422,
+          914
+        ]
+      ]
+    ],
+    [
+      "24-E",
+      [
+        [
+          104,
+          827
+        ],
+        [
+          310,
+          825
+        ],
+        [
+          313,
+          927
+        ],
+        [
+          114,
+          927
+        ]
+      ]
+    ],
+    [
+      "24-M",
+      [
+        [
+          321,
+          825
+        ],
+        [
+          546,
+          829
+        ],
+        [
+          551,
+          933
+        ],
+        [
+          325,
+          930
+        ]
+      ]
+    ],
+    [
+      "24-D",
+      [
+        [
+          555,
+          830
+        ],
+        [
+          711,
+          836
+        ],
+        [
+          717,
+          942
+        ],
+        [
+          558,
+          937
+        ]
+      ]
+    ]
+  ],
+  "nota_coordenadas": "750x1000 nas fotos; 480x864 na p12. Escaladas à resolução nativa antes da retificação.",
+  "tentativa_visual": {
+    "observacoes": "Inspeção das sete faces e do atlas dos 12 recortes. Nenhuma das novas terminações demonstra inequivocamente uma margem vazia. P24-M contém traços visíveis em ambas as faixas; p9 também. P20 tem sombra e reflexos importantes. As aproximações das quatro faixas podem cortar linhas. Não interpretar diferença de densidade como ausência de escrita."
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py: mascaras, dependência variantes de zoom_simbolos.py",
+    "execucao": "Executadas realmente em Python/OpenCV as funções isoladas da cópia local da etapa 58, motor preservado. Orquestração externa; não programa integral/GUI.",
+    "motor_sha256": "44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b",
+    "metodo": "12 blocos inferiores selecionados antes do cálculo; retificação manual; quatro faixas aproximadamente equidistantes; comparar densidade da última com mediana das três anteriores; faixas laterais 10–30% e 70–90% da largura. Quatro máscaras e três margens verticais de 10, 15 e 20% por faixa. Critério exploratório pré-definido: uma faixa com <=0,5 da mediana e outra >=0,7, bases >0,005; 9/12 configurações concordantes para candidato robusto, não confirmação.",
+    "configuracoes_novas": 144,
+    "medicoes_faixa_novas": 576,
+    "contagens_por_bloco_D_E_inconclusivo": [
+      [
+        "8-E",
+        0,
+        0,
+        12
+      ],
+      [
+        "9",
+        0,
+        6,
+        6
+      ],
+      [
+        "12-E",
+        0,
+        0,
+        12
+      ],
+      [
+        "12-M",
+        0,
+        0,
+        12
+      ],
+      [
+        "12-D",
+        0,
+        0,
+        12
+      ],
+      [
+        "15",
+        0,
+        0,
+        12
+      ],
+      [
+        "16",
+        0,
+        0,
+        12
+      ],
+      [
+        "20-E",
+        0,
+        0,
+        12
+      ],
+      [
+        "20-D",
+        1,
+        0,
+        11
+      ],
+      [
+        "24-E",
+        0,
+        0,
+        12
+      ],
+      [
+        "24-M",
+        0,
+        9,
+        3
+      ],
+      [
+        "24-D",
+        0,
+        0,
+        12
+      ]
+    ],
+    "classificacao_computacional": {
+      "direita_vazia": 0,
+      "esquerda_vazia": 1,
+      "inconclusivo": 11
+    },
+    "controle_reuso_p21": {
+      "configuracoes": 12,
+      "direita_vazia": 12,
+      "esquerda_vazia": 0,
+      "inconclusivo": 0,
+      "nota": "Reprocessamento do retificado da etapa 66, recorte y444:600, limites 0,39,76,115,156. Não fonte independente."
+    }
+  },
+  "comparacao": "O único bloco novo que alcançou o critério computacional (24-M) não apresenta margem realmente vazia na inspeção visual; não confirma direção inversa. O controle da p21 reproduz a assimetria anterior. Não se obteve confirmação independente da direção geral; S7 e S1 permanecem hipóteses condicionais, sem promover S7 a tradução. A prioridade anterior de S7 perde suporte de generalização.",
+  "resultado": {
+    "faces_novas": 7,
+    "blocos_novos": 12,
+    "configuracoes_incluindo_controle": 156,
+    "medicoes_faixa_incluindo_controle": 624,
+    "novos_finais_direcionais_validados": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Amostra dirigida não representativa de 200 faces, faixas aproximadas, densidade influenciada por pauta, sombra, reflexo e perspectiva; não sabemos se finais de colunas correspondem a parágrafos completos. Máscaras e margens não são fontes independentes. Não há direção da série de sementes comprovada. Imagens privadas permanecem locais.",
+  "artefatos": {
+    "analisar.py": "d8da791cd4f5ba155b75853c908a48efdcc8931549b04ec03b090253a6856b8e",
+    "resultados.json": "395ef3fb536f4cb215fca42123a51ffbec706bdfb386af2058da97dda1799baf",
+    "atlas_direcao.jpg": "6ab025ea352026ddef32550f6aea613731f6a09ef5722334fb6549666b0d2ec2"
+  },
+  "proximo": "Procurar âncoras ordenacionais explícitas, como índices, marcas de sequência ou pares de diagramas com ordem fornecida pelo autor, em vez de insistir em densidade de finais de colunas. Sem âncora independente, manter a associação traição indeterminada e registrar a necessidade de uma inscrição com significado localizado."
+}
