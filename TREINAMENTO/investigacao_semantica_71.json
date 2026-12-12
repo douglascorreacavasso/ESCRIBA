@@ -1,0 +1,162 @@
+{
+  "etapa": 71,
+  "base": "71c7fd084887f40cdf1ae6240a3213f0ca561dcd",
+  "objetivo": "Distinguir a organização das sete marcas preenchidas e dos contornos superiores da p11, confrontando estruturas circulares de páginas com contexto conhecido.",
+  "fontes": {
+    "escriba70/f255.png": "9282215b4299e6b53e9d1a019ea1f700af3dc439ce5e9db3ce8d6ed73d320f5b",
+    "escriba70/f264.png": "427314fc411a3193587016bf921440ed5fde8fba89c85735a347b6d82454bc69",
+    "escriba70/f256.png": "7f3df0ca3292dfe39252c35cb6884f3583c4a5fdb6a4dc77afd858d87231e79a",
+    "files/p21.png": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef",
+    "files/p88.png": "abfc68a91550215c52e692576ca7ea26aaa34ef015176dd3a2f44cef7821856e"
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "P11, topo: sete contornos aproximadamente circulares e justapostos, sem preenchimento comparável ao das marcas da faixa inferior. Contagem visual em f255 e f264. P11, faixa: sete marcas escuras alinhadas e extremidades com estreitamento e traços abertos em leque; extremidade esquerda em f264, direita em f261. Essas extremidades favorecem investigar o desenho como unidade gráfica delimitada, sem identificar objeto ou instrumento.",
+      "P21: sete anéis escuros externos ao motivo principal, além de um contorno fraco de origem incerta; assunto das sementes. P88: cinco anéis com inscrições internas e linhas-guia, assunto dos pontos dos dedos. Círculos desempenham papéis espaciais distintos nas três faces; não transferir seus significados.",
+      "Na p11, a mesma cardinalidade em dois desenhos é uma pista de organização, não evidência de correspondência individual. Não há linhas-guia ligando os dois conjuntos. Sob hipótese não comprovada de bijeção, existem 7!=5040 pareamentos possíveis."
+    ],
+    "caixas_atlas": [
+      [
+        "P11 grupo superior",
+        "f264.png",
+        [
+          98,
+          145,
+          190,
+          220
+        ]
+      ],
+      [
+        "P11 faixa",
+        "f255.png",
+        [
+          0,
+          509,
+          454,
+          573
+        ]
+      ],
+      [
+        "P11 esquerda",
+        "f264.png",
+        [
+          50,
+          626,
+          195,
+          718
+        ]
+      ],
+      [
+        "P11 direita",
+        "f261.png",
+        [
+          325,
+          457,
+          480,
+          568
+        ]
+      ],
+      [
+        "P21",
+        "p21.png",
+        [
+          385,
+          925,
+          785,
+          1378
+        ]
+      ],
+      [
+        "P88",
+        "p88.png",
+        [
+          115,
+          298,
+          715,
+          1183
+        ]
+      ]
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulos": [
+      {
+        "arquivo": "PROGRAMA/escriba/revisao_estrutural.py",
+        "blob_sha": "188bf3646018d1833978ba8bafbf6284d115b4d7",
+        "funcoes": [
+          "mascaras",
+          "normalizar",
+          "esqueleto",
+          "descritor"
+        ]
+      },
+      {
+        "arquivo": "PROGRAMA/escriba/zoom_simbolos.py",
+        "blob_sha": "7e85025b4f774b1de4124eed7d241fa829edc376",
+        "funcoes": [
+          "variantes"
+        ]
+      }
+    ],
+    "execucao": "Funções recuperadas do código original, copiadas localmente e efetivamente executadas em Python/OpenCV. Sem GUI nem alteração de motor. Recortes manuais, agregação e atlas externos.",
+    "regioes": 28,
+    "perfis_validos": 112,
+    "perfis_total": 112,
+    "resultado_por_tipo": {
+      "aglomerado_p11": {
+        "regioes": 2,
+        "perfis": 8,
+        "lacunas": [
+          7,
+          4,
+          8,
+          7,
+          7,
+          5,
+          8,
+          7
+        ],
+        "exatamente_sete": 4
+      },
+      "marcas_preenchidas_p11": {
+        "regioes": 14,
+        "perfis": 56,
+        "sem_lacunas": 26,
+        "com_lacunas": 30,
+        "nota": "Sete marcas em dois frames; textura, reflexo, pauta, bordas e limiarização produzem lacunas espúrias."
+      },
+      "aneis_externos_p21": {
+        "regioes": 7,
+        "perfis": 28,
+        "com_lacunas": 26,
+        "sem_lacunas": 2
+      },
+      "aneis_inscritos_p88": {
+        "regioes": 5,
+        "perfis": 20,
+        "com_lacunas": 20
+      }
+    },
+    "nota": "Lacunas são contornos internos na máscara normalizada 64x64, não necessariamente orifícios físicos. Quatro tratamentos são correlacionados. A contagem sete no aglomerado é reproduzida em quatro de oito perfis, não confirmação independente nem prova de leitura."
+  },
+  "comparacao": "A inspeção reconhece sete contornos superiores e sete marcas inferiores. O motor evidencia a sensibilidade da topologia aos tratamentos: mesmo marcas visualmente preenchidas frequentemente apresentam lacunas artificiais. O resultado sustenta uma diferença gráfica exploratória, não discriminação confiável entre partitura e instrumento. Nenhum valor sonoro ou palavra identificado.",
+  "recuperacao_contextual": "O registro anterior do autor sobre a página da espiral especifica três conjuntos de linhas na parte inferior, cada um sendo uma partitura. Não foi recuperada associação inequívoca dessa descrição à página 11, nem localização de símbolo com som conhecido. Manter páginas e hipóteses separadas.",
+  "resultado": {
+    "faces": 3,
+    "regioes": 28,
+    "perfis": 112,
+    "significados_proprios_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "7f32072685afe0b65b396b5336041d21d784367ff098062a65e27da565703529",
+    "resultados.json": "3a2336a2b5fab74b8a86a549aec354ac5eb7049ebf1c968600b1313fc9e93e06",
+    "atlas_estruturas.jpg": "c1ad42004fb4ef535a42650857df113770d1131598d11cbdf54383afc81d1614",
+    "topologia.jpg": "a0d6d7ef60bdb5f6de08df19aea2c8ddd9911541d492626f1c6ee4c474737066"
+  },
+  "limites": "Mesma tinta nos frames, baixa resolução, reflexos, recortes escolhidos manualmente, lacunas dependentes de máscara; nenhuma associação semântica localizada nem áudio alinhado. Imagens privadas permanecem locais.",
+  "proximo": "Localizar a página da espiral descrita pelo autor com três conjuntos de linhas na parte inferior, nos vídeos e fotografias existentes, antes de associar qualquer marca musical. Se localizada, transcrever somente a disposição das linhas e marcas com coordenadas, sem supor pauta convencional, alturas, duração ou fonemas. Abandonar a repetição de contagens da p11 como estratégia lexical."
+}
