@@ -23,11 +23,15 @@ def palavras(lab, livro, pagina=None):
 
 
 def analisar(lab, livro, direcao='registrada', suporte=2, limite=100):
+    return analisar_unidades(palavras(lab,livro),direcao,suporte,limite)
+
+def analisar_unidades(unidades,direcao='registrada',suporte=2,limite=100):
+    """Motor compartilhado: aceita unidades de livros revisados ou corpus provisório."""
     if direcao not in ('registrada','inversa') or suporte<2 or not 1<=limite<=1000:
         raise ValueError('Parâmetros inválidos')
     docs=defaultdict(Counter); exemplos=defaultdict(list); posicoes=defaultdict(Counter)
     total=incompletas=0
-    for p,pos,seq,ids in palavras(lab,livro):
+    for p,pos,seq,ids in unidades:
         total+=1
         if None in seq:
             incompletas+=1; continue
