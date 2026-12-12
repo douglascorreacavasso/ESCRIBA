@@ -30,7 +30,20 @@ def processar(video,out,intervalo):
     ident=sha(video);pref=ident[:12];rows=[];grupos=[]
     with tempfile.TemporaryDirectory(prefix='escriba_frames_') as td:
         t=Path(td)
-        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-threads','2','-i',str(video),'-an','-vf',f'fps=1/{intervalo}:start_time=0:round=near','-q:v','2','-threads','2',str(t/'%06d.jpg')],check=True)
+        if shutil.which('ffmpeg'):
+            subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-threads','2','-i',str(video),'-an','-vf',f'fps=1/{intervalo}:start_time=0:round=near','-q:v','2','-threads','2',str(t/'%06d.jpg')],check=True)
+        else:
+            cap=cv2.VideoCapture(str(video))
+            try:
+                fps=cap.get(cv2.CAP_PROP_FPS);n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+                if not cap.isOpened() or not np.isfinite(fps) or fps<=0 or n<=0:raise ValueError('Video sem indice de quadros utilizavel')
+                i=0
+                while round(i*intervalo*fps)<n:
+                    cap.set(cv2.CAP_PROP_POS_FRAMES,round(i*intervalo*fps));ok,im=cap.read()
+                    if not ok:raise ValueError('Falha ao extrair quadro '+str(i))
+                    if not cv2.imwrite(str(t/f'{i+1:06d}.jpg'),im,[cv2.IMWRITE_JPEG_QUALITY,95]):raise ValueError('Falha ao gravar quadro')
+                    i+=1
+            finally:cap.release()
         for i,p in enumerate(sorted(t.glob('*.jpg'))):
             m=medidas(p);entry=(i,p,m)
             if grupos and (i-grupos[-1][0][0])*intervalo<=12 and proximo(m,grupos[-1][0][2]) and proximo(m,grupos[-1][-1][2]):grupos[-1].append(entry)
