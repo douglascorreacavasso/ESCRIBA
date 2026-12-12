@@ -32,7 +32,35 @@ with tempfile.TemporaryDirectory() as td:
     r2=executar(base,out)
     assert r2['retomadas']==2 and r2['sequencias']==r['sequencias']
     assert r2['correlacao_retomada'] and r2['chave_correlacao']==r['chave_correlacao']
+    assert r2['variantes_caligraficas']==r['variantes_caligraficas']
     p=out/'RECONCILIACAO_FACES.json';rr=json.loads(p.read_text(encoding='utf8'));rr['grupos'][0]['rotulos_candidatos']=['12'];p.write_text(json.dumps(rr),encoding='utf8')
     r3=executar(base,out);assert not r3['correlacao_retomada'] and r3['retomadas']==2
     assert executar(base,out,lambda:True)['estado']=='pausado'
 print('Extração seletiva, retomada, contraste de rótulos e pausa: OK')
+
+
+# Variantes: dois suportes diretos, grupo concorrente, alvo já agrupado e pausa.
+from escriba.texto_prioritario import investigar_variantes
+z=np.zeros((12,12),np.float32);z[2:10,3:5]=1;z[8:10,3:10]=1
+b=[.1,.1,.4,.4]
+def cap(i,face,arr):
+    return dict(id=i,face_candidata=face,resultado={'descritores':[{'caixa':b,'descritor':arr.ravel().tolist()}]})
+def grupo(g,items):
+    return dict(id=g,membros=[dict(captura=c['id'],caixa=b,face_candidata=c['face_candidata']) for c in items])
+a=cap('a','F1',z);c=cap('c','F2',z);q=cap('q','F3',z)
+rows=[a,c,q];gs=[grupo('G1',[a,c])]
+v=investigar_variantes(rows,gs)
+assert v['alvos']==1 and v['avaliados']==1 and len(v['propostas'])==1,v
+p=v['propostas'][0]
+assert p['grupo_candidato']=='G1' and not p['confirmado'] and p['significado'] is None
+assert len({x['face_candidata'] for x in p['suportes']})==2
+assert len(gs[0]['membros'])==2
+same=cap('q','F1',z)
+assert not investigar_variantes([a,c,same],gs)['propostas']
+d=cap('d','F4',z);e=cap('e','F5',z)
+v=investigar_variantes(rows+[d,e],gs+[grupo('G2',[d,e])])
+assert v['ambiguos']==1 and not v['propostas'],v
+other=cap('q','F3',np.flip(z,axis=0).copy())
+assert not investigar_variantes([a,c,other],gs)['propostas']
+assert investigar_variantes(rows,gs,lambda:True)['estado']=='pausado'
+print('Variantes: suporte direto, ambiguidade, exclusão da própria face e pausa: OK')
