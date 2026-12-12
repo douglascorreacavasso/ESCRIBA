@@ -1,25 +1,30 @@
 """Exporta relatórios da investigação sem enviar dados pela rede."""
 import hashlib,shutil,json,os
 from pathlib import Path
-from .runtime_paths import clones
+from .runtime_paths import clones,preferencias
 from .retroativo import SAIDA,gravar
 
 NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json')
 def repositorio():
+    escolhido=preferencias().get('destino')
+    if escolhido:return Path(escolhido) if Path(escolhido).is_dir() else None
     for p in [*Path(__file__).resolve().parents,*clones()]:
         if (p/'PROGRAMA'/'main.py').is_file() and (p/'TREINAMENTO').is_dir():return p
     return None
 
 def exportar(base,repo=None):
     base=Path(base).resolve();repo=Path(repo or repositorio() or '.').resolve()
-    if not (repo/'PROGRAMA'/'main.py').is_file() or not (repo/'TREINAMENTO').is_dir():raise ValueError('Clone ESCRIBA nao localizado. Selecione a raiz do repositorio.')
+    if not repo.is_dir():raise ValueError('Selecione uma pasta de destino existente.')
     origem=base/SAIDA
     if not origem.is_dir():raise ValueError('Ainda nao existem resultados nessa pasta.')
     files=[origem/n for n in NOMES if (origem/n).is_file()]
+    files += [base/n for n in ('ANCORAS_SEMANTICAS.json','TRANSCRICAO_REVISADA.json','REVISOES_FACES.json') if (base/n).is_file()]
     if not files:raise ValueError('Nenhum relatorio disponivel.')
     # Identificador do corpus, não do computador; não sobrescreve outras bases.
     key=hashlib.sha256(str(base).encode()).hexdigest()[:12]
-    dest=repo/'TREINAMENTO'/'RESULTADOS_INVESTIGACAO'/('RELATORIOS_'+key)
+    raiz=repo/'TREINAMENTO'/'RESULTADOS_INVESTIGACAO' if (repo/'PROGRAMA'/'main.py').is_file() and (repo/'TREINAMENTO').is_dir() else repo/'RESULTADOS_INVESTIGACAO'
+    dest=raiz/('RELATORIOS_'+key)
+    if dest.is_relative_to(origem):raise ValueError('O destino não pode ficar dentro dos resultados originais.')
     dest.mkdir(parents=True,exist_ok=True)
     registros=[]
     for src in files:
