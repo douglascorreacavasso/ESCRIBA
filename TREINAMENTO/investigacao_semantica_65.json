@@ -1,0 +1,88 @@
+{
+  "etapa": 65,
+  "base": "0ea08cdb62e4082b6ac0c0172fc3166770b39a5f",
+  "objetivo": "Auditar a âncora traição da p21 a partir do registro narrativo privado recuperado, sem repetir buscas gráficas globais.",
+  "fontes": [
+    {
+      "arquivo": "Escriba_pagina21_analise_privada.json",
+      "sha256": "5c33e3eecb0e8e9b9878052ed08cb380622b31cfb9f864a8abcd1ec7f21df063",
+      "nota": "Paráfrase registrada, não tradução nem citação literal do autor; nenhuma associação confirmada."
+    },
+    {
+      "arquivo": "p21.png",
+      "sha256": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef"
+    }
+  ],
+  "tentativa_visual": {
+    "observacoes": [
+      "Sete figuras e sete inscrições na série horizontal. S1 é o extremo esquerdo e S7 o direito. As formas são distintas; a foto não estabelece direção cronológica ou equivalência de uma inscrição com uma palavra.",
+      "A paráfrase arquivada apresenta seis eventos elegíveis após a tempestade e contém traição literal no episódio do filho E333; o último episódio elegível E387 trata da esposa e permite uma interpretação contextual de traição, sem comprovação. A pista original é último possivelmente traição; não se recuperou localização explícita.",
+      "Os extremos são candidatos somente se a sequência for monotônica e a pista final for correta."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/alinhamento_narrativo.py",
+    "blob_sha": "c387eaf2070575746b82407a67cb636036266ec4",
+    "funcao": "alinhar",
+    "execucao": "Função copiada literalmente e executada em Python local, com controle independente por inserção de uma lacuna ou duplicação de um evento; todas as distribuições por posição comparadas com assert. Não executada GUI, nem inferência semântica automática.",
+    "eventos": [
+      "E188",
+      "E228",
+      "E289",
+      "E333",
+      "E366",
+      "E387"
+    ],
+    "cenarios": [
+      {
+        "modelo": "lacuna",
+        "direcao": "direta",
+        "arranjos": 7,
+        "ultimo": "S7",
+        "literal_traicao": 0,
+        "episodio_final": 6,
+        "lacuna": 1
+      },
+      {
+        "modelo": "lacuna",
+        "direcao": "inversa",
+        "arranjos": 7,
+        "ultimo": "S1",
+        "literal_traicao": 0,
+        "episodio_final": 6,
+        "lacuna": 1
+      },
+      {
+        "modelo": "desdobramento",
+        "direcao": "direta",
+        "arranjos": 6,
+        "ultimo": "S7",
+        "literal_traicao": 0,
+        "episodio_final": 6,
+        "lacuna": 0
+      },
+      {
+        "modelo": "desdobramento",
+        "direcao": "inversa",
+        "arranjos": 6,
+        "ultimo": "S1",
+        "literal_traicao": 0,
+        "episodio_final": 6,
+        "lacuna": 0
+      }
+    ],
+    "total_arranjos": 26,
+    "controles_concordantes": 4,
+    "nota": "A coluna episodio_final conta alocação do E387, não tradução ou classificação automática como traição. Contagens condicionais não são probabilidades. Ambos sentidos empatados."
+  },
+  "comparacao": "O relato recuperado é insuficiente para identificar os sete males e a direção. Nenhum dos extremos é favorecido. Os resultados documentam um bloqueio informacional, não uma nova tradução.",
+  "resultado": {
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Uma face e uma paráfrase; nenhum texto bilíngue localizado, seis eventos elegíveis não equivalem necessariamente a seis males, divergências de relato mantidas. Imagem e fonte privada não publicadas.",
+  "proximo": "Obter uma única âncora localizada: se o último mal for traição, confirmar se a inscrição é S1, S7, outra ou desconhecida. Só então usar a associação como pista para buscar recorrências, sem assumir que um grupo equivale a uma palavra."
+}
