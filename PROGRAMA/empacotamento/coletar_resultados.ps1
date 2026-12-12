@@ -2,7 +2,36 @@ param([string]$Repositorio=(Split-Path -Parent (Split-Path -Parent $PSScriptRoot
 $ErrorActionPreference='Stop'
 $repo=(Resolve-Path -LiteralPath $Repositorio).Path
 if (!(Test-Path -LiteralPath (Join-Path $repo 'PROGRAMA\main.py')) -or !(Test-Path -LiteralPath (Join-Path $repo 'TREINAMENTO'))) {throw 'Execute na raiz do clone ESCRIBA.'}
-if (Get-Process -Name ESCRIBA,ESCRIBA_Investigador -ErrorAction SilentlyContinue) {throw 'Feche o ESCRIBA e o investigador antes de copiar os bancos. Nenhum processo sera encerrado pelo coletor.'}
+$aberto=[bool](Get-Process -Name ESCRIBA,ESCRIBA_Investigador -ErrorAction SilentlyContinue)
+if ($aberto) {
+    Write-Host 'ESCRIBA aberto. Somente relatorios finalizados serao verificados; bancos ficam intactos.' -ForegroundColor Yellow
+    $config=Join-Path $env:LOCALAPPDATA 'ESCRIBA\CONFIGURACAO\preferencias.json'
+    $base=Join-Path $repo 'TREINAMENTO\ACERVO'
+    if (Test-Path -LiteralPath $config) {
+        try {$pref=Get-Content -Raw -LiteralPath $config | ConvertFrom-Json; if ($pref.acervo) {$base=$pref.acervo}} catch {}
+    }
+    if ($OrigemExtra) {$base=$OrigemExtra}
+    $out=Join-Path $base '_ESCRIBA_RETROATIVO'
+    $rel=Join-Path $out 'RELATORIO.json'
+    if (!(Test-Path -LiteralPath $rel)) {Write-Host 'Nenhum relatorio final disponivel. Conclua a pesquisa ou feche o programa para coleta completa.';exit 2}
+    $hash=(Get-FileHash -LiteralPath $rel -Algorithm SHA256).Hash
+    $pastas=Join-Path $repo 'TREINAMENTO\RESULTADOS_INVESTIGACAO'
+    $encontrado=$null
+    if (Test-Path -LiteralPath $pastas) {
+        foreach ($p in (Get-ChildItem -LiteralPath $pastas -Directory -Filter 'RELATORIOS_*')) {
+            $f=Join-Path $p.FullName 'RELATORIO.json'
+            if ((Test-Path -LiteralPath $f) -and (Get-FileHash -LiteralPath $f -Algorithm SHA256).Hash -eq $hash -and (Test-Path -LiteralPath (Join-Path $p.FullName 'MANIFESTO_EXPORTACAO.json'))) {$encontrado=$p.FullName;break}
+        }
+    }
+    if ($encontrado) {
+        Write-Host "Relatorio final ja exportado: $encontrado" -ForegroundColor Green
+        Write-Host 'Pode revisar e compartilhar os relatorios. Para copiar bancos e checkpoints, feche o ESCRIBA e execute novamente.'
+        if (!$NaoAbrir) {Start-Process explorer.exe -ArgumentList ('"'+$encontrado+'"')}
+        exit 0
+    }
+    Write-Host 'Use Exportar resultados na tela quando a pesquisa terminar, ou feche o programa para coleta completa.' -ForegroundColor Yellow
+    exit 2
+}
 $dest=Join-Path $repo 'TREINAMENTO\RESULTADOS_INVESTIGACAO'
 $roots=@(
     @{id='ACERVO_OFICIAL';path=(Join-Path $env:LOCALAPPDATA 'ESCRIBA\ACERVO_OFICIAL')},
