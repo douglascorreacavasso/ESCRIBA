@@ -1,5 +1,8 @@
 """Visualização do acervo investigado, sem duplicar imagens ou confirmar faces."""
-import json
+import json,hashlib
+from collections import defaultdict
+from .retroativo import gravar
+from .lexico_evidencial import chave
 from pathlib import Path, PureWindowsPath
 from PIL import Image, ImageDraw, ImageOps
 from .runtime_paths import acervo_pesquisado
@@ -23,6 +26,13 @@ class LivroPesquisado:
         if p.is_file():
             for l in json.loads(p.read_text(encoding='utf8'))['linhas']:
                 self.linhas.setdefault(l['face_candidata'],[]).append(l)
+        self.indices={g['id']:i for i,g in enumerate(self.faces)}
+        self.ocorrencias=defaultdict(list)
+        for g,ls in self.linhas.items():
+            if g not in self.indices:continue
+            for l in ls:
+                for j,(t,b) in enumerate(zip(l['tokens'],l['caixas'])):
+                    if t and b:self.ocorrencias[t].append((self.indices[g],l,j))
         self.esperadas=r.get('faces_fisicas_esperadas',200)
         self.confirmadas=r.get('faces_confirmadas',0)
     def nome(self,i):
@@ -55,3 +65,48 @@ class LivroPesquisado:
         if g.get('detalhe_pendente'):return self.nome(i)+'\n'+str(g['referencia'].get('motivo','Associação ainda pendente'))
         linhas=[' '.join(t or '□' for t in l['tokens']) for l in ls]
         return f'{self.nome(i)}\n{len(ls)} faixas provisórias • ordem e significado não confirmados.\n\n'+'\n'.join(linhas)
+
+    def localizar(self,i,x,y):
+        """Escolhe a menor caixa que contém o ponto normalizado."""
+        hit=[]
+        for l in self.linhas.get(self.faces[i]['id'],[]):
+            for j,(t,b) in enumerate(zip(l['tokens'],l['caixas'])):
+                if t and b and b[0]<=x<=b[2] and b[1]<=y<=b[3]:
+                    hit.append(((b[2]-b[0])*(b[3]-b[1]),l['id'],j,l))
+        if not hit:return None
+        _,_,j,l=min(hit,key=lambda z:z[:3])
+        return l,j
+
+    def selecao(self,i,l,j,n=1):
+        """Aceita até oito unidades da mesma faixa, sem atravessar lacunas."""
+        if not 1<=n<=8 or not 0<=j<len(l['tokens']):raise ValueError('Seleção inválida')
+        g=self.faces[i]
+        if l not in self.linhas.get(g['id'],[]):raise ValueError('Linha fora da referência')
+        ts=l['tokens'][j:j+n];bs=l['caixas'][j:j+n]
+        if len(ts)!=n or any(not t or not b for t,b in zip(ts,bs)):raise ValueError('A seleção atravessa uma lacuna ou o fim da linha.')
+        sha=g['referencia']['sha256']
+        if l['captura'].split(':')[1]!=sha:raise ValueError('Captura diferente da referência')
+        for b in bs:chave(sha,b)
+        return sha,ts,bs
+
+    def registrar_pista(self,i,l,j,n,conceito,fonte):
+        sha,ts,bs=self.selecao(i,l,j,n)
+        conceito=conceito.strip();fonte=fonte.strip()
+        if not conceito or len(conceito)>160 or not fonte or len(fonte)>1000:raise ValueError('Informe conceito e fonte válidos.')
+        # Garante que a fotografia não mudou desde a investigação.
+        ref=self.faces[i]['referencia'];rel=PureWindowsPath(ref['arquivo'])
+        if rel.is_absolute() or rel.drive or '..' in rel.parts:raise ValueError('Caminho inválido')
+        p=self.base.joinpath(*rel.parts).resolve()
+        if not p.is_relative_to(self.base.resolve()):raise ValueError('Imagem fora do acervo')
+        h=hashlib.sha256()
+        with p.open('rb') as f:
+            for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+        if h.hexdigest()!=sha:raise ValueError('Fotografia mudou. Reexecute a investigação antes de registrar pistas.')
+        arq=self.base/'ANCORAS_SEMANTICAS.json'
+        if arq.is_file() and arq.stat().st_size>2_000_000:raise ValueError('Arquivo de pistas excede limite')
+        rows=json.loads(arq.read_text(encoding='utf8')) if arq.is_file() else []
+        if not isinstance(rows,list):raise ValueError('Arquivo de pistas inválido; original preservado.')
+        row=dict(sha256=sha,caixas=bs,conceito=conceito,fonte=fonte,revisado_usuario=True)
+        if row in rows:return False
+        if len(rows)>=500:raise ValueError('Limite de 500 pistas atingido.')
+        rows.append(row);gravar(arq,rows);return True
