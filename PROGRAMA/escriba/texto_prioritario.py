@@ -80,7 +80,7 @@ def buscar(caps,faces,cancelar,progresso,db):
     return pares,n
 
 
-def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s:None):
+def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s:None, db=None, chave_cache=None):
     """Propostas de variantes, sem modificar grupos, tokens ou âncoras existentes.
 
     Usa descritores 12x12 já extraídos: pequenas deformações afins e
@@ -104,7 +104,7 @@ def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s
     total=len(alvos)
     if not refs or not alvos:return dict(estado='executado_exploratorio',alvos=total,avaliados=0,propostas=[],ambiguos=0,sem_suporte=0,nota='Sem alvos ou referências elegíveis.')
     refs.sort()
-    mat=np.ascontiguousarray([descr[k] for k,_,_ in refs])
+    mat=np.ascontiguousarray([descr[k] for k,_,_ in refs]);somas=mat.sum(axis=1)
     # A mesma transformação vale para ambas as comparações de suporte.
     transforms=[('original',lambda z:z)]
     for ang in (-7,7):
@@ -119,13 +119,28 @@ def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s
     transforms.extend([('traco_mais_grosso',lambda z:.8*z+.2*cv2.dilate(z,kernel)),('traco_mais_fino',lambda z:.8*z+.2*cv2.erode(z,kernel))])
     # Custos exploratórios fixados; não representam probabilidades.
     limiar=.24;margem=.05
-    propostas=[];ambiguos=0;sem_suporte=0;avaliados=0
-    for k in alvos:
-        if cancelar():return dict(estado='pausado',alvos=total,avaliados=avaliados)
+    propostas=[];ambiguos=0;sem_suporte=0;avaliados=0;retomadas=0;pendentes=[];anteriores={}
+    if db is not None and chave_cache:
+        db.execute('CREATE TABLE IF NOT EXISTS variantes(chave TEXT, alvo INTEGER, resultado TEXT, PRIMARY KEY(chave,alvo))')
+        anteriores=dict(db.execute('SELECT alvo,resultado FROM variantes WHERE chave=?',(chave_cache,)))
+    def salvar():
+        if db is not None and chave_cache and pendentes:
+            with db:db.executemany('INSERT OR REPLACE INTO variantes VALUES(?,?,?)',pendentes)
+        pendentes.clear()
+    for pos,k in enumerate(alvos):
+        if cancelar():
+            salvar();return dict(estado='pausado',alvos=total,avaliados=avaliados,retomadas=retomadas)
+        if pos in anteriores:
+            v=json.loads(anteriores[pos]);avaliados+=1;retomadas+=1
+            if v=='ambiguo':ambiguos+=1
+            elif v=='sem_suporte':sem_suporte+=1
+            else:propostas.append(v)
+            continue
         z=descr[k].reshape(12,12);best={}
         for nome,fn in transforms:
             q=fn(z).ravel()
-            dist=np.abs(mat-q).sum(axis=1)/np.maximum(1e-6,np.maximum(mat,q).sum(axis=1))
+            l1=np.abs(mat-q).sum(axis=1)
+            dist=2*l1/np.maximum(2e-6,somas+q.sum()+l1)
             # Retém dois suportes de faces diferentes para cada grupo, por transformação.
             by=defaultdict(dict)
             for idx in np.flatnonzero(dist<=limiar+margem):
@@ -139,15 +154,20 @@ def investigar_variantes(caps, grupos, cancelar=lambda:False, progresso=lambda s
                 if g not in best or cost<best[g][0]:best[g]=(cost,nome,a,b)
         rank=sorted(best.items(),key=lambda p:(p[1][0],p[0]))
         avaliados+=1
-        if not rank or rank[0][1][0]>limiar:sem_suporte+=1
-        elif len(rank)>1 and rank[1][1][0]-rank[0][1][0]<margem:ambiguos+=1
+        if not rank or rank[0][1][0]>limiar:sem_suporte+=1;v='sem_suporte'
+        elif len(rank)>1 and rank[1][1][0]-rank[0][1][0]<margem:ambiguos+=1;v='ambiguo'
         else:
             g,(d,nome,a,b)=rank[0]
-            propostas.append(dict(captura=k[0],caixa=list(k[1]),grupo_candidato=g,transformacao=nome,custo=round(d,6),
+            v=dict(captura=k[0],caixa=list(k[1]),grupo_candidato=g,transformacao=nome,custo=round(d,6),
                 margem=round(rank[1][1][0]-d,6) if len(rank)>1 else None,
-                suportes=[dict(captura=v[1][0],caixa=list(v[1][1]),face_candidata=v[2],custo=round(v[0],6)) for v in (a,b)],confirmado=False,significado=None))
+                suportes=[dict(captura=v[1][0],caixa=list(v[1][1]),face_candidata=v[2],custo=round(v[0],6)) for v in (a,b)],confirmado=False,significado=None)
+            propostas.append(v)
+        if db is not None and chave_cache:
+            pendentes.append((chave_cache,pos,json.dumps(v,separators=(',',':'))))
+            if len(pendentes)>=64:salvar()
         if avaliados%64==0:progresso(f'Variantes caligráficas: {avaliados}/{total} componentes')
-    return dict(estado='executado_exploratorio',alvos=total,avaliados=avaliados,propostas=propostas,ambiguos=ambiguos,sem_suporte=sem_suporte,
+    salvar()
+    return dict(estado='executado_exploratorio',alvos=total,avaliados=avaliados,retomadas=retomadas,propostas=propostas,ambiguos=ambiguos,sem_suporte=sem_suporte,
         limiar=limiar,margem_minima=margem,transformacoes=[n for n,_ in transforms],
         nota='Candidatos de semelhança gráfica em descritores de baixa resolução; não são novos tokens confirmados. Margem apenas entre grupos com dois suportes. Não inclui componentes sem descritor. Faces candidatas não garantem independência física.')
 
@@ -227,7 +247,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     vkey='1:'+chave_correlacao
     vr=r.get('variantes_caligraficas',{})
     if vr.get('chave')!=vkey or vr.get('estado')!='executado_exploratorio':
-        vr=investigar_variantes([dict(c,face_candidata=faces[c['id']]) for c in caps],r['grupos'],cancelar,progresso)
+        with closing(sqlite3.connect(out/'texto_prioritario.sqlite3',timeout=30)) as db:
+            vr=investigar_variantes([dict(c,face_candidata=faces[c['id']]) for c in caps],r['grupos'],cancelar,progresso,db,vkey)
         if cancelar() or vr.get('estado')=='pausado':return dict(estado='pausado')
         vr['chave']=vkey
     r['variantes_caligraficas']=vr
