@@ -5,7 +5,7 @@ from pathlib import Path
 from queue import Queue, Empty
 from escriba.retroativo import executar as executar_motor, SAIDA, inventario
 from escriba.reconciliacao_automatica import reconciliar, fontes, atomic
-from escriba.runtime_paths import acervos, raiz_usuario, icone, logs
+from escriba.runtime_paths import acervos, raiz_usuario, icone, logs, acervo_pesquisado, guardar_preferencias
 from escriba.tema import aplicar,GOLD
 from escriba.correlacao_textual import executar as aprofundar
 from escriba.texto_prioritario import executar as priorizar
@@ -14,6 +14,8 @@ from escriba.exportacao import exportar,repositorio
 import os
 
 def base_padrao():
+    preferido=acervo_pesquisado()
+    if preferido and next(fontes(preferido),None) is not None:return preferido
     for base in acervos():
         if (base/'PROCESSAR').is_dir() and next(fontes(base),None) is not None:return base
     return None
@@ -91,7 +93,7 @@ def abrir(parent=None, pasta=None):
     from tkinter import ttk, filedialog, messagebox
     w=tk.Toplevel(parent) if parent is not None else tk.Tk()
     w.withdraw()
-    w.title('ESCRIBA | Investigação automática');w.geometry('1110x740');w.minsize(950,650)
+    w.title('ESCRIBA | Investigação automática');w.geometry('1190x820');w.minsize(1000,720)
     aplicar(w)
     if icone():
         try:w.iconbitmap(default=str(icone()))
@@ -108,8 +110,16 @@ def abrir(parent=None, pasta=None):
     row=ttk.Frame(box);row.pack(fill='x');ent=ttk.Entry(row,textvariable=origem);ent.pack(side='left',fill='x',expand=True)
     def escolher():
         p=filedialog.askdirectory(parent=w,initialdir=origem.get() or str(Path.home()))
-        if p:origem.set(p);ler_anterior()
+        if p:origem.set(p);guardar_preferencias(acervo=p);ler_anterior()
     pick=ttk.Button(row,text='Selecionar pasta',command=escolher);pick.pack(side='left',padx=6)
+    destvar=tk.StringVar(master=w,value=str(repositorio() or ''))
+    dr=ttk.Frame(box);dr.pack(fill='x',pady=(5,0))
+    ttk.Label(dr,text='Pasta externa de resultados:').pack(side='left')
+    ttk.Entry(dr,textvariable=destvar,state='readonly').pack(side='left',fill='x',expand=True,padx=6)
+    def escolher_destino():
+        p=filedialog.askdirectory(parent=w,title='Escolha a pasta externa de resultados',initialdir=destvar.get() or str(Path.home()))
+        if p:guardar_preferencias(destino=p);destvar.set(p)
+    destino_btn=ttk.Button(dr,text='Escolher destino',command=escolher_destino);destino_btn.pack(side='left')
     row2=ttk.Frame(box);row2.pack(fill='x',pady=8);ttk.Label(row2,text='Amostragem de vídeo (segundos):').pack(side='left');spin=ttk.Spinbox(row2,from_=.25,to=60,increment=.25,textvariable=intervalo,width=7);spin.pack(side='left',padx=8)
     chk=ttk.Checkbutton(row2,text='Repetir tarefas com erro',variable=retry);chk.pack(side='left')
     ttk.Label(box,text='02  Mesa de investigação',style='Section.TLabel').pack(anchor='w')
@@ -153,11 +163,11 @@ def abrir(parent=None, pasta=None):
         try:
             repo=repositorio()
             if repo is None:
-                path=filedialog.askdirectory(parent=w,title='Selecione a raiz do clone ESCRIBA')
+                path=filedialog.askdirectory(parent=w,title='Selecione a pasta externa de resultados')
                 if not path:return
-                repo=Path(path)
+                repo=Path(path);guardar_preferencias(destino=str(repo));destvar.set(str(repo))
             dest=exportar(Path(origem.get()),repo)
-            messagebox.showinfo('Exportação local concluída',f'Relatórios copiados para:\n{dest}\n\nFaça Commit e Push no GitHub Desktop após revisar.',parent=w)
+            messagebox.showinfo('Exportação local concluída',f'Relatórios copiados para:\n{dest}\n\nRevise os arquivos antes de compartilhar.',parent=w)
         except Exception as e:messagebox.showerror('ESCRIBA',str(e),parent=w)
     def ler_anterior():
         try:
@@ -174,9 +184,11 @@ def abrir(parent=None, pasta=None):
             p=Path(origem.get().strip()).expanduser();i=float(intervalo.get().replace(',','.'));r=retry.get()
             if not origem.get().strip() or not p.is_dir() or not .25<=i<=60:raise ValueError('Escolha uma pasta e um intervalo de 0,25 a 60 segundos.')
         except (ValueError,OSError) as e:messagebox.showerror('ESCRIBA',str(e),parent=w);return
+        guardar_preferencias(acervo=str(p.resolve()))
+        st['modo']='linguística' if apenas_correlacao else 'completa'
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='disabled')
-        pause.configure(state='normal');status.configure(text='Inventariando fontes…')
+        for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='disabled')
+        pause.configure(state='normal');status.configure(text='Retomando pesquisa linguística…' if apenas_correlacao else 'Inventariando fontes…')
         def run():
             try:
                 if apenas_correlacao:
@@ -214,7 +226,7 @@ def abrir(parent=None, pasta=None):
             messagebox.showinfo('ESCRIBA','Já existe um acervo local preparado. Ele será reutilizado.',parent=w)
             origem.set(str(dst));return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='disabled')
         pause.configure(state='normal')
         def run():
             try:
@@ -239,7 +251,7 @@ def abrir(parent=None, pasta=None):
                 t,v=q.get_nowait()
                 if t=='status':registrar_status(v);continue
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
-                for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='normal')
+                for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
@@ -257,12 +269,20 @@ def abrir(parent=None, pasta=None):
                             else:w.bell()
                         except Exception:w.bell()
                         msg=texto+'\n\nResultados: '+str(Path(origem.get())/SAIDA)
-                        if v.get('exportacao_local'):msg+='\nExportado para: '+v['exportacao_local']+'\nCommit e Push ainda necessários.'
+                        if v.get('exportacao_local'):msg+='\nCópia externa: '+v['exportacao_local']+'\nRevise antes de compartilhar.'
                         if v.get('aviso_exportacao'):msg+='\nExportação pendente: '+v['aviso_exportacao']
                         l=v.get('linguistica',{})
-                        if l:msg+='\nLinguística: '+l.get('estado','')+' | linhas provisórias: '+str(l.get('linhas_provisorias',0))+' | pendências: '+str(len(l.get('pendencias',[])))
+                        if l:
+                            msg+='\nLinguística: '+str(l.get('linhas_provisorias',0))+' linhas provisórias | '+str(l.get('retomadas',0))+' etapas reaproveitadas.'
+                            for pend in l.get('pendencias',[]):msg+='\n• '+str(pend.get('tarefa',''))+': '+str(pend.get('motivo',''))
+                        if v.get('erros'):msg+='\nErros registrados: '+str(len(v['erros']))
                         msg+='\n\nFila automática concluída; hipóteses não são traduções confirmadas.'
-                        messagebox.showinfo('ESCRIBA — Investigação concluída',msg,parent=w)
+                        titulo='Pesquisa linguística encerrada' if st.get('modo')=='linguística' else 'Análise completa encerrada'
+                        if v['estado']=='fila_esgotada_com_pendencias':messagebox.showwarning('ESCRIBA — '+titulo+' com pendências',msg,parent=w)
+                        else:messagebox.showinfo('ESCRIBA — '+titulo,msg,parent=w)
+                    else:
+                        bar.configure(mode='determinate',maximum=100,value=0)
+                        messagebox.showinfo('ESCRIBA — Pesquisa pausada','Checkpoints preservados. Retome pela mesma pasta.',parent=w)
 
         except Empty:pass
         w.after(150,poll)
@@ -276,7 +296,7 @@ def abrir(parent=None, pasta=None):
     extras=ttk.Frame(box);extras.pack(fill='x',pady=4)
     deep=ttk.Button(extras,text='Continuar pesquisa linguística',command=lambda:iniciar(True));deep.pack(side='left')
     ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
-    exp=ttk.Button(extras,text='Exportar resultados para o GitHub local',command=exportar_resultados);exp.pack(side='left')
+    exp=ttk.Button(extras,text='Exportar resultados',command=exportar_resultados);exp.pack(side='left')
     w.btn_exportar=exp;w.btn_aprofundar=deep
     ler_anterior()
     w.protocol('WM_DELETE_WINDOW',fechar)
