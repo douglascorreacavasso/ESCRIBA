@@ -49,3 +49,42 @@ def linhas_pagina(lab,b,p):
         k=lookup.get(p+'/'+s['id'])
         if k:linhas[(s['bloco'],s['linha'])].append((s['bbox'][0],k))
     return [[k for _,k in sorted(l)] for l in linhas.values()]
+
+
+def referencias_embutidas():
+    """Amostras históricas locais, com proveniência e sem dependência de rede."""
+    p=Path(__file__).with_name('referencias_base.json')
+    if not p.is_file():return
+    d=json.loads(p.read_text(encoding='utf8'))
+    for row in d['referencias']:
+        meta={k:v for k,v in row.items() if k!='texto'}
+        txt=row['texto']
+        yield meta,txt,hashlib.sha256(txt.encode('utf8')).hexdigest()
+
+def comparar_amostras(linhas,refs,cancelar=lambda:False):
+    """Compara inventário/frequência em janelas de mesmo tamanho, sem identificar idioma."""
+    n=sum(map(len,linhas))
+    if n<100:return dict(estado='aguarda_evidencia',motivo='Menos de 100 unidades agrupadas',unidades=n)
+    from statistics import median
+    # Janela de até 512 unidades; posições não são selecionadas pelo resultado.
+    tamanho=min(512,n)
+    def janelas(ls):
+        flat=[t for l in ls for t in l]
+        if len(flat)<tamanho:return []
+        max_start=len(flat)-tamanho
+        starts=sorted(set(round(max_start*i/7) for i in range(8)))
+        # O perfil usado aqui é somente unigramas; não cria bigramas através de linhas.
+        return [perfil([flat[i:i+tamanho]]) for i in starts]
+    alvo=janelas(linhas)
+    rows=[]
+    for m,txt,h in refs:
+        if cancelar():return dict(estado='pausado')
+        ref=janelas(texto_linhas(txt))
+        if not ref:
+            rows.append(dict(idioma=m['idioma'],escrita=m['escrita'],tipo=m.get('tipo','não especificado'),sha256=h,estado='amostra_insuficiente'))
+            continue
+        ds=[sum(abs(a-b) for a,b in zip(p['faixas'],q['faixas']))/2 for p in alvo for q in ref]
+        rows.append(dict(idioma=m['idioma'],escrita=m['escrita'],tipo=m.get('tipo','não especificado'),fonte=m['fonte'],sha256=h,estado='comparado',distancia_mediana=median(ds),distancia_min=min(ds),distancia_max=max(ds),janelas_referencia=len(ref),tipos_mediana=median([x['tipos'] for x in ref]),entropia_mediana=median([x['entropia'] for x in ref])))
+    rows.sort(key=lambda x:(x['estado']!='comparado',x.get('distancia_mediana',2),x['idioma']))
+    return dict(estado='executado_exploratorio' if any(x['estado']=='comparado' for x in rows) else 'aguarda_evidencia',unidades=n,tamanho_janela=tamanho,janelas_alvo=len(alvo),tipos_alvo_mediana=median([x['tipos'] for x in alvo]),entropia_alvo_mediana=median([x['entropia'] for x in alvo]),comparacoes=rows,sistema_identificado=None,idioma_identificado=None,
+      aviso='Distância de frequências ordenadas em amostras de igual tamanho. Não mede semelhança de glifos, gramática ou significado. As janelas podem se sobrepor; não são intervalos de confiança. Glifos candidatos, letras e caracteres Han não são unidades necessariamente equivalentes. Referências literárias pequenas e desbalanceadas; não classifica a escrita nem o idioma.')
