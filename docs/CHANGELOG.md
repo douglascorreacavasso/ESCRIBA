@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.7
+- Leitor do acervo automático: seleção por caixa, destaque e linhas entre ocorrências gráficas na mesma imagem, navegação para outras ocorrências e registro de pistas semânticas no formato existente. A associação requer confirmação do usuário e verificação SHA-256 da foto. Não confirma tradução. A visualização continua 2D.
+- Cache da correlação prioritária final por hash das entradas e versão dos motores; a mudança da reconciliação invalida apenas esse cache. Preservadas as extrações e demais checkpoints.
+- Diagnóstico de cobertura: 2.255 componentes agrupados, 2.734 sem grupo e 1.410 quebras espaciais na execução real recebida; são categorias diferentes. Indicadores separados na central.
+- Versão 2.4.6 homologada e publicada (inclui inferência real CPU, pacote de IA, biblioteca automática e reparo seletivo); nova homologação 2.4.7 acionada. GPU física, visualização 3D e decifração real ainda pendentes.
+
 # ESCRIBA 2.4.6 — correções de integração e interface
 - Auditoria dos relatórios reais: 1.445 linhas, 2.255 unidades agrupadas, 4.144 lacunas, 697 tipos observados, cinco sequências; seis tarefas retomadas e dois bloqueios explícitos (transcrição e âncoras). Nenhuma tradução validada.
 - Biblioteca principal passa a exibir o manuscrito automático, referências, vistas, detalhes sem referência e marcações sobre a imagem de referência, sem criar cópias ou afirmar ordem física. Navegação 2D; livro 3D e edição de âncoras ainda pendentes.
