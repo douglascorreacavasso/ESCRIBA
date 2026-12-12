@@ -7,11 +7,13 @@ from escriba.navegacao import navegar
 from escriba.tema import aplicar,INK,PAPER,PANEL,GOLD,TEAL
 from PIL import Image, ImageTk
 from escriba.laboratorio import Laboratorio
+from escriba.livro_pesquisado import LivroPesquisado
+from escriba.runtime_paths import raiz_usuario
 
 class App(tk.Tk):
     def __init__(self):
         super().__init__(); self.title('ESCRIBA 2.4.6 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
-        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
+        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
@@ -21,6 +23,7 @@ class App(tk.Tk):
         ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
         ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
         ttk.Button(bar,text='Retomar mesa',command=self.retomar_mesa).pack(side='right',padx=4)
+        ttk.Button(bar,text='Dados locais',command=self.abrir_dados_locais).pack(side='right',padx=4)
         tools=ttk.Frame(self,padding=(8,0));tools.pack(fill='x')
         for text,cmd in [('Novo livro',self.novo),('Importar fotos',self.importar),('Agrupar',self.agrupar),('Desfazer',self.undo),('Tutorial',self.ajuda),('Estrutura',self.estrutura),('Fotos da página',self.fotos),('Quadros',self.quadros)]:
             ttk.Button(tools,text=text,command=cmd).pack(side='left',padx=2)
@@ -41,6 +44,8 @@ class App(tk.Tk):
         for name,delta in [('−',-0.2),('+',0.2)]:ttk.Button(controls,text=name,command=lambda d=delta:self.changezoom(d)).pack(side='left')
         ttk.Button(controls,text='Identificar página',command=self.identificar_pagina).pack(side='left',padx=3)
         ttk.Button(controls,text='Plano de novas fotos',command=self.plano_fotos).pack(side='left',padx=3)
+        ttk.Button(controls,text='◀',command=lambda:self.folhear(-1)).pack(side='left',padx=2)
+        ttk.Button(controls,text='▶',command=lambda:self.folhear(1)).pack(side='left',padx=2)
         self.canvas=tk.Canvas(page,bg='#d9cbb1');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
         sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
         alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Léxico e símbolos')
@@ -80,7 +85,38 @@ class App(tk.Tk):
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
         menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
         self.status=ttk.Label(self,text='ESCRIBA 2.4.6  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+        self.bind('<FocusIn>',self.atualizar_biblioteca_ao_voltar,add='+')
         self.refresh()
+    def atualizar_biblioteca_ao_voltar(self,e):
+        if e.widget is self and not self.modo_auto:
+            try:
+                if self.pesquisado is None:self.carregar_acervo_pesquisado()
+            except (OSError,ValueError,KeyError,TypeError):pass
+    def carregar_acervo_pesquisado(self):
+        try:self.pesquisado=LivroPesquisado()
+        except (OSError,ValueError,KeyError,TypeError):return
+        if '@acervo' not in self.ids:
+            self.ids.insert(0,'@acervo');self.books.insert(0,'Manuscrito investigado • acervo automático')
+        if not self.b:
+            self.books.selection_clear(0,'end');self.books.selection_set(0);self.selbook()
+    def folhear(self,d):
+        if self.modo_auto and self.pesquisado:
+            i=max(0,min(len(self.pesquisado.faces)-1,(self.face_auto or 0)+d))
+            if not self.pesquisado.faces:return
+            self.pages.selection_clear(0,'end');self.pages.selection_set(i);self.pages.see(i);self.selpage()
+        elif self.b and self.pids:
+            i=max(0,min(len(self.pids)-1,(self.pids.index(self.p) if self.p in self.pids else 0)+d))
+            self.pages.selection_clear(0,'end');self.pages.selection_set(i);self.pages.see(i);self.selpage()
+    def abrir_dados_locais(self):
+        from escriba.runtime_paths import acervo_pesquisado
+        from tkinter import messagebox
+        p=acervo_pesquisado()
+        if p and (p/'_ESCRIBA_RETROATIVO').is_dir():p=p/'_ESCRIBA_RETROATIVO'
+        else:p=raiz_usuario();p.mkdir(parents=True,exist_ok=True)
+        if sys.platform=='win32':os.startfile(str(p))
+        else:
+            import subprocess
+            subprocess.Popen(['open' if sys.platform=='darwin' else 'xdg-open',str(p)])
     def retomar_mesa(self):
         from escriba.tela_mesa_traducao import abrir
         base=self.lab.base.parent/'mesas'/'avulsas';base.mkdir(parents=True,exist_ok=True)
@@ -110,6 +146,8 @@ class App(tk.Tk):
         if getattr(self,'_investigador',None) is not None and self._investigador.winfo_exists():
             self._investigador.lift();self._investigador.focus_force();return
         self._investigador=self.navegar(lambda:abrir(self,self.lab.base/self.b if self.b else self.lab.base))
+        if self._investigador:
+            self._investigador.bind('<Destroy>',lambda e:self.after_idle(self.refresh) if e.widget is self._investigador else None,add='+')
     def grafo_investigativo(self):
         from escriba.tela_grafo_investigativo import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
@@ -129,13 +167,23 @@ class App(tk.Tk):
     def refresh(self):
         self.ids=self.lab.livros();self.books.delete(0,'end')
         for b in self.ids:self.books.insert('end',self.lab.livro(b)['nome'])
+        self.carregar_acervo_pesquisado()
         if self.b in self.ids:self.books.selection_set(self.ids.index(self.b));self.loadpages()
     def novo(self):
         n=simpledialog.askstring('Novo livro','Nome do livro')
         if n:self.safe(lambda:self.create(n))
-    def create(self,n):self.b=self.lab.novo(n);self.p=None;self.refresh()
+    def create(self,n):self.modo_auto=False;self.b=self.lab.novo(n);self.p=None;self.refresh()
     def selbook(self,e=None):
-        if self.books.curselection():self.b=self.ids[self.books.curselection()[0]];self.p=None;self.loadpages();self.canvas.delete('all')
+        if not self.books.curselection():return
+        b=self.ids[self.books.curselection()[0]]
+        if b=='@acervo':
+            self.modo_auto=True;self.b=None;self.p=None;self.g=None;self.face_auto=None
+            self.pages.delete(0,'end');self.groups.delete(0,'end');self.members.delete(0,'end');self.canvas.delete('all')
+            for i in range(len(self.pesquisado.faces)):self.pages.insert('end',self.pesquisado.nome(i))
+            self.status.configure(text=f'Acervo automático • {len(self.pesquisado.faces)} grupos candidatos / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
+            if self.pesquisado.faces:self.pages.selection_set(0);self.selpage()
+            return
+        self.modo_auto=False;self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
     def loadpages(self):
         self.pids=self.lab.paginas(self.b);self.pages.delete(0,'end')
         for p in self.pids:
@@ -290,9 +338,17 @@ class App(tk.Tk):
             self.result.insert('end',json.dumps(a,ensure_ascii=False,indent=2))
         self.safe(work)
     def selpage(self,e=None):
-        if self.pages.curselection():self.p=self.pids[self.pages.curselection()[0]];self.preview();self.analise()
+        if not self.pages.curselection():return
+        if self.modo_auto:self.face_auto=self.pages.curselection()[0];self.preview();self.analise();return
+        self.p=self.pids[self.pages.curselection()[0]];self.preview();self.analise()
     def changezoom(self,d):self.zoom=max(.2,min(4,self.zoom+d));self.preview()
     def preview(self):
+        if self.modo_auto and self.face_auto is not None:
+            try:
+                im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',(int(850*self.zoom),int(1400*self.zoom)))
+                self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
+            except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e))
+            return
         if not self.p:return
         path=self.lab.base/self.b/self.p/(self.stage.get()+'.png')
         if not path.exists():return self.status.configure(text='Etapa não disponível nesta versão da página.')
@@ -323,6 +379,8 @@ class App(tk.Tk):
         if self.b:self.safe(lambda:(self.lab.desfazer(self.b),self.loadgroups(),self.analise()))
     def analise(self):
         self.result.delete('1.0','end')
+        if self.modo_auto and self.face_auto is not None:
+            self.result.insert('end',self.pesquisado.texto(self.face_auto));return
         if not self.p:return
         a=self.lab.analise(self.b,self.p);self.result.insert('end','TRANSCRIÇÃO POR PISTAS (□ = desconhecido)\n'+a['transcricao']+'\n\nFREQUÊNCIAS\n'+str(a['frequencias'])+'\n\nRELAÇÕES DE VIZINHANÇA\n')
         for e in a['arestas']:self.result.insert('end',f"{e['origem']} → {e['destino']}: {e['contagem']}\n")
