@@ -9,7 +9,7 @@ TEAL='#275b59'
 
 def aplicar(root):
     root.configure(bg=PAPER)
-    root.option_add('*Font','Segoe UI 10')
+    root.option_add('*Font','{Segoe UI} 10')
     root.option_add('*Listbox.background',PANEL)
     root.option_add('*Listbox.foreground',INK)
     root.option_add('*Listbox.selectBackground',TEAL)
