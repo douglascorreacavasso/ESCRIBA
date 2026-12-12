@@ -27,6 +27,7 @@ def acervos():
     for p in Path(__file__).resolve().parents:yield p/'TREINAMENTO'/'ACERVO'
     for p in Path(sys.executable).resolve().parents:yield p/'TREINAMENTO'/'ACERVO'
     for clone in clones():yield clone/'TREINAMENTO'/'ACERVO'
+    yield raiz_usuario()/'ACERVO_OFICIAL'
 
 def icone():
     for p in (Path(__file__).resolve().parents[1]/'empacotamento'/'escriba.ico',Path(__file__).resolve().parents[1]/'escriba.ico'):
