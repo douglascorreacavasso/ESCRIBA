@@ -27,6 +27,7 @@ with tempfile.TemporaryDirectory() as td:
     c=la.load(out/'CORPUS_PROVISORIO.json');assert all(x['tokens']==['A',None,'C'] for x in c['linhas']),c
     assert r['etapas']['frequencias']['motivos']==[],r
     assert r['etapas']['validacao']['estado']=='aguarda_evidencia'
+    assert r['referencias_embutidas']==5 and r['referencias_unicas']==5
     assert la.executar(base,out)['retomadas']==6
     assert la.executar(base,out,lambda:True)['estado']=='pausado'
     cc={'linhas':[{'tokens':['A','B','A','B','A','B'],'face_candidata':f'F{i}','rotulos':[]} for i in range(20)]}
@@ -55,4 +56,17 @@ with tempfile.TemporaryDirectory() as td:
     assert investigar_corpus({'linhas':linhas},lambda:True)['estado']=='pausado'
     for l in linhas:l['tokens']=['A','B','C','D']*5
     assert investigar_corpus({'linhas':linhas})['estado']=='aguarda_evidencia'
+    from escriba.lingua import referencias_embutidas,comparar_amostras,texto_linhas
+    refs=list(referencias_embutidas())
+    assert len(refs)==5 and len({h for _,_,h in refs})==5
+    assert {m['id'] for m,_,_ in refs}=={'pt','en','de','fr','zh'}
+    assert all(m['blob_sha'] and m['licenca'] and sum(map(len,texto_linhas(t)))>=4000 for m,t,_ in refs)
+    assert all('\ufffd' not in t for _,t,_ in refs)
+    amostra=[x for l in texto_linhas(refs[0][1]) for x in l][:512]
+    comp=comparar_amostras([amostra],refs)
+    assert comp['tamanho_janela']==512 and comp['idioma_identificado'] is None and comp['sistema_identificado'] is None
+    assert len(comp['comparacoes'])==5
+    assert next(x for x in comp['comparacoes'] if x['idioma']==refs[0][0]['idioma'])['distancia_min']<1e-12
+    assert comparar_amostras([amostra],refs,lambda:True)['estado']=='pausado'
+    assert comparar_amostras([['A']],refs)['estado']=='aguarda_evidencia'
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
