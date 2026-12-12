@@ -64,3 +64,17 @@ other=cap('q','F3',np.flip(z,axis=0).copy())
 assert not investigar_variantes([a,c,other],gs)['propostas']
 assert investigar_variantes(rows,gs,lambda:True)['estado']=='pausado'
 print('Variantes: suporte direto, ambiguidade, exclusão da própria face e pausa: OK')
+
+# Retomada de uma pesquisa interrompida, sem repetir o alvo concluído.
+with sqlite3.connect(':memory:') as db:
+    q2=cap('z','F6',z)
+    calls=[0]
+    def stop():
+        calls[0]+=1
+        return calls[0]>1
+    paused=investigar_variantes(rows+[q2],gs,stop,db=db,chave_cache='fixture')
+    assert paused['estado']=='pausado' and paused['avaliados']==1
+    resumed=investigar_variantes(rows+[q2],gs,db=db,chave_cache='fixture')
+    assert resumed['retomadas']==1 and resumed['avaliados']==2 and len(resumed['propostas'])==2
+    assert resumed['propostas']==investigar_variantes(rows+[q2],gs)['propostas']
+print('Checkpoint das variantes: OK')
