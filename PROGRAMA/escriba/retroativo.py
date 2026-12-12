@@ -30,6 +30,7 @@ def gravar(p,d):
 def inventario(base):
     for raiz,dirs,files in os.walk(base,followlinks=False):
         p=Path(raiz)
+        if p==base and (base/'PROCESSAR').is_dir():dirs[:]=[d for d in dirs if d in ('PROCESSAR','RESERVA')]
         dirs[:]=sorted(d for d in dirs if d!=SAIDA and not d.startswith('.') and not d.endswith('.tmp') and not (p/d).is_symlink())
         interna=any(x.startswith('p_') and len(x)==66 for x in (base.name,*p.relative_to(base).parts))
         for n in sorted(files):
@@ -86,7 +87,18 @@ def _executar(base,out,intervalo,cancelar,progresso,repetir):
         resultados.append({'id':k,'fonte':str(f.relative_to(base)),'sha256_fonte':ident,'frame':frame,'resultado':r})
         aviso(f"Capturas: {len(resultados)} | retomadas: {n_cache} | {f.name}" )
     with closing(abrir_db(out)) as db:
-        for tipo,f in inventario(base):
+        entradas=list(inventario(base))
+        ordem={}
+        arquivo=out/'RECONCILIACAO_FACES.json'
+        if arquivo.is_file():
+            try:
+                rr=json.loads(arquivo.read_text(encoding='utf8'))
+                for i,g in enumerate(rr.get('grupos',[])):ordem[g['referencia']['arquivo']]=(0,i)
+                for i,g in enumerate(rr.get('grupos',[])):
+                    for v in g['vistas']+g['detalhes']:ordem.setdefault(v['arquivo'],(1,i))
+            except (OSError,ValueError,KeyError,TypeError):ordem={}
+        entradas.sort(key=lambda x:(ordem.get(str(x[1].relative_to(base)),(2,0)),str(x[1])))
+        for tipo,f in entradas:
             if cancelar():break
             if tipo=='livro':livros.add(f);continue
             try:
