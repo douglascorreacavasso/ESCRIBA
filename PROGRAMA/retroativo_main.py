@@ -53,15 +53,19 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
 
 def fase_textos(base,out,z,cancelar,progresso):
     progresso('Etapa 4/5 — aprofundamento textual seletivo com checkpoints')
+    z.pop('linguistica',None)
+    pronto=False
     try:
         r=priorizar(base,out,cancelar,progresso)
         z['texto_prioritario']={k:v for k,v in r.items() if k not in ('grupos','sequencias')}
-        if r.get('estado')=='aguarda_evidencia' or r.get('erros'):z['estado']='fila_esgotada_com_pendencias'
+        pronto=r.get('estado')=='concluido_com_revisao'
+        if not pronto or r.get('erros'):z['estado']='fila_esgotada_com_pendencias'
     except Exception as e:
         z['erros'].append({'fase':'texto_prioritario','motivo':str(e)})
         z['estado']='fila_esgotada_com_pendencias'
-    if not cancelar():
+    if pronto and not cancelar():
         fase_linguistica(base,out,z,cancelar,progresso)
+    elif not cancelar():z['linguistica']={'estado':'aguarda_evidencia','motivo':'Fase textual não concluída nesta execução'}
     if cancelar():z['estado']='pausado'
 
 def fase_linguistica(base,out,z,cancelar,progresso):
@@ -110,10 +114,14 @@ def abrir(parent=None, pasta=None):
         v=tk.StringVar(master=w,value='—');metricas[label]=v
         ttk.Label(card,textvariable=v,style='Metric.TLabel').pack(anchor='w')
         ttk.Label(card,text=label,style='Card.TLabel').pack(anchor='w')
+    resumo_ling=tk.StringVar(master=w,value='Linguística: aguardando resultados')
+    ttk.Label(box,textvariable=resumo_ling,style='Muted.TLabel',wraplength=950).pack(anchor='w',pady=(4,0))
     def atualizar_metricas(v):
         rec=v.get('reconciliacao',{});corr=v.get('texto_prioritario') or v.get('correlacao_textual',{})
         for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
             metricas[label].set(str(valor) if valor is not None else '—')
+        l=v.get('linguistica',{});co=l.get('cobertura',{});et=l.get('etapas',{})
+        resumo_ling.set(f"Linguística: {len(et)} etapas registradas | {l.get('linhas_provisorias',0)} linhas provisórias | {co.get('tokens_identificados',0)} unidades agrupadas | {co.get('lacunas',0)} lacunas | {len(l.get('pendencias',[]))} bloqueios" if l else 'Linguística: aguardando resultados')
     status=ttk.Label(box,text='Acervo pronto para iniciar.' if base_padrao() else 'Se a base ainda não contém fotos, prepare o acervo de vídeos ou selecione a pasta original.',wraplength=790);status.pack(anchor='w',pady=8)
     bar=ttk.Progressbar(box,mode='indeterminate');bar.pack(fill='x')
     historico=tk.Text(box,height=5,wrap='word',state='disabled',font=('Consolas',9));historico.pack(fill='both',expand=True,pady=6)
