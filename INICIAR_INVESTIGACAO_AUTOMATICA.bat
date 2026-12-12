@@ -1,14 +1,10 @@
 @echo off
 setlocal
-cd /d "%~dp0PROGRAMA"
-if exist "dist\ESCRIBA_Investigador\ESCRIBA_Investigador.exe" (
-  "dist\ESCRIBA_Investigador\ESCRIBA_Investigador.exe" %*
-  exit /b
+set "EXE=%LOCALAPPDATA%\Programs\ESCRIBA\ESCRIBA.exe"
+if exist "%EXE%" (
+  start "" "%EXE%"
+  exit /b 0
 )
-if not exist ".venv\Scripts\python.exe" (
-  echo Instale primeiro com INSTALAR_WINDOWS.bat na raiz do ESCRIBA.
-  pause
-  exit /b 1
-)
-".venv\Scripts\python.exe" retroativo_main.py %*
-if errorlevel 1 pause
+echo ESCRIBA instalado nao foi localizado. Executando o instalador oficial.
+call "%~dp0INSTALAR_WINDOWS.bat"
+exit /b %errorlevel%
