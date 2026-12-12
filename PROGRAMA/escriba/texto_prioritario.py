@@ -6,6 +6,7 @@ from contextlib import closing
 import hashlib,json,os,sqlite3
 import cv2,numpy as np
 from .mesa_traducao import assinatura
+from .segmentacao_grafica import investigar as investigar_segmentacao_grafica
 from .retroativo import gravar
 from .correlacao_textual import caixa,correlacionar,VERSAO as V_CORRELACAO
 
@@ -339,5 +340,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     rec=recuperar_ausentes(base,caps,grupos,out,cancelar,progresso)
     if cancelar() or rec.get('estado')=='pausado':return dict(estado='pausado')
     r['recuperacao_descritores']=rec
+    seg=investigar_segmentacao_grafica(base,caps,grupos,out,cancelar,progresso)
+    if cancelar() or seg.get('estado')=='pausado':return dict(estado='pausado')
+    r['segmentacao_grafica']=seg
     gravar(out/'TEXTOS_PRIORITARIOS.json',r)
     return r

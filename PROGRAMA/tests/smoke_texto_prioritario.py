@@ -110,3 +110,30 @@ with tempfile.TemporaryDirectory() as td:
     assert not rr['descritores']
     assert recuperar_ausentes(base,caps,groups,out,lambda:True,lambda s:None)['estado']=='pausado'
 print('Recuperação exploratória de descritores e checkpoint: OK')
+
+# Segmentação gráfica: traços ligados, controle negativo e preservação das caixas.
+from escriba.segmentacao_grafica import propor,investigar as investigar_segmentacao_grafica
+im=np.full((80,160,3),255,np.uint8)
+cv2.rectangle(im,(25,15),(55,65),(0,0,0),4)
+cv2.rectangle(im,(105,15),(135,65),(0,0,0),4)
+cv2.line(im,(55,40),(105,40),(0,0,0),2)
+box=(.05,.05,.95,.95)
+x=propor(im,box)
+assert x['estado']=='cortes_candidatos' and len(x['alternativas'])<=3,x
+assert all(.35<v['corte_x']<.65 and not v['confirmado'] and v['significado'] is None for v in x['alternativas']),x
+assert all(v['caixas'][0][2]==v['caixas'][1][0] and v['caixas'][0][0]==box[0] and v['caixas'][1][2]==box[2] for v in x['alternativas'])
+assert propor(np.full_like(im,255),box)['estado']=='contraste_insuficiente'
+solid=np.full_like(im,255);cv2.rectangle(solid,(20,20),(140,60),(0,0,0),-1)
+assert not propor(solid,box)['alternativas']
+rr={'candidatos':[{'tipo':'texto','caixa':[0,0,1,1]},{'tipo':'indefinido','caixa':list(box)}],'descritores':[]}
+before=json.dumps(rr,sort_keys=True)
+with tempfile.TemporaryDirectory() as td:
+    base=Path(td);out=base/'resultados';out.mkdir();p=base/'a.png';cv2.imwrite(str(p),im)
+    h=hashlib.sha256(p.read_bytes()).hexdigest();caps=[dict(id='1:'+h+':imagem',sha256_fonte=h,resultado=rr)]
+    groups=[dict(referencia=dict(sha256=h,arquivo='a.png'))]
+    x=investigar_segmentacao_grafica(base,caps,groups,out)
+    y=investigar_segmentacao_grafica(base,caps,groups,out)
+    assert x['regioes_com_propostas']==1 and y['retomadas']==1 and x['itens']==y['itens'],(x,y)
+    assert investigar_segmentacao_grafica(base,caps,groups,out,lambda:True)['estado']=='pausado'
+assert json.dumps(rr,sort_keys=True)==before
+print('Cortes gráficos concorrentes, negativos e retomada: OK')

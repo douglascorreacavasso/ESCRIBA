@@ -1,3 +1,6 @@
+## Em desenvolvimento — segmentação gráfica concorrente
+- Investiga caixas textuais alongadas horizontalmente com projeções de Otsu e adaptativa gaussiana. Exige concordância global e vales locais nas duas máscaras, tinta e extensão vertical mínimas nas duas metades. Até três cortes alternativos espaçados; original preservado, sem incorporar ao corpus. Resultados detalhados em TEXTOS_PRIORITARIOS.json e resumo no painel, com checkpoint por captura no SQLite existente. Não substitui a segmentação estatística de sequências; ainda não investiga junções de fragmentos, cortes verticais de escrita em coluna ou validação linguística. Testes sintéticos acrescentados; sem homologação ou medição no livro real.
+
 ## Em desenvolvimento — recuperação de descritores ausentes
 - Segunda investigação independente da correlação: caixas textuais amplas sem descritor recebem binarização global de Otsu e adaptativa gaussiana. Consenso mínimo de IoU 0,75, contraste, ocupação e borda são filtros exploratórios, não calibrados. Resultados e motivos de rejeição em TEXTOS_PRIORITARIOS.json; resumo no painel e RELATORIO.json. Cache por captura e caixas no SQLite existente; não altera grupos, corpus, âncoras ou traduções. Testes sintéticos de recuperação, negativos, pausa, isolamento e retomada acrescentados. Sem medição no manuscrito ou homologação desta alteração ainda.
 
