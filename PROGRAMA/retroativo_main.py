@@ -60,7 +60,9 @@ def fase_textos(base,out,z,cancelar,progresso):
     pronto=False
     try:
         r=priorizar(base,out,cancelar,progresso)
-        z['texto_prioritario']={k:v for k,v in r.items() if k not in ('grupos','sequencias')}
+        z['texto_prioritario']={k:v for k,v in r.items() if k not in ('grupos','sequencias','variantes_caligraficas')}
+        vr=r.get('variantes_caligraficas',{})
+        z['texto_prioritario']['variantes_caligraficas']=dict({k:v for k,v in vr.items() if k!='propostas'},propostas=len(vr.get('propostas',[])))
         pronto=r.get('estado')=='concluido_com_revisao'
         if not pronto or r.get('erros'):z['estado']='fila_esgotada_com_pendencias'
     except Exception as e:
@@ -136,8 +138,8 @@ def abrir(parent=None, pasta=None):
         rec=v.get('reconciliacao',{});corr=v.get('texto_prioritario') or v.get('correlacao_textual',{})
         for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
             metricas[label].set(str(valor) if valor is not None else '—')
-        l=v.get('linguistica',{});co=l.get('cobertura',{});et=l.get('etapas',{});rz=l.get('raizes',{});se=l.get('semantica',{});dec=l.get('planejador',[]);ia=[x for x in dec if x.get('estado')=='ia_local']
-        resumo_ling.set(f"Linguística: {len(et)} etapas registradas | {l.get('linhas_provisorias',0)} linhas provisórias | {co.get('tokens_identificados',0)} unidades agrupadas | {co.get('componentes_sem_grupo',co.get('lacunas',0))} sem grupo | {co.get('quebras_espaciais','—')} quebras espaciais | {len(l.get('pendencias',[]))} bloqueios | raízes candidatas com novas formas: {rz.get('candidatos_com_repeticao_nova','—')} | pistas localizadas: {se.get('ancoras_aceitas','—')} | regiões para revisão: {se.get('candidatos_revisao','—')} | IA: {len(ia)} decisões ({ia[-1].get('backend','local') if ia else 'sem inferência nesta rodada'})" if l else 'Linguística: aguardando resultados')
+        vr=v.get('texto_prioritario',{}).get('variantes_caligraficas',{});l=v.get('linguistica',{});co=l.get('cobertura',{});et=l.get('etapas',{});rz=l.get('raizes',{});se=l.get('semantica',{});dec=l.get('planejador',[]);ia=[x for x in dec if x.get('estado')=='ia_local']
+        resumo_ling.set(f"Linguística: {len(et)} etapas registradas | {l.get('linhas_provisorias',0)} linhas provisórias | {co.get('tokens_identificados',0)} unidades agrupadas | {co.get('componentes_sem_grupo',co.get('lacunas',0))} sem grupo | {co.get('quebras_espaciais','—')} quebras espaciais | {vr.get('propostas','—')} variantes propostas (não incorporadas) | {len(l.get('pendencias',[]))} bloqueios | raízes candidatas com novas formas: {rz.get('candidatos_com_repeticao_nova','—')} | pistas localizadas: {se.get('ancoras_aceitas','—')} | regiões para revisão: {se.get('candidatos_revisao','—')} | IA: {len(ia)} decisões ({ia[-1].get('backend','local') if ia else 'sem inferência nesta rodada'})" if l else 'Linguística: aguardando resultados')
     status=ttk.Label(box,text='Acervo pronto para iniciar.' if base_padrao() else 'Se a base ainda não contém fotos, prepare o acervo de vídeos ou selecione a pasta original.',wraplength=790);status.pack(anchor='w',pady=8)
     bar=ttk.Progressbar(box,mode='indeterminate');bar.pack(fill='x')
     historico=tk.Text(box,height=5,wrap='word',state='disabled',font=('Consolas',9));historico.pack(fill='both',expand=True,pady=6)
