@@ -467,6 +467,11 @@ def principal():
         if len(sys.argv)>2 and sys.argv[1]=='--self-test-ui':
             app.update()
             assert app.btn_continuar.winfo_ismapped()
+            if os.environ.get('ESCRIBA_TEST_LIVRO'):
+                assert '@acervo' in app.ids and app.modo_auto and app.pages.size()>0
+                assert app.photo.width()>0 and app.face_auto is not None
+                assert app.pesquisado.confirmadas==0
+                app.folhear(1);app.update();assert app.face_auto is not None
             app.btn_continuar.invoke();app.update()
             w=app._investigador
             assert w.winfo_exists() and 'Investigação automática' in w.title()
