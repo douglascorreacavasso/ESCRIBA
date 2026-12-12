@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.3
+- Biblioteca offline de cinco amostras literárias históricas, com fontes e proveniência.
+- Comparação por janelas de tamanho equivalente; resultado único, sem duplicação do motor de perfis.
+- Checkpoint da validação separado para conservar as etapas anteriores; referências locais mantidas.
+- 2.4.2 aprovada em todos os testes automatizados previstos; homologação da 2.4.3 acionada. Nenhuma tradução confirmada.
+
 # ESCRIBA 2.4.2
 - Sexta tarefa linguística: segmentação concorrente por motivos aprendidos no treino; até três caminhos, cobertura na reserva e 19 controles por permutação.
 - Exclusão de linhas duplicadas entre partições e manutenção das lacunas; registro de evidências e limites.
