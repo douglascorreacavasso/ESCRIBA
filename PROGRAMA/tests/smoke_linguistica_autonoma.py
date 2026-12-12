@@ -69,4 +69,18 @@ with tempfile.TemporaryDirectory() as td:
     assert next(x for x in comp['comparacoes'] if x['idioma']==refs[0][0]['idioma'])['distancia_min']<1e-12
     assert comparar_amostras([amostra],refs,lambda:True)['estado']=='pausado'
     assert comparar_amostras([['A']],refs)['estado']=='aguarda_evidencia'
+    from escriba.gramatica import investigar_raizes
+    tr=[('F'+str(i),('L'+str(i),0),(str(i),'R','Z','S'+str(i)),('0','1','2','3')) for i in range(8)]
+    te=[('T',('L9',0),('N','R','Z','M'),('0','1','2','3')),('T2',('L10',0),tr[0][2],('0','1','2','3')),('T3',('L11',0),('R',None,'Z','M'),('0','1','2','3'))]
+    root=investigar_raizes(tr,te)
+    assert root['formas_reserva_excluidas']==1 and root['unidades_reserva_novas']==1
+    hit=next(x for x in root['candidatos'] if x['grupos']==['R','Z'])
+    assert hit['formas_treino']==8 and hit['formas_novas']==1 and hit['significado'] is None
+    assert hit['evidencias_reserva'][0]['simbolos']==['1','2']
+    assert investigar_raizes(tr,te,lambda:True)['estado']=='pausado'
+    assert investigar_raizes(tr,[])['estado']=='aguarda_evidencia'
+    try:investigar_raizes(tr,tr)
+    except ValueError:pass
+    else:raise AssertionError('Vazamento entre partições')
+    assert 'raizes_distribucionais' in g
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
