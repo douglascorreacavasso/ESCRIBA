@@ -2,6 +2,7 @@
 import hashlib, json, math, sqlite3, unicodedata
 from pathlib import Path
 from contextlib import closing
+from collections import defaultdict,Counter
 from .narrativas import normal
 
 
@@ -95,3 +96,74 @@ def avaliar(pasta,r):
             cs[c]['estado']={'pista':'pista_usuario_nao_confirmada','rejeitado':'rejeitado_usuario','incerto':'incerto_usuario'}[v['decisao']]
         out.append(dict(a,conceitos=list(cs.values()),historico=hist,significado=None,pronuncia=None))
     return dict(r,inscricoes=out)
+
+
+def investigar_corpus(corpus, ancoras, cancelar=lambda:False):
+    """Pistas semânticas localizadas, com busca de sequências sem atravessar lacunas.
+
+    A fonte é a referência declarada pelo usuário, não uma confirmação de leitura.
+    Não escreve no léxico revisado nem promove uma hipótese a tradução.
+    """
+    if not isinstance(ancoras,list) or len(ancoras)>500:
+        raise ValueError('Esperada lista de até 500 âncoras')
+    indice=defaultdict(list); linhas=[]
+    for l in corpus['linhas']:
+        if cancelar():return dict(estado='pausado')
+        ts=l['tokens'];bs=l['caixas']
+        if len(ts)!=len(bs):raise ValueError('Caixas e unidades incompatíveis')
+        sha=l['captura'].split(':')[1]
+        for i,b in enumerate(bs):
+            if b is not None and ts[i] is not None:
+                indice[chave(sha,b)].append((l,i))
+        linhas.append((sha,l))
+    hipoteses=defaultdict(list);rejeitadas=[];vistos=set()
+    for n,a in enumerate(ancoras):
+        if cancelar():return dict(estado='pausado')
+        try:
+            if not isinstance(a,dict):raise ValueError('Registro inválido')
+            sha=a['sha256'];cs=a['caixas'];conceito=normal(a['conceito'].strip());fonte=a['fonte'].strip()
+            if not conceito or len(conceito)>160 or not fonte or len(fonte)>1000:raise ValueError('Conceito ou fonte inválida')
+            if not isinstance(cs,list) or not 1<=len(cs)<=8:raise ValueError('Marque de 1 a 8 caixas contíguas')
+            if a.get('revisado_usuario') is not True:raise ValueError('Pista localizada ainda não revisada pelo usuário')
+            ids=[chave(sha,b) for b in cs]
+            if len(set(ids))!=len(ids):raise ValueError('Caixa repetida')
+            locais=[indice.get(k,[]) for k in ids]
+            if any(len(x)!=1 for x in locais):raise ValueError('Caixa ausente, ambígua ou sem grupo gráfico')
+            l,i=locais[0][0];ordem=sorted(x[0][1] for x in locais)
+            if any(x[0][0]['id']!=l['id'] for x in locais) or ordem!=list(range(ordem[0],ordem[0]+len(ids))):raise ValueError('Caixas não contíguas na mesma linha')
+            i=ordem[0];seq=tuple(l['tokens'][i:i+len(ids)])
+            if None in seq:raise ValueError('Lacuna na inscrição')
+            ident=digest([sha,sorted(ids),conceito,fonte])
+            if ident in vistos:continue
+            vistos.add(ident)
+            hipoteses[seq].append(dict(id=ident,conceito=conceito,fonte=fonte,sha256=sha,linha=l['id'],face_candidata=l['face_candidata'],caixas=l['caixas'][i:i+len(seq)],estado='pista_usuario_nao_confirmada'))
+        except (KeyError,ValueError,TypeError,AttributeError) as e:
+            rejeitadas.append(dict(indice=n,motivo=str(e)))
+    por_primeiro=defaultdict(list)
+    for k in hipoteses:por_primeiro[k[0]].append(k)
+    achados=defaultdict(list);totais=Counter();grupos=defaultdict(set)
+    for sha,l in linhas:
+        if cancelar():return dict(estado='pausado')
+        for i,t in enumerate(l['tokens']):
+            for k in por_primeiro.get(t,()):
+                if tuple(l['tokens'][i:i+len(k)])!=k:continue
+                caixas=l['caixas'][i:i+len(k)]
+                if any(b is None for b in caixas):continue
+                # Não usar outras fotos da mesma face candidata como novas evidências.
+                if l['face_candidata'] in {a['face_candidata'] for a in hipoteses[k]}:continue
+                totais[k]+=1;grupos[k].add(l['face_candidata'])
+                if len(achados[k])<30:
+                    achados[k].append(dict(sha256=sha,face_candidata=l['face_candidata'],linha=l['id'],caixas=caixas,rotulos=l.get('rotulos',[]),estado='correspondencia_grafica_nao_semantica'))
+    rows=[]
+    for k,hs in sorted(hipoteses.items()):
+        conceitos=sorted({a['conceito'] for a in hs})
+        rows.append(dict(sequencia=list(k),conceitos_candidatos=conceitos,ancoras=hs,
+            interpretacoes_concorrentes=len(conceitos)>1,ocorrencias_em_outros_grupos=totais[k],
+            grupos_candidatos_distintos=len(grupos[k]),ocorrencias=achados[k],
+            ocorrencias_omitidas=max(0,totais[k]-len(achados[k])),significado=None,confirmado=False))
+    return dict(estado='executado_exploratorio' if rows else 'aguarda_evidencia',
+        motivo=None if rows else 'Nenhuma pista semântica localizada elegível',
+        ancoras_recebidas=len(ancoras),ancoras_aceitas=len(vistos),rejeitadas=rejeitadas,
+        sequencias_ancoradas=len(rows),interpretacoes_concorrentes=sum(x['interpretacoes_concorrentes'] for x in rows),
+        hipoteses=rows,traducoes_confirmadas=0,
+        aviso='Pistas localizadas são declarações do usuário, não traduções confirmadas. Correspondência de sequência não transfere significado. Orientação espacial não validada; grupos candidatos podem representar a mesma face física.')
