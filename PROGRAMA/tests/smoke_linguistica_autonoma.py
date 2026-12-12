@@ -8,6 +8,7 @@ A=[.10,.20,.18,.30];B=[.20,.20,.28,.30];C=[.30,.20,.38,.30];L=[.08,.18,.40,.32]
 with tempfile.TemporaryDirectory() as td:
     base=Path(td);out=base/'_ESCRIBA_RETROATIVO';out.mkdir()
     ia.raiz_usuario=lambda:base
+    ia.incorporado=lambda:base/'sem_pacote'
     groups=[];glyphs={'A':[],'C':[]}
     old=sqlite3.connect(out/'checkpoint.sqlite3');old.execute('CREATE TABLE tarefas(id TEXT PRIMARY KEY,resultado TEXT)')
     db=sqlite3.connect(out/'texto_prioritario.sqlite3');db.execute('CREATE TABLE extracao(chave TEXT PRIMARY KEY,resultado TEXT)')
@@ -102,4 +103,27 @@ with tempfile.TemporaryDirectory() as td:
     (base/'ANCORAS_SEMANTICAS.json').write_text(json.dumps([a]),encoding='utf8')
     assert la.executar(base,out)['retomadas']==5
     assert la.executar(base,out)['retomadas']==6
+    # Simula GPU falhando, CPU elegível, resposta inválida e modo desativado.
+    root=base/'IA_LOCAL';root.mkdir()
+    (root/'modelo.gguf').touch()
+    ext='.exe' if ia.os.name=='nt' else ''
+    for backend in ('vulkan','cpu'):
+        p=root/'runtime'/backend;p.mkdir(parents=True)
+        (p/('llama-completion'+ext)).touch()
+    calls=[]
+    inferir_original=ia.inferir
+    def fake(exe,modelo,layers,disponiveis,metricas,cancelar):
+        calls.append(layers)
+        if layers:return None,{'estado':'runtime_indisponivel'}
+        return disponiveis[-1],{'estado':'ia_local'}
+    ia.inferir=fake
+    assert ia.escolher(['frequencias','estrutura'],{})[0]=='estrutura' and calls==[99,0]
+    (root/'config.json').write_text('{"modo":"cpu"}')
+    calls.clear()
+    assert ia.escolher(['frequencias','estrutura'],{})[0]=='estrutura' and calls==[0]
+    ia.inferir=lambda *a:('fora_da_fila',{'estado':'ia_local'})
+    assert ia.escolher(['frequencias'],{})[1]['estado']=='motor_deterministico'
+    (root/'config.json').write_text('{"modo":"desativado"}')
+    assert not ia.opcoes() and ia.escolher(['frequencias'],{})[1]['estado']=='motor_deterministico'
+    ia.inferir=inferir_original
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
