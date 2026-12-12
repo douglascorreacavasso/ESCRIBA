@@ -4,13 +4,13 @@ Módulo local complementar. Não substitui o ESCRIBA nem transforma hipóteses e
 
 ## Como usar (Windows)
 
-1. Atualize o repositório existente. Instale as dependências pelo instalador de desenvolvimento já presente, se necessário (`INSTALAR_WINDOWS.bat`).
-2. Abra `INICIAR_INVESTIGACAO_AUTOMATICA.bat` ou o menu Investigação → Executar investigação automática completa.
+1. Atualize o repositório existente. Use o instalador nativo publicado em Releases (`INSTALAR_WINDOWS.bat` baixa e verifica o instalador). Apenas o modo fonte requer `INSTALAR_AMBIENTE_DESENVOLVIMENTO.bat`.
+2. Abra ESCRIBA pelo atalho da área de trabalho ou `INICIAR_ESCRIBA.bat`. Clique no botão **CONTINUAR ANÁLISE** na tela principal.
 3. Selecione a pasta que contém as fotografias, vídeos e/ou os livros locais (`PROGRAMA/DADOS/livros`). Não selecione a pasta inteira de downloads. Clique em **Executar tudo / retomar** uma vez. Mantenha o computador ligado; a investigação continua sem intervenção até esgotar as tarefas automáticas.
 4. O intervalo padrão de amostragem de vídeo é 2 segundos, ajustável de 0,25 a 60 segundos. Fotografias são varridas individualmente; quadros amostrados não são inventário de faces.
 5. Pausar ou fechar interrompe após a operação corrente. Reabrir na mesma pasta reutiliza os resultados de capturas por hash, quadro e versão. A busca aproximada de recorrências é reconstruída; não possui checkpoint por par nesta versão. Em caso de encerramento abrupto, o SQLite preserva as transações concluídas.
 
-Para gerar um executável Windows com PyInstaller na própria máquina, execute `COMPILAR_INVESTIGACAO_WINDOWS.bat`. O resultado esperado, se a compilação e o teste inicial forem bem-sucedidos, é `PROGRAMA/dist/ESCRIBA_Investigador/ESCRIBA_Investigador.exe`, junto de suas dependências. Copie a pasta inteira. **Não é um binário já compilado ou homologado.** O inicializador também funciona com o Python/venv existente.
+Para gerar o antigo executável independente do investigador em ambiente de desenvolvimento, execute `COMPILAR_INVESTIGACAO_WINDOWS.bat`. O resultado esperado, se a compilação e o teste inicial forem bem-sucedidos, é `PROGRAMA/dist/ESCRIBA_Investigador/ESCRIBA_Investigador.exe`, junto de suas dependências. Copie a pasta inteira. **Não é um binário já compilado ou homologado.** O inicializador também funciona com o Python/venv existente.
 
 ## O que executa
 
@@ -39,3 +39,9 @@ A reconciliação usa SIFT, busca aproximada de candidatos, homografia do motor 
 O corpus preparado anteriormente contém 1.006 imagens (978 prioritárias e 28 de reserva). **O autor autorizou expressamente a publicação pública. Os arquivos binários ainda não estão no GitHub.** Não há transferência direta do ZIP de 80 MB por esta conexão e o ambiente de execução não resolve os hosts do GitHub. Para não exigir o download separado do ZIP, há uma alternativa de primeira preparação: em um clone atualizado e autenticado do ESCRIBA, execute `PUBLICAR_ACERVO_E_CONTINUAR.bat`, selecione somente a pasta dos vídeos e fotografias originais que já possui. O programa extrai quadros, organiza a base, verifica hashes, publica somente o acervo no repositório oficial sem force-push e abre o investigador. Requer Git e o ambiente Python do ESCRIBA instalado; FFmpeg é opcional (OpenCV é o fallback). A quantidade produzida localmente pode diferir da seleção anterior. Se o push falhar, o acervo local é preservado, mas a publicação deve ser verificada. Depois da publicação, nos clones com o acervo basta `CONTINUAR_ANALISE.bat`.
 
 A V2 continua experimental. Reconciliar capturas não equivale a traduzir o manuscrito; a busca de pares é aproximada. O motor pode parar por falta de evidência, deixando pendências explícitas. A compilação e os testes da V2 são separados dos resultados homologados anteriormente na V1.
+
+## V2.1 — Instalador Windows completo
+
+O instalador gráfico é construído por `.github/workflows/windows-release.yml` com PyInstaller e Inno Setup. A distribuição inclui Python, bibliotecas da análise visual, interface Tk, ícone e catálogo; não exige `pip` do usuário. O teste automatizado instala o programa, abre a interface do aplicativo instalado, aciona CONTINUAR ANÁLISE e confere os controles da janela de investigação; processa uma amostra sintética duas vezes e verifica os checkpoints e a preservação de dados após desinstalação. O relatório de teste e SHA-256 devem acompanhar a publicação. O pacote não inclui Tesseract/Argos ou o acervo binário que ainda não foi transferido. A publicação somente ocorre após os testes.
+
+Se não houver acervo pronto, use o botão **Preparar acervo de fotos/vídeos** dentro da janela de investigação. O programa prepara localmente em `%LOCALAPPDATA%/ESCRIBA/ACERVO`, sem publicação automática nem sobrescrita do corpus existente; então inicia as duas etapas de análise. O modo opcional de publicação Git requer ambiente de desenvolvimento e Git autenticado. Os logs de inicialização e erros da investigação ficam em `%LOCALAPPDATA%/ESCRIBA/logs/`. Dados anteriores não são excluídos pelo instalador.
