@@ -221,7 +221,10 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     if cancelar():return dict(estado='pausado',referencias=len(caps),consultas=n)
     # A extração e a busca já possuem cache; a correlação final também deve ser retomável.
     h=hashlib.sha256()
-    for obj in (caps,pares,rr):
+    # Contadores de retomada são telemetria, não evidência: mudam a cada execução.
+    # Preserve todos os demais campos (inclusive rótulos, conflitos e revisões).
+    evidencia_rr={k:v for k,v in rr.items() if k not in ('pares_retomados','perfis_retomados')}
+    for obj in (caps,pares,evidencia_rr):
         for chunk in json.JSONEncoder(sort_keys=True,separators=(',',':'),ensure_ascii=False).iterencode(obj):
             if cancelar():return dict(estado='pausado')
             h.update(chunk.encode('utf8'))

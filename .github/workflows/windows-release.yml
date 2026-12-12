@@ -138,7 +138,7 @@ jobs:
           $r=Get-Content (Join-Path $base '_ESCRIBA_RETROATIVO\RELATORIO.json') -Raw | ConvertFrom-Json
           if ($r.capturas -ne 2 -or $r.retomadas -ne 2 -or $r.novas_traducoes_confirmadas -ne 0) {throw 'Falha de checkpoint'}
           if ($null -eq $r.texto_prioritario.variantes_caligraficas -or $r.texto_prioritario.variantes_caligraficas.estado -ne 'executado_exploratorio') {throw 'Investigação de variantes ausente'}
-          if (!$r.texto_prioritario.correlacao_retomada) {throw 'Correlação prioritária não reaproveitada'}
+          if (!$r.texto_prioritario.correlacao_retomada) { $r.texto_prioritario | ConvertTo-Json -Depth 6; throw 'Correlação prioritária não reaproveitada' }
           if ($null -eq $r.linguistica.cobertura.componentes_sem_grupo -or $null -eq $r.linguistica.cobertura.quebras_espaciais) {throw 'Cobertura linguística incompleta'}
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
           if ($null -eq $r.linguistica.semantica) {throw 'Indicadores semânticos ausentes'}

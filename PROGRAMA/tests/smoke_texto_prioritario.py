@@ -33,7 +33,15 @@ with tempfile.TemporaryDirectory() as td:
     assert r2['retomadas']==2 and r2['sequencias']==r['sequencias']
     assert r2['correlacao_retomada'] and r2['chave_correlacao']==r['chave_correlacao']
     assert r2['variantes_caligraficas']==r['variantes_caligraficas']
-    p=out/'RECONCILIACAO_FACES.json';rr=json.loads(p.read_text(encoding='utf8'));rr['grupos'][0]['rotulos_candidatos']=['12'];p.write_text(json.dumps(rr),encoding='utf8')
+    p=out/'RECONCILIACAO_FACES.json';rr=json.loads(p.read_text(encoding='utf8'))
+    # A reconciliação real atualiza estes contadores na segunda execução.
+    rr.update(pares_retomados=1,perfis_retomados=2)
+    p.write_text(json.dumps(rr),encoding='utf8')
+    r_cache=executar(base,out)
+    assert r_cache['correlacao_retomada'] and r_cache['chave_correlacao']==r['chave_correlacao'],r_cache
+    assert r_cache['variantes_caligraficas']==r['variantes_caligraficas']
+    # Uma alteração de evidência continua a invalidar o checkpoint.
+    rr['grupos'][0]['rotulos_candidatos']=['12'];p.write_text(json.dumps(rr),encoding='utf8')
     r3=executar(base,out);assert not r3['correlacao_retomada'] and r3['retomadas']==2
     assert executar(base,out,lambda:True)['estado']=='pausado'
 print('Extração seletiva, retomada, contraste de rótulos e pausa: OK')
