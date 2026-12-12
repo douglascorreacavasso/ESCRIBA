@@ -127,3 +127,28 @@ with tempfile.TemporaryDirectory() as td:
     assert not ia.opcoes() and ia.escolher(['frequencias'],{})[1]['estado']=='motor_deterministico'
     ia.inferir=inferir_original
 print('Fila linguística, lacunas, bloqueios, retomada, controle por permutação: OK')
+
+
+# Integração do acervo automático: fotos existentes, camadas e texto sem duplicação.
+from escriba.livro_pesquisado import LivroPesquisado
+from PIL import Image
+with tempfile.TemporaryDirectory() as td:
+    base=Path(td);out=base/'_ESCRIBA_RETROATIVO';out.mkdir()
+    for n in ('a.png','b.png'):Image.new('RGB',(200,100),'white').save(base/n)
+    ref={'arquivo':'a.png','sha256':'a'*64}
+    alt={'arquivo':'b.png','sha256':'b'*64}
+    (out/'RECONCILIACAO_FACES.json').write_text(json.dumps({'grupos':[{'id':'F','referencia':ref,'vistas':[ref,alt],'detalhes':[],'rotulos_candidatos':['12']}],'faces_fisicas_esperadas':200,'faces_confirmadas':0}),encoding='utf8')
+    (out/'CORPUS_PROVISORIO.json').write_text(json.dumps({'linhas':[{'face_candidata':'F','faixa':[.1,.1,.9,.5],'tokens':['A',None],'caixas':[[.2,.2,.3,.4],[.4,.2,.5,.4]]}]}),encoding='utf8')
+    l=LivroPesquisado(base)
+    assert len(l.faces)==1 and l.confirmadas==0 and len(l.vistas(0))==2
+    assert l.imagem(0,True).tobytes()!=l.imagem(0,False).tobytes()
+    assert l.imagem(0,True,vista=1).tobytes()==l.imagem(0,False,vista=1).tobytes()
+    assert 'A □' in l.texto(0)
+    from escriba.exportacao import exportar
+    (out/'RELATORIO.json').write_text('{}',encoding='utf8')
+    destino=base/'externo';destino.mkdir()
+    d=exportar(base,destino)
+    assert (d/'RELATORIO.json').is_file() and (d/'CORPUS_PROVISORIO.json').is_file()
+    assert len(list(destino.glob('RESULTADOS_INVESTIGACAO/RELATORIOS_*')))==1
+    assert exportar(base,destino)==d
+print('Biblioteca automática, vistas, marcações e destino externo: OK')
