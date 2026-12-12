@@ -23,7 +23,7 @@ def canon(x):return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=('
 def digest(x):return hashlib.sha256(canon(x).encode()).hexdigest()
 
 def corpus(rr,prior,registros,cancelar=lambda:False):
-    grupos={g['id']:g for g in rr['grupos']}
+    grupos={g['referencia']['sha256']:g for g in rr['grupos']}
     donos={}
     for g in prior['grupos']:
         for m in g['membros']:
@@ -34,7 +34,7 @@ def corpus(rr,prior,registros,cancelar=lambda:False):
     for ident,r in sorted(registros.items()):
         if cancelar():return None
         h=ident.split(':')[1]
-        g=next((g for g in grupos.values() if g['referencia']['sha256']==h),None)
+        g=grupos.get(h)
         if g is None:continue
         fs=[caixa(x['caixa']) for x in r['candidatos'] if x['tipo']=='texto'];fs=sorted(set(x for x in fs if x))
         # Inclui todos os componentes candidatos, inclusive os que não receberam descritor.
@@ -130,7 +130,17 @@ def referencias(base):
 
 def validacao(base,c,refs,cancelar):
     p=base/'TRANSCRICAO_REVISADA.json'
-    if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.')
+    comparacao_provisoria=[]
+    ss=[s for _,s in segmentos(c['linhas'])]
+    if sum(map(len,ss))>=100:
+        q=perfil(ss)
+        for meta,txt,h in refs[:8]:
+            if cancelar():return dict(estado='pausado')
+            try:
+                v=perfil(texto_linhas(txt))
+                comparacao_provisoria.append(dict(idioma=meta['idioma'],escrita=meta['escrita'],sha256=h,distancia_perfil=sum(abs(a-b) for a,b in zip(q['faixas'],v['faixas']))/2,estado='perfil_grafico_nao_identificacao'))
+            except ValueError:continue
+    if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.',comparacoes_provisorias=comparacao_provisoria,referencias_disponiveis=len(refs))
     try:
         can=preparar(load(p));div=separar(can)
     except (ValueError,KeyError,TypeError) as e:return dict(estado='aguarda_evidencia',motivo=str(e))
@@ -146,7 +156,7 @@ def validacao(base,c,refs,cancelar):
             d=decifrar(can['faces'],div['faces_validacao'],txt,passos=1000,semente=42)
             tests.append(dict(idioma=meta['idioma'],sha256=h,resultado=d,estado='hipotese_monoalfabetica'))
         except ValueError as e:tests.append(dict(idioma=meta['idioma'],sha256=h,estado='incompativel_ou_insuficiente',motivo=str(e)))
-    return dict(estado='executado_exploratorio',comparacoes=comparacoes,testes=tests,referencias_disponiveis=len(refs),referencias_testadas=min(8,len(refs)),aviso='Comparacao de perfil e hipotese de substituicao apenas; nao confirma idioma. Resultados nao promovidos a dicionario.')
+    return dict(estado='executado_exploratorio',comparacoes_provisorias=comparacao_provisoria,comparacoes=comparacoes,testes=tests,referencias_disponiveis=len(refs),referencias_testadas=min(8,len(refs)),aviso='Comparacao de perfil e hipotese de substituicao apenas; nao confirma idioma. Resultados nao promovidos a dicionario.')
 
 def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     base=Path(base);out=Path(out)
@@ -191,6 +201,6 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
                 with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(key,a,canon(r)))
             feitos[a]=r
     pendencias=[dict(tarefa=a,motivo=r.get('motivo',r['estado'])) for a,r in feitos.items() if r['estado'] in ('aguarda_evidencia','erro')]
-    result=dict(versao=VERSAO,estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
+    result=dict(versao=VERSAO,referencias_locais=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
     gravar(out/'RELATORIO_LINGUISTICO.json',result)
     return result
