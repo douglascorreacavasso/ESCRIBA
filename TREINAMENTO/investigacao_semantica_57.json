@@ -1,0 +1,239 @@
+{
+  "etapa": 57,
+  "base": "0ccafc5b965811fa6b9896f6030c475e6bb6e801",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Comparar a estrutura de expressões da alquimia com as páginas 82 e 85, delimitando grupos desconhecidos por possíveis operadores. Não atribuir significados aos operandos.",
+  "fontes": [
+    {
+      "arquivo": "image(20261209-055150).webp",
+      "sha256": "21c6d4c5b7adb61af165512aa1485986ba4a65516554bb472474365185e29a82",
+      "png_derivado_sha256": "9920f896bead3f36aa4a96f1670bf700c0947f8aa342414e7378cbf1b2bc30cc"
+    },
+    {
+      "arquivo": "image(20261209-055152).webp",
+      "sha256": "40f92e7e6e1bf117c5d26491a2a194dccd503613176fee0afb132c9e8b02a074",
+      "png_derivado_rot90_sha256": "cda368b3b3bf918523920c22d531c9675dbb006da680485bb182eb28555ca459"
+    },
+    {
+      "arquivo": "p82_marcada.png",
+      "sha256": "f4a6f9c417ba63e20ace6c6b51a092219af77b9f93dc469e6fcd97fcf4ac3445",
+      "nota": "imagem anotada anterior; regiões escolhidas fora das caixas de anotação"
+    },
+    {
+      "arquivo": "p85_marcada.png",
+      "sha256": "c572784a3f48f2e5df3e5c2b83bc7a131e54f37d33acae0c313f31250af6bc06",
+      "nota": "imagem anotada anterior; P85a contém caixas amarelas preexistentes, possíveis interferências"
+    }
+  ],
+  "caixas_px": {
+    "A1": [
+      505,
+      428,
+      825,
+      549
+    ],
+    "B1": [
+      510,
+      331,
+      822,
+      449
+    ],
+    "A2": [
+      20,
+      1018,
+      878,
+      1136
+    ],
+    "B2": [
+      20,
+      909,
+      865,
+      1017
+    ],
+    "P85a": [
+      700,
+      239,
+      899,
+      347
+    ],
+    "P85b": [
+      25,
+      1050,
+      345,
+      1135
+    ],
+    "P82a": [
+      149,
+      807,
+      407,
+      1051
+    ],
+    "P82b": [
+      741,
+      333,
+      865,
+      418
+    ]
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "A1/B1: a mesma expressão em duas fotos da alquimia. Grupo superior e inferior à esquerda, sinal de duas barras, grupo pequeno seguido de radical candidato e parêntese com grupo superior/inferior à direita. Limite direito pouco legível.",
+      "A2/B2: a mesma segunda expressão; antes das duas barras centrais há três grupos com barras horizontais e sinais candidatos de menos e ponto, depois há outro grupo superior/inferior com sinais internos. O primeiro e o terceiro grupo apresentam possível radical; não afirmar alcance do radical, índice ou ordem de operações.",
+      "P85a: três inscrições superiores separadas por dois traços curtos aproximadamente horizontais, seguidas abaixo de barra longa e escrita inferior. Estrutura candidata de (Q13−Q14−Q15)/D, sendo D desconhecido; os IDs vêm das anotações anteriores, não são traduções. Compatibilidade com notação da alquimia reforça função possível de menos e divisão.",
+      "P85b: outra expressão com forma de radical e barra, com baixa resolução. Escopo indeterminado.",
+      "P82a é diagrama ondulatório com linhas verticais e horizontais; P82b é legenda gráfica, sem igualdade inequívoca. Usados como controles contextuais, não como negativos linguísticos universalmente confirmados."
+    ],
+    "transcricao_estrutural_candidata": {
+      "A1": "[A/B] = [C][radical? (D/E ...)]",
+      "A2": "[F/G] [−?] [H/I] [·?] [J/K] = [L/M]",
+      "P85a": "(Q13 −? Q14 −? Q15)/D"
+    },
+    "nota": "As letras são marcadores de regiões desconhecidas, não leitura, variáveis reais ou tradução. A1/A2 simplificam a disposição e não fixam escopo. Igualdade já era candidata na etapa 30; a novidade é contraste funcional com p85 e teste de falso positivo."
+  },
+  "tentativa_ESCRIBA": {
+    "modulos": [
+      "PROGRAMA/escriba/notacao.py: validar, linhas, analisar",
+      "PROGRAMA/escriba/notacao_visual.py: detectar",
+      "PROGRAMA/escriba/mesa_traducao.py: caixa, iou"
+    ],
+    "execucao": "Funções transcritas do código recuperado, executadas isoladamente em Python/OpenCV sobre recortes reais. Orquestração local externa; não executada GUI nem módulos integrais, sem alterações no software.",
+    "regioes": 8,
+    "grupos_manuais": 16,
+    "analises_de_grupo": 32,
+    "tratamentos": "detectar usa limiares adaptativos 31/61/101 ajustados à região; analisar usa máscaras 31 e 61, abertura horizontal de 40% da largura",
+    "deteccoes": {
+      "total": 9,
+      "duas_barras": 6,
+      "molduras": 3,
+      "duas_barras_coincidentes_igualdade_visual": 2,
+      "duas_barras_outros_locais_alquimia": 2,
+      "duas_barras_diagrama_p82": 2
+    },
+    "caixas_deteccoes_barras": {
+      "A2": [
+        [
+          498,
+          1080,
+          516,
+          1098
+        ],
+        [
+          624,
+          1040,
+          632,
+          1046
+        ]
+      ],
+      "B2": [
+        [
+          663,
+          930,
+          673,
+          940
+        ],
+        [
+          509,
+          964,
+          527,
+          980
+        ]
+      ],
+      "P82a": [
+        [
+          250,
+          847,
+          290,
+          883
+        ],
+        [
+          352,
+          949,
+          394,
+          986
+        ]
+      ]
+    },
+    "linhas_exemplos": {
+      "P85a": {
+        "caixa": [
+          702,
+          250,
+          895,
+          343
+        ],
+        "tratamento31": [
+          299
+        ],
+        "tratamento61": [
+          299,
+          329
+        ]
+      },
+      "P85b": {
+        "caixa": [
+          215,
+          1068,
+          330,
+          1132
+        ],
+        "tratamento31": [],
+        "tratamento61": []
+      },
+      "A1_direita": {
+        "caixa": [
+          700,
+          441,
+          822,
+          546
+        ],
+        "tratamento31": [
+          497.5
+        ],
+        "tratamento61": [
+          497.5
+        ]
+      },
+      "B1_direita": {
+        "caixa": [
+          703,
+          348,
+          821,
+          446
+        ],
+        "tratamento31": [
+          406
+        ],
+        "tratamento61": [
+          406
+        ]
+      }
+    },
+    "observacao": "Detector encontrou a igualdade central de A2 e B2 (mesma tinta), mas não a de A1/B1. Produziu dois falsos candidatos no diagrama ondulatório e outras duas marcas não alinhadas a igualdade visível na alquimia. Em P85a, a barra y299 aparece em ambos tratamentos, y329 corresponde a outra linha/pauta. P85b e A2 lado direito em A não retornaram barra longa, apesar de observação visual. Nenhuma das três molduras detectadas corresponde a uma moldura explícita na região de fórmula; não aceitar como notação."
+  },
+  "comparacao": "A leitura visual de organização bidimensional e a linha y299 do ESCRIBA convergem para a barra entre dois níveis da p85. O motor confirma apenas geometria e detecta pauta/diagrama; não reconhece automaticamente radical/menos. A igualdade da expressão longa foi localizada em duas fotos da mesma tinta, não em duas expressões distintas. O padrão da p85 fornece contexto adicional para os sinais curtos e barra longa, sem confirmação de operação real ou significado dos glifos.",
+  "classificacao": {
+    "confirmado": "Dois traços curtos separam três regiões superiores de P85a e uma barra longa separa níveis; observação gráfica. Igualdade longa localizada pelo detector nas duas fotos. 8 regiões, 16 grupos, 32 análises de grupo.",
+    "forte_candidato": "Uso de notação de igualdade na alquimia e uso de barra de fração e sinais de subtração na alquimia e p85, como hipóteses funcionais apoiadas pelo arranjo visual, não validadas pelo autor.",
+    "hipotese": "Radical, ponto multiplicativo, operandos compostos.",
+    "inconclusivo": "Escopo, ordem de leitura, identidade dos operandos e qualquer tradução lexical.",
+    "rejeitado": "Duas barras detectadas automaticamente ou linha horizontal detectada como prova suficiente de função matemática."
+  },
+  "resultado": {
+    "faces": 3,
+    "expressoes_candidatas_distintas": 4,
+    "significados_proprios_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "ce6297ef4fe8f01c1fa6299e8735b7c9aa9754e974834f4208b9257453b03537",
+    "motor_funcoes.py": "8206eaa1ac107e973fdb07f4cd05d826d6c5d7759adef2ea2eae0dd4919515ef",
+    "resultados.json": "d5bb415849368daa84ffe9d295ca9d6596fea8f2964cc398c0ee7f8ca61a632b",
+    "expressoes.jpg": "e27a0898dfb7ced0b1514eb19b7dbdaa052d1ce603e2e399dd4715be98acfb91",
+    "deteccoes.jpg": "39a70082c99c9be2dada186681d4e8f4de4d07ea3e11e65206ae44ba7f3f3b07"
+  },
+  "limites": "Amostra dirigida; quatro imagens de três faces, duas fotos da mesma face de alquimia; p82/p85 anotadas, não originais brutas. Pauta, perspectiva, reflexo, baixa resolução e caixas anteriores podem interferir. Não se executou reconhecimento de função matemática. Imagens mantidas locais.",
+  "proximo": "Etapa 58: recuperar fotografia não anotada da p85, testar se Q13–Q15 são unidades reutilizadas nas expressões e rótulos da própria p85 e da alquimia, restringindo buscas às posições de operandos delimitadas manualmente e usando controles de rótulos não matemáticos. Se não houver recorrência integral, conservar a transcrição estrutural sem inventar equivalências."
+}
