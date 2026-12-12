@@ -13,6 +13,7 @@ from .ia_planejador import escolher
 from .gramatica import analisar_unidades,investigar_raizes
 from .segmentacao_concorrente import investigar_corpus
 from .texto_prioritario import VERSAO as V_TEXTO
+from .lexico_evidencial import investigar_corpus as investigar_lexico
 
 VERSAO=1
 def load(p):return json.loads(p.read_text(encoding='utf8'))
@@ -103,19 +104,36 @@ def estrutura(c,cancelar):
        controle_media=sum(null)/len(null),p_exploratorio=(1+sum(x<=obs+1e-9 for x in null))/100,permutacoes=99,
        direcao='indeterminada',aviso='Permutacoes dentro dos segmentos preservam frequencia e comprimento. Dependencia grafica nao identifica idioma; amostra nao canonica, p nao e prova linguistica.')
 
-def contextos(c):
-    # Temas fornecidos pelo autor são pistas da página, não rótulos de palavras.
+def contextos(c,ancoras=(),cancelar=lambda:False):
+    # Temas da página são pistas, não rótulos de palavras.
     temas={'12':'divindade equivalente ao Sol','21':'sete sementes e males; traicao no final','27':'portal','58':'alquimia','68':'projecao mental','81':'mundos','82':'holograma solido','85':'processador','88':'pontos dos dedos'}
-    d=defaultdict(set);count=Counter()
-    for l,s in segmentos(c['linhas']):
-        for label in l['rotulos']:
-            if label not in temas:continue
-            for k in set(tuple(s[i:i+2]) for i in range(len(s)-1)):
-                d[k].add(label);count[k]+=1
-    rows=[dict(seq=list(k),rotulos=sorted(v),ocorrencias=count[k],temas=[temas[x] for x in sorted(v)],significado=None) for k,v in d.items() if len(v)>=2]
+    docs=defaultdict(set);por_rotulo=defaultdict(set);contagem=Counter();evid=defaultdict(list)
+    rotulos_disponiveis=set()
+    for l in c['linhas']:
+        if cancelar():return dict(estado='pausado')
+        labels=set(l['rotulos'])&temas.keys()
+        rotulos_disponiveis.update(labels)
+        ts=l['tokens']
+        for i in range(len(ts)-1):
+            k=tuple(ts[i:i+2])
+            if None in k:continue
+            docs[k].add(l['face_candidata'])
+            if len(labels)!=1:continue
+            label=next(iter(labels))
+            por_rotulo[k].add(label);contagem[k]+=1
+            if len(evid[k])<5:
+                evid[k].append(dict(rotulo=label,face_candidata=l['face_candidata'],linha=l['id'],captura=l['captura'],caixas=l['caixas'][i:i+2]))
+    rows=[dict(seq=list(k),rotulos=sorted(v),ocorrencias=contagem[k],temas=[temas[x] for x in sorted(v)],significado=None) for k,v in por_rotulo.items() if len(v)>=2]
     rows.sort(key=lambda x:(-len(x['rotulos']),-x['ocorrencias'],x['seq']))
-    return dict(estado='executado_exploratorio',rotulos_contextuais_disponiveis=sorted({x for l in c['linhas'] for x in l['rotulos'] if x in temas}),contrastes=rows,
-       aviso='Pistas tematicas historicas do autor; rótulos observados nao sao faces validadas. Nenhuma palavra localizada pelo contexto.')
+    # Fila de revisão: prioriza padrões de páginas temáticas que podem ser procurados
+    # em outros grupos candidatos, sem atribuir-lhes automaticamente um conceito.
+    ks=[k for k in por_rotulo if len(docs[k])>=2]
+    ks.sort(key=lambda k:(len(por_rotulo[k]),-len(docs[k]),-contagem[k],k))
+    fila=[dict(seq=list(k),rotulos=sorted(por_rotulo[k]),temas=[temas[x] for x in sorted(por_rotulo[k])],grupos_candidatos=len(docs[k]),evidencias=evid[k],significado=None) for k in ks[:200]]
+    lex=investigar_lexico(c,list(ancoras),cancelar)
+    if cancelar() or lex.get('estado')=='pausado':return dict(estado='pausado')
+    return dict(estado='executado_exploratorio',rotulos_contextuais_disponiveis=sorted(rotulos_disponiveis),contrastes=rows,fila_revisao_semantica=fila,candidatos_revisao_total=len(ks),lexico_localizado=lex,
+       aviso='Temas são pistas de página; rótulos observados não são faces validadas. Nenhuma palavra é localizada semanticamente pelo tema.')
 
 def unidades(c,limiar):
     # Não atravessar lacunas, sobreposições nem limites detectados.
@@ -237,11 +255,23 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     key=digest([VERSAO,c,[(m,h) for m,_,h in locais],hashfile(rev) if rev.is_file() else None])
     # As etapas anteriores não dependem da biblioteca incorporada; manter seus checkpoints.
     chave_validacao=digest([key,'validacao-2',[(m,h) for m,_,h in refs]])
+    arq_ancoras=base/'ANCORAS_SEMANTICAS.json'
+    ancoras=[];erro_ancoras=None
+    if arq_ancoras.is_file():
+        try:
+            if arq_ancoras.stat().st_size>2_000_000:raise ValueError('Âncoras excedem 2 MB')
+            ancoras=load(arq_ancoras)
+            if not isinstance(ancoras,list) or len(ancoras)>500:raise ValueError('Esperada lista de até 500 âncoras')
+        except (ValueError,OSError) as e:erro_ancoras=str(e);ancoras=[]
+    def tarefa_contextos():
+        if erro_ancoras:return dict(estado='erro',motivo=erro_ancoras)
+        return contextos(c,ancoras,cancelar)
     def chave_etapa(a):
         if a=='validacao':return chave_validacao
         if a=='gramatica':return digest([key,'gramatica-2'])
+        if a=='contextos':return digest([key,'contextos-2',ancoras,erro_ancoras])
         return key
-    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
+    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':tarefa_contextos,'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL')
@@ -263,6 +293,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
                 with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(chave_etapa(a),a,canon(r)))
             feitos[a]=r
     pendencias=[dict(tarefa=a,motivo=r.get('motivo',r['estado'])) for a,r in feitos.items() if r['estado'] in ('aguarda_evidencia','erro')]
+    lex=feitos.get('contextos',{}).get('lexico_localizado',{})
+    if lex.get('estado')=='aguarda_evidencia':pendencias.append(dict(tarefa='lexico_localizado',motivo=lex['motivo']))
     cobertura=dict(componentes=c['componentes'],tokens_identificados=sum(t is not None for l in c['linhas'] for t in l['tokens']),lacunas=sum(t is None for l in c['linhas'] for t in l['tokens']),grupos_com_linhas=len({l['face_candidata'] for l in c['linhas']}))
     result=dict(versao=VERSAO,cobertura=cobertura,referencias_locais=len(locais),referencias_embutidas=len(embutidas),referencias_unicas=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
     gravar(out/'RELATORIO_LINGUISTICO.json',result)
