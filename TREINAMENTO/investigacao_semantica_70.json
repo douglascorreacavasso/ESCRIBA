@@ -1,0 +1,269 @@
+{
+  "etapa": 70,
+  "base": "f86306cd5bc705b1a5ee5e9f8fdfd86a4b628190",
+  "objetivo": "Investigar estrutura da página 11 e testar a regularidade espacial das sete marcas, verificar áudio existente sem inventar notas ou fonemas.",
+  "fonte": {
+    "arquivo": "1 a 13.mp4",
+    "sha256": "01b3f5897aeef0fa1b26469e990764604b4811f92c0649f32b454f3ad62d3ef6",
+    "resolucao": [
+      480,
+      864
+    ],
+    "intervalo_inspecionado_s": [
+      252,
+      269
+    ],
+    "frames_amostrados": 18,
+    "nota": "Número 11 visível nos frames 255,256,258; mesma face e mesma tinta."
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "Sete marcas preenchidas aproximadamente alinhadas no interior de uma faixa contornada, com linha central fina possivelmente correspondente à pauta do papel. O contorno se estreita e apresenta extensões nas extremidades. A organização também é compatível com desenho esquemático de objeto com sete orifícios ou marcadores, não exclusivamente uma partitura.",
+      "A primeira e a segunda marcas diferem em tamanho e orientação; nenhuma altura musical distinta é evidente. Há inscrições acima e abaixo, mas nenhum pareamento inequívoco entre uma inscrição e uma marca. Não há seta ou índice explícito de sequência.",
+      "A associação musical é uma pista temática anterior, não identificação comprovada de instrumento, ritmo, altura ou linguagem cantada."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/mesa_traducao.py",
+    "blob_sha": "557eb4817dcf5972565e9f39af2e54ae5f0bca85",
+    "funcoes": [
+      "caixa",
+      "escanear"
+    ],
+    "execucao": "Funções recuperadas e copiadas literalmente, executadas em Python/OpenCV; sem exemplos de classificação, GUI ou motor integral. Retificação, filtro geométrico e pareamento por distância são script externo, não reconhecimento musical nativo.",
+    "metodo": "Retificação aproximada 800x80 por quadrilátero manual; escanear na região interna (0,.13,1,.87); manter tipo indefinido, largura 12–95 px, altura 10–55 px, razão largura/altura .45–3; pareamento um a um por proximidade até 24 px. Centro de cada marca indicado visualmente antes da execução. Nenhum número de marcas imposto ao detector.",
+    "frames": [
+      {
+        "t": 255,
+        "sha": "9282215b4299e6b53e9d1a019ea1f700af3dc439ce5e9db3ce8d6ed73d320f5b",
+        "quad": [
+          [
+            12,
+            520
+          ],
+          [
+            408,
+            523
+          ],
+          [
+            408,
+            563
+          ],
+          [
+            12,
+            563
+          ]
+        ],
+        "centros": [
+          [
+            43,
+            539
+          ],
+          [
+            105,
+            537
+          ],
+          [
+            172,
+            540
+          ],
+          [
+            230,
+            539
+          ],
+          [
+            280,
+            540
+          ],
+          [
+            338,
+            543
+          ],
+          [
+            387,
+            543
+          ]
+        ],
+        "intervalos": [
+          118.96,
+          131.56,
+          116.49,
+          102.43,
+          121.22,
+          104.48
+        ],
+        "cv": 0.086,
+        "brutas": 35,
+        "filtradas": 14,
+        "pareadas": 7
+      },
+      {
+        "t": 256,
+        "sha": "7f3df0ca3292dfe39252c35cb6884f3583c4a5fdb6a4dc77afd858d87231e79a",
+        "quad": [
+          [
+            15,
+            525
+          ],
+          [
+            412,
+            526
+          ],
+          [
+            412,
+            566
+          ],
+          [
+            15,
+            570
+          ]
+        ],
+        "centros": [
+          [
+            53,
+            545
+          ],
+          [
+            116,
+            541
+          ],
+          [
+            181,
+            544
+          ],
+          [
+            237,
+            543
+          ],
+          [
+            286,
+            544
+          ],
+          [
+            343,
+            545
+          ],
+          [
+            392,
+            546
+          ]
+        ],
+        "intervalos": [
+          117.23,
+          125.5,
+          112.02,
+          101.14,
+          121.49,
+          107.91
+        ],
+        "cv": 0.0719,
+        "brutas": 38,
+        "filtradas": 15,
+        "pareadas": 7
+      },
+      {
+        "t": 258,
+        "sha": "5c7056363c8a6fbd3c719b1be18015b10adb0309806066223808fed9d7a8c84c",
+        "quad": [
+          [
+            10,
+            535
+          ],
+          [
+            403,
+            506
+          ],
+          [
+            408,
+            551
+          ],
+          [
+            10,
+            579
+          ]
+        ],
+        "centros": [
+          [
+            41,
+            554
+          ],
+          [
+            98,
+            546
+          ],
+          [
+            161,
+            542
+          ],
+          [
+            215,
+            537
+          ],
+          [
+            266,
+            534
+          ],
+          [
+            325,
+            530
+          ],
+          [
+            375,
+            525
+          ]
+        ],
+        "intervalos": [
+          117.84,
+          128.91,
+          109.65,
+          102.54,
+          117.67,
+          99.21
+        ],
+        "cv": 0.0894,
+        "brutas": 27,
+        "filtradas": 12,
+        "pareadas": 7
+      }
+    ],
+    "total_deteccoes_brutas": 100,
+    "total_filtradas": 41,
+    "total_pareadas": 21,
+    "nao_pareadas_filtradas": 20,
+    "nota": "As 21 correspondências representam sete marcas em três capturas, não 21 símbolos distintos. Caixas excedentes incluem bordas, reflexos e fragmentos/duplicatas. CV de intervalos (desvio-padrão populacional dividido pela média) 7,19–8,94%; mede espaçamento espacial manual após retificação, não duração temporal."
+  },
+  "audio": {
+    "busca_biblioteca": "Consulta paginada de extensões de áudio desde 09/12/2026; nenhum arquivo separado recuperado. Não prova ausência no acervo completo.",
+    "video": {
+      "codec": "AAC",
+      "duracao_s": 358.316667,
+      "trecho_examinado_s": [
+        255,
+        267
+      ],
+      "volume_medio_dBFS": -52.4,
+      "pico_dBFS": -28.3
+    },
+    "metodo": "ffprobe e ffmpeg volumedetect, executados localmente; não houve escuta humana ou alinhamento fala-glifo. Volume não identifica voz, canto ou silêncio absoluto.",
+    "conclusao": "Existe áudio embutido no vídeo, mas não foi estabelecida associação de qualquer som com as sete marcas. O relatório de continuidade cita análises vocais anteriores inconclusivas; não contar isso como nova validação."
+  },
+  "comparacao": "A inspeção visual e o detector convergem na localização das sete marcas; a regularidade espacial é moderada, não equidistância exata. O motor não discrimina notação musical de desenho de instrumento ou outra estrutura. A hipótese de sete sons, notas ou fonemas não é sustentada apenas pela contagem.",
+  "resultado": {
+    "faces": 1,
+    "marcas_distintas": 7,
+    "frames_medidos": 3,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "37c833394676397c96de5b6ae92aebb1ec88385dac91a3e816a50ac8834ab82a",
+    "resultados.json": "060e4f98d4dbbc0324a33efff368487a4842ac1ef41b80115fd937933ea14d12",
+    "marcadores.jpg": "39bbdc459dfd784f1bf8b4c76e2d89d8776fd4dc5024e4e65323b07ca1583b48",
+    "frames.jpg": "07d551626045224d4249fc4ea3465e3e14e09c07ef89c910ac660748088f012d"
+  },
+  "limites": "Mesma tinta em frames adjacentes, perspectiva e curvatura da página, reflexo sobre a última marca, retificação e centros manuais. A análise sonora é somente intensidade, não reconhecimento de fala. Nenhuma referência som-inscrição alinhada. Imagens privadas mantidas locais.",
+  "proximo": "Investigar o contorno da faixa da p11 e o motivo de círculos agrupados no topo, confrontar sua organização com diagramas de outras páginas que tenham explicação do autor. Testar se os sete marcadores fazem parte de representação de objeto ou de notação; manter sons desconhecidos. Caso não se recupere evidência localizada, registrar bloqueio sem novas rodadas de contagem repetitiva."
+}
