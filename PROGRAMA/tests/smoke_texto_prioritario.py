@@ -28,8 +28,11 @@ with tempfile.TemporaryDirectory() as td:
     assert r['descritores_reaproveitados']==2 and r['consultas']==4,r
     assert r['grupos_graficos']==2 and r['sequencias_recorrentes']==1,r
     assert r['sequencias'][0]['prioridade']=='contraste_rotulos_distintos'
-    assert r['traducoes_confirmadas']==0
+    assert r['traducoes_confirmadas']==0 and not r['correlacao_retomada']
     r2=executar(base,out)
     assert r2['retomadas']==2 and r2['sequencias']==r['sequencias']
+    assert r2['correlacao_retomada'] and r2['chave_correlacao']==r['chave_correlacao']
+    p=out/'RECONCILIACAO_FACES.json';rr=json.loads(p.read_text(encoding='utf8'));rr['grupos'][0]['rotulos_candidatos']=['12'];p.write_text(json.dumps(rr),encoding='utf8')
+    r3=executar(base,out);assert not r3['correlacao_retomada'] and r3['retomadas']==2
     assert executar(base,out,lambda:True)['estado']=='pausado'
 print('Extração seletiva, retomada, contraste de rótulos e pausa: OK')
