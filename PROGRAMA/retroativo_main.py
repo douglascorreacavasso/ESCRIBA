@@ -37,6 +37,7 @@ def abrir(parent=None, pasta=None):
     import tkinter as tk
     from tkinter import ttk, filedialog, messagebox
     w=tk.Toplevel(parent) if parent is not None else tk.Tk()
+    w.withdraw()
     w.title('ESCRIBA | Investigação automática');w.geometry('880x540');w.minsize(720,480)
     if icone():
         try:w.iconbitmap(default=str(icone()))
@@ -95,7 +96,10 @@ def abrir(parent=None, pasta=None):
         threading.Thread(target=run,daemon=True).start()
     def pausar():stop.set();status.configure(text='Pausando após a tarefa atual…')
     def fechar():
-        if st['rodando']:st['fechando']=True;pausar()
+        if st['fechando']:return
+        if st['rodando']:
+            if not messagebox.askyesno('Voltar ao laboratório','Pausar a análise após a tarefa atual e voltar à tela principal? Os checkpoints serão preservados.',parent=w):return
+            st['fechando']=True;pausar();voltar.configure(state='disabled')
         else:w.destroy()
     def poll():
         try:
@@ -116,8 +120,24 @@ def abrir(parent=None, pasta=None):
     prep=ttk.Button(actions,text='Preparar acervo de fotos/vídeos',command=preparar);prep.pack(side='left',padx=8)
     w.btn_iniciar=start;w.btn_preparar=prep
     pause=ttk.Button(actions,text='Pausar',command=pausar,state='disabled');pause.pack(side='left',padx=8)
-    ttk.Button(actions,text='Fechar',command=fechar).pack(side='right')
-    w.protocol('WM_DELETE_WINDOW',fechar);w.after(150,poll);return w
+    voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
+    w.btn_voltar=voltar
+    w.protocol('WM_DELETE_WINDOW',fechar)
+    if parent is not None:
+        anterior=parent.state()
+        def restaurar(event):
+            if event.widget is not w:return
+            try:
+                if parent.winfo_exists():
+                    parent.deiconify()
+                    if anterior=='zoomed':parent.state('zoomed')
+                    parent.lift()
+                    parent.after_idle(parent.focus_set)
+            except tk.TclError:pass
+        w.bind('<Destroy>',restaurar,add='+')
+        parent.withdraw()
+    w.deiconify();w.lift();w.after_idle(w.focus_set)
+    w.after(150,poll);return w
 
 def main():
     parser=argparse.ArgumentParser(description='ESCRIBA — investigação local automática')
