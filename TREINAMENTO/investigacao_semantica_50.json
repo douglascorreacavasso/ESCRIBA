@@ -1,0 +1,226 @@
+{
+  "etapa": 50,
+  "base": "d511858a6cd727046bc619b5d5dee6af4d76ca67",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Investigar face U: associação espacial de emblemas e texto, recorrências H1 e pares diagonais; confrontar análise humana com módulo existente do ESCRIBA.",
+  "fonte": {
+    "arquivo": "WhatsApp Image 2026-12-09 at 10.17.25 (2)(1).jpeg",
+    "sha256_original": "448a04513c41be5f607256937b6751ad3e45d6ba84877346079f7bb86e493dbd",
+    "sha256_imagem_trabalho": "33378dd2d72beba692aecf4a0e8eadbdd696c7610a75888fafda5c5ea5a33015",
+    "dimensoes": [
+      1000,
+      1333
+    ],
+    "pagina": null,
+    "orientacao": "90 graus anti-horário e redimensionamento da etapa 49"
+  },
+  "tentativa_visual": {
+    "emblemas": [
+      {
+        "id": "T",
+        "caixa": [
+          130,
+          790,
+          244,
+          894
+        ],
+        "centro_y": 842
+      },
+      {
+        "id": "C1",
+        "caixa": [
+          143,
+          903,
+          232,
+          993
+        ],
+        "centro_y": 948
+      },
+      {
+        "id": "C2",
+        "caixa": [
+          139,
+          996,
+          220,
+          1085
+        ],
+        "centro_y": 1040.5
+      },
+      {
+        "id": "C3",
+        "caixa": [
+          136,
+          1087,
+          223,
+          1181
+        ],
+        "centro_y": 1134
+      }
+    ],
+    "faixas": [
+      {
+        "id": "F1",
+        "caixa": [
+          259,
+          797,
+          927,
+          925
+        ]
+      },
+      {
+        "id": "F2",
+        "caixa": [
+          265,
+          932,
+          920,
+          1077
+        ]
+      },
+      {
+        "id": "F3",
+        "caixa": [
+          269,
+          1069,
+          913,
+          1212
+        ]
+      }
+    ],
+    "observacoes": [
+      "Abaixo do diagrama central há duas linhas grandes de escrita, três faixas delimitadas manualmente e uma linha pequena inferior.",
+      "Há quatro emblemas à esquerda (triângulo com três nós e três círculos), mas três faixas principais de texto à direita. T alinha-se aproximadamente com F1, C1 com a região inicial de F2, C2 com a transição entre F2 e F3, C3 com F3. Não assumir associação individual 1:1. Caixas são envoltórias aproximadas, não limites locais das faixas; linhas inclinadas e vincos dificultam o alinhamento.",
+      "Sem repetição integral inequívoca das três inscrições circulares nas faixas adjacentes por inspeção visual. Os emblemas podem representar categorias ou outra função desconhecida."
+    ],
+    "pares": [
+      {
+        "id": "P1",
+        "caixa": [
+          214,
+          586,
+          265,
+          663
+        ],
+        "contexto": "linha superior 1"
+      },
+      {
+        "id": "P2",
+        "caixa": [
+          771,
+          587,
+          823,
+          656
+        ],
+        "contexto": "linha superior 1; reflexo e terceiro traço próximo tornam limites incertos"
+      },
+      {
+        "id": "P3",
+        "caixa": [
+          609,
+          696,
+          657,
+          771
+        ],
+        "contexto": "linha superior 2"
+      },
+      {
+        "id": "P4",
+        "caixa": [
+          660,
+          1098,
+          711,
+          1184
+        ],
+        "contexto": "faixa F3, antes de forma H1c; limite compartilhado incerto"
+      }
+    ],
+    "H1": [
+      {
+        "id": "H1a",
+        "caixa": [
+          378,
+          582,
+          418,
+          670
+        ],
+        "contexto": "linha superior 1, sem par imediatamente adjacente evidente"
+      },
+      {
+        "id": "H1b",
+        "caixa": [
+          758,
+          974,
+          803,
+          1066
+        ],
+        "contexto": "F2, sem par imediatamente adjacente evidente"
+      },
+      {
+        "id": "H1c",
+        "caixa": [
+          697,
+          1109,
+          744,
+          1198
+        ],
+        "contexto": "F3, após P4; haste mais inclinada e possíveis traços contíguos"
+      }
+    ],
+    "conclusao": "H1a e H1b exibem semelhança visual clara de haste longa e arco inferior aberto à direita; H1c é uma variante candidata mais inclinada. São traçados físicos separados na mesma foto, não duplicatas de captura. Reforçam a família H1 da etapa 44, sem estabelecer equivalência linguística ou pronúncia. Quatro pares ascendentes candidatos em face de número desconhecido, logo não inferir cronologia ou reaparecimento tardio."
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/riscos_estaveis.py",
+    "git_blob_verificado": "c63f577a3f60b6bbf866c94483804a11bb539c90",
+    "sha256_modulo": "7371c3843c2ed462a864232410251e936f2b5a36ed1da207948705674c253446",
+    "execucao": "Cópia local byte a byte validada pelo git hash-object, executada com cv2 e numpy. Não executada a interface completa. Nenhum arquivo de código do repositório modificado.",
+    "preprocessamento": "imagem cinza, redimensionamento INTER_AREA, escalas 0.35/0.45/0.55; adaptiveThreshold Gaussian 31 e 51, C=10; estaveis com limiar padrão .55. Escolha exploratória, não calibração independente.",
+    "resultados": [
+      {
+        "escala": 0.35,
+        "riscos_m1": 39,
+        "riscos_m2": 27,
+        "pares_m1": 1,
+        "pares_m2": 0,
+        "pares_estaveis": 0
+      },
+      {
+        "escala": 0.45,
+        "riscos_m1": 57,
+        "riscos_m2": 35,
+        "pares_m1": 0,
+        "pares_m2": 0,
+        "pares_estaveis": 0
+      },
+      {
+        "escala": 0.55,
+        "riscos_m1": 66,
+        "riscos_m2": 42,
+        "pares_m1": 0,
+        "pares_m2": 0,
+        "pares_estaveis": 0
+      }
+    ],
+    "comparacao": "Quatro candidatos manuais e zero pares estáveis pelo módulo em três escalas. Divergência real; detector conservador não recupera estes candidatos com máscaras testadas. Não implica que os quatro sejam pares linguísticos verdadeiros; nem prova defeito geral ou ausência dos pares. O código impõe limites de área, dimensão, ângulo, isolamento e estabilidade; causa específica de cada rejeição não isolada.",
+    "melhoria_futura": "Registrar caso para avaliação futura de sensibilidade em traços grandes, inclinados e próximos à pauta; não alterar motor durante fase de tradução."
+  },
+  "resultado": {
+    "faces": 1,
+    "emblemas_laterais": 4,
+    "faixas": 3,
+    "pares_manuais_candidatos": 4,
+    "recorrencias_H1_candidatas": 3,
+    "execucoes_modulo": 3,
+    "pares_estaveis_motor": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "motor.json": "03580423ffbe6653969b76c056eb9b4b8db1632a240a9ef70437799d5ef30e8f",
+    "face_U_anotada.png": "5554d73f32fd2d13d62d41ba473d8b3be1615952f3165c0d7e9505a02ee2a6ab",
+    "faixas.png": "8a4adf14cadb49479210f6166ac16612d9dd79dabfafb9fb0fb55997918a9677",
+    "texto_superior.png": "873f8f42035751f6712b8ed72c8e28be38eb412ea6caad9ce32840c879712ef6",
+    "h1_contextos.jpg": "70504224114f67e22229548c580024e6c29f4c80c23ca3bedbd1b4375e6e50ea"
+  },
+  "limites": "Uma face, sem identificação de número, sem segmentação linguística ou direção de leitura. Análise visual dirigida e detector gráfico não constituem validação semântica independente. Não foi executada GUI nem tradução lexical. 200 faces ainda não reconciliadas. Relatório textual no GitHub; imagens e resultados brutos locais.",
+  "proximo": "Utilizar H1a e H1b, traçados bem legíveis, como referências caligráficas candidatas em recortes de texto e catálogos, priorizar sequências repetidas completas e ancoradas pelo autor."
+}
