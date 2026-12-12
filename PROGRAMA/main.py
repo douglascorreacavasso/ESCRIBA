@@ -3,12 +3,13 @@ from tkinter import ttk, filedialog, simpledialog, messagebox
 from pathlib import Path
 import sys, os, json, traceback, logging
 from escriba.runtime_paths import dados, icone, logs
+from escriba.navegacao import navegar
 from PIL import Image, ImageTk
 from escriba.laboratorio import Laboratorio
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.2 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        super().__init__(); self.title('ESCRIBA 2.2.1 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
         self.configure(bg='#e6eaf0'); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1
         style=ttk.Style(self);style.theme_use('clam');style.configure('TButton',padding=8,background='#f4dce4');style.configure('TFrame',background='#e6eaf0')
         bar=ttk.Frame(self,padding=8);bar.pack(fill='x')
@@ -84,36 +85,41 @@ class App(tk.Tk):
         if f:
             p=Path(f)
             if p.parent.parent!=base or not p.name.startswith('original.'):return messagebox.showinfo('Mesa','Escolha uma imagem preservada dentro da pasta de uma mesa. Para novas fotos, use Imagem avulsa.')
-            self.safe(lambda:abrir(self,p.parent,p))
+            self.navegar(lambda:abrir(self,p.parent,p))
     def mesa_avulsa(self):
         from escriba.tela_mesa_traducao import abrir
-        self.safe(lambda:abrir(self,self.lab.base.parent/"mesas"/"avulsas"))
+        self.navegar(lambda:abrir(self,self.lab.base.parent/"mesas"/"avulsas"))
     def mesa_traducao(self):
         from escriba.tela_mesa_traducao import abrir
         if not self.b or not self.p:return self.mesa_avulsa()
         base=self.lab.base/self.b
-        self.safe(lambda:abrir(self,base/"mesa_traducao",base/self.p/"original.bin"))
+        self.navegar(lambda:abrir(self,base/"mesa_traducao",base/self.p/"original.bin"))
     def recorrencias(self):
         from escriba.tela_recorrencias import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
-        self.safe(lambda:abrir(self,self.lab.base/self.b))
+        self.navegar(lambda:abrir(self,self.lab.base/self.b))
     def grafos_cruzados(self):
         from escriba.tela_grafos_cruzados import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
-        self.safe(lambda:abrir(self,self.lab.base/self.b))
+        self.navegar(lambda:abrir(self,self.lab.base/self.b))
     def retroativo(self):
         from retroativo_main import abrir
         if getattr(self,'_investigador',None) is not None and self._investigador.winfo_exists():
             self._investigador.lift();self._investigador.focus_force();return
-        self._investigador=abrir(self,self.lab.base/self.b if self.b else self.lab.base)
+        self._investigador=self.navegar(lambda:abrir(self,self.lab.base/self.b if self.b else self.lab.base))
     def grafo_investigativo(self):
         from escriba.tela_grafo_investigativo import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
-        self.safe(lambda:abrir(self,self.lab.base/self.b))
+        self.navegar(lambda:abrir(self,self.lab.base/self.b))
     def conceitos_contextuais(self):
         from escriba.tela_conceitos_contextuais import abrir
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
-        self.safe(lambda:abrir(self,self.lab.base/self.b))
+        self.navegar(lambda:abrir(self,self.lab.base/self.b))
+    def navegar(self,fn):
+        try:return navegar(self,fn)
+        except Exception as e:
+            logging.exception('Falha na navegação')
+            messagebox.showerror('ESCRIBA',str(e),parent=self)
     def safe(self,fn):
         try:fn()
         except Exception as e:messagebox.showerror('Escriba',str(e))
@@ -235,17 +241,17 @@ class App(tk.Tk):
     def zoom_isolado(self):
         from escriba.tela_zoom import selecionar
         if not self.b or not self.p:return messagebox.showinfo("Escriba","Selecione uma página.")
-        self.safe(lambda:selecionar(self,self.lab.base/self.b/self.p/"original.bin"))
+        self.navegar(lambda:selecionar(self,self.lab.base/self.b/self.p/"original.bin"))
     def contextos_cruzados(self):
         from escriba.tela_contextos_cruzados import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def narrativas(self):
         from escriba.tela_narrativas import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def emblemas_cruzados(self):
         if not self.b:return messagebox.showinfo('Escriba','Selecione um livro.')
         from escriba.tela_emblemas import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def nomes(self):
         if not self.p:return messagebox.showinfo("Escriba","Selecione uma página.")
         from escriba.atlas import pagina_atlas
@@ -261,16 +267,16 @@ class App(tk.Tk):
         self.safe(work)
     def atlas_visual(self):
         from escriba.tela_atlas import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def segmentacao(self):
         from escriba.tela_segmentacao import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def notacao(self):
         from escriba.tela_notacao import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def dicionario(self):
         from escriba.tela_dicionario import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def gramatica(self):
         if not self.b:return
         from escriba.gramatica import analisar,fonetica
@@ -319,7 +325,7 @@ class App(tk.Tk):
         for e in a['arestas']:self.result.insert('end',f"{e['origem']} → {e['destino']}: {e['contagem']}\n")
     def memoria(self):
         from escriba.tela_memoria import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def fotos(self):
         if not self.p:return messagebox.showinfo('Escriba','Selecione a página de referência.')
         files=filedialog.askopenfilenames(title='Outras fotografias DA MESMA página',filetypes=[('Imagens','*.png *.jpg *.jpeg *.bmp *.tif *.webp')])
@@ -334,25 +340,25 @@ class App(tk.Tk):
         self.safe(work)
     def ocr_local(self):
         from escriba.tela_ocr import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def semantica(self):
         from escriba.tela_semantica import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def decifracao(self):
         from escriba.tela_decifracao import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def morfologia(self):
         from escriba.tela_morfologia import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def linguas(self):
         from escriba.tela_lingua import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def quadros(self):
         from escriba.tela_quadros import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def estrutura(self):
         from escriba.tela_investigacao import abrir
-        self.safe(lambda:abrir(self))
+        self.navegar(lambda:abrir(self))
     def ajuda(self):messagebox.showinfo('Tutorial','1. Crie um livro.\n2. Importe fotografias.\n3. Compare as etapas de preparação.\n4. Agrupe símbolos.\n5. Revise os recortes e ensine leituras.\n6. Analise frequências e vizinhanças.\nOs dados ficam neste computador.')
 def principal():
     logging.basicConfig(filename=str(logs()/'escriba.log'),level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',encoding='utf-8')
@@ -365,6 +371,19 @@ def principal():
             kernel.CreateMutexW.restype=ctypes.c_void_p
             mutex=kernel.CreateMutexW(None,False,'ESCRIBA.Desktop.Main')
             if not mutex:raise OSError(ctypes.get_last_error(),'Falha ao criar mutex do aplicativo')
+            if ctypes.get_last_error()==183:
+                # A instância existente permanece aberta, inclusive se estiver investigando.
+                user=ctypes.WinDLL('user32',use_last_error=True)
+                user.FindWindowW.argtypes=[ctypes.c_wchar_p,ctypes.c_wchar_p]
+                user.FindWindowW.restype=ctypes.c_void_p
+                user.IsWindowVisible.argtypes=[ctypes.c_void_p]
+                user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int]
+                user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
+                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.2.1 • Laboratório de símbolos'):
+                    h=user.FindWindowW(None,title)
+                    if h and user.IsWindowVisible(h):
+                        user.ShowWindow(h,9);user.SetForegroundWindow(h);break
+                return 0
         if len(sys.argv)>2 and sys.argv[1]=='--analisar':
             from retroativo_main import executar
             r=executar(sys.argv[2],progresso=logging.info)
@@ -381,7 +400,23 @@ def principal():
             w=app._investigador
             assert w.winfo_exists() and 'Investigação automática' in w.title()
             assert w.btn_iniciar.winfo_exists() and w.btn_preparar.winfo_exists()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'versao':'2.2.0'}),encoding='utf8')
+            assert app.state()=='withdrawn' and w.winfo_viewable()
+            w2=app.retroativo();app.update()
+            assert app._investigador is w
+            w.btn_voltar.invoke();app.update()
+            assert app.winfo_viewable() and not w.winfo_exists()
+            app.btn_continuar.invoke();app.update()
+            w=app._investigador
+            assert app.state()=='withdrawn'
+            app.tk.call(w.protocol('WM_DELETE_WINDOW'));app.update()
+            assert app.winfo_viewable() and not w.winfo_exists()
+            # Exercita também uma tela comum e o retorno pelo fechamento do Windows.
+            app.estrutura();app.update()
+            tela=app._tela_ativa
+            assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
+            tela.destroy();app.update()
+            assert app.winfo_viewable()
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_estrutura':True,'versao':'2.2.1'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
