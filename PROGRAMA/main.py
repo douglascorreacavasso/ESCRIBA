@@ -411,12 +411,12 @@ def principal():
             app.tk.call(w.protocol('WM_DELETE_WINDOW'));app.update()
             assert app.winfo_viewable() and not w.winfo_exists()
             # Exercita também uma tela comum e o retorno pelo fechamento do Windows.
-            app.estrutura();app.update()
+            app.linguas();app.update()
             tela=app._tela_ativa
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_estrutura':True,'versao':'2.2.1'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'versao':'2.2.1'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
