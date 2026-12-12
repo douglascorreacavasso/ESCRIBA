@@ -13,7 +13,7 @@ from escriba.runtime_paths import raiz_usuario
 class App(tk.Tk):
     def __init__(self):
         super().__init__(); self.title('ESCRIBA 2.4.6 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
-        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False;self.vista_auto=0
+        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False;self.vista_auto=0;self.inscricao=None
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
@@ -48,7 +48,13 @@ class App(tk.Tk):
         ttk.Button(controls,text='▶',command=lambda:self.folhear(1)).pack(side='left',padx=2)
         self.vistas_auto=ttk.Combobox(controls,state='readonly',width=16)
         self.vistas_auto.bind('<<ComboboxSelected>>',lambda e:self.preview())
+        self.revisao_auto=ttk.Frame(page,padding=(4,4))
+        self.info_inscricao=ttk.Label(self.revisao_auto,text='Clique numa caixa verde da referência.',wraplength=440)
+        self.info_inscricao.pack(side='left',fill='x',expand=True)
+        ttk.Button(self.revisao_auto,text='Ocorrências',command=self.ocorrencias_auto).pack(side='left',padx=3)
+        ttk.Button(self.revisao_auto,text='Registrar pista',command=self.pista_auto).pack(side='left',padx=3)
         self.canvas=tk.Canvas(page,bg='#d9cbb1');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
+        self.canvas.bind('<Button-1>',self.clicar_inscricao,add='+')
         sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
         alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Léxico e símbolos')
         self.groups=tk.Listbox(alpha,exportselection=False,width=32);self.groups.pack(side='left',fill='y');self.groups.bind('<<ListboxSelect>>',self.selgroup)
@@ -174,19 +180,19 @@ class App(tk.Tk):
     def novo(self):
         n=simpledialog.askstring('Novo livro','Nome do livro')
         if n:self.safe(lambda:self.create(n))
-    def create(self,n):self.modo_auto=False;self.vistas_auto.pack_forget();self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=self.lab.novo(n);self.p=None;self.refresh()
+    def create(self,n):self.modo_auto=False;self.vistas_auto.pack_forget();self.revisao_auto.pack_forget();self.inscricao=None;self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=self.lab.novo(n);self.p=None;self.refresh()
     def selbook(self,e=None):
         if not self.books.curselection():return
         b=self.ids[self.books.curselection()[0]]
         if b=='@acervo':
             self.modo_auto=True;self.b=None;self.p=None;self.g=None;self.face_auto=None
-            self.stage.configure(values=['original','caixas']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2)
+            self.stage.configure(values=['original','caixas']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2);self.revisao_auto.pack(fill='x',before=self.canvas)
             self.pages.delete(0,'end');self.groups.delete(0,'end');self.members.delete(0,'end');self.canvas.delete('all')
             for i in range(len(self.pesquisado.faces)):self.pages.insert('end',self.pesquisado.nome(i))
             self.status.configure(text=f'Acervo automático • {self.pesquisado.total_grupos} grupos candidatos + {len(self.pesquisado.pendentes)} detalhes sem referência / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
             if self.pesquisado.faces:self.pages.selection_set(0);self.selpage()
             return
-        self.modo_auto=False;self.vistas_auto.pack_forget();self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
+        self.modo_auto=False;self.vistas_auto.pack_forget();self.revisao_auto.pack_forget();self.inscricao=None;self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
     def loadpages(self):
         self.pids=self.lab.paginas(self.b);self.pages.delete(0,'end')
         for p in self.pids:
@@ -343,7 +349,8 @@ class App(tk.Tk):
     def selpage(self,e=None):
         if not self.pages.curselection():return
         if self.modo_auto:
-            self.face_auto=self.pages.curselection()[0]
+            self.face_auto=self.pages.curselection()[0];self.inscricao=None
+            self.info_inscricao.configure(text='Clique numa caixa verde da referência.')
             vs=self.pesquisado.vistas(self.face_auto)
             self.vistas_auto.configure(values=['Referência']+[f'Vista {i+1}' for i in range(1,len(vs))]);self.vistas_auto.current(0)
             self.preview();self.analise();return
@@ -353,7 +360,7 @@ class App(tk.Tk):
         if self.modo_auto and self.face_auto is not None:
             try:
                 im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',(int(850*self.zoom),int(1400*self.zoom)),vista=max(0,self.vistas_auto.current()))
-                self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
+                self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height));self.destacar_inscricao()
             except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e))
             return
         if not self.p:return
@@ -361,6 +368,64 @@ class App(tk.Tk):
         if not path.exists():return self.status.configure(text='Etapa não disponível nesta versão da página.')
         im=Image.open(path);im.thumbnail((int(850*self.zoom),int(1400*self.zoom)))
         self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
+
+    def clicar_inscricao(self,e):
+        if not self.modo_auto or self.face_auto is None or self.vistas_auto.current()!=0 or self.stage.get()=='original' or not getattr(self,'photo',None):return
+        x=self.canvas.canvasx(e.x)/self.photo.width();y=self.canvas.canvasy(e.y)/self.photo.height()
+        self.inscricao=self.pesquisado.localizar(self.face_auto,x,y)
+        if self.inscricao:
+            l,j=self.inscricao;g=l['tokens'][j];n=len(self.pesquisado.ocorrencias[g])
+            self.info_inscricao.configure(text=f'{g} • {n} ocorrências gráficas candidatas')
+        else:self.info_inscricao.configure(text='Nenhuma unidade agrupada nesse ponto.')
+        self.destacar_inscricao()
+
+    def destacar_inscricao(self):
+        self.canvas.delete('selecao_auto')
+        if not self.inscricao or self.vistas_auto.current()!=0 or self.stage.get()=='original':return
+        l,j=self.inscricao;g=l['tokens'][j];w,h=self.photo.width(),self.photo.height()
+        def rect(b):return [b[0]*w,b[1]*h,b[2]*w,b[3]*h]
+        a=rect(l['caixas'][j]);cx=(a[0]+a[2])/2;cy=(a[1]+a[3])/2
+        for i,ln,k in self.pesquisado.ocorrencias[g]:
+            if i!=self.face_auto or (ln is l and k==j):continue
+            b=rect(ln['caixas'][k])
+            self.canvas.create_line(cx,cy,(b[0]+b[2])/2,(b[1]+b[3])/2,fill='#b68a32',dash=(5,3),width=2,tags='selecao_auto')
+            self.canvas.create_rectangle(*b,outline='#eab65a',width=2,tags='selecao_auto')
+        self.canvas.create_rectangle(*a,outline='#ffffff',width=4,tags='selecao_auto')
+
+    def ocorrencias_auto(self):
+        if not self.inscricao:return messagebox.showinfo('Ocorrências','Selecione uma unidade agrupada na fotografia de referência.',parent=self)
+        l,j=self.inscricao;g=l['tokens'][j];rows=self.pesquisado.ocorrencias[g]
+        win=tk.Toplevel(self);win.title('Ocorrências gráficas • '+g);win.geometry('680x480');win.transient(self)
+        ttk.Label(win,text=f'{len(rows)} ocorrências em {len({i for i,_,_ in rows})} grupos candidatos. Não são significados confirmados.',wraplength=640).pack(padx=12,pady=12)
+        box=tk.Listbox(win,exportselection=False);box.pack(fill='both',expand=True,padx=12)
+        for i,ln,k in rows:box.insert('end',self.pesquisado.nome(i)+' • faixa '+ln['id'][:8]+' • unidade '+str(k+1))
+        def ir():
+            if not box.curselection():return
+            i,ln,k=rows[box.curselection()[0]]
+            self.pages.selection_clear(0,'end');self.pages.selection_set(i);self.pages.see(i);self.selpage()
+            self.inscricao=(ln,k);self.stage.set('caixas');self.preview()
+            self.info_inscricao.configure(text=f'{g} • {len(rows)} ocorrências gráficas candidatas')
+            b=ln['caixas'][k];self.canvas.yview_moveto(max(0,b[1]-.1));self.canvas.xview_moveto(max(0,b[0]-.1));win.destroy()
+        ttk.Button(win,text='Abrir ocorrência selecionada',command=ir).pack(pady=8)
+        box.bind('<Double-1>',lambda e:ir())
+
+    def pista_auto(self):
+        if not self.inscricao or self.vistas_auto.current()!=0:return messagebox.showinfo('Pista semântica','Selecione uma inscrição na referência.',parent=self)
+        l,j=self.inscricao
+        n=simpledialog.askinteger('Inscrição','Quantidade de unidades consecutivas a partir da seleção (1–8):',initialvalue=1,minvalue=1,maxvalue=8,parent=self)
+        if n is None:return
+        try:sha,ts,bs=self.pesquisado.selecao(self.face_auto,l,j,n)
+        except ValueError as e:return messagebox.showwarning('Seleção inválida',str(e),parent=self)
+        v=simpledialog.askstring('Pista semântica','Conceito associado a esta inscrição (não tradução confirmada):',parent=self)
+        if not v:return
+        fonte=simpledialog.askstring('Origem da pista','Qual é a evidência de que este conceito está nesta região específica?',parent=self)
+        if not fonte:return
+        if not messagebox.askyesno('Registrar pista localizada','Você revisou a associação desta inscrição com o conceito informado? A associação será tratada como hipótese, não tradução.',parent=self):return
+        try:
+            ok=self.pesquisado.registrar_pista(self.face_auto,l,j,n,v,fonte)
+            messagebox.showinfo('Pista registrada','Pista salva. A próxima pesquisa linguística investigará as ocorrências.' if ok else 'Esta pista já está registrada.',parent=self)
+        except (OSError,ValueError,KeyError,TypeError) as e:messagebox.showerror('Não foi possível registrar',str(e),parent=self)
+
     def agrupar(self):
         if self.b:self.safe(lambda:(self.lab.agrupar(self.b),self.loadgroups(),self.analise()))
     def loadgroups(self):
