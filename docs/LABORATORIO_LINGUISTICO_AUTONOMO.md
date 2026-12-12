@@ -1,0 +1,53 @@
+# ESCRIBA 2.4 — Plano do laboratório linguístico autônomo
+
+Objetivo: executar a investigação localmente, sem depender de comandos repetidos no ChatGPT. Fim da fila não equivale a tradução integral. O programa deve distinguir execução, evidência, hipótese, refutação e bloqueio.
+
+## Diagnóstico a partir do processamento real
+
+Commit de entrada 4bc73ce09f2ee70ebfd72b3b4699d708770e5243: 1.006 imagens, 23.065 descritores, 69.195 relações candidatas, 830 grupos de faces candidatos, 787 grupos de vista única, zero faces validadas e zero traduções confirmadas. O problema não é falta de comparações visuais, mas falta de corpus canônico, segmentação linguística, referências e âncoras semânticas localizadas.
+
+## Fases e cobertura
+
+| Fase | Estado no código 2.4 |
+|---|---|
+| Pré-análise e reconciliação de vistas | Existente |
+| Aprofundamento seletivo de regiões de texto | Existente (2.3.1) |
+| Corpus provisório com caixas, grupos, lacunas, direção desconhecida | Integrado |
+| Frequência, entropia, motivos de 2–4 unidades e extremos observados | Integrado, exploratório |
+| Dependência de sequência e 99 permutações dentro de segmentos | Integrado, exploratório |
+| Contrastes entre temas históricos de páginas rotuladas | Integrado, sem transferência de significado |
+| Perfis de referências locais com metadados | Integrado, quando disponíveis |
+| Substituição monoalfabética com faces reservadas | Motor existente acionado quando há corpus revisado elegível e referências |
+| Planejador local opcional, seleção entre quatro tarefas | Adaptador integrado, modelo/runtime ainda não empacotados |
+| Identidade de faces e direção confirmadas | Pendente de evidência/revisão |
+| Segmentação concorrente, morfologia, gramática, cifra polialfabética, silabário, logografia e sistemas mistos | Motores parciais existentes; integrar e validar cada hipótese |
+| Biblioteca multilíngue redistribuível, benchmark com corpus conhecido | Pendente |
+| Âncoras semânticas localizadas e fonética com áudio alinhado | Pendente de evidência |
+| Léxico validado e tradução independente | Pendente |
+| GPU para visão, aceleração Rust e modelos locais treinados no manuscrito | Não implementados nesta versão |
+
+O ciclo atual executa quatro tarefas com checkpoints SQLite por hash de conteúdo, sem repetir etapas quando não há novos dados. A validação é bloqueada se faltam transcrição revisada e corpora de referência. Os resultados de cada etapa e pendências são registrados em RELATORIO_LINGUISTICO.json; CORPUS_PROVISORIO.json conserva caixas e lacunas. Nenhuma confirmação de idioma ou de palavra é criada automaticamente. A próxima rodada precisa de novos dados, novo algoritmo ou hipótese testável, não de repetição indefinida.
+
+## IA local proposta
+
+Qwen3-0.6B em GGUF quantizado (Q4, aproximadamente 0,5 GB de pesos) é candidato inicial, licença Apache-2.0. O runtime llama.cpp suporta CPU e backends CUDA/Vulkan; Rust não é requisito de execução. Ver fontes: https://huggingface.co/ggml-org/Qwen3-0.6B-GGUF e https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md. A seleção precisa ser confirmada em benchmark do projeto; não é alegação de que o modelo reconhece esta escrita.
+
+O adaptador usa apenas arquivos locais: %LOCALAPPDATA%/ESCRIBA/IA_LOCAL/modelo.gguf e IA_LOCAL/runtime/llama-cli.exe (com DLLs compatíveis do runtime). Opcional config.json: {"gpu_layers":0}. Valor maior solicita camadas na GPU se o runtime suportar, e há fallback CPU. Sem chave, conta, HTTP ou download durante a análise. O modelo recebe métricas agregadas e escolhe somente um identificador de tarefa permitido. Não executa comandos gerados, não escreve traduções nem modifica código. Limite de 90 s por tentativa e 32 tokens; se falhar, o planejador determinístico continua. O runtime e os pesos ainda não estão distribuídos nem a inferência real homologada. Para um pacote opcional posterior, incluir versões fixadas, SHA-256, licenças, detecção de hardware e testes de CPU/GPU. O motor estatístico funciona sem IA.
+
+## Referências locais
+
+Na raiz do acervo, pasta REFERENCIAS_LINGUISTICAS com texto UTF-8 (até 2 MB por arquivo) e metadado JSON: {"idioma":"...","escrita":"...","fonte":"...","licenca":"...","arquivo":"corpus.txt"}. Use somente material autorizado. Até oito referências são testadas por rodada, explicitamente. TRANSCRICAO_REVISADA.json segue o formato de validacao_transcricao.py, com glifos, faces e ordem revisados. Não transformar grupos candidatos em faces revisadas automaticamente.
+
+## Operação
+
+Atualizar via INSTALAR_WINDOWS.bat quando 2.4 estiver homologada. Abrir CONTINUAR ANÁLISE → Continuar pesquisa linguística, usando exatamente a base que contém os checkpoints anteriores. O ciclo reaproveita as fases de texto e executa a nova fila linguística. A execução completa também inclui a fase 5. Resultados exportáveis, pausa, retomada e aviso final permanecem ativos. O coletor BAT existente recupera JSON e bancos. Não é necessário reenviar o corpus de imagens.
+
+## Próximas baterias
+
+1. Medir cobertura, lacunas, estabilidade da segmentação e quantidade de grupos por face, com controles positivos e negativos.
+2. Comparar alternativas de direção, agrupamento de grafemas, sílabas, morfemas e delimitadores; rejeitar hipóteses que não generalizem.
+3. Preparar referências multilíngues licenciadas e corpus de controle sintético/conhecido; benchmark de acurácia, tempo e memória.
+4. Contrastar pistas localizadas em páginas independentes, não apenas temas gerais.
+5. Testar hipóteses fonéticas só com evidência alinhada; manter fonemas desconhecidos quando não há áudio associado.
+6. Validar em faces reservadas, congelando parâmetros antes da avaliação. Construir léxico com proveniência, revisão e refutação.
+7. Adicionar IA local opcional empacotada e comparar desempenho com o planejador determinístico. Uma IA pequena deve escolher estratégias, não inventar uma tradução.
