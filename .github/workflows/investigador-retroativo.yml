@@ -1,0 +1,43 @@
+name: Compilar investigador retroativo Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PROGRAMA/escriba/retroativo.py'
+      - 'PROGRAMA/retroativo_main.py'
+      - '.github/workflows/investigador-retroativo.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Instalar dependências
+        run: python -m pip install -r PROGRAMA/requirements.txt pyinstaller
+      - name: Compilar módulo independente
+        working-directory: PROGRAMA
+        run: python -m PyInstaller --noconfirm --clean --onedir --name ESCRIBA_Investigador --add-data "escriba/catalogo_escritas.json;escriba" retroativo_main.py
+      - name: Verificar executável e retomada local
+        shell: pwsh
+        working-directory: PROGRAMA
+        run: |
+          $exe = Join-Path $PWD 'dist\ESCRIBA_Investigador\ESCRIBA_Investigador.exe'
+          & $exe --help
+          if ($LASTEXITCODE -ne 0) { throw 'Falha de inicialização' }
+          python -c "import cv2,numpy as np; from pathlib import Path; p=Path('smoke'); p.mkdir(exist_ok=True); a=np.full((240,320,3),255,np.uint8); cv2.putText(a,'ABC',(10,100),0,1,(0,0,0),2); cv2.imwrite(str(p/'a.png'),a); cv2.putText(a,'DEF',(10,170),0,1,(0,0,0),2); cv2.imwrite(str(p/'b.png'),a)"
+          & $exe --pasta smoke
+          if ($LASTEXITCODE -ne 0) { throw 'Falha de processamento' }
+          & $exe --pasta smoke
+          if ($LASTEXITCODE -ne 0) { throw 'Falha de retomada' }
+          python -c "import json; r=json.load(open('smoke/_ESCRIBA_RETROATIVO/RELATORIO.json',encoding='utf8')); assert r['capturas']==r['retomadas']==2; assert r['novas_traducoes_confirmadas']==0; assert r['estado']=='fila_automatica_esgotada'"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESCRIBA_Investigador_Windows_x64
+          path: PROGRAMA/dist/ESCRIBA_Investigador/
+          if-no-files-found: error
