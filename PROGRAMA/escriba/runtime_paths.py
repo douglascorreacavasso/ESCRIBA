@@ -1,5 +1,5 @@
 """Caminhos estáveis para o aplicativo instalado, sem apagar dados anteriores."""
-import os, sys
+import os, sys, json, tempfile
 from pathlib import Path
 
 def raiz_usuario():
@@ -36,3 +36,30 @@ def icone():
 
 def logs():
     p=raiz_usuario()/'logs';p.mkdir(parents=True,exist_ok=True);return p
+
+def preferencias():
+    p=raiz_usuario()/'CONFIGURACAO'/'preferencias.json'
+    try:
+        d=json.loads(p.read_text(encoding='utf8'))
+        return d if isinstance(d,dict) else {}
+    except (OSError,ValueError):return {}
+
+def guardar_preferencias(**valores):
+    p=raiz_usuario()/'CONFIGURACAO'/'preferencias.json'
+    p.parent.mkdir(parents=True,exist_ok=True)
+    d=preferencias();d.update(valores)
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',dir=p.parent,delete=False) as f:
+        tmp=Path(f.name);json.dump(d,f,ensure_ascii=False,indent=2)
+    try:os.replace(tmp,p)
+    finally:tmp.unlink(missing_ok=True)
+    return d
+
+def acervo_pesquisado():
+    # Preferência explícita, depois a base com pesquisa já existente.
+    p=preferencias().get('acervo')
+    bases=([Path(p)] if isinstance(p,str) and p else [])+list(acervos())
+    for b in bases:
+        if (b/'_ESCRIBA_RETROATIVO'/'RELATORIO.json').is_file():return b
+    for b in bases:
+        if (b/'PROCESSAR').is_dir():return b
+    return None
