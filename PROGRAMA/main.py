@@ -357,6 +357,10 @@ class App(tk.Tk):
 def principal():
     logging.basicConfig(filename=str(logs()/'escriba.log'),level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s',encoding='utf-8')
     try:
+        if len(sys.argv)>2 and sys.argv[1]=='--analisar':
+            from retroativo_main import executar
+            r=executar(sys.argv[2],progresso=logging.info)
+            return 1 if r['erros'] or r['estados_capturas'].get('erro') or r['estados_grafos'].get('erro') else 0
         app=App()
         def erro_tk(tipo,valor,tb):
             logging.error('Erro na interface',exc_info=(tipo,valor,tb))
@@ -374,7 +378,7 @@ def principal():
         app.mainloop();return 0
     except Exception as e:
         logging.exception('Falha ao abrir o ESCRIBA')
-        if '--self-test-ui' not in sys.argv:
+        if '--self-test-ui' not in sys.argv and '--analisar' not in sys.argv:
             try:
                 root=tk.Tk();root.withdraw();messagebox.showerror('ESCRIBA — falha na abertura',f'{e}\n\nConsulte {logs() / "escriba.log"}',parent=root);root.destroy()
             except Exception:pass
