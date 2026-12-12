@@ -4,7 +4,7 @@ from pathlib import Path
 from .runtime_paths import clones
 from .retroativo import SAIDA,gravar
 
-NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json')
+NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json')
 def repositorio():
     for p in [*Path(__file__).resolve().parents,*clones()]:
         if (p/'PROGRAMA'/'main.py').is_file() and (p/'TREINAMENTO').is_dir():return p
