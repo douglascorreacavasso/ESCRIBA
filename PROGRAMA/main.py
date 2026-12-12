@@ -13,7 +13,7 @@ from escriba.runtime_paths import raiz_usuario
 class App(tk.Tk):
     def __init__(self):
         super().__init__(); self.title('ESCRIBA 2.4.6 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
-        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False
+        self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False;self.vista_auto=0
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
@@ -46,6 +46,8 @@ class App(tk.Tk):
         ttk.Button(controls,text='Plano de novas fotos',command=self.plano_fotos).pack(side='left',padx=3)
         ttk.Button(controls,text='◀',command=lambda:self.folhear(-1)).pack(side='left',padx=2)
         ttk.Button(controls,text='▶',command=lambda:self.folhear(1)).pack(side='left',padx=2)
+        self.vistas_auto=ttk.Combobox(controls,state='readonly',width=16)
+        self.vistas_auto.bind('<<ComboboxSelected>>',lambda e:self.preview())
         self.canvas=tk.Canvas(page,bg='#d9cbb1');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
         sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
         alpha=ttk.Frame(self.tabs);self.tabs.add(alpha,text='Léxico e símbolos')
@@ -172,18 +174,19 @@ class App(tk.Tk):
     def novo(self):
         n=simpledialog.askstring('Novo livro','Nome do livro')
         if n:self.safe(lambda:self.create(n))
-    def create(self,n):self.modo_auto=False;self.b=self.lab.novo(n);self.p=None;self.refresh()
+    def create(self,n):self.modo_auto=False;self.vistas_auto.pack_forget();self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=self.lab.novo(n);self.p=None;self.refresh()
     def selbook(self,e=None):
         if not self.books.curselection():return
         b=self.ids[self.books.curselection()[0]]
         if b=='@acervo':
             self.modo_auto=True;self.b=None;self.p=None;self.g=None;self.face_auto=None
+            self.stage.configure(values=['original','caixas']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2)
             self.pages.delete(0,'end');self.groups.delete(0,'end');self.members.delete(0,'end');self.canvas.delete('all')
             for i in range(len(self.pesquisado.faces)):self.pages.insert('end',self.pesquisado.nome(i))
             self.status.configure(text=f'Acervo automático • {len(self.pesquisado.faces)} grupos candidatos / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
             if self.pesquisado.faces:self.pages.selection_set(0);self.selpage()
             return
-        self.modo_auto=False;self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
+        self.modo_auto=False;self.vistas_auto.pack_forget();self.stage.configure(values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.b=b;self.p=None;self.loadpages();self.canvas.delete('all')
     def loadpages(self):
         self.pids=self.lab.paginas(self.b);self.pages.delete(0,'end')
         for p in self.pids:
@@ -339,13 +342,17 @@ class App(tk.Tk):
         self.safe(work)
     def selpage(self,e=None):
         if not self.pages.curselection():return
-        if self.modo_auto:self.face_auto=self.pages.curselection()[0];self.preview();self.analise();return
+        if self.modo_auto:
+            self.face_auto=self.pages.curselection()[0]
+            vs=self.pesquisado.vistas(self.face_auto)
+            self.vistas_auto.configure(values=['Referência']+[f'Vista {i+1}' for i in range(1,len(vs))]);self.vistas_auto.current(0)
+            self.preview();self.analise();return
         self.p=self.pids[self.pages.curselection()[0]];self.preview();self.analise()
     def changezoom(self,d):self.zoom=max(.2,min(4,self.zoom+d));self.preview()
     def preview(self):
         if self.modo_auto and self.face_auto is not None:
             try:
-                im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',(int(850*self.zoom),int(1400*self.zoom)))
+                im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',(int(850*self.zoom),int(1400*self.zoom)),vista=max(0,self.vistas_auto.current()))
                 self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
             except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e))
             return
