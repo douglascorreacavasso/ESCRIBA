@@ -10,7 +10,7 @@ from .lingua import perfil,texto_linhas,referencias_embutidas,comparar_amostras
 from .validacao_transcricao import preparar,separar
 from .decifracao_faces import decifrar
 from .ia_planejador import escolher
-from .gramatica import analisar_unidades
+from .gramatica import analisar_unidades,investigar_raizes
 from .segmentacao_concorrente import investigar_corpus
 from .texto_prioritario import VERSAO as V_TEXTO
 
@@ -164,7 +164,11 @@ def gramatica_provisoria(c,cancelar):
                         novas.add(b);grupos.add(row[0]);oc+=1
                 evid.append(dict(tipo=side,grupos=list(k),bases_novas=len(novas),grupos_reservados=len(grupos),ocorrencias=oc))
             cenarios.append(dict(limiar_gap=limiar,direcao=direcao,unidades_treino=len(treino),unidades_reserva=len(teste),gramatica=g,teste_afixos=evid))
-    return dict(estado='executado_exploratorio' if cenarios else 'aguarda_evidencia',grupos_treino=sorted(set(faces)-reserva),grupos_reserva=sorted(reserva),cenarios=cenarios,melhor_direcao=None,
+    # Raízes internas: cenário fixado antes de observar a reserva; não selecionar por desempenho.
+    rows=list(unidades(c,.65))
+    raizes=investigar_raizes([r for r in rows if r[0] not in reserva],[r for r in rows if r[0] in reserva],cancelar)
+    if cancelar() or raizes.get('estado')=='pausado':return dict(estado='pausado')
+    return dict(raizes_distribucionais=raizes,estado='executado_exploratorio' if cenarios else 'aguarda_evidencia',grupos_treino=sorted(set(faces)-reserva),grupos_reserva=sorted(reserva),cenarios=cenarios,melhor_direcao=None,
       aviso='Segmentos por espaco, nao palavras. Reserva por grupo candidato, sem garantia de independencia fisica. Afixos em bases novas sao evidencia exploratoria; nao definem morfemas, direcao ou traducao. Cenarios nao selecionados pelo conjunto reservado.')
 
 def referencias(base):
@@ -233,7 +237,10 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     key=digest([VERSAO,c,[(m,h) for m,_,h in locais],hashfile(rev) if rev.is_file() else None])
     # As etapas anteriores não dependem da biblioteca incorporada; manter seus checkpoints.
     chave_validacao=digest([key,'validacao-2',[(m,h) for m,_,h in refs]])
-    def chave_etapa(a):return chave_validacao if a=='validacao' else key
+    def chave_etapa(a):
+        if a=='validacao':return chave_validacao
+        if a=='gramatica':return digest([key,'gramatica-2'])
+        return key
     tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
