@@ -9,6 +9,7 @@ from escriba.runtime_paths import acervos, raiz_usuario, icone, logs
 from escriba.tema import aplicar,GOLD
 from escriba.correlacao_textual import executar as aprofundar
 from escriba.texto_prioritario import executar as priorizar
+from escriba.linguistica_autonoma import executar as linguistica
 from escriba.exportacao import exportar,repositorio
 import os
 
@@ -25,17 +26,17 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
     with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
         try:lock.execute('BEGIN IMMEDIATE')
         except sqlite3.OperationalError as e:raise RuntimeError('A análise já está em execução nesta pasta.') from e
-        progresso('Etapa 1/4 — reconciliando capturas e faces candidatas')
+        progresso('Etapa 1/5 — reconciliando capturas e faces candidatas')
         r=reconciliar(pasta,cancelar,progresso)
         if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
-        progresso('Etapa 2/4 — investigando as imagens e filas existentes')
+        progresso('Etapa 2/5 — investigando as imagens e filas existentes')
         z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
         z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados') if k in r}
         if r.get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
             z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
             if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
         if not cancelar():
-            progresso('Etapa 3/4 — correlacionando sequências gráficas e referências de faces')
+            progresso('Etapa 3/5 — correlacionando sequências gráficas e referências de faces')
             try:
                 c=aprofundar(out,cancelar,progresso)
                 z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
@@ -51,13 +52,27 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
 
 
 def fase_textos(base,out,z,cancelar,progresso):
-    progresso('Etapa 4/4 — aprofundamento textual seletivo com checkpoints')
+    progresso('Etapa 4/5 — aprofundamento textual seletivo com checkpoints')
     try:
         r=priorizar(base,out,cancelar,progresso)
         z['texto_prioritario']={k:v for k,v in r.items() if k not in ('grupos','sequencias')}
         if r.get('estado')=='aguarda_evidencia' or r.get('erros'):z['estado']='fila_esgotada_com_pendencias'
     except Exception as e:
         z['erros'].append({'fase':'texto_prioritario','motivo':str(e)})
+        z['estado']='fila_esgotada_com_pendencias'
+    if not cancelar():
+        fase_linguistica(base,out,z,cancelar,progresso)
+    if cancelar():z['estado']='pausado'
+
+def fase_linguistica(base,out,z,cancelar,progresso):
+    progresso('Etapa 5/5 — laboratório linguístico autônomo')
+    try:
+        r=linguistica(base,out,cancelar,progresso)
+        z['linguistica']={k:v for k,v in r.items() if k!='etapas'}
+        z['linguistica']['etapas']={a:v.get('estado') for a,v in r.get('etapas',{}).items()}
+        if r['estado'] in ('aguarda_evidencia','fila_linguistica_com_pendencias'):z['estado']='fila_esgotada_com_pendencias'
+    except Exception as e:
+        z['erros'].append({'fase':'linguistica','motivo':str(e)})
         z['estado']='fila_esgotada_com_pendencias'
     if cancelar():z['estado']='pausado'
 
@@ -138,7 +153,7 @@ def abrir(parent=None, pasta=None):
             bar.configure(mode='determinate',maximum=100,value=0 if v['estado']=='pausado' else 100)
         except (OSError,ValueError,KeyError):pass
 
-    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens, correlacionar e aprofundar textos.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
+    ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens, correlacionar, aprofundar textos e testar hipóteses linguísticas.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
     def iniciar(apenas_correlacao=False):
         if st['rodando']:return
         try:
@@ -225,6 +240,8 @@ def abrir(parent=None, pasta=None):
                         msg=texto+'\n\nResultados: '+str(Path(origem.get())/SAIDA)
                         if v.get('exportacao_local'):msg+='\nExportado para: '+v['exportacao_local']+'\nCommit e Push ainda necessários.'
                         if v.get('aviso_exportacao'):msg+='\nExportação pendente: '+v['aviso_exportacao']
+                        l=v.get('linguistica',{})
+                        if l:msg+='\nLinguística: '+l.get('estado','')+' | linhas provisórias: '+str(l.get('linhas_provisorias',0))+' | pendências: '+str(len(l.get('pendencias',[])))
                         msg+='\n\nFila automática concluída; hipóteses não são traduções confirmadas.'
                         messagebox.showinfo('ESCRIBA — Investigação concluída',msg,parent=w)
 
@@ -238,7 +255,7 @@ def abrir(parent=None, pasta=None):
     voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
     w.btn_voltar=voltar
     extras=ttk.Frame(box);extras.pack(fill='x',pady=4)
-    deep=ttk.Button(extras,text='Aprofundar textos existentes',command=lambda:iniciar(True));deep.pack(side='left')
+    deep=ttk.Button(extras,text='Continuar pesquisa linguística',command=lambda:iniciar(True));deep.pack(side='left')
     ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
     exp=ttk.Button(extras,text='Exportar resultados para o GitHub local',command=exportar_resultados);exp.pack(side='left')
     w.btn_exportar=exp;w.btn_aprofundar=deep
