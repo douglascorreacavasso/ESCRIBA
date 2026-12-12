@@ -1,0 +1,22 @@
+{
+  "origem_commit": "4bc73ce09f2ee70ebfd72b3b4699d708770e5243",
+  "arquivo": "TREINAMENTO/RESULTADOS_INVESTIGACAO/ACERVO_REPOSITORIO/_ESCRIBA_RETROATIVO/RELATORIO.json",
+  "capturas": 1006,
+  "descritores": 23065,
+  "pares_candidatos": 69195,
+  "pares_reconciliacao": 22500,
+  "grupos_candidatos": 830,
+  "grupos_vista_unica": 787,
+  "grupos_multivista": 43,
+  "detalhes_associados": 112,
+  "detalhes_pendentes": 8,
+  "conflitos": 4,
+  "grupos_com_rotulos_observados": 12,
+  "faces_confirmadas": 0,
+  "grafos": 0,
+  "traducoes_confirmadas": 0,
+  "diagnostico": "A fila visual esgotou sem erros reportados, mas a reconciliação permanece fragmentada e não foi criado corpus linguístico validado. Não repetir a primeira etapa sem novas evidências.",
+  "evolucao": "2.3.1: fase textual seletiva sobre caixas anteriormente identificadas; reutilizar descritores existentes, ler checkpoint SQLite, priorizar referências rotuladas, processamento CPU até quatro workers, reranking NumPy e cache de consultas por lote; indexação por captura. A interface permite aprofundar sem repetir as comparações de fotos.",
+  "limites": "O relatório original foi lido diretamente; não foram inspecionados todos os binários, as 69.195 relações ou as 1.006 imagens individualmente. Ganho de tempo e qualidade da nova fase ainda não medidos no acervo real; não usa GPU. Testes novos registrados no workflow, sem conclusão confirmada neste momento.",
+  "proximo": "Executar Aprofundar textos existentes na versão 2.3.1 homologada com a mesma base anterior. Exportar TEXTOS_PRIORITARIOS.json e RELATORIO.json. Priorizar padrões com rótulos distintos e validar visualmente antes de atribuir significado."
+}
