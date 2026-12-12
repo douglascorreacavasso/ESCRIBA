@@ -53,26 +53,10 @@ def inferir(exe,modelo,layers,disponiveis,metricas,cancelar=lambda:False):
                     if cancelar() or time.monotonic()-inicio>90:
                         p.kill();p.communicate()
                         return None,dict(estado='cancelado' if cancelar() else 'timeout')
-            a=re.sub(r'\s*\[end of text\]\s*
+            a=re.sub(r'\s*\[end of text\]\s*$', '', out).strip()
             if p.returncode==0 and a in disponiveis and not cancelar():
                 m=re.search(r'offloaded\s+(\d+)\s*/\s*(\d+)\s+layers',err,re.I)
                 return a,dict(estado='ia_local',acao=a,gpu_layers_solicitadas=layers,gpu_layers_reportadas=int(m[1]) if m else None,segundos=round(time.monotonic()-inicio,3))
-            return None,dict(estado='resposta_invalida',codigo=p.returncode,diagnostico=err[-600:])
-    except (OSError,ValueError) as e:return None,dict(estado='runtime_indisponivel',motivo=str(e))
-
-def escolher(pendentes,metricas,cancelar=lambda:False):
-    disponiveis=[a for a in pendentes if a in ACOES]
-    if not disponiveis:return None,{'estado':'sem_tarefas'}
-    tentativas=[]
-    for exe,modelo,layers,backend in opcoes():
-        if cancelar():break
-        a,d=inferir(exe,modelo,layers,disponiveis,metricas,cancelar)
-        d['backend']=backend;tentativas.append(d)
-        if a in disponiveis:return a,dict(d,tentativas=tentativas)
-    return disponiveis[0],{'estado':'motor_deterministico','motivo':'IA desativada, ausente ou sem resposta elegível','tentativas':tentativas}
-, '', out).strip()
-            if p.returncode==0 and a in disponiveis and not cancelar():
-                return a,dict(estado='ia_local',acao=a,gpu_layers_solicitadas=layers,segundos=round(time.monotonic()-inicio,3))
             return None,dict(estado='resposta_invalida',codigo=p.returncode,diagnostico=err[-600:])
     except (OSError,ValueError) as e:return None,dict(estado='runtime_indisponivel',motivo=str(e))
 
