@@ -3,7 +3,7 @@ import json,subprocess,os,time
 from pathlib import Path
 from .runtime_paths import raiz_usuario
 
-ACOES=('frequencias','estrutura','contextos','validacao')
+ACOES=('frequencias','estrutura','contextos','gramatica','validacao')
 def escolher(pendentes,metricas,cancelar=lambda:False):
     disponiveis=[a for a in pendentes if a in ACOES]
     if not disponiveis:return None,{'estado':'sem_tarefas'}
@@ -26,14 +26,13 @@ def escolher(pendentes,metricas,cancelar=lambda:False):
         cmd=[str(exe),'-m',str(modelo),'-p',prompt,'--no-conversation','--no-display-prompt','--grammar',grammar,'-n','32','-c','2048','--temp','0','-ngl',str(layers)]
         try:
             with subprocess.Popen(cmd,cwd=str(exe.parent),stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf8',errors='replace',creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)) as p:
-                inicio=time.monotonic()
+                inicio=time.monotonic();out=''
                 while True:
                     try:out,_=p.communicate(timeout=.5);break
                     except subprocess.TimeoutExpired:
-                        if cancelar() or time.monotonic()-inicio>90:p.kill();p.communicate();break
-                else:out=''
+                        if cancelar() or time.monotonic()-inicio>90:p.kill();p.communicate();out='';break
                 if p.returncode==0 and not cancelar():
                     a=out.strip()
                     if a in disponiveis:return a,{'estado':'ia_local','gpu_layers_solicitadas':layers,'acao':a}
-        except (OSError,ValueError,UnboundLocalError):pass
+        except (OSError,ValueError):pass
     return disponiveis[0],{'estado':'motor_deterministico','motivo':'modelo indisponivel, timeout ou resposta invalida'}
