@@ -1,3 +1,10 @@
+# ESCRIBA 2.4.6 — correções de integração e interface
+- Auditoria dos relatórios reais: 1.445 linhas, 2.255 unidades agrupadas, 4.144 lacunas, 697 tipos observados, cinco sequências; seis tarefas retomadas e dois bloqueios explícitos (transcrição e âncoras). Nenhuma tradução validada.
+- Biblioteca principal passa a exibir o manuscrito automático, referências, vistas, detalhes sem referência e marcações sobre a imagem de referência, sem criar cópias ou afirmar ordem física. Navegação 2D; livro 3D e edição de âncoras ainda pendentes.
+- Destino externo persistente, nomes de interface sem Git, avisos distintos de análise completa/linguística, pendências e pausa. Atalho Dados locais abre resultados originais. Sem migração destrutiva de bancos existentes.
+- Atualizador localiza executável/versão em disco, evita reinstalação se já atualizado, atualiza no diretório encontrado em modo silencioso com progresso. Instalador nativo pula escolha do diretório existente; download de uma nova release ainda é completo, cópia seletiva local.
+- Coletor aberto verifica relatório já exportado, sem copiar banco em uso; coleta completa ainda requer fechar. Corrigido SyntaxError da IA da primeira homologação 2.4.6; nova homologação inclui parser PowerShell e teste da biblioteca após processamento. Três BATs preservados.
+
 # ESCRIBA 2.4.6
 - Empacotamento de modelo Qwen2.5-0.5B-Instruct Q4_K_M e runtimes llama.cpp CPU/Vulkan com versões, hashes, licenças e proveniência fixados.
 - Inferência local restrita à fila; fallback automático, modo CPU/desativado, registro de backend e tempo.
