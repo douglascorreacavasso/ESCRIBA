@@ -6,7 +6,7 @@ from contextlib import closing
 from .retroativo import gravar
 from .correlacao_textual import caixa
 from .investigacao import entropia,condicional
-from .lingua import perfil,texto_linhas
+from .lingua import perfil,texto_linhas,referencias_embutidas,comparar_amostras
 from .validacao_transcricao import preparar,separar
 from .decifracao_faces import decifrar
 from .ia_planejador import escolher
@@ -184,6 +184,10 @@ def validacao(base,c,refs,cancelar):
     p=base/'TRANSCRICAO_REVISADA.json'
     comparacao_provisoria=[]
     ss=[s for _,s in segmentos(c['linhas'])]
+    tipologia=comparar_amostras(ss,refs[:32],cancelar)
+    if cancelar():return dict(estado='pausado')
+    tipologia['referencias_disponiveis']=len(refs)
+    tipologia['referencias_no_orcamento']=min(32,len(refs))
     if sum(map(len,ss))>=100:
         q=perfil(ss)
         for meta,txt,h in refs[:8]:
@@ -192,11 +196,11 @@ def validacao(base,c,refs,cancelar):
                 v=perfil(texto_linhas(txt))
                 comparacao_provisoria.append(dict(idioma=meta['idioma'],escrita=meta['escrita'],sha256=h,distancia_perfil=sum(abs(a-b) for a,b in zip(q['faixas'],v['faixas']))/2,estado='perfil_grafico_nao_identificacao'))
             except ValueError:continue
-    if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.',comparacoes_provisorias=comparacao_provisoria,referencias_disponiveis=len(refs))
+    if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.',comparacoes_provisorias=comparacao_provisoria,tipologia=tipologia,referencias_disponiveis=len(refs))
     try:
         can=preparar(load(p));div=separar(can)
-    except (ValueError,KeyError,TypeError) as e:return dict(estado='aguarda_evidencia',motivo=str(e))
-    if not refs:return dict(estado='aguarda_evidencia',motivo='Nenhum corpus linguistico de referencia local com fonte/licenca.')
+    except (ValueError,KeyError,TypeError) as e:return dict(estado='aguarda_evidencia',motivo=str(e),tipologia=tipologia)
+    if not refs:return dict(estado='aguarda_evidencia',motivo='Nenhum corpus linguistico de referencia local com fonte/licenca.',tipologia=tipologia)
     comparacoes=[];tests=[]
     # Um máximo explícito por rodada; não usa dados reservados na otimização.
     q=perfil(div['treino'])
@@ -208,7 +212,7 @@ def validacao(base,c,refs,cancelar):
             d=decifrar(can['faces'],div['faces_validacao'],txt,passos=1000,semente=42)
             tests.append(dict(idioma=meta['idioma'],sha256=h,resultado=d,estado='hipotese_monoalfabetica'))
         except ValueError as e:tests.append(dict(idioma=meta['idioma'],sha256=h,estado='incompativel_ou_insuficiente',motivo=str(e)))
-    return dict(estado='executado_exploratorio',comparacoes_provisorias=comparacao_provisoria,comparacoes=comparacoes,testes=tests,referencias_disponiveis=len(refs),referencias_testadas=min(8,len(refs)),aviso='Comparacao de perfil e hipotese de substituicao apenas; nao confirma idioma. Resultados nao promovidos a dicionario.')
+    return dict(estado='executado_exploratorio',comparacoes_provisorias=comparacao_provisoria,tipologia=tipologia,comparacoes=comparacoes,testes=tests,referencias_disponiveis=len(refs),referencias_testadas=min(8,len(refs)),aviso='Comparacao de perfil e hipotese de substituicao apenas; nao confirma idioma. Resultados nao promovidos a dicionario.')
 
 def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     base=Path(base);out=Path(out)
@@ -229,8 +233,14 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     c=corpus(rr,prior,registros,cancelar)
     if c is None:return dict(estado='pausado')
     gravar(out/'CORPUS_PROVISORIO.json',c)
-    refs=list(referencias(base));rev=base/'TRANSCRICAO_REVISADA.json'
-    key=digest([VERSAO,c,[(m,h) for m,_,h in refs],hashfile(rev) if rev.is_file() else None])
+    locais=list(referencias(base));embutidas=list(referencias_embutidas());rev=base/'TRANSCRICAO_REVISADA.json'
+    refs=[];vistos=set()
+    for m,t,h in locais+embutidas:
+        if h not in vistos:refs.append((m,t,h));vistos.add(h)
+    key=digest([VERSAO,c,[(m,h) for m,_,h in locais],hashfile(rev) if rev.is_file() else None])
+    # As etapas anteriores não dependem da biblioteca incorporada; manter seus checkpoints.
+    chave_validacao=digest([key,'validacao-2',[(m,h) for m,_,h in refs]])
+    def chave_etapa(a):return chave_validacao if a=='validacao' else key
     tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
@@ -240,7 +250,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
             pendentes=[a for a in tasks if a not in feitos]
             # Aproveitar resultados antes de consultar o modelo.
             for a in pendentes[:]:
-                row=db.execute('SELECT r FROM etapas WHERE chave=? AND tarefa=?',(key,a)).fetchone()
+                row=db.execute('SELECT r FROM etapas WHERE chave=? AND tarefa=?',(chave_etapa(a),a)).fetchone()
                 if row:feitos[a]=json.loads(row[0]);pendentes.remove(a);cache+=1
             if not pendentes:break
             a,d=escolher(pendentes,{'linhas':len(c['linhas']),'componentes':c['componentes'],'concluidas':list(feitos)},cancelar)
@@ -250,10 +260,10 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
             except Exception as e:r=dict(estado='erro',motivo=str(e))
             if r.get('estado')=='pausado' or cancelar():break
             if r.get('estado')!='erro':
-                with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(key,a,canon(r)))
+                with db:db.execute('INSERT OR REPLACE INTO etapas VALUES(?,?,?)',(chave_etapa(a),a,canon(r)))
             feitos[a]=r
     pendencias=[dict(tarefa=a,motivo=r.get('motivo',r['estado'])) for a,r in feitos.items() if r['estado'] in ('aguarda_evidencia','erro')]
     cobertura=dict(componentes=c['componentes'],tokens_identificados=sum(t is not None for l in c['linhas'] for t in l['tokens']),lacunas=sum(t is None for l in c['linhas'] for t in l['tokens']),grupos_com_linhas=len({l['face_candidata'] for l in c['linhas']}))
-    result=dict(versao=VERSAO,cobertura=cobertura,referencias_locais=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
+    result=dict(versao=VERSAO,cobertura=cobertura,referencias_locais=len(locais),referencias_embutidas=len(embutidas),referencias_unicas=len(refs),estado='pausado' if cancelar() else 'fila_linguistica_com_pendencias' if pendencias else 'fila_linguistica_esgotada',linhas_provisorias=len(c['linhas']),componentes=c['componentes'],etapas=feitos,retomadas=cache,planejador=decisoes,pendencias=pendencias,nao_executadas=[a for a in tasks if a not in feitos],traducoes_confirmadas=0,aviso='Fim da fila implementada, nao fim da decifracao. A estatistica de formas nao estabelece significado. Novos dados invalidam o checkpoint por hash.')
     gravar(out/'RELATORIO_LINGUISTICO.json',result)
     return result
