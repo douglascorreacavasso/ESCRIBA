@@ -14,9 +14,15 @@ O acervo oficial de 1.006 imagens acompanha as versões Windows desde 2.2. Os re
 4. Revise a exportação antes de fazer Commit e Push no GitHub Desktop. O repositório é público. O coletor não envia nada sozinho.
 5. Se utilizou outra pasta de acervo, execute `COLETAR_RESULTADOS_LOCAIS.bat -OrigemExtra "D:\MinhaBase"`.
 
-## Versão 2.3
+## Investigação integrada (2.4.1)
 
-A interface de investigação incorpora tema editorial, indicadores, histórico de execução, aviso sonoro e mensagem final. O botão Aprofundar resultados existentes usa os JSON já produzidos para buscar recorrências de sequências gráficas em referências de faces candidatas, sem refazer a extração. A execução completa também inclui essa fase. Relatórios são exportados ao clone reconhecido, quando existente; o botão Exportar permite escolher outro clone. O BAT recupera adicionalmente os bancos e descritores locais. As correlações são hipóteses posicionais, não traduções certificadas.
+A interface de investigação incorpora tema editorial, indicadores, histórico de execução, aviso sonoro e mensagem final. O botão Continuar pesquisa linguística usa os JSON já produzidos para buscar recorrências de sequências gráficas em referências de faces candidatas, sem refazer a extração. A execução completa também inclui essa fase. Relatórios são exportados ao clone reconhecido, quando existente; o botão Exportar permite escolher outro clone. O BAT recupera adicionalmente os bancos e descritores locais. As correlações são hipóteses posicionais, não traduções certificadas.
+
+Na raiz existem somente três BATs de usuário: instalar/atualizar, iniciar e coletar resultados. Os antigos atalhos e compilação separada foram removidos, sem eliminar os motores ou o CLI.
+
+## Desenvolvimento Windows
+
+Dentro de PROGRAMA: `py -3 -m venv .venv`, `.venv\Scripts\python.exe -m pip install -r requirements.txt`, `.venv\Scripts\python.exe main.py`. CLI: `.venv\Scripts\python.exe retroativo_main.py --pasta D:\Manuscrito`. Publicação explícita de fontes autorizadas via Git autenticado: `.venv\Scripts\python.exe popular_acervo.py --publicar`. A distribuição oficial usa windows-release.yml.
 
 ## Linux/macOS
 
