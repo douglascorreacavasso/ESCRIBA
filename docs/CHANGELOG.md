@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.8
+- Investigação automática de variantes caligráficas sobre descritores existentes: original, pequenas rotações, inclinações e duas variações moderadas de espessura. Exige duas referências de grupos de faces diferentes da origem, custo máximo e margem sobre grupos concorrentes com suporte duplo.
+- Propostas separadas dos grupos originais e do corpus linguístico; não são identificações ou traduções confirmadas. Caixas roxas no leitor, contagem no painel e relatório detalhado em TEXTOS_PRIORITARIOS.json.
+- Distância vetorizada otimizada e retomada por alvo no SQLite existente, sem novos BATs. Testes de suporte, ambiguidade, pausa, retomada e exclusão da própria face acrescentados à bateria existente.
+- Homologação 2.4.8 acionada com base estável 2.4.6; 2.4.7 ainda em homologação no momento da alteração. Ganhos no manuscrito e GPU física ainda não medidos; leitor 3D pendente.
+
 # ESCRIBA 2.4.7
 - Leitor do acervo automático: seleção por caixa, destaque e linhas entre ocorrências gráficas na mesma imagem, navegação para outras ocorrências e registro de pistas semânticas no formato existente. A associação requer confirmação do usuário e verificação SHA-256 da foto. Não confirma tradução. A visualização continua 2D.
 - Cache da correlação prioritária final por hash das entradas e versão dos motores; a mudança da reconciliação invalida apenas esse cache. Preservadas as extrações e demais checkpoints.
