@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0PROGRAMA"
 if not exist ".venv\Scripts\python.exe" (
-  echo Execute INSTALAR_WINDOWS.bat primeiro.
+  echo Execute INSTALAR_AMBIENTE_DESENVOLVIMENTO.bat primeiro (somente para publicar via Git).
   pause
   exit /b 1
 )
