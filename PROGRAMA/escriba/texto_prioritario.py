@@ -41,6 +41,87 @@ def extrair(job):
         return dict(estado='preanalise_concluida',descritores=desc,candidatos=r['candidatos'],reuso=reuso)
     except Exception as e:return dict(estado='erro',motivo=str(e))
 
+def alvos_sem_descritor(r):
+    """Mesmo critério geométrico amplo do corpus; não inclui quebras artificiais."""
+    linhas=sorted(set(caixa(x['caixa']) for x in r.get('candidatos',[]) if x['tipo']=='texto')-{None})
+    existentes={caixa(d['caixa']) for d in r.get('descritores',[]) if d.get('descritor') is not None}
+    alvos=set()
+    for x in r.get('candidatos',[]):
+        if x['tipo']!='indefinido':continue
+        b=caixa(x['caixa'])
+        if not b or b in existentes:continue
+        cx,cy=(b[0]+b[2])/2,(b[1]+b[3])/2
+        if any(l[0]<=cx<=l[2] and l[1]<=cy<=l[3] and b[3]-b[1]<=1.25*(l[3]-l[1]) for l in linhas):alvos.add(b)
+    return sorted(alvos)
+
+
+def recuperar_descritor(im,b):
+    """Duas binarizações independentes; consenso conservador, não reconhecimento."""
+    h,w=im.shape[:2];x,y,X,Y=b
+    g=cv2.cvtColor(im[int(y*h):min(h,int(np.ceil(Y*h))),int(x*w):min(w,int(np.ceil(X*w)))],cv2.COLOR_BGR2GRAY)
+    if min(g.shape)<9:return dict(estado='resolucao_insuficiente')
+    if max(g.shape)>256:
+        s=256/max(g.shape)
+        g=cv2.resize(g,(max(1,round(g.shape[1]*s)),max(1,round(g.shape[0]*s))),interpolation=cv2.INTER_AREA)
+    if min(g.shape)<9:return dict(estado='resolucao_insuficiente')
+    if np.percentile(g,99)-np.percentile(g,1)<15:return dict(estado='contraste_insuficiente')
+    _,a=cv2.threshold(g,0,255,cv2.THRESH_BINARY_INV|cv2.THRESH_OTSU)
+    k=min(31,(min(g.shape)//2)*2-1)
+    z=cv2.adaptiveThreshold(g,255,cv2.ADAPTIVE_THRESH_GAUSSIAN_C,cv2.THRESH_BINARY_INV,k,7)
+    a,z=a>0,z>0
+    un=int(np.count_nonzero(a|z));inter=int(np.count_nonzero(a&z))
+    iou=inter/max(1,un);ocup=inter/g.size
+    m=dict(iou=round(iou,4),ocupacao=round(ocup,4))
+    if not .025<=ocup<=.65:return dict(estado='ocupacao_inadequada',**m)
+    if iou<.75:return dict(estado='binarizacoes_divergentes',**m)
+    consenso=a&z
+    borda=np.zeros_like(consenso);borda[0,:]=borda[-1,:]=True;borda[:,0]=borda[:,-1]=True
+    if np.count_nonzero(consenso&borda)/max(1,np.count_nonzero(borda))>.4:return dict(estado='borda_suspeita',**m)
+    mask=np.where(consenso,0,255).astype(np.uint8)
+    d=assinatura(cv2.cvtColor(mask,cv2.COLOR_GRAY2BGR),(0,0,1,1))
+    if d is None:return dict(estado='assinatura_inviavel',**m)
+    return dict(estado='descritor_candidato',descritor=d,confirmado=False,significado=None,**m)
+
+
+def recuperar_ausentes(base,caps,grupos,out,cancelar,progresso):
+    """Cache por captura e caixas; mantém descritores recuperados fora do corpus."""
+    refs={g['referencia']['sha256']:g['referencia'] for g in grupos}
+    itens=[];erros=[];total=0;retomadas=0
+    with closing(sqlite3.connect(out/'texto_prioritario.sqlite3',timeout=30)) as db:
+        db.execute('CREATE TABLE IF NOT EXISTS recuperacao_descritores(chave TEXT PRIMARY KEY,resultado TEXT)')
+        for c in caps:
+            if cancelar():return dict(estado='pausado')
+            alvos=alvos_sem_descritor(c['resultado']);total+=len(alvos)
+            if not alvos:continue
+            meta=refs[c['sha256_fonte']]
+            chave='1:'+hashlib.sha256(json.dumps([c['id'],meta['sha256'],alvos],separators=(',',':')).encode()).hexdigest()
+            row=db.execute('SELECT resultado FROM recuperacao_descritores WHERE chave=?',(chave,)).fetchone()
+            if row:
+                batch=json.loads(row[0]);retomadas+=len(batch)
+            else:
+                try:
+                    p=(base/meta['arquivo']).resolve()
+                    if not p.is_relative_to(base):raise ValueError('Caminho fora do acervo')
+                    data=p.read_bytes()
+                    if hashlib.sha256(data).hexdigest()!=meta['sha256']:raise ValueError('Fonte mudou')
+                    im=cv2.imdecode(np.frombuffer(data,np.uint8),cv2.IMREAD_COLOR)
+                    if im is None or im.shape[0]*im.shape[1]>25_000_000:raise ValueError('Imagem invalida')
+                    batch=[]
+                    for b in alvos:
+                        if cancelar():return dict(estado='pausado')
+                        batch.append(dict(captura=c['id'],sha256_fonte=meta['sha256'],caixa=list(b),**recuperar_descritor(im,b)))
+                    with db:db.execute('INSERT OR REPLACE INTO recuperacao_descritores VALUES(?,?)',(chave,json.dumps(batch,separators=(',',':'))))
+                except (OSError,ValueError,cv2.error) as e:
+                    erros.append(dict(captura=c['id'],alvos=len(alvos),motivo=str(e)));continue
+            itens.extend(batch)
+            progresso(f'Recuperação de descritores: {len(itens)} regiões avaliadas')
+    estados=defaultdict(int)
+    for x in itens:estados[x['estado']]+=1
+    return dict(estado='executado_com_pendencias' if erros else 'executado_exploratorio',alvos=total,avaliados=len(itens),retomadas=retomadas,
+        recuperados=estados['descritor_candidato'],estados=dict(estados),erros=erros,itens=itens,
+        nota='Descritores candidatos isolados; não alteram grupos, corpus ou traduções. Contagem inclui caixas textuais amplas, não apenas linhas com dois componentes.')
+
+
 def buscar(caps,faces,cancelar,progresso,db):
     refs=[(c['id'],faces[c['id']],d['caixa'],d['descritor']) for c in caps for d in c['resultado'].get('descritores',[])]
     if len(refs)<2:return [],0
@@ -255,5 +336,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
         if cancelar() or vr.get('estado')=='pausado':return dict(estado='pausado')
         vr['chave']=vkey
     r['variantes_caligraficas']=vr
+    rec=recuperar_ausentes(base,caps,grupos,out,cancelar,progresso)
+    if cancelar() or rec.get('estado')=='pausado':return dict(estado='pausado')
+    r['recuperacao_descritores']=rec
     gravar(out/'TEXTOS_PRIORITARIOS.json',r)
     return r

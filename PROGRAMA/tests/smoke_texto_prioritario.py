@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as td:
     assert r2['retomadas']==2 and r2['sequencias']==r['sequencias']
     assert r2['correlacao_retomada'] and r2['chave_correlacao']==r['chave_correlacao']
     assert r2['variantes_caligraficas']==r['variantes_caligraficas']
+    assert r2['recuperacao_descritores']['alvos']==0
     p=out/'RECONCILIACAO_FACES.json';rr=json.loads(p.read_text(encoding='utf8'))
     # A reconciliação real atualiza estes contadores na segunda execução.
     rr.update(pares_retomados=1,perfis_retomados=2)
@@ -86,3 +87,26 @@ with sqlite3.connect(':memory:') as db:
     assert resumed['retomadas']==1 and resumed['avaliados']==2 and len(resumed['propostas'])==2
     assert resumed['propostas']==investigar_variantes(rows+[q2],gs)['propostas']
 print('Checkpoint das variantes: OK')
+
+# Recuperação isolada: duas binarizações, caixa ausente, controles negativos.
+from escriba.texto_prioritario import alvos_sem_descritor,recuperar_descritor,recuperar_ausentes
+im=np.full((100,100,3),235,np.uint8)
+cv2.line(im,(30,25),(30,75),(20,20,20),4)
+cv2.line(im,(30,75),(65,75),(20,20,20),4)
+box=[.1,.1,.9,.9]
+d=recuperar_descritor(im,box)
+assert d['estado']=='descritor_candidato' and len(d['descritor'])==144 and not d['confirmado'],d
+assert recuperar_descritor(np.full_like(im,235),box)['estado']=='contraste_insuficiente'
+assert recuperar_descritor(im,(0,0,.03,.03))['estado']=='resolucao_insuficiente'
+rr={'candidatos':[{'tipo':'texto','caixa':[0,0,1,1]},{'tipo':'indefinido','caixa':box}], 'descritores':[]}
+assert alvos_sem_descritor(rr)==[tuple(box)]
+with tempfile.TemporaryDirectory() as td:
+    base=Path(td);out=base/'resultados';out.mkdir();p=base/'a.png';cv2.imwrite(str(p),im)
+    h=hashlib.sha256(p.read_bytes()).hexdigest();caps=[dict(id='1:'+h+':imagem',sha256_fonte=h,resultado=rr)]
+    groups=[dict(referencia=dict(sha256=h,arquivo='a.png'))]
+    x=recuperar_ausentes(base,caps,groups,out,lambda:False,lambda s:None)
+    y=recuperar_ausentes(base,caps,groups,out,lambda:False,lambda s:None)
+    assert x['recuperados']==1 and y['retomadas']==1 and x['itens']==y['itens'],(x,y)
+    assert not rr['descritores']
+    assert recuperar_ausentes(base,caps,groups,out,lambda:True,lambda s:None)['estado']=='pausado'
+print('Recuperação exploratória de descritores e checkpoint: OK')
