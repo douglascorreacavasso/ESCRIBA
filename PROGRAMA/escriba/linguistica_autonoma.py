@@ -182,20 +182,13 @@ def referencias(base):
 
 def validacao(base,c,refs,cancelar):
     p=base/'TRANSCRICAO_REVISADA.json'
-    comparacao_provisoria=[]
     ss=[s for _,s in segmentos(c['linhas'])]
     tipologia=comparar_amostras(ss,refs[:32],cancelar)
     if cancelar():return dict(estado='pausado')
     tipologia['referencias_disponiveis']=len(refs)
     tipologia['referencias_no_orcamento']=min(32,len(refs))
-    if sum(map(len,ss))>=100:
-        q=perfil(ss)
-        for meta,txt,h in refs[:8]:
-            if cancelar():return dict(estado='pausado')
-            try:
-                v=perfil(texto_linhas(txt))
-                comparacao_provisoria.append(dict(idioma=meta['idioma'],escrita=meta['escrita'],sha256=h,distancia_perfil=sum(abs(a-b) for a,b in zip(q['faixas'],v['faixas']))/2,estado='perfil_grafico_nao_identificacao'))
-            except ValueError:continue
+    # Campo legado preservado como vista do resultado único, sem uma segunda comparação.
+    comparacao_provisoria=[dict(idioma=x['idioma'],escrita=x['escrita'],sha256=x['sha256'],distancia_perfil=x['distancia_mediana'],estado='perfil_grafico_nao_identificacao') for x in tipologia.get('comparacoes',[]) if x['estado']=='comparado']
     if not p.is_file():return dict(estado='aguarda_evidencia',motivo='Sem transcricao com glifos, faces e ordem revisados; substituicao nao executada.',comparacoes_provisorias=comparacao_provisoria,tipologia=tipologia,referencias_disponiveis=len(refs))
     try:
         can=preparar(load(p));div=separar(can)
