@@ -135,20 +135,32 @@ from PIL import Image
 with tempfile.TemporaryDirectory() as td:
     base=Path(td);out=base/'_ESCRIBA_RETROATIVO';out.mkdir()
     for n in ('a.png','b.png'):Image.new('RGB',(200,100),'white').save(base/n)
-    ref={'arquivo':'a.png','sha256':'a'*64}
+    ref={'arquivo':'a.png','sha256':hashlib.sha256((base/'a.png').read_bytes()).hexdigest()}
     alt={'arquivo':'b.png','sha256':'b'*64}
     (out/'RECONCILIACAO_FACES.json').write_text(json.dumps({'grupos':[{'id':'F','referencia':ref,'vistas':[ref,alt],'detalhes':[],'rotulos_candidatos':['12']}],'faces_fisicas_esperadas':200,'faces_confirmadas':0}),encoding='utf8')
-    (out/'CORPUS_PROVISORIO.json').write_text(json.dumps({'linhas':[{'face_candidata':'F','faixa':[.1,.1,.9,.5],'tokens':['A',None],'caixas':[[.2,.2,.3,.4],[.4,.2,.5,.4]]}]}),encoding='utf8')
+    (out/'CORPUS_PROVISORIO.json').write_text(json.dumps({'linhas':[{'id':'L1','captura':'1:'+ref['sha256']+':imagem','face_candidata':'F','faixa':[.1,.1,.9,.5],'tokens':['A',None],'caixas':[[.2,.2,.3,.4],[.4,.2,.5,.4]]}]}),encoding='utf8')
     l=LivroPesquisado(base)
     assert len(l.faces)==1 and l.confirmadas==0 and len(l.vistas(0))==2
     assert l.imagem(0,True).tobytes()!=l.imagem(0,False).tobytes()
     assert l.imagem(0,True,vista=1).tobytes()==l.imagem(0,False,vista=1).tobytes()
     assert 'A □' in l.texto(0)
+    linha,j=l.localizar(0,.25,.25);assert j==0 and len(l.ocorrencias['A'])==1
+    assert l.localizar(0,.45,.25) is None
+    assert l.registrar_pista(0,linha,j,1,'Sol','Fixture de revisão')
+    assert not l.registrar_pista(0,linha,j,1,'Sol','Fixture de revisão')
+    assert len(json.loads((base/'ANCORAS_SEMANTICAS.json').read_text(encoding='utf8')))==1
+    try:l.selecao(0,linha,j,2)
+    except ValueError:pass
+    else:raise AssertionError('Âncora atravessou lacuna')
+    (base/'a.png').write_bytes(b'fonte alterada')
+    try:l.registrar_pista(0,linha,j,1,'Luz','Fixture')
+    except ValueError:pass
+    else:raise AssertionError('Aceitou fotografia alterada')
     from escriba.exportacao import exportar
     (out/'RELATORIO.json').write_text('{}',encoding='utf8')
     destino=base/'externo';destino.mkdir()
     d=exportar(base,destino)
-    assert (d/'RELATORIO.json').is_file() and (d/'CORPUS_PROVISORIO.json').is_file()
+    assert (d/'RELATORIO.json').is_file() and (d/'CORPUS_PROVISORIO.json').is_file() and (d/'ANCORAS_SEMANTICAS.json').is_file()
     assert len(list(destino.glob('RESULTADOS_INVESTIGACAO/RELATORIOS_*')))==1
     assert exportar(base,destino)==d
 print('Biblioteca automática, vistas, marcações e destino externo: OK')
