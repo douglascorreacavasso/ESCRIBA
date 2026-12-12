@@ -50,10 +50,12 @@ def correlacionar(capturas,recorrencias,reconciliacao,cancelar=lambda:False,prog
         gid='G'+hashlib.sha256(json.dumps(a).encode()).hexdigest()[:14]
         for b in membros:owner[b]=gid
         groups.append({'id':gid,'faces_candidatas':len({nodes[b] for b in membros}),'membros':[{'captura':b[0],'caixa':list(b[1]),'face_candidata':nodes[b],'distancia_reciproca':0 if b==a else eq[a][b]} for b in membros],'significado':None,'fonema':None})
+    por_captura=defaultdict(list)
+    for n,gid in owner.items():por_captura[n[0]].append((n[1],gid))
     sequences=[];freq=defaultdict(list)
     for ident,c in sorted(refs.items()):
         if cancelar():return {'estado':'pausado','versao':VERSAO}
-        boxes=[(n[1],gid) for n,gid in owner.items() if n[0]==ident]
+        boxes=por_captura.get(ident,[])
         lines=[caixa(x['caixa']) for x in c['resultado'].get('candidatos',[]) if x['tipo']=='texto']
         lines=[x for x in lines if x]
         # Atribui cada simbolo a no maximo uma faixa, pela menor area.
