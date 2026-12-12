@@ -127,8 +127,24 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
         caps.sort(key=lambda c:c['id'])
         pares,n=buscar(caps,faces,cancelar,progresso,db)
     if cancelar():return dict(estado='pausado',referencias=len(caps),consultas=n)
-    r=correlacionar(caps,pares,rr,cancelar,progresso)
+    # A extração e a busca já possuem cache; a correlação final também deve ser retomável.
+    h=hashlib.sha256()
+    for obj in (caps,pares,rr):
+        for chunk in json.JSONEncoder(sort_keys=True,separators=(',',':'),ensure_ascii=False).iterencode(obj):
+            if cancelar():return dict(estado='pausado')
+            h.update(chunk.encode('utf8'))
+        h.update(b'\0')
+    chave_correlacao='1:'+h.hexdigest()
+    dest=out/'TEXTOS_PRIORITARIOS.json';r=None;correlacao_retomada=False
+    if dest.is_file():
+        try:
+            anterior=ler_json(dest)
+            if anterior.get('chave_correlacao')==chave_correlacao and anterior.get('estado')=='concluido_com_revisao':
+                r=anterior;correlacao_retomada=True;progresso('Correlação textual prioritária recuperada do checkpoint')
+        except (OSError,ValueError,TypeError):pass
+    if r is None:r=correlacionar(caps,pares,rr,cancelar,progresso)
     if cancelar() or r.get('estado')=='pausado':return dict(estado='pausado')
+    r['chave_correlacao']=chave_correlacao;r['correlacao_retomada']=correlacao_retomada
     for seq in r['sequencias']:
         labels={l for e in seq['evidencias'] for l in rotulos.get(e['face_candidata'],[])}
         seq['rotulos_observados']=sorted(labels)
