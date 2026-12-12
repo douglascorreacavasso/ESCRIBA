@@ -1,0 +1,202 @@
+{
+  "etapa": 61,
+  "base": "3a29a8db9014e3ca862a6327e3cb571016a579f3",
+  "objetivo": "Contrastar inscrições centrais e externas de diagramas circulares das páginas 85 e 88, investigando a associação espacial antes da interpretação lexical.",
+  "fontes": [
+    {
+      "pagina": 85,
+      "arquivo": "pagina85.png",
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    },
+    {
+      "pagina": 88,
+      "arquivo": "p88.png",
+      "sha256": "abfc68a91550215c52e692576ca7ea26aaa34ef015176dd3a2f44cef7821856e",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    }
+  ],
+  "ancora": "Segundo o autor, as cinco esferas da p88 correspondem às pontas dos dedos da mão esquerda. Não se conhece o pareamento de cada esfera com um dedo, nem se a inscrição interna nomeia o dedo.",
+  "caixas_px": {
+    "85": {
+      "C": [
+        475,
+        912,
+        514,
+        940
+      ],
+      "Hc": [
+        671,
+        1126,
+        709,
+        1174
+      ],
+      "G1a": [
+        535,
+        821,
+        577,
+        858
+      ],
+      "G2a": [
+        555,
+        858,
+        591,
+        901
+      ]
+    },
+    "88": {
+      "C1": [
+        220,
+        395,
+        273,
+        456
+      ],
+      "C2": [
+        354,
+        515,
+        404,
+        578
+      ],
+      "C3": [
+        456,
+        660,
+        501,
+        723
+      ],
+      "C4": [
+        505,
+        861,
+        564,
+        925
+      ],
+      "C5": [
+        323,
+        1079,
+        377,
+        1135
+      ],
+      "E1": [
+        252,
+        495,
+        306,
+        572
+      ],
+      "E2": [
+        365,
+        624,
+        411,
+        684
+      ],
+      "E3": [
+        432,
+        767,
+        509,
+        820
+      ],
+      "E4": [
+        357,
+        930,
+        430,
+        1008
+      ],
+      "E5": [
+        443,
+        1142,
+        502,
+        1192
+      ]
+    }
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "Na p88, cada uma das cinco figuras circulares possui uma inscrição central e três traços externos irradiando de uma zona localizada da circunferência (15 traços no total). Também há ligações das figuras a uma rede ramificada à esquerda. As linhas radiantes nem sempre terminam em inscrições claramente delimitadas; algumas parecem terminar no espaço entre linhas de texto. Não é possível confirmar 15 legendas ou propriedades.",
+      "Na p85, duas guias angulares terminam próximas a grupos de escrita G1/G2 de um círculo pequeno; um terceiro traço proveniente da esquerda se conecta ao círculo, com função desconhecida. As guias não reproduzem exatamente a disposição radial tripla da p88.",
+      "E1–E5 são regiões externas selecionadas por proximidade visual, não pareamentos confirmados. G1a/G2a são fragmentos iniciais visualmente delimitados dos grupos maiores, não palavras estabelecidas.",
+      "C3 e C4 na p88 têm haste e interseções, mas diferem na forma e orientação dos prolongamentos. C1/E1 compartilham curvas e elementos arredondados, porém E1 apresenta dois traços diagonais periféricos e arranjo distinto. P85 C/E1 e Hc/E1 não reproduzem o mesmo conjunto de traços; G2a/E5 também não apresenta identidade inequívoca."
+    ],
+    "nova_distincao": "As inscrições internas e as linhas externas são elementos gráficos separáveis. O arranjo de três raios da p88 é regular, porém não demonstra que cada raio seja um nome de propriedade. O esquema de duas guias da p85 não autoriza uma regra universal de três propriedades."
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py, com variantes de zoom_simbolos.py",
+    "execucao": "Importadas perfis e comparar da cópia local de funções do ESCRIBA usada na etapa 58 (sha256 44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b), executadas em Python/OpenCV sobre os recortes reais; sem GUI ou reconhecimento automático de guias. Orquestração externa; motores preservados.",
+    "metodo": "Quatro máscaras por região; mediana dos custos heurísticos de comparação estrutural; comparação integral de caixas manuais, sem busca de janelas. 4 regiões p85 x 10 p88; 45 pares distintos internos p88; 14 autocontroles e 14 controles de margem +2 px.",
+    "regioes": 14,
+    "comparacoes_entre_faces": 40,
+    "comparacoes_internas_p88": 45,
+    "autocontroles": 14,
+    "controles_margem": 14,
+    "autocontroles_custo_zero": 14,
+    "intervalo_controles_margem": [
+      0.194512,
+      0.495638
+    ],
+    "melhores_entre_faces": {
+      "C": [
+        "E1",
+        0.931367
+      ],
+      "Hc": [
+        "E1",
+        0.80829
+      ],
+      "G1a": [
+        "E3",
+        0.82583
+      ],
+      "G2a": [
+        "E5",
+        0.79955
+      ]
+    },
+    "melhores_internos": [
+      [
+        "C1",
+        "E1",
+        0.659583
+      ],
+      [
+        "C4",
+        "E1",
+        0.682388
+      ],
+      [
+        "C2",
+        "E1",
+        0.700985
+      ]
+    ],
+    "C3_C4": 0.85735,
+    "observacao": "Nenhum melhor candidato entre faces pertence ao conjunto de inscrições centrais p88; E1 aparece em dois primeiros lugares e em vários melhores pares internos, sem distinguir identidade. Custos não são probabilidades e controle de mesma tinta não calibra variantes manuscritas."
+  },
+  "comparacao": "Análise visual e motor não sustentam repetição integral identificável entre os dois diagramas. Semelhança da função espacial não implica identidade de inscrição. A regularidade dos três raios em p88 é verificável visualmente, não foi detectada pelo motor.",
+  "classificacao": {
+    "confirmado": "Cinco inscrições internas e três raios candidatos por figura na p88, duas guias angulares na p85; execução de 85 comparações distintas e 28 controles.",
+    "hipotese": "Inscrições internas podem identificar entidades; raios e inscrições externas podem descrever propriedades ou relações.",
+    "inconclusivo": "Pareamento dos cinco dedos, correspondência E1–E5, função das guias, identidade de caracteres e tradução.",
+    "rejeitado": "Tomar proximidade espacial ou três raios como prova de três propriedades nomeadas."
+  },
+  "resultado": {
+    "faces": 2,
+    "regioes": 14,
+    "significados_proprios_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "3347677c998fae3dbb8e5079597127911bac35eb8854cf3b16217c66669d9752",
+    "resultados.json": "aa7ba1b6515e614bbeedf4d75c78a787fa36e2e51a433847aa9fea206df574c0",
+    "atlas.png": "d887dc73e88f2e3f800e159a7493b675c90dd2783fc03573cba349d072c9bffe",
+    "p85_referencias.png": "71747c6eb3c7bcd45745b4702d659a90d91e87ccba903f52ef63d38f46f80de1",
+    "p88_referencias.png": "855f1bfd8176647c6c1d8baf581396bf781a36dd055c343c878ddc7ca4beb555"
+  },
+  "limites": "Duas fotografias PNG, não arquivos brutos confirmados. Caixas selecionadas manualmente, alguns recortes pequenos e com pauta ou traços vizinhos; não há segmentação lexical nem controle de variantes conhecidas. As imagens privadas permanecem locais. Nenhuma tradução.",
+  "proximo": "Etapa 62: mudar para a âncora temática solar da p12 e procurar inscrições com associação direta ao motivo solar, confrontando títulos e legendas com outros desenhos recorrentes. Recuperar a fonte real antes de propor associação; evitar novas rodadas globais de similaridade. Se não houver alinhamento palavra-significado, documentar o bloqueio e separar o conteúdo temático conhecido de tradução literal."
+}
