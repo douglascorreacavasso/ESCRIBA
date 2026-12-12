@@ -1,0 +1,249 @@
+{
+  "etapa": 62,
+  "base": "db3dac65fae6b6eae0b3c99f4b1d046e1062e697",
+  "objetivo": "Recuperar e investigar a face 12, ancorada pelo relato do autor sobre uma divindade equivalente ao Sol; separar motivo, título e cabeçalhos de tradução.",
+  "fontes": {
+    "16": {
+      "arquivo": "1000878206.webp",
+      "sha256": "7bb2709cbec1e81ce0d3ec1d0a38a7096a453655d1ded1eb6a3d6bc9e249769b",
+      "dimensoes": [
+        1152,
+        1536
+      ]
+    },
+    "24": {
+      "arquivo": "1000878216.webp",
+      "sha256": "85c6bd673ffcfcb90ee5d3c663a987314de6edde8024dc0b19156a8ecc452266",
+      "dimensoes": [
+        1152,
+        1536
+      ]
+    },
+    "video": {
+      "arquivo": "1 a 13.mp4",
+      "sha256": "01b3f5897aeef0fa1b26469e990764604b4811f92c0649f32b454f3ad62d3ef6",
+      "duracao_s": 357.93,
+      "amostragem_s": 5,
+      "nota": "p12 recuperada em 269 e 270 s; numero 12 visível. Dois frames da mesma face física."
+    },
+    "12a": {
+      "arquivo": "frame269.png",
+      "sha256": "4f88d7c71caa593ec990ffe4aa3f99f59cf19b8d4ba25fd977df75431f6f59da",
+      "dimensoes": [
+        480,
+        864
+      ]
+    },
+    "12b": {
+      "arquivo": "frame270.png",
+      "sha256": "c734568c4be0ea45c3014ed448eaa2f1c1f371540ffa737e6b9fb45d5cc3229b",
+      "dimensoes": [
+        480,
+        864
+      ]
+    }
+  },
+  "caixas_px": {
+    "16": {
+      "L": [
+        97,
+        540,
+        209,
+        699
+      ],
+      "R": [
+        849,
+        563,
+        1018,
+        726
+      ],
+      "B": [
+        332,
+        1142,
+        810,
+        1263
+      ],
+      "U": [
+        37,
+        105,
+        206,
+        324
+      ]
+    },
+    "24": {
+      "K1": [
+        207,
+        364,
+        392,
+        452
+      ],
+      "K2": [
+        545,
+        321,
+        695,
+        417
+      ],
+      "K3": [
+        878,
+        374,
+        1026,
+        447
+      ]
+    },
+    "12a": {
+      "C": [
+        181,
+        122,
+        274,
+        207
+      ],
+      "T": [
+        153,
+        249,
+        320,
+        320
+      ],
+      "H1": [
+        28,
+        402,
+        139,
+        449
+      ],
+      "H2": [
+        194,
+        400,
+        307,
+        450
+      ],
+      "H3": [
+        339,
+        394,
+        466,
+        448
+      ]
+    },
+    "12b": {
+      "C": [
+        178,
+        134,
+        266,
+        217
+      ],
+      "T": [
+        151,
+        257,
+        311,
+        325
+      ],
+      "H1": [
+        32,
+        407,
+        139,
+        451
+      ],
+      "H2": [
+        191,
+        404,
+        298,
+        451
+      ],
+      "H3": [
+        330,
+        395,
+        450,
+        447
+      ]
+    }
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "p12: emblema circular com raios pontiagudos e inscrição central C, inscrição grande T imediatamente abaixo, um bloco horizontal de três linhas e três colunas com cabeçalhos H1–H3 separados por traços ornamentais verticais.",
+      "C pode ser emblema composto; T pode nomear, qualificar ou apresentar o tema. A informação do autor sobre uma divindade solar não determina se C ou T expressa seu nome.",
+      "p16: disco escuro preenchido e traços irradiados, sem inscrição interna visível, com inscrições laterais e uma maior abaixo do texto. Não confundir p16 com p12; tema p16 não confirmado pelo autor.",
+      "p24: três motivos circulares com marcas periféricas e internas, três inscrições abaixo, três colunas. São controles de contexto, não negativos semânticos confirmados. O arranjo de cabeçalhos e colunas tem paralelo na p12, mas não permite transferir significado.",
+      "T e H2 apresentam traços angulares e curvas, mas não reproduzem a mesma sequência integral. K3 tem arranjo de curvas diferente de H2. Nenhuma correspondência integral visualmente confirmada."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py e variantes de zoom_simbolos.py",
+    "execucao": "Importadas perfis e comparar da cópia local de funções da etapa 58, executadas efetivamente em Python/OpenCV sobre imagens recuperadas. Quatro máscaras, mediana dos custos estruturais. Sem GUI ou execução integral.",
+    "motor_sha256": "44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b",
+    "regioes": 17,
+    "controles_mesma_tinta": 25,
+    "top1_controles": 5,
+    "consultas_controle": 5,
+    "custos_diagonais": {
+      "C": 0.341223,
+      "T": 0.236567,
+      "H1": 0.457361,
+      "H2": 0.437807,
+      "H3": 0.441331
+    },
+    "comparacoes_entre_faces": 35,
+    "comparacoes_internas": 10,
+    "total_validas": 70,
+    "melhores_entre_faces": [
+      [
+        "H2",
+        "24/K3",
+        0.635952
+      ],
+      [
+        "H1",
+        "24/K3",
+        0.645236
+      ],
+      [
+        "T",
+        "24/K3",
+        0.649877
+      ],
+      [
+        "H1",
+        "24/K1",
+        0.68775
+      ],
+      [
+        "T",
+        "24/K1",
+        0.723681
+      ],
+      [
+        "H2",
+        "24/K1",
+        0.730719
+      ],
+      [
+        "H1",
+        "16/B",
+        0.746595
+      ],
+      [
+        "H3",
+        "24/K3",
+        0.756851
+      ]
+    ],
+    "melhor_interno": [
+      "T",
+      "H2",
+      0.519657
+    ],
+    "observacao": "K3 aparece em três primeiras posições entre faces, sem discriminação de inscrição. Nenhum dos melhores pares foi validado como identidade. Custos não são probabilidades. Controles positivos da mesma tinta em frames adjacentes não testam variantes manuscritas independentes."
+  },
+  "comparacao": "A recuperação da p12 permite localizar um conjunto de duas regiões candidatas prioritárias (C/T) para a âncora solar, mas não determinar seu conteúdo lexical. A organização visual de três colunas e cabeçalhos é verificável; a análise estrutural não demonstrou que T ou C se repita na p16. A presença de motivo radiado também não prova que os dois textos tenham o mesmo significado.",
+  "resultado": {
+    "fotos_iniciais_inventariadas": 19,
+    "faces_comparadas": 3,
+    "regioes": 17,
+    "comparacoes": 70,
+    "controles_top1": "5/5",
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "limites": "Frame 480x864, perspectiva, baixa resolução, caixas manuais contendo partes de bordas e pauta; nenhum pareamento direto de glifo com termo pelo autor. Imagens privadas permanecem locais. Descrição do tema não é tradução.",
+  "proximo": "Etapa 63: explorar a estrutura de três colunas nas páginas 12 e 24, verificar se cabeçalhos delimitam categorias recorrentes ou apenas seções independentes; recuperar frames em aproximação dos cabeçalhos da p12 e mapear ocorrências dirigidas dos grupos no início das colunas. Não repetir comparações globais."
+}
