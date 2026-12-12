@@ -75,6 +75,8 @@ def fase_linguistica(base,out,z,cancelar,progresso):
         r=linguistica(base,out,cancelar,progresso)
         z['linguistica']={k:v for k,v in r.items() if k!='etapas'}
         z['linguistica']['etapas']={a:v.get('estado') for a,v in r.get('etapas',{}).items()}
+        rz=r.get('etapas',{}).get('gramatica',{}).get('raizes_distribucionais',{})
+        z['linguistica']['raizes']={k:v for k,v in rz.items() if k!='candidatos'}
         if r['estado'] in ('aguarda_evidencia','fila_linguistica_com_pendencias'):z['estado']='fila_esgotada_com_pendencias'
     except Exception as e:
         z['erros'].append({'fase':'linguistica','motivo':str(e)})
@@ -121,8 +123,8 @@ def abrir(parent=None, pasta=None):
         rec=v.get('reconciliacao',{});corr=v.get('texto_prioritario') or v.get('correlacao_textual',{})
         for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
             metricas[label].set(str(valor) if valor is not None else '—')
-        l=v.get('linguistica',{});co=l.get('cobertura',{});et=l.get('etapas',{})
-        resumo_ling.set(f"Linguística: {len(et)} etapas registradas | {l.get('linhas_provisorias',0)} linhas provisórias | {co.get('tokens_identificados',0)} unidades agrupadas | {co.get('lacunas',0)} lacunas | {len(l.get('pendencias',[]))} bloqueios" if l else 'Linguística: aguardando resultados')
+        l=v.get('linguistica',{});co=l.get('cobertura',{});et=l.get('etapas',{});rz=l.get('raizes',{})
+        resumo_ling.set(f"Linguística: {len(et)} etapas registradas | {l.get('linhas_provisorias',0)} linhas provisórias | {co.get('tokens_identificados',0)} unidades agrupadas | {co.get('lacunas',0)} lacunas | {len(l.get('pendencias',[]))} bloqueios | raízes candidatas com novas formas: {rz.get('candidatos_com_repeticao_nova','—')}" if l else 'Linguística: aguardando resultados')
     status=ttk.Label(box,text='Acervo pronto para iniciar.' if base_padrao() else 'Se a base ainda não contém fotos, prepare o acervo de vídeos ou selecione a pasta original.',wraplength=790);status.pack(anchor='w',pady=8)
     bar=ttk.Progressbar(box,mode='indeterminate');bar.pack(fill='x')
     historico=tk.Text(box,height=5,wrap='word',state='disabled',font=('Consolas',9));historico.pack(fill='both',expand=True,pady=6)
