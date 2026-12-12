@@ -11,6 +11,7 @@ from .validacao_transcricao import preparar,separar
 from .decifracao_faces import decifrar
 from .ia_planejador import escolher
 from .gramatica import analisar_unidades
+from .segmentacao_concorrente import investigar_corpus
 from .texto_prioritario import VERSAO as V_TEXTO
 
 VERSAO=1
@@ -230,7 +231,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     gravar(out/'CORPUS_PROVISORIO.json',c)
     refs=list(referencias(base));rev=base/'TRANSCRICAO_REVISADA.json'
     key=digest([VERSAO,c,[(m,h) for m,_,h in refs],hashfile(rev) if rev.is_file() else None])
-    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'validacao':lambda:validacao(base,c,refs,cancelar)}
+    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':lambda:contextos(c),'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL')
