@@ -1,0 +1,78 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "RELATORIO.json",
+      "bytes": 202353,
+      "sha256": "0524b032ab570a9567891ba6fabcad80ff1737b20c7825fd274618150c3de473",
+      "partes": [
+        "RELATORIO.json"
+      ]
+    },
+    {
+      "arquivo": "RECONCILIACAO_FACES.json",
+      "bytes": 927786,
+      "sha256": "77b83e83300214a7b9ce8f1dfe89798393c6f2cc2df25d52354a4a0b838bee94",
+      "partes": [
+        "RECONCILIACAO_FACES.json"
+      ]
+    },
+    {
+      "arquivo": "capturas.json",
+      "bytes": 116693181,
+      "sha256": "d24ff9b60285115ae8d1fd0e3772d56c18d0c9944d14dbe1681ce97a8c1c6175",
+      "partes": [
+        "capturas.json.parte-0001.bin",
+        "capturas.json.parte-0002.bin"
+      ]
+    },
+    {
+      "arquivo": "recorrencias.json",
+      "bytes": 36611918,
+      "sha256": "619ebedb559023ebfaa5c1bfbf301dfd010956ad5ff6faac9d00b9aab19913ca",
+      "partes": [
+        "recorrencias.json"
+      ]
+    },
+    {
+      "arquivo": "grafos.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "partes": [
+        "grafos.json"
+      ]
+    },
+    {
+      "arquivo": "CORRELACOES_TEXTUAIS.json",
+      "bytes": 2043158,
+      "sha256": "57967de9c09fc1f107220a6963c736bfb661feb20513fe3d76918119f420f936",
+      "partes": [
+        "CORRELACOES_TEXTUAIS.json"
+      ]
+    },
+    {
+      "arquivo": "TEXTOS_PRIORITARIOS.json",
+      "bytes": 1102083,
+      "sha256": "c8d57e83eb00c12e7d8738b50a4792695ca48214072e423fdc9525f1e19af6d8",
+      "partes": [
+        "TEXTOS_PRIORITARIOS.json"
+      ]
+    },
+    {
+      "arquivo": "CORPUS_PROVISORIO.json",
+      "bytes": 1276239,
+      "sha256": "dc0b6421e0dd282071dd126cc30ec454a143427598f19fb9264768cc8d5f4dd5",
+      "partes": [
+        "CORPUS_PROVISORIO.json"
+      ]
+    },
+    {
+      "arquivo": "RELATORIO_LINGUISTICO.json",
+      "bytes": 1873748,
+      "sha256": "bc775830fbdcb203644fa17013ad88d15a37d96c551dea4666e883e593a86be6",
+      "partes": [
+        "RELATORIO_LINGUISTICO.json"
+      ]
+    }
+  ],
+  "aviso": "Exportacao local. Nenhum commit/push efetuado; revisar antes de publicar. Correspondencias candidatas nao sao traducoes."
+}
