@@ -26,6 +26,11 @@ class LivroPesquisado:
         if p.is_file():
             for l in json.loads(p.read_text(encoding='utf8'))['linhas']:
                 self.linhas.setdefault(l['face_candidata'],[]).append(l)
+        self.variantes=defaultdict(list)
+        p=out/'TEXTOS_PRIORITARIOS.json'
+        if p.is_file():
+            vr=json.loads(p.read_text(encoding='utf8')).get('variantes_caligraficas',{})
+            for v in vr.get('propostas',[]):self.variantes[v['captura']].append(v)
         self.indices={g['id']:i for i,g in enumerate(self.faces)}
         self.ocorrencias=defaultdict(list)
         for g,ls in self.linhas.items():
@@ -59,12 +64,18 @@ class LivroPesquisado:
                 for t,b in zip(l['tokens'],l['caixas']):
                     if b is None:continue
                     d.rectangle(xy(b),outline='#35c9b1' if t else '#ef7564',width=2)
+            # Roxo: hipótese de variante ainda não incorporada ao grupo.
+            ident='1:'+ref['sha256']+':imagem'
+            for v in self.variantes.get(ident,[]):
+                b=tuple(round(a*(w if k%2==0 else h)) for k,a in enumerate(v['caixa']))
+                d.rectangle(b,outline='#9d55c2',width=3)
         return im
     def texto(self,i):
         g=self.faces[i];ls=self.linhas.get(g['id'],[])
         if g.get('detalhe_pendente'):return self.nome(i)+'\n'+str(g['referencia'].get('motivo','Associação ainda pendente'))
         linhas=[' '.join(t or '□' for t in l['tokens']) for l in ls]
-        return f'{self.nome(i)}\n{len(ls)} faixas provisórias • ordem e significado não confirmados.\n\n'+'\n'.join(linhas)
+        nv=len(self.variantes.get('1:'+g['referencia']['sha256']+':imagem',[]))
+        return f'{self.nome(i)}\n{len(ls)} faixas provisórias • ordem e significado não confirmados.\n{nv} variantes gráficas propostas (caixas roxas; não incorporadas).\n\n'+'\n'.join(linhas)
 
     def localizar(self,i,x,y):
         """Escolhe a menor caixa que contém o ponto normalizado."""
