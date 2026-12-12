@@ -1,38 +1,71 @@
-"""Planejador opcional offline. A saída do modelo nunca é executada como código."""
-import json,subprocess,os,time
+"""Planejador offline com modelo incorporado ou instalação local personalizada."""
+import json,subprocess,os,time,sys
 from pathlib import Path
 from .runtime_paths import raiz_usuario
 
 ACOES=('frequencias','estrutura','contextos','gramatica','segmentacao','validacao')
+def incorporado():
+    return Path(sys.executable).resolve().parent/'IA_LOCAL' if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]/'dist'/'ESCRIBA'/'IA_LOCAL'
+
+def opcoes(pasta=None):
+    """Escolhe pares completos de runtime/modelo; mantém modelos personalizados."""
+    local=raiz_usuario()/'IA_LOCAL'
+    cfg=local/'config.json'
+    modo='auto';ngl=99
+    try:
+        if cfg.is_file():
+            d=json.loads(cfg.read_text(encoding='utf8'))
+            modo=d.get('modo','auto');ngl=max(0,min(99,int(d.get('gpu_layers',99))))
+    except (OSError,ValueError,TypeError,AttributeError):pass
+    if modo=='desativado':return []
+    if modo not in ('auto','cpu','gpu'):modo='auto'
+    ext='.exe' if os.name=='nt' else ''
+    rows=[]
+    for base in ([Path(pasta)] if pasta is not None else [local,incorporado()]):
+        modelo=base/'modelo.gguf'
+        if not modelo.is_file():continue
+        for backend in ('vulkan','cpu','runtime'):
+            if backend=='vulkan' and (modo=='cpu' or ngl==0):continue
+            folder=base/('runtime' if backend=='runtime' else 'runtime/'+backend)
+            exe=next((folder/(n+ext) for n in ('llama-completion','llama-cli') if (folder/(n+ext)).is_file()),None)
+            if exe is None:continue
+            layers=ngl if backend=='vulkan' or (backend=='runtime' and modo!='cpu') else 0
+            rows.append((exe,modelo,layers,backend))
+            if backend=='runtime' and layers:rows.append((exe,modelo,0,'runtime_cpu'))
+    return rows
+
+def inferir(exe,modelo,layers,disponiveis,metricas,cancelar=lambda:False):
+    """Instruções limitadas: só aceita identificadores da fila, nunca código."""
+    prompt=('You schedule linguistic tests. Pick exactly one available task. '
+            'Do not translate or invent meanings. Available: '+json.dumps(disponiveis)+
+            '. Metrics: '+json.dumps(metricas,ensure_ascii=True)[:2000])
+    # Template explícito para Qwen; modelos personalizados ainda recebem a lista limitada.
+    prompt='<|im_start|>system\nYou are a research scheduler.<|im_end|>\n<|im_start|>user\n'+prompt+'<|im_end|>\n<|im_start|>assistant\n'
+    grammar='root ::= '+' | '.join(json.dumps(a) for a in disponiveis)
+    cmd=[str(exe),'-m',str(modelo),'-p',prompt,'--no-conversation','--no-display-prompt','--grammar',grammar,'-n','32','-c','2048','--temp','0','-ngl',str(layers),'-t',str(min(4,max(1,os.cpu_count() or 2)))]
+    env={k:v for k,v in os.environ.items() if not k.upper().startswith(('LLAMA_ARG_','LLAMA_SERVER_','GGML_BACKEND_PATH'))}
+    inicio=time.monotonic()
+    try:
+        with subprocess.Popen(cmd,cwd=str(exe.parent),stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf8',errors='replace',env=env,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)) as p:
+            while True:
+                try:out,err=p.communicate(timeout=.5);break
+                except subprocess.TimeoutExpired:
+                    if cancelar() or time.monotonic()-inicio>90:
+                        p.kill();p.communicate()
+                        return None,dict(estado='cancelado' if cancelar() else 'timeout')
+            a=out.strip()
+            if p.returncode==0 and a in disponiveis and not cancelar():
+                return a,dict(estado='ia_local',acao=a,gpu_layers_solicitadas=layers,segundos=round(time.monotonic()-inicio,3))
+            return None,dict(estado='resposta_invalida',codigo=p.returncode,diagnostico=err[-600:])
+    except (OSError,ValueError) as e:return None,dict(estado='runtime_indisponivel',motivo=str(e))
+
 def escolher(pendentes,metricas,cancelar=lambda:False):
     disponiveis=[a for a in pendentes if a in ACOES]
     if not disponiveis:return None,{'estado':'sem_tarefas'}
-    pasta=raiz_usuario()/'IA_LOCAL'
-    exe=pasta/'runtime'/('llama-cli.exe' if os.name=='nt' else 'llama-cli')
-    modelo=pasta/'modelo.gguf'
-    if not exe.is_file() or not modelo.is_file():return disponiveis[0],{'estado':'motor_deterministico','motivo':'runtime/modelo local opcional ausente'}
-    # Apenas métricas agregadas, sem documentos, credenciais, ferramentas ou rede.
-    prompt=('Voce e um planejador de testes linguisticos. Escolha somente um codigo da lista. '
-            'Nao invente traducoes. Responda somente o codigo. Lista: '+json.dumps(disponiveis)+
-            '. Metricas: '+json.dumps(metricas,ensure_ascii=True)[:2000])
-    grammar='root ::= '+' | '.join(json.dumps(a) for a in disponiveis)
-    # GPU apenas se configurada; falha de backend volta para CPU.
-    cfg=pasta/'config.json';ngl=0
-    try:
-        if cfg.is_file():ngl=max(0,min(99,int(json.loads(cfg.read_text(encoding='utf8')).get('gpu_layers',0))))
-    except (ValueError,OSError,TypeError):pass
-    for layers in dict.fromkeys([ngl,0]):
+    tentativas=[]
+    for exe,modelo,layers,backend in opcoes():
         if cancelar():break
-        cmd=[str(exe),'-m',str(modelo),'-p',prompt,'--no-conversation','--no-display-prompt','--grammar',grammar,'-n','32','-c','2048','--temp','0','-ngl',str(layers)]
-        try:
-            with subprocess.Popen(cmd,cwd=str(exe.parent),stdout=subprocess.PIPE,stderr=subprocess.PIPE,encoding='utf8',errors='replace',creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0)) as p:
-                inicio=time.monotonic();out=''
-                while True:
-                    try:out,_=p.communicate(timeout=.5);break
-                    except subprocess.TimeoutExpired:
-                        if cancelar() or time.monotonic()-inicio>90:p.kill();p.communicate();out='';break
-                if p.returncode==0 and not cancelar():
-                    a=out.strip()
-                    if a in disponiveis:return a,{'estado':'ia_local','gpu_layers_solicitadas':layers,'acao':a}
-        except (OSError,ValueError):pass
-    return disponiveis[0],{'estado':'motor_deterministico','motivo':'modelo indisponivel, timeout ou resposta invalida'}
+        a,d=inferir(exe,modelo,layers,disponiveis,metricas,cancelar)
+        d['backend']=backend;tentativas.append(d)
+        if a in disponiveis:return a,dict(d,tentativas=tentativas)
+    return disponiveis[0],{'estado':'motor_deterministico','motivo':'IA desativada, ausente ou sem resposta elegível','tentativas':tentativas}
