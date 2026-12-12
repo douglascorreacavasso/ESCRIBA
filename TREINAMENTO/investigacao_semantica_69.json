@@ -1,0 +1,123 @@
+{
+  "etapa": 69,
+  "base": "1b0b7b689724b9cd0a78180478e50031a9f6d116",
+  "objetivo": "Testar a família angular candidata das páginas 7 e 20, separando o traçado comum da moldura e do preenchimento e contrastando com algarismos convencionais.",
+  "fontes": {
+    "1000878200.webp": "b980826daedbe57b39bdf405a3ac65cee09a6dc32f2c2b6c183b1fc751185459",
+    "1000878212.webp": "08e02c803450a414fd68f961b1bf2fd112211b1bbceaaf104f008e3212eebaeb",
+    "1000878207.webp": "3e1d5324e4968e14e2a0aef1a6deddf2c8de7530ab2df241d3cd221a6ef3db74"
+  },
+  "caixas_px_750x1000": {
+    "P7": [
+      320,
+      402,
+      426,
+      509
+    ],
+    "P20": [
+      50,
+      45,
+      368,
+      365
+    ],
+    "P20_curvo": [
+      320,
+      396,
+      437,
+      510
+    ],
+    "sete_p7": [
+      646,
+      50,
+      661,
+      75
+    ],
+    "sete_p17": [
+      629,
+      3,
+      641,
+      28
+    ]
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "P7 possui barra superior ligada a segmento descendente, retorno à direita e diagonal descendente à esquerda, que chega a vértice de moldura triangular. P20 possui arranjo angular semelhante, mas a barra é mais longa relativamente à junção, retorno mais inclinado e diagonal termina em preenchimento largo; está em posição inicial de destaque junto ao texto.",
+      "P20-curvo possui barra superior e retorno angular, seguido por curva fechando em laço, dentro de losango. O final é diferente dos dois motivos angulares. A existência de barra e retorno não comprova família linguística.",
+      "Os dois 7 convencionais do canto não exibem o retorno angular interno. Nenhum motivo recebe valor numérico, nome ou função matemática. Na P7 o motivo é interno à figura, na P20 ocupa região de destaque; não há operação com operandos inequívocos junto a eles."
+    ],
+    "decisao": "Duas alternativas manuais para o término do traço nas regiões de moldura/preenchimento. Polilinhas representam geometria, não ordem temporal dos movimentos da caneta."
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/mesa_traducao.py",
+    "blob_sha": "557eb4817dcf5972565e9f39af2e54ae5f0bca85",
+    "funcoes": [
+      "caixa",
+      "assinatura"
+    ],
+    "execucao": "Funções originais copiadas na etapa 68 e conferidas no GitHub na etapa 69; execução local efetiva em Python/OpenCV, modo raster e modo traçado manual da assinatura. Ranking L1 normalizado externo, conforme fórmula de sugerir, sem GUI ou classificador numérico integral.",
+    "metodo": "Cinco recortes raster, sete descritores de polilinhas (incluindo duas alternativas de término), comparação dos raster com referências numéricas de outras páginas da etapa 68.",
+    "comparacoes": {
+      "raster": 10,
+      "tracos": 21,
+      "referencias_numericas": 102,
+      "total": 133,
+      "nota": "Contagens incluem pares relacionados e reutilização de referências; não são 133 experimentos independentes."
+    },
+    "custos": {
+      "P7_P20_raster": 0.769269,
+      "P7_P20_tracos": [
+        0.727308,
+        0.723419,
+        0.729173,
+        0.725777
+      ],
+      "sete_p7_sete_p17_raster": 0.212672,
+      "sete_p7_sete_p17_tracos": 0.464193,
+      "P7_P7_alt": 0.537958,
+      "P20_P20_alt": 0.096238
+    },
+    "ranking_numeros": {
+      "P7": [
+        "7",
+        0.665324
+      ],
+      "P20": [
+        "6",
+        0.748925
+      ],
+      "P20_curvo": [
+        "6",
+        0.697775
+      ]
+    },
+    "angulos_ramo_graus": {
+      "P7": [
+        94.97,
+        -9.69,
+        127.65
+      ],
+      "P20": [
+        82.03,
+        -35.46,
+        105.61
+      ]
+    },
+    "nota": "Ângulos descrevem as polilinhas manuais (eixo y para baixo), não medição independente da tinta. Menor custo indica maior proximidade heurística, não probabilidade ou limiar universal. Mudança do traço final da P7 altera substancialmente a assinatura."
+  },
+  "comparacao": "A análise visual identifica construção angular parcial comum, porém a assinatura não sustenta equivalência integral robusta. Os dois algarismos 7 conhecidos têm custo raster consideravelmente menor. O traçado manual também não discrimina de forma robusta o motivo P7 do numeral 7, e a proximidade depende do recorte/normalização. Não promover hipótese a palavra, numeral ou operador. Encerrar esta série de semelhança com algarismos como estratégia lexical principal.",
+  "resultado": {
+    "faces": 3,
+    "novos_significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "cb79e0bcfde461c4870a2523d13ce1951fbfe1d7aceb0295884843b9cc05a33f",
+    "resultados.json": "2bb10e5e08ab16f000c36bbcddac7040de7a5b5c3869cca0dda5a21687884db5",
+    "comparacao_angular.jpg": "a93390528fb6909ddc1e53fb570eb5a7b0b448e44e6d3acaa2ac2fa214d4782f"
+  },
+  "limites": "Traçados manuais não independentes da inspeção; raster inclui pauta, moldura, preenchimento e escrita de fundo. Controle numérico não valida identidade dos glifos desconhecidos. Amostra pequena e sem tradução alinhada. Arquivos de imagem privados permanecem locais.",
+  "proximo": "Priorizar uma âncora localizada do autor (S1 ou S7 se conhecida, ou uma palavra e região exata em outra face). Na ausência dela, explorar a estrutura musical da página 11 e seus sete marcadores, separando contagem, posição e valor sonoro; verificar se o acervo existente contém áudio associado antes de qualquer hipótese fonética."
+}
