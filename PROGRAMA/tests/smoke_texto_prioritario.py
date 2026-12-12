@@ -1,0 +1,35 @@
+"""Teste de integração com checkpoint legado, imagens e retomada."""
+import sys,tempfile,json,sqlite3,hashlib
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import cv2,numpy as np
+from escriba.texto_prioritario import executar,selecionar
+from escriba.mesa_traducao import assinatura
+A=[.10,.20,.18,.30];B=[.20,.20,.28,.30];C=[.70,.70,.90,.95];L=[.08,.18,.35,.32]
+with tempfile.TemporaryDirectory() as td:
+    base=Path(td);out=base/'_ESCRIBA_RETROATIVO';out.mkdir()
+    groups=[]
+    db=sqlite3.connect(out/'checkpoint.sqlite3')
+    db.execute('CREATE TABLE tarefas(id TEXT PRIMARY KEY,resultado TEXT NOT NULL)')
+    for i in range(2):
+        im=np.full((400,400,3),255,np.uint8)
+        cv2.line(im,(45,85),(65,115),(0,0,0),4)
+        cv2.circle(im,(95,100),10,(0,0,0),3)
+        im[0,0]=i # distinct source bytes
+        p=base/f'{i}.png';cv2.imwrite(str(p),im);h=hashlib.sha256(p.read_bytes()).hexdigest()
+        r={'estado':'preanalise_concluida','candidatos':[{'tipo':'indefinido','caixa':x} for x in (A,B,C)]+[{'tipo':'texto','caixa':L}], 'descritores':[{'caixa':A,'descritor':assinatura(im,A)}]}
+        assert len(selecionar(r))==2
+        db.execute('INSERT INTO tarefas VALUES(?,?)',('1:'+h+':imagem',json.dumps(r)))
+        groups.append({'id':f'F{i}','referencia':{'sha256':h,'arquivo':p.name,'pixels':160000,'qualidade':10},'rotulos_candidatos':[str(i+1)]})
+    db.commit();db.close()
+    (out/'RECONCILIACAO_FACES.json').write_text(json.dumps({'estado':'concluido_com_revisao','grupos':groups,'conflitos':[]}),encoding='utf8')
+    r=executar(base,out)
+    assert r['referencias']==2 and r['descritores_textuais']==4,r
+    assert r['descritores_reaproveitados']==2 and r['consultas']==4,r
+    assert r['grupos_graficos']==2 and r['sequencias_recorrentes']==1,r
+    assert r['sequencias'][0]['prioridade']=='contraste_rotulos_distintos'
+    assert r['traducoes_confirmadas']==0
+    r2=executar(base,out)
+    assert r2['retomadas']==2 and r2['sequencias']==r['sequencias']
+    assert executar(base,out,lambda:True)['estado']=='pausado'
+print('Extração seletiva, retomada, contraste de rótulos e pausa: OK')
