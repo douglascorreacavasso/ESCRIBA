@@ -404,6 +404,7 @@ def principal():
             w=app._investigador
             assert w.winfo_exists() and 'Investigação automática' in w.title()
             assert w.btn_iniciar.winfo_exists() and w.btn_preparar.winfo_exists()
+            assert w.btn_aprofundar.winfo_ismapped() and w.btn_exportar.winfo_ismapped()
             assert app.state()=='withdrawn' and w.winfo_viewable()
             w2=app.retroativo();app.update()
             assert app._investigador is w
@@ -420,7 +421,7 @@ def principal():
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'versao':'2.3.0'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.3.0'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
