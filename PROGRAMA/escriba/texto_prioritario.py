@@ -7,7 +7,7 @@ import hashlib,json,os,sqlite3
 import cv2,numpy as np
 from .mesa_traducao import assinatura
 from .retroativo import gravar
-from .correlacao_textual import caixa,correlacionar
+from .correlacao_textual import caixa,correlacionar,VERSAO as V_CORRELACAO
 
 VERSAO=1
 def ler_json(p):
@@ -134,7 +134,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
             if cancelar():return dict(estado='pausado')
             h.update(chunk.encode('utf8'))
         h.update(b'\0')
-    chave_correlacao='1:'+h.hexdigest()
+    chave_correlacao=f'{VERSAO}:{V_CORRELACAO}:'+h.hexdigest()
     dest=out/'TEXTOS_PRIORITARIOS.json';r=None;correlacao_retomada=False
     if dest.is_file():
         try:
