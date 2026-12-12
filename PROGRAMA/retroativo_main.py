@@ -6,6 +6,10 @@ from queue import Queue, Empty
 from escriba.retroativo import executar as executar_motor, SAIDA, inventario
 from escriba.reconciliacao_automatica import reconciliar, fontes, atomic
 from escriba.runtime_paths import acervos, raiz_usuario, icone, logs
+from escriba.tema import aplicar,GOLD
+from escriba.correlacao_textual import executar as aprofundar
+from escriba.exportacao import exportar,repositorio
+import os
 
 def base_padrao():
     for base in acervos():
@@ -20,15 +24,25 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
     with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
         try:lock.execute('BEGIN IMMEDIATE')
         except sqlite3.OperationalError as e:raise RuntimeError('A análise já está em execução nesta pasta.') from e
-        progresso('Etapa 1/2 — reconciliando capturas e faces candidatas')
+        progresso('Etapa 1/3 — reconciliando capturas e faces candidatas')
         r=reconciliar(pasta,cancelar,progresso)
         if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
-        progresso('Etapa 2/2 — investigando as imagens e filas existentes')
+        progresso('Etapa 2/3 — investigando as imagens e filas existentes')
         z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
         z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados') if k in r}
         if r.get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
             z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
             if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
+        if not cancelar():
+            progresso('Etapa 3/3 — correlacionando sequências gráficas e referências de faces')
+            try:
+                c=aprofundar(out,cancelar,progresso)
+                z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
+                if c.get('estado')=='aguarda_evidencia':z['estado']='fila_esgotada_com_pendencias'
+            except Exception as e:
+                z['erros'].append({'fase':'correlacao_textual','motivo':str(e)})
+                z['estado']='fila_esgotada_com_pendencias'
+        if cancelar():z['estado']='pausado'
         atomic(out/'RELATORIO.json',z)
         return z
 
@@ -38,36 +52,104 @@ def abrir(parent=None, pasta=None):
     from tkinter import ttk, filedialog, messagebox
     w=tk.Toplevel(parent) if parent is not None else tk.Tk()
     w.withdraw()
-    w.title('ESCRIBA | Investigação automática');w.geometry('880x540');w.minsize(720,480)
+    w.title('ESCRIBA | Investigação automática');w.geometry('1110x740');w.minsize(950,650)
+    aplicar(w)
     if icone():
         try:w.iconbitmap(default=str(icone()))
         except tk.TclError:pass
     q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False}
     origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False)
-    box=ttk.Frame(w,padding=18);box.pack(fill='both',expand=True)
-    ttk.Label(box,text='Investigação retroativa e contínua',font=('TkDefaultFont',16,'bold')).pack(anchor='w')
+    mast=ttk.Frame(w,style='Mast.TFrame',padding=(20,12));mast.pack(fill='x')
+    ttk.Label(mast,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
+    ttk.Label(mast,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
+    tk.Frame(w,bg=GOLD,height=3).pack(fill='x')
+    box=ttk.Frame(w,padding=16);box.pack(fill='both',expand=True)
+    ttk.Label(box,text='01  Fonte de investigação',style='Section.TLabel').pack(anchor='w')
     ttk.Label(box,text='O acervo existente é localizado automaticamente. Se estiver ausente, use Preparar acervo.\nAs fontes são preservadas. Cada captura tem checkpoint local.').pack(anchor='w',pady=10)
     row=ttk.Frame(box);row.pack(fill='x');ent=ttk.Entry(row,textvariable=origem);ent.pack(side='left',fill='x',expand=True)
     def escolher():
         p=filedialog.askdirectory(parent=w,initialdir=origem.get() or str(Path.home()))
-        if p:origem.set(p)
+        if p:origem.set(p);ler_anterior()
     pick=ttk.Button(row,text='Selecionar pasta',command=escolher);pick.pack(side='left',padx=6)
     row2=ttk.Frame(box);row2.pack(fill='x',pady=8);ttk.Label(row2,text='Amostragem de vídeo (segundos):').pack(side='left');spin=ttk.Spinbox(row2,from_=.25,to=60,increment=.25,textvariable=intervalo,width=7);spin.pack(side='left',padx=8)
     chk=ttk.Checkbutton(row2,text='Repetir tarefas com erro',variable=retry);chk.pack(side='left')
+    ttk.Label(box,text='02  Mesa de investigação',style='Section.TLabel').pack(anchor='w')
+    cards=ttk.Frame(box);cards.pack(fill='x',pady=5)
+    metricas={}
+    for label in ('Capturas','Faces candidatas','Grupos gráficos','Sequências'):
+        card=ttk.Frame(cards,style='Card.TFrame',padding=(14,6));card.pack(side='left',fill='x',expand=True,padx=3)
+        v=tk.StringVar(master=w,value='—');metricas[label]=v
+        ttk.Label(card,textvariable=v,style='Metric.TLabel').pack(anchor='w')
+        ttk.Label(card,text=label,style='Card.TLabel').pack(anchor='w')
+    def atualizar_metricas(v):
+        rec=v.get('reconciliacao',{});corr=v.get('correlacao_textual',{})
+        for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
+            metricas[label].set(str(valor) if valor is not None else '—')
     status=ttk.Label(box,text='Acervo pronto para iniciar.' if base_padrao() else 'Se a base ainda não contém fotos, prepare o acervo de vídeos ou selecione a pasta original.',wraplength=790);status.pack(anchor='w',pady=8)
     bar=ttk.Progressbar(box,mode='indeterminate');bar.pack(fill='x')
+    historico=tk.Text(box,height=5,wrap='word',state='disabled',font=('Consolas',9));historico.pack(fill='both',expand=True,pady=6)
+    def registrar_status(texto):
+        status.configure(text=texto)
+        historico.configure(state='normal');historico.insert('end',texto+'\n')
+        if int(historico.index('end-1c').split('.')[0])>300:historico.delete('1.0','101.0')
+        historico.see('end');historico.configure(state='disabled')
+    def resultado_pasta():
+        p=Path(origem.get().strip()).expanduser()/SAIDA
+        if not p.is_dir():raise ValueError('Ainda não existe uma pasta de resultados para este acervo.')
+        return p
+    def abrir_resultados():
+        try:
+            p=resultado_pasta()
+            if sys.platform=='win32':os.startfile(str(p))
+            else:
+                import subprocess
+                subprocess.Popen(['open' if sys.platform=='darwin' else 'xdg-open',str(p)])
+        except Exception as e:messagebox.showerror('ESCRIBA',str(e),parent=w)
+    def exportar_resultados():
+        if st['rodando']:return
+        try:
+            repo=repositorio()
+            if repo is None:
+                path=filedialog.askdirectory(parent=w,title='Selecione a raiz do clone ESCRIBA')
+                if not path:return
+                repo=Path(path)
+            dest=exportar(Path(origem.get()),repo)
+            messagebox.showinfo('Exportação local concluída',f'Relatórios copiados para:\n{dest}\n\nFaça Commit e Push no GitHub Desktop após revisar.',parent=w)
+        except Exception as e:messagebox.showerror('ESCRIBA',str(e),parent=w)
+    def ler_anterior():
+        try:
+            p=resultado_pasta()/'RELATORIO.json'
+            v=json.loads(p.read_text(encoding='utf8'));atualizar_metricas(v)
+            status.configure(text='Resultado anterior: '+v['estado'])
+        except (OSError,ValueError,KeyError):pass
+
     ttk.Label(box,text='Etapas: reconciliar faces, investigar imagens e executar filas existentes.\nA investigação termina ao esgotar a fila automática.\nTraduções e fonemas sem evidência ficam pendentes, não são inventados.').pack(anchor='w',pady=12)
-    def iniciar():
+    def iniciar(apenas_correlacao=False):
         if st['rodando']:return
         try:
             p=Path(origem.get().strip()).expanduser();i=float(intervalo.get().replace(',','.'));r=retry.get()
             if not origem.get().strip() or not p.is_dir() or not .25<=i<=60:raise ValueError('Escolha uma pasta e um intervalo de 0,25 a 60 segundos.')
         except (ValueError,OSError) as e:messagebox.showerror('ESCRIBA',str(e),parent=w);return
-        stop.clear();st['rodando']=True;bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk):b.configure(state='disabled')
+        stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
+        for b in (start,prep,ent,pick,spin,chk,deep,exp):b.configure(state='disabled')
         pause.configure(state='normal');status.configure(text='Inventariando fontes…')
         def run():
-            try:q.put(('fim',executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r)))
+            try:
+                if apenas_correlacao:
+                    out=p/SAIDA
+                    with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
+                        lock.execute('BEGIN IMMEDIATE')
+                        z=json.loads((out/'RELATORIO.json').read_text(encoding='utf8'))
+                        c=aprofundar(out,stop.is_set,lambda s:q.put(('status',s)))
+                        z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
+                        if stop.is_set():z['estado']='pausado'
+                        elif c['estado']=='aguarda_evidencia':z['estado']='fila_esgotada_com_pendencias'
+                        atomic(out/'RELATORIO.json',z)
+                else:z=executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r)
+                if z['estado']!='pausado' and repositorio() is not None:
+                    try:z['exportacao_local']=str(exportar(p))
+                    except Exception as e:z['aviso_exportacao']=str(e)
+                q.put(('fim',z))
             except Exception as e:
                 import traceback
                 with (logs()/'investigacao.log').open('a',encoding='utf8') as f:f.write(traceback.format_exc()+'\n')
@@ -105,23 +187,46 @@ def abrir(parent=None, pasta=None):
         try:
             while True:
                 t,v=q.get_nowait()
-                if t=='status':status.configure(text=v);continue
+                if t=='status':registrar_status(v);continue
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
                 for b in (start,prep,ent,pick,spin,chk):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
                 if t=='erro':status.configure(text='Erro: '+v);messagebox.showerror('ESCRIBA',v+'\n\nLog: '+str(logs()/'investigacao.log'),parent=w)
-                else:status.configure(text=f"{v['estado']} | {v['capturas']} capturas | {v['retomadas']} retomadas | {v['pares_candidatos']} pares candidatos.\nFaces candidatas: {v.get('reconciliacao',{}).get('grupos_candidatos','—')} (não confirmadas).\nRelatório: {Path(origem.get())/SAIDA/'RELATORIO.json'}")
+                else:
+                    atualizar_metricas(v)
+                    texto=f"{v['estado']} | {v['capturas']} capturas | {v['retomadas']} retomadas | {v['pares_candidatos']} pares candidatos."
+                    registrar_status(texto)
+                    if v['estado']!='pausado':
+                        bar.configure(mode='determinate',maximum=100,value=100)
+                        try:
+                            if sys.platform=='win32':
+                                import winsound
+                                winsound.MessageBeep(winsound.MB_ICONASTERISK)
+                            else:w.bell()
+                        except Exception:w.bell()
+                        msg=texto+'\n\nResultados: '+str(Path(origem.get())/SAIDA)
+                        if v.get('exportacao_local'):msg+='\nExportado para: '+v['exportacao_local']+'\nCommit e Push ainda necessários.'
+                        if v.get('aviso_exportacao'):msg+='\nExportação pendente: '+v['aviso_exportacao']
+                        msg+='\n\nFila automática concluída; hipóteses não são traduções confirmadas.'
+                        messagebox.showinfo('ESCRIBA — Investigação concluída',msg,parent=w)
+
         except Empty:pass
         w.after(150,poll)
     actions=ttk.Frame(box);actions.pack(fill='x',pady=10)
-    start=ttk.Button(actions,text='Iniciar / continuar análise',command=iniciar);start.pack(side='left')
+    start=ttk.Button(actions,text='Iniciar / continuar análise',style='Continuar.TButton',command=iniciar);start.pack(side='left')
     prep=ttk.Button(actions,text='Preparar acervo de fotos/vídeos',command=preparar);prep.pack(side='left',padx=8)
     w.btn_iniciar=start;w.btn_preparar=prep
     pause=ttk.Button(actions,text='Pausar',command=pausar,state='disabled');pause.pack(side='left',padx=8)
     voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
     w.btn_voltar=voltar
+    extras=ttk.Frame(box);extras.pack(fill='x',pady=4)
+    deep=ttk.Button(extras,text='Aprofundar resultados existentes',command=lambda:iniciar(True));deep.pack(side='left')
+    ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
+    exp=ttk.Button(extras,text='Exportar resultados para o GitHub local',command=exportar_resultados);exp.pack(side='left')
+    w.btn_exportar=exp;w.btn_aprofundar=deep
+    ler_anterior()
     w.protocol('WM_DELETE_WINDOW',fechar)
     w.deiconify();w.lift();w.after_idle(w.focus_set)
     w.after(150,poll);return w
