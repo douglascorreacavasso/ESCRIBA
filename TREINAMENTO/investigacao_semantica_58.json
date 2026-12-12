@@ -1,0 +1,517 @@
+{
+  "etapa": 58,
+  "base": "344e2c0c436396d1d95a30834137438ff7ba99df",
+  "objetivo": "Investigar Q13–Q15 da p85 por comparação de recortes integrais delimitados, em operandos e rótulos, sem busca global nem tradução automática.",
+  "fontes": [
+    {
+      "arquivo": "pagina85.png",
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "nota": "PNG sem anotações recuperado da biblioteca, número 85 visível, não comprovadamente arquivo bruto da câmera."
+    },
+    {
+      "arquivo": "055150.png",
+      "sha256": "9920f896bead3f36aa4a96f1670bf700c0947f8aa342414e7378cbf1b2bc30cc",
+      "nota": "derivado do WEBP da alquimia da etapa 56."
+    }
+  ],
+  "caixas_px": {
+    "referencias": {
+      "Q13": [
+        707,
+        252,
+        747,
+        295
+      ],
+      "Q14": [
+        778,
+        245,
+        817,
+        294
+      ],
+      "Q15": [
+        855,
+        249,
+        892,
+        294
+      ]
+    },
+    "operandos_p85": {
+      "Q01": [
+        30,
+        395,
+        75,
+        430
+      ],
+      "Q02": [
+        92,
+        394,
+        125,
+        432
+      ],
+      "Q03": [
+        134,
+        392,
+        163,
+        435
+      ],
+      "Q04": [
+        177,
+        392,
+        215,
+        431
+      ],
+      "Q05": [
+        88,
+        442,
+        119,
+        485
+      ],
+      "Q06": [
+        134,
+        440,
+        163,
+        474
+      ],
+      "Q07": [
+        47,
+        493,
+        82,
+        528
+      ],
+      "Q08": [
+        122,
+        493,
+        150,
+        528
+      ],
+      "Q09": [
+        192,
+        487,
+        228,
+        527
+      ],
+      "Q10": [
+        47,
+        535,
+        80,
+        562
+      ],
+      "Q11": [
+        120,
+        539,
+        152,
+        565
+      ],
+      "Q12": [
+        192,
+        535,
+        225,
+        567
+      ]
+    },
+    "rotulos_p85": {
+      "R20": [
+        636,
+        256,
+        672,
+        296
+      ],
+      "R21": [
+        618,
+        311,
+        660,
+        356
+      ],
+      "R22": [
+        594,
+        359,
+        630,
+        406
+      ],
+      "R23": [
+        566,
+        411,
+        599,
+        450
+      ],
+      "R24": [
+        543,
+        449,
+        577,
+        484
+      ],
+      "R25": [
+        517,
+        478,
+        550,
+        515
+      ],
+      "R26": [
+        476,
+        529,
+        513,
+        561
+      ],
+      "R27": [
+        447,
+        558,
+        481,
+        599
+      ],
+      "R28": [
+        405,
+        595,
+        444,
+        632
+      ],
+      "R29": [
+        364,
+        630,
+        401,
+        675
+      ],
+      "R30": [
+        332,
+        655,
+        364,
+        693
+      ],
+      "R31": [
+        288,
+        675,
+        322,
+        717
+      ],
+      "R32": [
+        249,
+        688,
+        283,
+        727
+      ],
+      "R33": [
+        216,
+        686,
+        240,
+        722
+      ],
+      "R34": [
+        53,
+        900,
+        100,
+        953
+      ],
+      "R35": [
+        128,
+        902,
+        169,
+        950
+      ],
+      "R36": [
+        184,
+        902,
+        226,
+        957
+      ],
+      "R37": [
+        251,
+        906,
+        291,
+        958
+      ],
+      "R38": [
+        312,
+        913,
+        350,
+        960
+      ],
+      "R39": [
+        390,
+        935,
+        424,
+        974
+      ],
+      "R40": [
+        665,
+        1113,
+        720,
+        1183
+      ],
+      "R41": [
+        658,
+        372,
+        706,
+        406
+      ],
+      "R42": [
+        720,
+        370,
+        752,
+        407
+      ],
+      "R43": [
+        761,
+        369,
+        798,
+        408
+      ],
+      "R44": [
+        807,
+        365,
+        842,
+        408
+      ],
+      "R45": [
+        861,
+        366,
+        899,
+        406
+      ]
+    },
+    "operandos_alquimia": {
+      "A01": [
+        512,
+        464,
+        540,
+        489
+      ],
+      "A02": [
+        552,
+        462,
+        583,
+        488
+      ],
+      "A03": [
+        533,
+        499,
+        568,
+        536
+      ],
+      "A04": [
+        616,
+        468,
+        655,
+        491
+      ],
+      "A05": [
+        715,
+        448,
+        747,
+        494
+      ],
+      "A06": [
+        755,
+        452,
+        786,
+        491
+      ],
+      "A07": [
+        721,
+        505,
+        750,
+        539
+      ],
+      "A08": [
+        761,
+        507,
+        788,
+        544
+      ],
+      "A09": [
+        30,
+        1050,
+        56,
+        1089
+      ],
+      "A10": [
+        76,
+        1061,
+        119,
+        1088
+      ],
+      "A11": [
+        62,
+        1097,
+        120,
+        1129
+      ],
+      "A12": [
+        160,
+        1055,
+        210,
+        1090
+      ],
+      "A13": [
+        175,
+        1098,
+        209,
+        1130
+      ],
+      "A14": [
+        342,
+        1050,
+        391,
+        1089
+      ],
+      "A15": [
+        395,
+        1050,
+        456,
+        1091
+      ],
+      "A16": [
+        365,
+        1103,
+        426,
+        1129
+      ],
+      "A17": [
+        552,
+        1054,
+        590,
+        1093
+      ],
+      "A18": [
+        690,
+        1051,
+        729,
+        1090
+      ],
+      "A19": [
+        800,
+        1053,
+        845,
+        1093
+      ]
+    }
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "Imagem sem anotações confirma dois traços curtos entre Q13–Q15 e barra longa acima da inscrição inferior. Q13–Q15 são grupos gráficos, não palavras segmentadas.",
+      "Q14/R21: gancho angular superior e laços na zona inferior, mas orientação e prolongamentos diferem. Q14/R37 também compartilha arranjo vertical de curvas, sem repetição integral inequívoca. Q14/R36 (melhor resultado do motor) contém laços mas apresenta diferenças de articulação e baixa nitidez.",
+      "Q13/R45 compartilha parte de traço bifurcado à direita, mas corpo à esquerda e proporções diferem. Q15/Q09 não reproduz a estrutura integral. A05 aparece entre melhores candidatos para todos os três grupos, sem distinguir suas identidades.",
+      "Nenhuma identificação química ou tecnológica é autorizada pela mera localização dos rótulos."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "revisao_estrutural.py",
+    "funcoes": [
+      "mascaras",
+      "normalizar",
+      "esqueleto",
+      "descritor",
+      "comparar",
+      "perfis",
+      "avaliar"
+    ],
+    "dependencia": "zoom_simbolos.py: variantes",
+    "execucao": "Funções isoladas copiadas do código recuperado anteriormente, executadas em Python/OpenCV, sem GUI, orquestração externa. Sem mudanças no repositório do motor.",
+    "metodo": "Recortes inteiros manuais, quatro máscaras e descritores de esqueleto, mediana dos custos heurísticos; menor custo indica maior semelhança segundo a métrica, sem probabilidade. Sem rotação/reflexão nem busca de subjanela.",
+    "regioes": 60,
+    "comparacoes": 180,
+    "comparacoes_validas": 180,
+    "distribuicao": {
+      "operandos_p85": 36,
+      "rotulos_p85": 78,
+      "alquimia": 57,
+      "referencias": 9
+    },
+    "autocontroles": {
+      "Q13": 0,
+      "Q14": 0,
+      "Q15": 0,
+      "nota": "Comparação do recorte consigo mesmo, não teste de variantes."
+    },
+    "melhores_por_categoria": {
+      "Q13": {
+        "operando": [
+          "Q09",
+          0.890246
+        ],
+        "rotulo": [
+          "R35",
+          0.751057
+        ],
+        "alquimia": [
+          "A05",
+          0.929292
+        ]
+      },
+      "Q14": {
+        "operando": [
+          "Q03",
+          0.850352
+        ],
+        "rotulo": [
+          "R36",
+          0.651563
+        ],
+        "alquimia": [
+          "A05",
+          0.908839
+        ]
+      },
+      "Q15": {
+        "operando": [
+          "Q09",
+          0.795293
+        ],
+        "rotulo": [
+          "R40",
+          0.803356
+        ],
+        "alquimia": [
+          "A05",
+          0.919306
+        ]
+      }
+    },
+    "candidatos_visuais": {
+      "Q14_R21": {
+        "posicao_rotulos": 7,
+        "custo": 0.838827,
+        "dispersao": 0.125402
+      },
+      "Q14_R37": {
+        "posicao_rotulos": 6,
+        "custo": 0.834227,
+        "dispersao": 0.171426
+      },
+      "Q14_R36": {
+        "posicao_rotulos": 1,
+        "custo": 0.651563,
+        "dispersao": 0.285864
+      },
+      "Q13_R45": {
+        "posicao_rotulos": 2,
+        "custo": 0.770018,
+        "dispersao": 0.072191
+      }
+    }
+  },
+  "comparacao": "O motor não separou consistentemente operandos de rótulos; em Q13/Q14, rótulos tiveram custo inferior ao melhor operando. Isso não prova que sejam diferentes palavras: rótulos podem reutilizar a escrita matemática. A05 foi o melhor candidato da alquimia para os três, insuficiente para discriminação. A inspeção visual diverge do ranking de Q14, favorecendo investigação de R21/R37 sem confirmar identidade.",
+  "classificacao": {
+    "confirmado": "Recuperação do PNG limpo da p85, 180 comparações, 3 autocontroles com custo zero.",
+    "hipotese": "Q14, R21 e R37 podem compartilhar uma construção gráfica. Q13/R45 têm semelhança parcial.",
+    "inconclusivo": "Identidade de qualquer grupo, tradução e função específica dos operandos.",
+    "rejeitado": "Interpretar menor custo ou melhor posição isolada como tradução."
+  },
+  "resultado": {
+    "faces": 2,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "resultados.json": "5a33f4ee810c27e3d12fcc95e48fd5739772379b8ea558afc10a84493db49bcd",
+    "atlas_p85.jpg": "fdb61721ba990a1900cb554acc4e7feae1d16d84763c0b5fafc7790653fbc403",
+    "comparacoes.jpg": "24613610df77e9c17a1f17017f2f5dc6d1ab0bb4438f384cdf74e72b9c3cb600",
+    "P85_regioes.png": "c09aeb06c58c7e8545d2789913f2d4642f41aecdadfb553f9fbe60f5ebed7079",
+    "ALQ_regioes.png": "6bfc95ee4f3d492d0359aaee1fcc9d0880652413bcdeffb778fb88db5d3bb3b5",
+    "motor_funcoes.py": "44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b",
+    "analisar.py": "56082e68f2c46b4e1749c57fddf7560594f3accecf344ded077ee341616b5ca6"
+  },
+  "limites": "Caixas manuais, vários recortes com resolução inferior a 40 px, sem controles independentes de variantes conhecidas. As anotações da etapa anterior orientam a seleção, porém não aparecem na fonte p85. Rótulos são controles contextuais, não negativos linguísticos confirmados. Imagens privadas não publicadas.",
+  "proximo": "Etapa 59: testar hipótese Q14/R21/R37 por análise de topologia e contexto dos três grupos na p85, comparando com R36 e outros candidatos, verificar estabilidade sob margens de recorte. Se insuficiente, mudar para alinhamento semântico de diagramas, sem repetir busca indiscriminada de formas."
+}
