@@ -63,6 +63,8 @@
   ],
   "validacao": "Hashes de todas as 1006 imagens finais conferidos. Teste de integridade ZIP sem erros. Amostras visuais verificadas, não inspeção individual de todo acervo.",
   "uso": "Extrair pacote local; selecionar exclusivamente PROCESSAR no investigador. RESERVA para rodadas adicionais. Scripts preparar_acervo.py e selecionar_quadros.py publicados para futuras fontes.",
-  "privacidade": "Repositório público; nenhum vídeo ou fotografia do manuscrito publicado nesta rodada. Manifesto detalhado e pacote permanecem locais.",
-  "limites": "Quadros não equivalem a faces únicas; cobertura de 200 faces não reconciliada, muitas aproximações mantidas, identificação manual de páginas, rotação e nitidez ainda necessárias. Sem novas traduções."
+  "privacidade": "Autorização expressa do autor para publicação pública em 12/12/2026. Os binários do acervo preparado ainda não foram transferidos: conexão GitHub não aceita arquivo do container diretamente, rede Git indisponível no ambiente de execução. O manifesto não é o acervo.",
+  "limites": "Quadros não equivalem a faces únicas; cobertura de 200 faces não reconciliada, muitas aproximações mantidas, identificação manual de páginas, rotação e nitidez ainda necessárias. Sem novas traduções.",
+  "destino": "TREINAMENTO/ACERVO/PROCESSAR",
+  "estado_publicacao": "binarios_pendentes"
 }
