@@ -54,6 +54,7 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
 def fase_textos(base,out,z,cancelar,progresso):
     progresso('Etapa 4/5 — aprofundamento textual seletivo com checkpoints')
     z.pop('linguistica',None)
+    z.pop('texto_prioritario',None)
     pronto=False
     try:
         r=priorizar(base,out,cancelar,progresso)
@@ -178,6 +179,11 @@ def abrir(parent=None, pasta=None):
                     with closing(sqlite3.connect(out/'pipeline.lock.sqlite3',timeout=0)) as lock:
                         lock.execute('BEGIN IMMEDIATE')
                         z=json.loads((out/'RELATORIO.json').read_text(encoding='utf8'))
+                        # Elimina somente erros de fases que serão executadas novamente.
+                        z['erros']=[e for e in z.get('erros',[]) if e.get('fase') not in ('correlacao_textual','texto_prioritario','linguistica')]
+                        if not z.get('reconciliacao') or not z.get('capturas'):
+                            raise ValueError('Pré-análise incompleta. Use Iniciar / continuar análise primeiro.')
+                        z['estado']='fila_esgotada_com_pendencias' if z['erros'] or z.get('estados_capturas',{}).get('erro') or z.get('estados_grafos',{}).get('erro') or z.get('estados_grafos',{}).get('aguarda_evidencia') else 'fila_automatica_esgotada'
                         c=aprofundar(out,stop.is_set,lambda s:q.put(('status',s)))
                         z['correlacao_textual']={k:v for k,v in c.items() if k not in ('grupos','sequencias')}
                         if stop.is_set():z['estado']='pausado'
