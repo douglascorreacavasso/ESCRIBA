@@ -1,0 +1,274 @@
+{
+  "etapa": 55,
+  "base": "89a80c50f46ac3c6a67345d19ac07c6cebc16885",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Testar componentes espaciais de inscrições da p21 contra escrita independente e controles geométricos; não inferir significado por semelhança isolada.",
+  "fontes": [
+    {
+      "pagina": "21",
+      "arquivo": "p21.png",
+      "sha256": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef",
+      "dimensoes": [
+        1152,
+        1536
+      ]
+    },
+    {
+      "pagina": "88",
+      "arquivo": "p88.png",
+      "sha256": "abfc68a91550215c52e692576ca7ea26aaa34ef015176dd3a2f44cef7821856e",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    },
+    {
+      "pagina": "U (sem número confirmado)",
+      "arquivo": "10.17.25 (2)(1).png",
+      "sha256": "33378dd2d72beba692aecf4a0e8eadbdd696c7610a75888fafda5c5ea5a33015",
+      "dimensoes": [
+        1000,
+        1333
+      ]
+    }
+  ],
+  "caixas_px": {
+    "21": {
+      "S1": [
+        133,
+        189,
+        196,
+        273
+      ],
+      "S2": [
+        302,
+        190,
+        349,
+        270
+      ],
+      "S3": [
+        466,
+        183,
+        518,
+        265
+      ],
+      "S4": [
+        620,
+        183,
+        690,
+        264
+      ],
+      "S5": [
+        748,
+        176,
+        817,
+        266
+      ],
+      "S6": [
+        901,
+        176,
+        954,
+        269
+      ],
+      "S7": [
+        1009,
+        176,
+        1080,
+        278
+      ],
+      "I-a": [
+        465,
+        1355,
+        535,
+        1484
+      ],
+      "I-b": [
+        535,
+        1375,
+        604,
+        1485
+      ],
+      "I-c": [
+        590,
+        1374,
+        651,
+        1486
+      ],
+      "I-d": [
+        645,
+        1350,
+        702,
+        1490
+      ],
+      "I-e": [
+        699,
+        1403,
+        744,
+        1493
+      ],
+      "N-semente": [
+        455,
+        86,
+        511,
+        181
+      ]
+    },
+    "88": {
+      "C1": [
+        221,
+        397,
+        271,
+        458
+      ],
+      "C2": [
+        354,
+        510,
+        410,
+        578
+      ],
+      "C3": [
+        458,
+        663,
+        504,
+        721
+      ],
+      "C4": [
+        507,
+        863,
+        560,
+        925
+      ],
+      "C5": [
+        325,
+        1074,
+        380,
+        1142
+      ],
+      "N-arco": [
+        190,
+        365,
+        223,
+        485
+      ]
+    },
+    "U": {
+      "H1a": [
+        378,
+        582,
+        418,
+        670
+      ],
+      "H1b": [
+        758,
+        974,
+        803,
+        1066
+      ],
+      "U1": [
+        399,
+        23,
+        563,
+        218
+      ],
+      "U2": [
+        131,
+        267,
+        265,
+        467
+      ],
+      "U3": [
+        672,
+        262,
+        791,
+        522
+      ],
+      "N-triangulo": [
+        127,
+        785,
+        247,
+        900
+      ]
+    }
+  },
+  "tentativa_visual": {
+    "observacoes": [
+      "I-a apresenta arco grande separado/adjacente a haste angular e laço baixo; I-b tem curvas triangulares; I-c e I-d possuem hastes e interseções; I-e tem ganchos. Caixas I sobrepostas em alguns pontos são zonas de inspeção, não segmentação validada.",
+      "S5 e U2 apresentam pequenos elementos arredondados superiores, porém S5 tem laço adjacente ao corpo e U2 tem dois pontos circulares separados, além de traço longo estruturalmente diferente. Sem identidade de componente linguístico.",
+      "S6/C3 e S2/C3 contêm curvas com interseções, mas arranjos, proporções e terminações não sustentam identidade integral. S4/U1 tem diferenças de topologia e risco separado. I-b/U2 não apresenta reprodução integral.",
+      "A foto p88 fornece contexto temático dos dedos, não significado individual de C1–C5. A face U não possui número/tema confirmado. Emblemas p19 e face oposta não recuperados nesta rodada; optou-se por U e p88 com fontes disponíveis."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulos": [
+      "PROGRAMA/escriba/tracos_locais.py (caminhos, assinatura, preparar, distancia, comparar)",
+      "revisao_estrutural.py (esqueleto, mascaras)",
+      "isolamento_central.py (apertar)",
+      "zoom_simbolos.py (variantes)"
+    ],
+    "execucao": "Funções copiadas do código existente e executadas isoladamente em Python/OpenCV; orquestração externa com recortes manuais. Não executado investigar integral nem GUI. Incluído controle arco com largura 33 px, abaixo do limite do investigador integral; nenhuma alteração de motor.",
+    "tratamentos": [
+      "contraste_relativo",
+      "iluminacao",
+      "adaptativo"
+    ],
+    "regioes": 25,
+    "comparacoes_entre_faces": 192,
+    "pares_com_controle": 47,
+    "pares_sem_controle": 145,
+    "pares_com_correspondencia_nos_tres_tratamentos": 19,
+    "controles_com_correspondencia_nos_tres": 10,
+    "pares_sem_controle_com_correspondencia_nos_tres": 9,
+    "melhores": [
+      {
+        "par": "S5/U2",
+        "cobertura_pior": 0.082507,
+        "mediana": 0.08635
+      },
+      {
+        "par": "I-b/U2",
+        "cobertura_pior": 0.052414,
+        "mediana": 0.065301
+      },
+      {
+        "par": "S6/C3",
+        "cobertura_pior": 0.051835,
+        "mediana": 0.052266
+      },
+      {
+        "par": "I-d/N-triangulo",
+        "controle": true,
+        "cobertura_pior": 0.046979,
+        "mediana": 0.084674
+      },
+      {
+        "par": "S2/C3",
+        "cobertura_pior": 0.04637,
+        "mediana": 0.047444
+      }
+    ],
+    "observacao": "S5/U2 encontra laço em posições alternadas (dois pontos diferentes de U2 conforme tratamento), mais pequeno segmento em dois tratamentos. Estabilidade agregada não estabelece estabilidade de identidade do traço. Controles geométricos recebem correspondências nos três tratamentos. Coberturas são proporções de comprimento espacial elegível, não probabilidades de tradução. Amostra dirigida, pares dependentes, sem inferência estatística."
+  },
+  "comparacao": "Análise visual e motor convergem quanto à insuficiência de correspondências integrais. Controle I-d/triângulo supera S2/C3 no pior tratamento; correspondência local não discrimina escrita de diagrama. Não rejeitar a possibilidade geral de composição, mas rejeitar uso de mera repetição de curvas como prova lexical/fonética.",
+  "resultado": {
+    "simbolos_com_significado_confirmado": 0,
+    "palavras_traduzidas": 0,
+    "fonemas_confirmados": 0,
+    "paginas_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "classificacao": {
+    "confirmado": "25 recortes de três fotos e 192 pares entre faces; dez pares com controle apresentam correspondência nos três tratamentos.",
+    "hipotese": "Agrupamentos inferiores podem conter componentes recombináveis, ainda sem inventário validado.",
+    "inconclusivo": "Identidade, ordem, pronúncia, função e tradução de componentes candidatos.",
+    "rejeitado": "Critério de correspondência nos três tratamentos como evidência suficiente de identidade linguística."
+  },
+  "artefatos": {
+    "resultados.json": "87ea0bf831e360757309914bcc22af8496fd56532ae083a8515fe1ed96d66c59",
+    "regioes.jpg": "af95c894552ff2870f43b7a06bed2824c81d17c2aa16764f5032bba620d8e124",
+    "pares.jpg": "f42dac09685c7004d9f2796cac19eeb9fc98a95fdd58cc587613e2fbc0600717",
+    "tracos_funcoes.py": "5e94d14c44625dfe605dba816a5440895991a85bed1edd1c1c4974bcfba95862",
+    "analisar.py": "1dec3fd144ad2d43329ad6e56d195351c8806d32d44ef88cfde8b1ac999febb7"
+  },
+  "limites": "Três imagens recuperadas da Biblioteca, não corpus integral. Controles são motivos geométricos escolhidos, sem amostra independente de variantes confirmadas. Imagens permanecem locais. Não há equivalência entre traços espaciais e movimentos temporais da caneta.",
+  "proximo": "Etapa 56: priorizar âncora semântica verificável da alquimia (E1–E8 e R1–R4), confrontar reutilização dos elementos dentro das receitas e testar incidência/distribuição antes de tentar nomes químicos. Evitar ampliar busca de curvas genéricas sem novo controle."
+}
