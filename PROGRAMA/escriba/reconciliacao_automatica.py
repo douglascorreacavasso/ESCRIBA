@@ -39,6 +39,22 @@ def perfil(p):
     thumb=cv2.resize(g,(32,32),interpolation=cv2.INTER_AREA).astype(np.float32);z=cv2.dct(thumb)[:8,:8].ravel()[1:]
     return dict(g=g,k=k,d=d,ph=z>np.median(z),qualidade=float(cv2.Laplacian(g,cv2.CV_32F).var()),pixels=int(h*w))
 
+def perfil_cache(p,h,out):
+    d=out/'perfis_faces';d.mkdir(exist_ok=True)
+    f=d/(str(VERSAO)+'_'+h+'.npz')
+    if f.is_file():
+        try:
+            with np.load(f,allow_pickle=False) as z:
+                g=z['g'];pts=z['pts'];ds=z['d'];ph=z['ph']
+                if g.ndim!=2 or max(g.shape)>900 or ds.ndim!=2 or ds.shape[1]!=128 or len(pts)!=len(ds) or ph.shape!=(63,):raise ValueError('Cache invalido')
+                return dict(g=g,k=[cv2.KeyPoint(float(x),float(y),1.) for x,y in pts],d=ds,ph=ph,qualidade=float(z['qualidade']),pixels=int(z['pixels'])),True
+        except (OSError,ValueError,KeyError):pass
+    p0=perfil(p)
+    tmp=f.with_suffix('.tmp.npz')
+    np.savez_compressed(tmp,g=p0['g'],pts=np.asarray([k.pt for k in p0['k']],dtype=np.float32).reshape(-1,2),d=p0['d'],ph=p0['ph'],qualidade=p0['qualidade'],pixels=p0['pixels'])
+    tmp.replace(f)
+    return p0,False
+
 def medir(a,b):
     # H mapeia B para A. Motor original recebe descritores previamente calculados.
     H,r=alinhar(cv2.cvtColor(a['g'],cv2.COLOR_GRAY2BGR),cv2.cvtColor(b['g'],cv2.COLOR_GRAY2BGR),(a['k'],a['d']),(b['k'],b['d']))
@@ -72,7 +88,7 @@ def medir(a,b):
         return dict(estado=tipo,cobertura_a=round(ca,4),cobertura_b=round(cb,4),correlacao=round(c,4),tinta=round(t,4),geometria=r)
     except (cv2.error,ValueError,np.linalg.LinAlgError):return dict(estado='insuficiente',geometria=r)
 
-def candidatos(perfis,nomes):
+def candidatos(perfis,nomes,cancelar=lambda:False):
     n=len(perfis);pares=set()
     if n<2:return []
     # Busca aproximada interimagem por voto de descritores e por miniatura.
@@ -81,6 +97,7 @@ def candidatos(perfis,nomes):
         mat=np.ascontiguousarray(np.concatenate(chunks),dtype=np.float32)
         cv2.setRNGSeed(42);idx=cv2.flann_Index(mat,dict(algorithm=1,trees=3))
         for i,p in enumerate(perfis):
+            if cancelar():return sorted(pares)
             if not len(p['d']):continue
             ids,dist=idx.knnSearch(np.ascontiguousarray(p['d'][:90]),min(12,len(mat)),params={'checks':48})
             votos=Counter()
@@ -92,6 +109,7 @@ def candidatos(perfis,nomes):
         del idx,mat
     ph=np.asarray([p['ph'] for p in perfis])
     for i in range(n):
+        if cancelar():return sorted(pares)
         d=np.count_nonzero(ph!=ph[i],axis=1)
         for j in np.argsort(d,kind='stable')[:9]:
             if j!=i and d[j]<=20:pares.add(tuple(sorted((i,int(j)))))
@@ -137,20 +155,20 @@ def rotulos(base,reg):
 def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None):
     base=Path(base).resolve();out=base/'_ESCRIBA_RETROATIVO';out.mkdir(exist_ok=True)
     cv2.setNumThreads(2)
-    reg=[];perfis=[];seen={};erros=[];duplicatas=[]
+    reg=[];perfis=[];seen={};erros=[];duplicatas=[];cache_perfis=0
     for f in fontes(base):
         if cancelar():return dict(estado='pausado',fase='inventario')
         try:
             h=digest(f);nome=str(f.relative_to(base))
             if h in seen:duplicatas.append(dict(arquivo=nome,referencia=seen[h]));continue
-            p=perfil(f);seen[h]=nome
+            p,reuso=perfil_cache(f,h,out);cache_perfis+=int(reuso);seen[h]=nome
             reg.append(dict(sha256=h,arquivo=nome,qualidade=round(p['qualidade'],3),pixels=p['pixels']));perfis.append(p)
             if len(reg)%20==0:progresso(f'Reconciliacao: {len(reg)} imagens indexadas')
         except Exception as e:erros.append(dict(arquivo=str(f),erro=str(e)))
     observados,revisados=rotulos(base,reg)
     for x in reg:
         x['rotulo_observado']=observados.get(x['sha256']);x['face_revisada']=revisados.get(x['sha256'])
-    pares=candidatos(perfis,[x['arquivo'] for x in reg]);links=[];cache=0;medidos=0
+    pares=candidatos(perfis,[x['arquivo'] for x in reg],cancelar);links=[];cache=0;medidos=0
     with closing(sqlite3.connect(out/'reconciliacao.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL');db.execute('PRAGMA synchronous=FULL')
         db.execute('CREATE TABLE IF NOT EXISTS pares(v INTEGER,a TEXT,b TEXT,r TEXT,PRIMARY KEY(v,a,b))')
@@ -208,6 +226,6 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None):
         # Nenhuma revisao e propagada automaticamente para todos os membros.
     outlinks=[dict(**r,sha_a=reg[r['a']]['sha256'],sha_b=reg[r['b']]['sha256']) for r in links]
     estado='pausado' if cancelar() else 'sem_fontes' if not reg else 'concluido_com_revisao'
-    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=len(pares),pares_medidos=medidos,pares_retomados=cache,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. Busca aproximada, nao comparacao exaustiva.')
+    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=len(pares),pares_medidos=medidos,pares_retomados=cache,perfis_retomados=cache_perfis,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. Busca aproximada, nao comparacao exaustiva.')
     atomic(out/'RECONCILIACAO_FACES.json',result);progresso(f'Reconciliacao: {len(grupos)} grupos candidatos, {len(pendentes)} detalhes pendentes')
     return result
