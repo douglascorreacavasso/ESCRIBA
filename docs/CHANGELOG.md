@@ -1,3 +1,9 @@
+# ESCRIBA 2.4.2
+- Sexta tarefa linguística: segmentação concorrente por motivos aprendidos no treino; até três caminhos, cobertura na reserva e 19 controles por permutação.
+- Exclusão de linhas duplicadas entre partições e manutenção das lacunas; registro de evidências e limites.
+- Corrigida retomada após pausa e limpeza seletiva dos erros das fases reexecutadas.
+- Preservados os três BATs e os motores anteriores. Homologação da 2.4.1 concluída; testes da 2.4.2 acionados. Nenhuma tradução confirmada nesta rodada.
+
 # ESCRIBA 2.4.1
 - Motor gramatical compartilhado na fila autônoma: três segmentações espaciais, duas orientações, afixos e avaliação em grupos candidatos reservados.
 - Cobertura linguística, lacunas e bloqueios na central. Prevenção de consumo de resultados obsoletos quando uma etapa anterior falha.
