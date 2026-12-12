@@ -24,8 +24,9 @@ def propor(im,b):
     """Compara projeções de Otsu e adaptativa. O corte é só uma hipótese visual."""
     h,w=im.shape[:2];x,y,X,Y=b
     x0,y0=int(x*w),int(y*h);x1,y1=min(w,int(np.ceil(X*w))),min(h,int(np.ceil(Y*h)))
-    g=cv2.cvtColor(im[y0:y1,x0:x1],cv2.COLOR_BGR2GRAY)
-    if min(g.shape)<12:return dict(estado='resolucao_insuficiente',alternativas=[])
+    crop=im[y0:y1,x0:x1]
+    if min(crop.shape[:2])<12:return dict(estado='resolucao_insuficiente',alternativas=[])
+    g=cv2.cvtColor(crop,cv2.COLOR_BGR2GRAY)
     if g.shape[1]<1.2*g.shape[0]:return dict(estado='nao_alongado_horizontal',alternativas=[])
     if max(g.shape)>320:
         s=320/max(g.shape)

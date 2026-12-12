@@ -59,8 +59,9 @@ def alvos_sem_descritor(r):
 def recuperar_descritor(im,b):
     """Duas binarizações independentes; consenso conservador, não reconhecimento."""
     h,w=im.shape[:2];x,y,X,Y=b
-    g=cv2.cvtColor(im[int(y*h):min(h,int(np.ceil(Y*h))),int(x*w):min(w,int(np.ceil(X*w)))],cv2.COLOR_BGR2GRAY)
-    if min(g.shape)<9:return dict(estado='resolucao_insuficiente')
+    crop=im[int(y*h):min(h,int(np.ceil(Y*h))),int(x*w):min(w,int(np.ceil(X*w)))]
+    if min(crop.shape[:2])<9:return dict(estado='resolucao_insuficiente')
+    g=cv2.cvtColor(crop,cv2.COLOR_BGR2GRAY)
     if max(g.shape)>256:
         s=256/max(g.shape)
         g=cv2.resize(g,(max(1,round(g.shape[1]*s)),max(1,round(g.shape[0]*s))),interpolation=cv2.INTER_AREA)
@@ -86,6 +87,7 @@ def recuperar_descritor(im,b):
 
 def recuperar_ausentes(base,caps,grupos,out,cancelar,progresso):
     """Cache por captura e caixas; mantém descritores recuperados fora do corpus."""
+    base=Path(base).resolve();out=Path(out)
     refs={g['referencia']['sha256']:g['referencia'] for g in grupos}
     itens=[];erros=[];total=0;retomadas=0
     with closing(sqlite3.connect(out/'texto_prioritario.sqlite3',timeout=30)) as db:

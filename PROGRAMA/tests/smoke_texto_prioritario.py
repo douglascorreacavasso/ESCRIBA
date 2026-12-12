@@ -108,6 +108,14 @@ with tempfile.TemporaryDirectory() as td:
     y=recuperar_ausentes(base,caps,groups,out,lambda:False,lambda s:None)
     assert x['recuperados']==1 and y['retomadas']==1 and x['itens']==y['itens'],(x,y)
     assert not rr['descritores']
+    # A raiz relativa ou com alias deve ser normalizada antes da verificação.
+    x2=recuperar_ausentes(base/'..'/base.name,caps,groups,out,lambda:False,lambda s:None)
+    assert x2['retomadas']==1 and x2['itens']==x['itens'],x2
+    # Uma fonte fora da raiz deve ser rejeitada (banco novo, sem cache).
+    out2=base/'outro';out2.mkdir()
+    fora=[dict(referencia=dict(sha256=h,arquivo='../a.png'))]
+    bad=recuperar_ausentes(base,caps,fora,out2,lambda:False,lambda s:None)
+    assert bad['avaliados']==0 and bad['erros'][0]['motivo']=='Caminho fora do acervo',bad
     assert recuperar_ausentes(base,caps,groups,out,lambda:True,lambda s:None)['estado']=='pausado'
 print('Recuperação exploratória de descritores e checkpoint: OK')
 
@@ -120,7 +128,9 @@ cv2.line(im,(55,40),(105,40),(0,0,0),2)
 box=(.05,.05,.95,.95)
 x=propor(im,box)
 assert x['estado']=='cortes_candidatos' and len(x['alternativas'])<=3,x
-assert all(.35<v['corte_x']<.65 and not v['confirmado'] and v['significado'] is None for v in x['alternativas']),x
+assert .45<x['alternativas'][0]['corte_x']<.55,x
+assert all(box[0]<v['corte_x']<box[2] and not v['confirmado'] and v['significado'] is None for v in x['alternativas']),x
+assert [v['custo'] for v in x['alternativas']]==sorted(v['custo'] for v in x['alternativas']),x
 assert all(v['caixas'][0][2]==v['caixas'][1][0] and v['caixas'][0][0]==box[0] and v['caixas'][1][2]==box[2] for v in x['alternativas'])
 assert propor(np.full_like(im,255),box)['estado']=='contraste_insuficiente'
 solid=np.full_like(im,255);cv2.rectangle(solid,(20,20),(140,60),(0,0,0),-1)

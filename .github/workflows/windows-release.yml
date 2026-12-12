@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: '3.12'
           architecture: x64
-      - name: Dependências e testes de código
+      - name: Dependências e testes de código (inclui regressão de caminhos Windows)
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           python -m pip install -r PROGRAMA/requirements.txt pyinstaller
