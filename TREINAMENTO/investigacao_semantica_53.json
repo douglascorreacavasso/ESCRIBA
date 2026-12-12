@@ -1,0 +1,176 @@
+{
+  "etapa": 53,
+  "base": "473f9c412058c49fb0e82645f362ba08b75b24c1",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Rastrear as sete inscrições da p21 nos blocos superiores de texto da própria página e de duas fotografias vizinhas; testar possíveis referências à narrativa sem atribuir traduções.",
+  "fontes": [
+    {
+      "pagina": "21",
+      "arquivo": "p21.png",
+      "sha256": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef",
+      "caixa_texto": [
+        105,
+        305,
+        1080,
+        910
+      ]
+    },
+    {
+      "pagina": "20",
+      "arquivo": "1000878212.webp",
+      "sha256": "08e02c803450a414fd68f961b1bf2fd112211b1bbceaaf104f008e3212eebaeb",
+      "caixa_texto": [
+        205,
+        145,
+        1090,
+        530
+      ]
+    },
+    {
+      "pagina": "22?",
+      "arquivo": "1000878214.webp",
+      "sha256": "cea2acc599518a9033d611545965651c95a0473845c9a837f744ff75077e20b8",
+      "caixa_texto": [
+        55,
+        530,
+        1090,
+        875
+      ]
+    }
+  ],
+  "dimensoes": [
+    1152,
+    1536
+  ],
+  "tentativa_visual": {
+    "texto": "Inspeção da região superior da p21 e dos 21 melhores recortes do rastreio. Nenhuma repetição integral inequívoca das inscrições S1–S7. Muitos recortes cortam traços, incluem pauta ou contêm tinta insuficiente; não converter coincidência parcial em palavra.",
+    "nova_observacao_diagrama": {
+      "caixa": [
+        395,
+        925,
+        780,
+        1370
+      ],
+      "centros_externos_escuros": [
+        [
+          476,
+          993
+        ],
+        [
+          655,
+          987
+        ],
+        [
+          446,
+          1093
+        ],
+        [
+          719,
+          1095
+        ],
+        [
+          431,
+          1245
+        ],
+        [
+          752,
+          1246
+        ],
+        [
+          593,
+          1332
+        ]
+      ],
+      "contorno_fraco": [
+        697,
+        1060
+      ],
+      "observacao": "Sete círculos externos escuros ao redor do desenho maior semelhante a uma semente. Um contorno circular adicional muito mais claro, de origem incerta, não foi contado como traço escuro; dois círculos internos são outra categoria. Compatibilidade de cardinalidade com as sete figuras superiores, sem comprovar série exatamente de sete ou vínculo individual. Nenhuma atribuição de significado."
+    }
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/rastreio_narrativo.py",
+    "funcao": "preparar, extrair, excluir_estruturas, buscar",
+    "execucao": "Funções copiadas do código recuperado do GitHub e executadas isoladamente em Python/OpenCV; sem GUI nem rastrear completo. Adaptação externa para busca interna na p21, que o rastrear completo normalmente exclui por hash. Sem alterações de código no repositório.",
+    "metodo": "Máscaras da função preparar, extrair inscrições pelos recortes da etapa 52, excluir estruturas nos destinos, restringir aos blocos manuais de texto, seis escalas padrão (.32,.48,.65,.85,1,1.25), melhor janela retornada por par. Caixas de texto aproximadas podem incluir elementos gráficos nas bordas.",
+    "controle": "Sete buscas na máscara integral não filtrada da própria foto de origem. Todas localizaram o recorte da mesma tinta, IoU de caixa 1.0; correlações 0.999087–1.0. Controle de localização, não validação de variantes caligráficas.",
+    "resultados": [
+      {
+        "id": "S1",
+        "correlacoes": {
+          "p21": 0.43886,
+          "p20": 0.441555,
+          "p22_candidata": 0.402616
+        }
+      },
+      {
+        "id": "S2",
+        "correlacoes": {
+          "p21": 0.367127,
+          "p20": 0.351258,
+          "p22_candidata": 0.399745
+        }
+      },
+      {
+        "id": "S3",
+        "correlacoes": {
+          "p21": 0.392532,
+          "p20": 0.406105,
+          "p22_candidata": 0.435538
+        }
+      },
+      {
+        "id": "S4",
+        "correlacoes": {
+          "p21": 0.515837,
+          "p20": 0.485379,
+          "p22_candidata": 0.444261
+        }
+      },
+      {
+        "id": "S5",
+        "correlacoes": {
+          "p21": 0.451668,
+          "p20": 0.432379,
+          "p22_candidata": 0.469691
+        }
+      },
+      {
+        "id": "S6",
+        "correlacoes": {
+          "p21": 0.479308,
+          "p20": 0.513717,
+          "p22_candidata": 0.510631
+        }
+      },
+      {
+        "id": "S7",
+        "correlacoes": {
+          "p21": 0.373446,
+          "p20": 0.399692,
+          "p22_candidata": 0.348596
+        }
+      }
+    ],
+    "observacao": "21 buscas, 17 melhores janelas na menor escala .32; a predominância de janelas pequenas e fragmentárias limita a discriminação. S4/p21 obteve maior correlação 0.515837, mas não reproduz integralmente os traços. Não comparar controle de mesma tinta com variantes como limiar linguístico; correlações não são probabilidades."
+  },
+  "resultado": {
+    "buscas": 21,
+    "controles_mesma_tinta": 7,
+    "controles_localizados": 7,
+    "identidades_confirmadas": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "motores_modificados": 0
+  },
+  "conclusao": "S1 e S7 continuam candidatos posicionais condicionais ao último mal possivelmente traição, sem evidência lexical adicional. Direção de leitura não estabelecida. A fotografia seguinte tem número não legível neste enquadramento, logo p22 é apenas candidata. A repetição de cardinalidade no diagrama inferior merece investigação, sem afirmar equivalência.",
+  "artefatos": {
+    "resultados.json": "fcbaffc24c39b9caa74969ee03f068d28b4040170386da0afbbed5fed2fb9be4",
+    "motor_funcoes.py": "5a59a2f1e617f543dacdeaecdf1d0223b36342f2817ea47ff8ffe008890e7c4b",
+    "analisar.py": "48fbbfb8f8529df0303416552b0493bb708bf50fee7c99c775a475b68b44907e",
+    "comparacoes.jpg": "2221d859fbe3ee3a8cc25ca5a5aeb34eea7012ae2021e26317add7038abdac41",
+    "diagrama_marcado.png": "f0ccf12bb89756e2c39d2064d6e56115667174be522f778ea1a2427ddd01a780"
+  },
+  "limites": "Somente três blocos superiores, não todas as páginas nem todo texto da p21. Sem controle caligráfico independente. Revisão visual de um observador e funções gráficas não comprovam semântica. Sem tradução, sem GUI completa, 200 faces não reconciliadas. Relatório textual publicado, dados com caixas normalizadas e imagens permanecem locais.",
+  "proximo": "Comparar a legenda grande inferior da p21 com as sete inscrições superiores e investigar os dois blocos laterais de texto próximos ao diagrama, preservando a hipótese de contorno circular incerto e sem presumir correspondência um a um."
+}
