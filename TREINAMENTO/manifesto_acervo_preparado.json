@@ -1,0 +1,68 @@
+{
+  "tipo": "preparacao_acervo_local",
+  "base": "ea3bd5fe9944de58c62beea9743f7d372d0a8c75",
+  "videos": 9,
+  "amostragem_s": 2,
+  "quadros_extraidos": 973,
+  "quadros_apos_primeiro_filtro": 971,
+  "quadros_prioritarios": 943,
+  "quadros_reserva": 28,
+  "fotos_originais_sem_duplicatas_exatas": 35,
+  "imagens_pasta_PROCESSAR": 978,
+  "imagens_preservadas_total": 1006,
+  "quadros_selecao_rapida_lista": 246,
+  "erros_extração": 0,
+  "sha256_pacote_local": "3c5fea826d298784b7e8c38264ba330e1731cb9e1477ba228a6d650832862d11",
+  "metodo": "FFmpeg JPEG em resolução de origem a cada 2 s; seleção de similaridade perceptual e correlação espacial; segunda seleção ORB/homografia para vizinhos temporais com cobertura e correlação após alinhamento. Nitidez relativa, não legibilidade confirmada.",
+  "por_video_amostras_primeiro_prioridade": [
+    [
+      179,
+      177,
+      156
+    ],
+    [
+      157,
+      157,
+      152
+    ],
+    [
+      112,
+      112,
+      112
+    ],
+    [
+      94,
+      94,
+      92
+    ],
+    [
+      60,
+      60,
+      60
+    ],
+    [
+      90,
+      90,
+      90
+    ],
+    [
+      90,
+      90,
+      90
+    ],
+    [
+      179,
+      179,
+      179
+    ],
+    [
+      12,
+      12,
+      12
+    ]
+  ],
+  "validacao": "Hashes de todas as 1006 imagens finais conferidos. Teste de integridade ZIP sem erros. Amostras visuais verificadas, não inspeção individual de todo acervo.",
+  "uso": "Extrair pacote local; selecionar exclusivamente PROCESSAR no investigador. RESERVA para rodadas adicionais. Scripts preparar_acervo.py e selecionar_quadros.py publicados para futuras fontes.",
+  "privacidade": "Repositório público; nenhum vídeo ou fotografia do manuscrito publicado nesta rodada. Manifesto detalhado e pacote permanecem locais.",
+  "limites": "Quadros não equivalem a faces únicas; cobertura de 200 faces não reconciliada, muitas aproximações mantidas, identificação manual de páginas, rotação e nitidez ainda necessárias. Sem novas traduções."
+}
