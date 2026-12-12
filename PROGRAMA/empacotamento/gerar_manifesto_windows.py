@@ -7,7 +7,7 @@ PROG=P.parent
 RAIZ=PROG.parent
 DIST=PROG/'dist'/'ESCRIBA'
 SEED=PROG/'dist'/'ACERVO_OFICIAL'
-VERSAO='2.4.7'
+VERSAO='2.4.8'
 EXT={'.jpg','.jpeg','.png','.webp','.bmp','.tif','.tiff'}
 
 def hash_file(p):
@@ -22,7 +22,7 @@ def quoted(s):
 
 def main():
     if not (DIST/'ESCRIBA.exe').is_file():raise ValueError('Aplicativo ainda não compilado')
-    if not (DIST/'IA_LOCAL'/'modelo.gguf').is_file():raise ValueError('Modelo local ausente na distribuição 2.4.7')
+    if not (DIST/'IA_LOCAL'/'modelo.gguf').is_file():raise ValueError('Modelo local ausente na distribuição 2.4.8')
     ac=RAIZ/'TREINAMENTO'/'ACERVO'
     counts={}
     SEED.mkdir(parents=True,exist_ok=True)
