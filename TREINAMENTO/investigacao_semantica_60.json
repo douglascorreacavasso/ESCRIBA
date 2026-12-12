@@ -1,0 +1,167 @@
+{
+  "etapa": 60,
+  "base": "e3d6f1c0c7f96c24b22c25d535624db33b266ea9",
+  "tipo": "investigacao_linguistica_real",
+  "objetivo": "Alinhamento semântico contextual dos diagramas 82 e 85; distinguir identificação de formas, associação espacial e tradução lexical.",
+  "fontes": [
+    {
+      "arquivo": "pagina85.png",
+      "sha256": "ed20ebc4bfe9cc23936f9eea3ef734449d5fc51dee549dafe34374444673d302",
+      "dimensoes": [
+        1000,
+        1333
+      ],
+      "nota": "PNG sem anotações, número 85 visível"
+    },
+    {
+      "arquivo": "p82_marcada.png",
+      "sha256": "f4a6f9c417ba63e20ace6c6b51a092219af77b9f93dc469e6fcd97fcf4ac3445",
+      "dimensoes": [
+        1000,
+        1333
+      ],
+      "nota": "Imagem previamente anotada, não original bruto"
+    }
+  ],
+  "ancoras": {
+    "origem": "Descrições do autor recuperadas de conversas de 09 e 11 de dezembro de 2026, paráfrases, não tradução literal",
+    "p82": "Holograma sólido tridimensional por projeção e manipulação da frequência do laser.",
+    "p85": "Processador com cristal específico, anel metálico energizado e plataforma/campo magnético; anel gira e dispara lasers pelo cristal para cálculos.",
+    "limite": "Não foi recuperada identificação exata de glifo ou posição de peça pelo autor."
+  },
+  "caixas_px": {
+    "p85": {
+      "D1": [
+        223,
+        249,
+        615,
+        735
+      ],
+      "D2": [
+        211,
+        243,
+        683,
+        739
+      ],
+      "D3": [
+        550,
+        676,
+        710,
+        815
+      ],
+      "C": [
+        470,
+        903,
+        524,
+        952
+      ],
+      "G1": [
+        535,
+        814,
+        644,
+        860
+      ],
+      "G2": [
+        554,
+        860,
+        675,
+        903
+      ],
+      "H": [
+        495,
+        979,
+        889,
+        1310
+      ]
+    },
+    "p82": {
+      "B1": [
+        350,
+        352,
+        666,
+        719
+      ],
+      "B2": [
+        146,
+        813,
+        401,
+        1073
+      ],
+      "B3": [
+        624,
+        808,
+        732,
+        995
+      ],
+      "B4": [
+        590,
+        1012,
+        960,
+        1245
+      ]
+    }
+  },
+  "tentativa_visual": {
+    "p85": [
+      "D1 é corpo facetado, candidato a representação de cristal; D2 é faixa anelar oblíqua envolvendo o corpo, candidato a anel; D3 é conjunto de elipses inferior, candidato a plataforma. Não se confirma material, magnetismo ou laser pela aparência. Caixas D1/D2 se sobrepõem porque as formas se cruzam.",
+      "C é pequeno círculo em diagrama separado, contendo inscrição. Duas linhas-guia saem da região superior do círculo em direção às inscrições G1 e G2, uma acima da outra. O traço horizontal esquerdo também encontra a região do círculo, mas não foi classificado como terceira legenda. A associação gráfica das duas guias ao mesmo círculo é observável; as inscrições podem ser nomes, propriedades, relações, explicações ou outra função.",
+      "H representa hexágonos concêntricos com inscrições; relação com peças do diagrama principal não determinada."
+    ],
+    "p82": [
+      "B1 é contorno em cone associado a retângulo inferior, candidato a projeção/emissor; B2 é diagrama com traçado ondulatório e linhas verticais, candidato a representação de frequência; não distingue frequência, fase, amplitude ou outra grandeza.",
+      "B3 tem arcos e dois círculos, B4 contém matriz de inscrições. Nenhum rótulo explícito e isolável foi encontrado que autorize traduzir laser ou frequência."
+    ]
+  },
+  "tentativa_ESCRIBA": {
+    "modulo": "PROGRAMA/escriba/semantica.py",
+    "blob_sha": "819ac0f216fee81e7bc2a93f1756d04dd6453adc",
+    "funcao": "classificar",
+    "execucao": "Função copiada do módulo recuperado e executada em Python; 11 chamadas sobre listas de conceitos contextualizadas pelas regiões reais. Não analisa pixels nem linhas-guia: as caixas e observações são manuais. Sem GUI, sem motor integral, sem alterar código do projeto.",
+    "metodo": "Singletons, minimo=maximo=1; 5 alternativas na p85 (cristal, anel metálico, plataforma magnética, laser, desconhecido), 4 na p82 (projeção holográfica, laser, frequência, desconhecido). Listas não exaustivas; nenhum peso visual ou pista confirmada inventados.",
+    "resultado": {
+      "regioes": 11,
+      "chamadas": 11,
+      "alternativas_avaliadas": 51,
+      "regioes_sem_discriminacao": 11,
+      "empates_p85": 5,
+      "empates_p82": 4
+    },
+    "controle_independente": {
+      "modelo": "Enumeração Python das permutações sob hipótese de três peças diferentes correspondendo aos três conceitos materiais; não se pressupõe validade dessa bijeção.",
+      "permutacoes": 6,
+      "se_anel_D2": 2,
+      "se_anel_D2_e_cristal_D1": 1,
+      "guias_G1_G2_com_repeticao": 25,
+      "guias_G1_G2_distintas": 20,
+      "nota": "Contagens condicionais, não probabilidades; impor duas identificações gráficas para obter uma terceira não comprova nenhuma delas. G1/G2 podem conter múltiplos conceitos ou outros conceitos não listados."
+    }
+  },
+  "comparacao": "A geometria permite propor referentes de desenhos, mas não atribuir nomes a glifos. O motor confirma apenas que, sem evidências discriminantes formalizadas, todas as alternativas submetidas empatam. As guias G1/G2 oferecem âncora espacial mais localizada do que o tema geral, ainda sem leitura. Não houve reconhecimento automático da associação das guias.",
+  "classificacao": {
+    "confirmado": "Duas linhas-guia associadas espacialmente a um círculo da p85; 11 regiões anotadas; 11 execuções da função classificar sem discriminação.",
+    "forte_candidato": "Faixa anelar D2 como representação do anel da descrição do autor, exclusivamente no nível do desenho, não de palavra.",
+    "hipotese": "D1 cristal, D3 plataforma, B1 projeção, B2 representação de frequência ou outra grandeza ondulatória.",
+    "inconclusivo": "Função de G1/G2, qualquer leitura lexical, material do anel e natureza física da plataforma.",
+    "rejeitado": "Tratar o alinhamento único obtido por imposição de hipóteses como confirmação independente de significado."
+  },
+  "resultado": {
+    "faces": 2,
+    "regioes": 11,
+    "associacoes_espaciais_guia_circulo": 2,
+    "significados_proprios_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "palavras_traduzidas": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "13568adff7ec45a6962e840062fe842a4fdfc8009356279aaaea812c1abf78d9",
+    "motor_funcoes.py": "e7ae3a74ca4170f25f4602869e3e7ce8d37973b5071c068348d6e19e7e11cb1f",
+    "resultados.json": "995accf39bf80f9624c56d9d631ddec9987e3010132fca76dbd566d65fdd27f7",
+    "detalhe_guias.png": "e31aa090538b6560e8690874e7f8e4749bdb4ae861681aa0b88532a939902390",
+    "p82_regioes.png": "7c3d2b1124a1ba298f160baa70aea4d7966b1a6367e3d33e08a953acc619a3b1",
+    "p85_regioes.png": "c5d5c8aed78e0e462abeaefc3014c1096c2b513e1c94f80f9fc4a19b290982fc"
+  },
+  "limites": "Duas imagens; p82 anotada; descrições temáticas não alinhadas pelo autor aos caracteres. Motor de ranking adaptado a conceitos candidatos, não decifrador visual. Enumeração condicional não é confirmação nem execução de motor de reconhecimento. Imagens privadas mantidas locais.",
+  "proximo": "Etapa 61: investigar a estrutura de referências G1/G2 e C da p85 em contraste com o diagrama de cinco esferas da p88, distinguindo linhas-guia, inscrições internas e externas. Procurar associação espacial verificável e eventual repetição de unidades inteiras em posições funcionalmente equivalentes; preservar alternativas e não atribuir nomes de dedos ou propriedades sem evidência."
+}
