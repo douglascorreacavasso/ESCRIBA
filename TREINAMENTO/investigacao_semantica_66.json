@@ -1,0 +1,181 @@
+{
+  "etapa": 66,
+  "base": "5555140b7b59f619df1f648ee4e619966de7646c",
+  "objetivo": "Obter evidência direcional independente da narrativa, examinando alinhamento do bloco de texto superior da p21, sem atribuir tradução a S1 ou S7.",
+  "fonte": {
+    "arquivo": "p21.png",
+    "sha256": "865e1b07e1091e2f382f2cddc204c8dd6d8cabc8362c3672320937c72b61a3ef",
+    "dimensoes": [
+      1152,
+      1536
+    ]
+  },
+  "ancora": "O último mal foi associado a traição pelo autor; não foi recuperada indicação inequívoca de sua posição visual.",
+  "tentativa_visual": {
+    "observacao": "O bloco superior contém 15 linhas de escrita; a última tem texto junto à esquerda e termina antes da margem direita, deixando cerca do quarto final vazio. As 14 anteriores ocupam ambas as extremidades. A região livre não tem desenho interposto. Isso é compatível com alinhamento inicial à esquerda, caso a última linha curta corresponda ao encerramento de texto corrido. Não prova direção de leitura, traçado ou ordenação da série de sementes."
+  },
+  "tentativa_ESCRIBA": {
+    "modulos": [
+      "revisao_estrutural.py: mascaras",
+      "zoom_simbolos.py: variantes"
+    ],
+    "execucao": "Python/OpenCV, importação real das funções isoladas do arquivo local da etapa 58; orquestração externa de perspectiva e densidade, não GUI. Nenhum motor modificado.",
+    "motor_local_sha256": "44eef0136daedf8ac09fc2881dc7f5eb2a89514d0fa4fcbaa64a40f5cada707b",
+    "quadrilatero_px": [
+      [
+        98,
+        310
+      ],
+      [
+        1080,
+        300
+      ],
+      [
+        1084,
+        901
+      ],
+      [
+        126,
+        913
+      ]
+    ],
+    "retificacao": [
+      980,
+      600
+    ],
+    "limites_linhas_px": [
+      0,
+      41,
+      82,
+      123,
+      162,
+      203,
+      244,
+      284,
+      324,
+      364,
+      404,
+      444,
+      483,
+      520,
+      559,
+      600
+    ],
+    "faixas_x_px": [
+      [
+        30,
+        270
+      ],
+      [
+        710,
+        950
+      ]
+    ],
+    "margens_y": [
+      4,
+      6,
+      8
+    ],
+    "metodo": "Densidade de pixels classificados como tinta nas duas faixas de igual largura; normalização pela mediana de cada faixa nas 14 linhas anteriores. Comparar diferença esquerda-direita na última linha com as 14 diferenças dos controles internos.",
+    "configuracoes": 12,
+    "linhas": 15,
+    "medicoes_linha_configuracao": 180,
+    "configuracoes_ultima_mais_assimetrica": 12,
+    "razoes_ultima_esquerda_direita": [
+      [
+        "contraste_relativo",
+        4,
+        1.150035,
+        0.15401
+      ],
+      [
+        "contraste_relativo",
+        6,
+        1.157367,
+        0
+      ],
+      [
+        "contraste_relativo",
+        8,
+        1.190767,
+        0
+      ],
+      [
+        "iluminacao",
+        4,
+        1.203528,
+        0.256127
+      ],
+      [
+        "iluminacao",
+        6,
+        1.252351,
+        0
+      ],
+      [
+        "iluminacao",
+        8,
+        1.284672,
+        0
+      ],
+      [
+        "adaptativo",
+        4,
+        1.026582,
+        0.188798
+      ],
+      [
+        "adaptativo",
+        6,
+        1.054021,
+        0.017999
+      ],
+      [
+        "adaptativo",
+        8,
+        1.083713,
+        0.009424
+      ],
+      [
+        "linhas_reduzidas",
+        4,
+        1.150035,
+        0.15401
+      ],
+      [
+        "linhas_reduzidas",
+        6,
+        1.157367,
+        0
+      ],
+      [
+        "linhas_reduzidas",
+        8,
+        1.190767,
+        0
+      ]
+    ],
+    "nota": "Razões de densidade relativas às linhas de controle, não probabilidade de leitura. Dois tratamentos são idênticos nesta medição; 12 configurações não constituem 12 fontes independentes."
+  },
+  "comparacao": "As duas tentativas convergem quanto ao alinhamento à esquerda da linha curta final. Nova pista de direção do texto corrido, distinta das contagens narrativas da etapa 65. Se a série superior seguir a mesma direção visual e a pista final do autor for correta, S7 passa a ser a prioridade exploratória. S1 continua alternativa válida; disposição do texto corrido não determina ordem da série de emblemas.",
+  "classificacao": {
+    "confirmado": "Assimetria de ocupação da última linha no bloco selecionado.",
+    "hipotese": "Texto corrido possivelmente orientado da esquerda para a direita; S7 candidato condicional prioritário a traição.",
+    "inconclusivo": "Direção da série, identidade lexical e pronúncia."
+  },
+  "resultado": {
+    "faces": 1,
+    "palavras_traduzidas": 0,
+    "significados_confirmados": 0,
+    "fonemas_confirmados": 0,
+    "faces_integralmente_traduzidas": 0,
+    "motores_modificados": 0
+  },
+  "artefatos": {
+    "analisar.py": "363d23b40123ec97a3a3967343783b18fbda4557f89ad6a75b80050088803062",
+    "resultados.json": "ef2a3b7559000cd86e26917f5099027a54c7bfe55c5b74ec8778e16cf4b0b8d9",
+    "direcao_p21.png": "2d7872a276eb096a919a01cfbeeadfad4af066ff241bb9626f2d842de863912c"
+  },
+  "limites": "Uma foto, bloco selecionado após inspeção, linha curta não implica necessariamente direção linguística; manchas, perspectiva e pauta. Controles internos não são independentes. Sem referência bilíngue localizada. Não publicar imagens privadas.",
+  "proximo": "Testar a hipótese de alinhamento inicial à esquerda em outros blocos claramente delimitados e com linhas finais curtas, inclusive páginas adjacentes; buscar sinais de ordenação próprios da série antes de promover S7 a âncora confirmada."
+}
