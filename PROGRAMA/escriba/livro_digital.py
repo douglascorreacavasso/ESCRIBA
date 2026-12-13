@@ -9,9 +9,10 @@ import cv2,numpy as np
 from .correlacao_textual import caixa
 from .retroativo import gravar
 
-VERSAO=1
+VERSAO=2
 ARQUIVO='LIVRO_DIGITAL.zip'
 INDICE='LIVRO_DIGITAL.json'
+CATALOGO='CATALOGO_SIMBOLOS.json'
 
 def canon(x):
     return json.dumps(x,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
@@ -104,10 +105,33 @@ def pagina(im,g,linhas):
         aviso='Posições relativas à fotografia de referência, não à página retificada. Fundo decorativo. Regiões recusadas permanecem vazias; não é tradução.')
     return meta,'\n'.join(svg).encode('utf8'),buf.tobytes()
 
+def catalogar(paginas):
+    """Índice de ocorrências, não inventário de grafemas confirmados."""
+    familias=defaultdict(list);independentes=[];vistos=set()
+    for meta,stem in paginas:
+        for a in meta['simbolos']:
+            if a['id'] in vistos:raise ValueError('Ocorrência repetida no catálogo')
+            vistos.add(a['id'])
+            row=dict(a,face_candidata=meta['face_candidata'],sha256_fonte=meta['sha256_fonte'],
+                rotulos=meta['rotulos'],pagina_dados=stem+'.json',pagina_svg=stem+'.svg',
+                elemento_svg='g-'+a['id'] if a['estado']=='vetorizado_candidato' else None)
+            if a['grupo'] is None:independentes.append(row)
+            else:familias[a['grupo']].append(row)
+    grupos=[]
+    for g,rows in sorted(familias.items()):
+        validas=[x for x in rows if x['elemento_svg']]
+        validas.sort(key=lambda x:(-x.get('iou_metodos',0),-x.get('pixels_tinta',0),x['id']))
+        grupos.append(dict(grupo=g,ocorrencias=len(rows),faces_candidatas=len({x['face_candidata'] for x in rows}),
+            vetorizados=len(validas),exemplar_candidato=validas[0]['id'] if validas else None,
+            registros=rows,confirmado=False,significado=None))
+    return dict(versao=VERSAO,ocorrencias=len(vistos),familias_candidatas=len(grupos),
+        sem_grupo=len(independentes),grupos=grupos,independentes=independentes,
+        aviso='Exemplar gráfico é apenas candidato; identificadores de ocorrência são derivados da fonte e caixa. Grupos podem mudar em nova análise.')
+
 def gerar(base,out,rr,c,cancelar=lambda:False,progresso=lambda s:None):
     base=Path(base).resolve();out=Path(out);linhas=defaultdict(list)
     for l in c['linhas']:linhas[l['face_candidata']].append(l)
-    tmp=out/(ARQUIVO+'.tmp');rows=[];erros=[];tot=Counter();geo=Counter();cache=0
+    tmp=out/(ARQUIVO+'.tmp');rows=[];erros=[];tot=Counter();geo=Counter();cache=0;paginas_catalogo=[]
     try:
         with closing(sqlite3.connect(out/'livro_digital.sqlite3',timeout=30)) as db, zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
             db.execute('CREATE TABLE IF NOT EXISTS paginas(chave TEXT PRIMARY KEY, meta TEXT, svg BLOB, png BLOB)')
@@ -127,6 +151,7 @@ def gerar(base,out,rr,c,cancelar=lambda:False,progresso=lambda s:None):
                         with db:db.execute('INSERT OR REPLACE INTO paginas VALUES(?,?,?,?)',(key,canon(meta),svg,png))
                     stem='paginas/'+hashlib.sha256(gid.encode()).hexdigest()[:24]
                     z.writestr(stem+'.svg',svg);z.writestr(stem+'.png',png);z.writestr(stem+'.json',canon(meta))
+                    paginas_catalogo.append((meta,stem))
                     tot.update(meta['estados']);geo.update(meta['geometria'])
                     rows.append(dict(face_candidata=gid,sha256_fonte=ref['sha256'],rotulos=meta['rotulos'],
                         svg=stem+'.svg',png=stem+'.png',dados=stem+'.json',simbolos=len(meta['simbolos']),
@@ -141,8 +166,12 @@ def gerar(base,out,rr,c,cancelar=lambda:False,progresso=lambda s:None):
                 vetorizados=tot['vetorizado_candidato'],estados=dict(tot),geometria=dict(geo),erros=erros,
                 percentual_vetorizado=round(100*tot['vetorizado_candidato']/max(1,n),2),
                 paginas=rows,nota='Índice de vistas candidatas, não ordem física. SVG em coordenadas da fonte; PNG é prévia. Respingos decorativos. Vetorização não é reconhecimento ou tradução.')
+            cat=catalogar(paginas_catalogo)
+            resumo['catalogo']=dict(ocorrencias=cat['ocorrencias'],familias_candidatas=cat['familias_candidatas'],sem_grupo=cat['sem_grupo'])
+            z.writestr(CATALOGO,canon(cat))
             z.writestr('INDICE.json',canon(resumo))
         tmp.replace(out/ARQUIVO)
+        gravar(out/CATALOGO,cat)
         gravar(out/INDICE,resumo)
         return dict({k:v for k,v in resumo.items() if k!='paginas'},retomadas=cache)
     finally:tmp.unlink(missing_ok=True)

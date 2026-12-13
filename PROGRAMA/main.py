@@ -53,6 +53,7 @@ class App(tk.Tk):
         self.info_inscricao.pack(side='left',fill='x',expand=True)
         ttk.Button(self.revisao_auto,text='Ocorrências',command=self.ocorrencias_auto).pack(side='left',padx=3)
         ttk.Button(self.revisao_auto,text='Registrar pista',command=self.pista_auto).pack(side='left',padx=3)
+        ttk.Button(self.revisao_auto,text='Desenhar',command=self.desenho_auto).pack(side='left',padx=3)
         self.canvas=tk.Canvas(page,bg='#d9cbb1');self.canvas.pack(side='left',fill='both',expand=True);sy=ttk.Scrollbar(page,orient='vertical',command=self.canvas.yview);sy.pack(side='right',fill='y');self.canvas.configure(yscrollcommand=sy.set)
         self.canvas.bind('<Button-1>',self.clicar_inscricao,add='+')
         sx=ttk.Scrollbar(mid,orient='horizontal',command=self.canvas.xview);sx.pack(fill='x');self.canvas.configure(xscrollcommand=sx.set)
@@ -410,6 +411,13 @@ class App(tk.Tk):
             b=ln['caixas'][k];self.canvas.yview_moveto(max(0,b[1]-.1));self.canvas.xview_moveto(max(0,b[0]-.1));win.destroy()
         ttk.Button(win,text='Abrir ocorrência selecionada',command=ir).pack(pady=8)
         box.bind('<Double-1>',lambda e:ir())
+
+    def desenho_auto(self):
+        if self.face_auto is None:return messagebox.showinfo('Desenho','Selecione uma face do manuscrito.')
+        try:
+            from escriba.desenho_simbolos import abrir
+            abrir(self,self.pesquisado,self.face_auto)
+        except (OSError,ValueError,KeyError) as e:messagebox.showerror('Desenho',str(e),parent=self)
 
     def pista_auto(self):
         if not self.inscricao or self.vistas_auto.current()!=0:return messagebox.showinfo('Pista semântica','Selecione uma inscrição na referência.',parent=self)

@@ -4,7 +4,7 @@ from pathlib import Path
 from .runtime_paths import clones,preferencias
 from .retroativo import SAIDA,gravar
 
-NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json','LIVRO_DIGITAL.json','LIVRO_DIGITAL.zip')
+NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json','LIVRO_DIGITAL.json','LIVRO_DIGITAL.zip','CATALOGO_SIMBOLOS.json')
 def repositorio():
     escolhido=preferencias().get('destino')
     if escolhido:return Path(escolhido) if Path(escolhido).is_dir() else None
@@ -18,7 +18,7 @@ def exportar(base,repo=None):
     origem=base/SAIDA
     if not origem.is_dir():raise ValueError('Ainda nao existem resultados nessa pasta.')
     files=[origem/n for n in NOMES if (origem/n).is_file()]
-    files += [base/n for n in ('ANCORAS_SEMANTICAS.json','TRANSCRICAO_REVISADA.json','REVISOES_FACES.json') if (base/n).is_file()]
+    files += [base/n for n in ('ANCORAS_SEMANTICAS.json','TRANSCRICAO_REVISADA.json','REVISOES_FACES.json','REVISOES_DESENHO.json') if (base/n).is_file()]
     if not files:raise ValueError('Nenhum relatorio disponivel.')
     # Identificador do corpus, não do computador; não sobrescreve outras bases.
     key=hashlib.sha256(str(base).encode()).hexdigest()[:12]

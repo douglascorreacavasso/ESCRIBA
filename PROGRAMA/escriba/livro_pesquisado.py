@@ -70,12 +70,18 @@ class LivroPesquisado:
                 b=tuple(round(a*(w if k%2==0 else h)) for k,a in enumerate(v['caixa']))
                 d.rectangle(b,outline='#9d55c2',width=3)
         return im
+    def entrada_digital(self,i,z):
+        g=self.faces[i];idx=json.loads(z.read('INDICE.json'))
+        p=next((x for x in idx['paginas'] if x['face_candidata']==g['id'] and x['sha256_fonte']==g['referencia']['sha256']),None)
+        if not p:raise ValueError('Esta face ainda não possui desenho digital. Continue a análise.')
+        return p
+    def dados_digitais(self,i):
+        with zipfile.ZipFile(self.base/SAIDA/'LIVRO_DIGITAL.zip') as z:
+            return json.loads(z.read(self.entrada_digital(i,z)['dados']))
     def imagem_digital(self,i,tamanho=(900,1250)):
-        g=self.faces[i];out=self.base/SAIDA
+        out=self.base/SAIDA
         with zipfile.ZipFile(out/'LIVRO_DIGITAL.zip') as z:
-            idx=json.loads(z.read('INDICE.json'))
-            p=next((x for x in idx['paginas'] if x['face_candidata']==g['id'] and x['sha256_fonte']==g['referencia']['sha256']),None)
-            if not p:raise ValueError('Esta face ainda não possui desenho digital. Continue a análise.')
+            p=self.entrada_digital(i,z)
             with Image.open(io.BytesIO(z.read(p['png']))) as src:
                 im=src.convert('RGB');im.thumbnail(tamanho);return im
     def texto(self,i):

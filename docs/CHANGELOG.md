@@ -1,3 +1,6 @@
+## Catálogo gráfico e laboratório de desenho
+- Índice de ocorrências e famílias, exemplar candidato e links para o SVG posicional. Editor nativo de máscaras com lápis, borracha, desfazer, comparação com recorte original e histórico exportável. Revisão não promove significado nem sobrescreve o desenho automático. Testes acrescentados.
+
 ## Livro digital posicional e rastreio
 - Geração SVG/PNG/JSON por face candidata, fundo azul com respingos decorativos, desenho automático por máscara consensual, coordenadas e origem verificadas, índice de cobertura distinto de tradução. Exportação e camada nativa integradas, retomada por face e testes. Ainda sem homologação desta alteração nem medição no manuscrito.
 

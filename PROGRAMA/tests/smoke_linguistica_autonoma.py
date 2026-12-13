@@ -205,4 +205,22 @@ with tempfile.TemporaryDirectory() as td:
     assert LivroPesquisado(base).imagem_digital(0).size==(200,120)
     dst=base/'externo';dst.mkdir();dest=exportar(base,dst);assert (dest/ARQUIVO).is_file()
     assert rastrear(np.full((20,20),255,np.uint8))[1] is None
+    from escriba.desenho_simbolos import recorte,salvar,mascara,historico
+    cat=json.loads((out/'CATALOGO_SIMBOLOS.json').read_text(encoding='utf8'))
+    assert cat['ocorrencias']==2 and cat['familias_candidatas']==1 and cat['sem_grupo']==1
+    assert cat['grupos'][0]['exemplar_candidato']==m['simbolos'][0]['id']
+    assert (dest/'CATALOGO_SIMBOLOS.json').is_file()
+    row=m['simbolos'][0];gray,auto,info=recorte(base,ref,row)
+    alter=auto.copy();alter[0,0]=1-auto[0,0]
+    v=salvar(base,ref,row,alter,'Revisão sintética')
+    assert np.array_equal(mascara(v),alter) and not v['confirmado']
+    assert v['pixels_adicionados']+v['pixels_removidos']==1
+    assert salvar(base,ref,row,alter,'Repetida')['id']==v['id'] and len(historico(base))==1
+    v2=salvar(base,ref,row,auto,'Restaurar');assert v2['anterior']==v['id']
+    assert len(historico(base))==2 and LivroPesquisado(base).dados_digitais(0)['simbolos']==m['simbolos']
+    assert (exportar(base,dst)/'REVISOES_DESENHO.json').is_file()
+    path.write_bytes(b'alterada')
+    try:salvar(base,ref,row,auto,'Invalida')
+    except ValueError:pass
+    else:raise AssertionError('Fonte alterada aceita')
 print('Livro digital, origem, posição, rejeições, cache e exportação: OK')
