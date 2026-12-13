@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.13 — evidências de execução (homologação pendente)
+- Diário por sessão, capturas opcionais da janela própria no Windows no início, etapas, intervalos de cinco minutos e final, limite de 120 tentativas, registro de falhas sem simular prints, arquivo ZIP e índice de hashes exportados. Histórico local preservado. Atualização testada pela última versão estável disponível no início desta alteração (2.4.11). Testes sintéticos acrescentados; captura real em Windows ainda não verificada.
+
 ## 2.4.12 — segunda passagem e diagnóstico
 - Homologação anterior passou testes, compilação e processamento instalado, mas falhou no teste da biblioteca automática. Prioridade do acervo explicitamente indicado por ESCRIBA_ACERVO corrigida; logs e mensagens de asserção ampliados. Causa exata ainda não confirmada. Busca intensiva ganha segunda passagem SIFT em direção inversa nos pares prioritários negativos, com cache separado e resultados candidatos sem relaxar limiares. Nova homologação necessária.
 

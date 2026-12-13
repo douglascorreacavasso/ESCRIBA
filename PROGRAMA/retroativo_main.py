@@ -12,6 +12,7 @@ from escriba.texto_prioritario import executar as priorizar
 from escriba.linguistica_autonoma import executar as linguistica
 from escriba.exportacao import exportar,repositorio
 from escriba.livro_digital import gerar as gerar_livro_digital
+from escriba.evidencias_execucao import Sessao,janela
 import os
 
 def base_padrao():
@@ -122,8 +123,8 @@ def abrir(parent=None, pasta=None):
     if icone():
         try:w.iconbitmap(default=str(icone()))
         except tk.TclError:pass
-    q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False}
-    origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False);exaustiva=tk.BooleanVar(master=w,value=True)
+    q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False,'evidencia':None,'fase_evidencia':None}
+    origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False);exaustiva=tk.BooleanVar(master=w,value=True);prints=tk.BooleanVar(master=w,value=True)
     mast=ttk.Frame(w,style='Mast.TFrame',padding=(20,12));mast.pack(fill='x')
     ttk.Label(mast,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
     ttk.Label(mast,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
@@ -147,6 +148,7 @@ def abrir(parent=None, pasta=None):
     row2=ttk.Frame(box);row2.pack(fill='x',pady=8);ttk.Label(row2,text='Amostragem de vídeo (segundos):').pack(side='left');spin=ttk.Spinbox(row2,from_=.25,to=60,increment=.25,textvariable=intervalo,width=7);spin.pack(side='left',padx=8)
     chk=ttk.Checkbutton(row2,text='Repetir tarefas com erro',variable=retry);chk.pack(side='left')
     busca=ttk.Checkbutton(box,text='Investigação intensiva: comparar TODOS os pares de fotos (pode levar muitas horas)',variable=exaustiva);busca.pack(anchor='w')
+    capturar=ttk.Checkbutton(box,text='Registrar prints da janela ESCRIBA (somente local; revise antes de publicar)',variable=prints);capturar.pack(anchor='w')
     ttk.Label(box,text='02  Mesa de investigação',style='Section.TLabel').pack(anchor='w')
     cards=ttk.Frame(box);cards.pack(fill='x',pady=5)
     metricas={}
@@ -171,6 +173,33 @@ def abrir(parent=None, pasta=None):
         historico.configure(state='normal');historico.insert('end',texto+'\n')
         if int(historico.index('end-1c').split('.')[0])>300:historico.delete('1.0','101.0')
         historico.see('end');historico.configure(state='disabled')
+        s=st.get('evidencia')
+        if s:
+            try:s.evento('progresso',texto)
+            except OSError as e:status.configure(text='Falha no diário: '+str(e))
+            fase=texto.split(' — ',1)[0] if texto.startswith('Etapa ') else None
+            if fase and fase!=st['fase_evidencia']:
+                st['fase_evidencia']=fase
+                capturar_evidencia(fase,True)
+    def capturar_evidencia(motivo,forcar=False,final=False):
+        s=st.get('evidencia')
+        if s:
+            try:
+                w.update_idletasks();s.captura(lambda:janela(w),motivo,forcar,final)
+            except OSError as e:status.configure(text='Falha no registro de evidência: '+str(e))
+    def finalizar_evidencia(estado,v=None):
+        s=st.get('evidencia')
+        if s:
+            try:
+                capturar_evidencia(estado,True,True)
+                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
+                if isinstance(v,dict):
+                    l=v.get('linguistica',{});campos['linguistica']={k:l[k] for k in ('estado','cobertura','leitura_experimental','semantica') if k in l}
+                s.concluir(estado,campos)
+            except Exception as e:
+                if isinstance(v,dict):v['aviso_evidencias']=str(e)
+                status.configure(text='Falha ao consolidar evidências: '+str(e))
+            finally:st['evidencia']=None
     def resultado_pasta():
         p=Path(origem.get().strip()).expanduser()/SAIDA
         if not p.is_dir():raise ValueError('Ainda não existe uma pasta de resultados para este acervo.')
@@ -211,9 +240,13 @@ def abrir(parent=None, pasta=None):
         except (ValueError,OSError) as e:messagebox.showerror('ESCRIBA',str(e),parent=w);return
         guardar_preferencias(acervo=str(p.resolve()))
         st['modo']='linguística' if apenas_correlacao else 'completa'
+        st['fase_evidencia']=None
+        try:st['evidencia']=Sessao(p/SAIDA,st['modo']+(' intensiva' if ex and not apenas_correlacao else ''),prints.get())
+        except OSError as e:messagebox.showerror('ESCRIBA','Não foi possível criar o diário: '+str(e),parent=w);return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='disabled')
         pause.configure(state='normal');status.configure(text='Retomando pesquisa linguística…' if apenas_correlacao else 'Inventariando fontes…')
+        capturar_evidencia('inicio',True)
         def run():
             try:
                 if apenas_correlacao:
@@ -233,9 +266,6 @@ def abrir(parent=None, pasta=None):
                         if not stop.is_set():fase_textos(p,out,z,stop.is_set,lambda s:q.put(('status',s)))
                         atomic(out/'RELATORIO.json',z)
                 else:z=executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r,exaustiva=ex)
-                if z['estado']!='pausado' and repositorio() is not None:
-                    try:z['exportacao_local']=str(exportar(p))
-                    except Exception as e:z['aviso_exportacao']=str(e)
                 q.put(('fim',z))
             except Exception as e:
                 import traceback
@@ -251,7 +281,7 @@ def abrir(parent=None, pasta=None):
             messagebox.showinfo('ESCRIBA','Já existe um acervo local preparado. Ele será reutilizado.',parent=w)
             origem.set(str(dst));return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='disabled')
         pause.configure(state='normal')
         def run():
             try:
@@ -272,11 +302,27 @@ def abrir(parent=None, pasta=None):
         else:w.destroy()
     def poll():
         try:
-            while True:
+            for _ in range(100):
                 t,v=q.get_nowait()
                 if t=='status':registrar_status(v);continue
+                if t=='fim':
+                    atualizar_metricas(v)
+                    registrar_status(str(v['estado'])+' | investigação encerrada')
+                    if v['estado']!='pausado':bar.stop();bar.configure(mode='determinate',maximum=100,value=100)
+                    finalizar_evidencia(v['estado'],v)
+                    if v['estado']!='pausado' and repositorio() is not None:
+                        status.configure(text='Exportando resultados e evidências locais…')
+                        p=Path(origem.get()).expanduser()
+                        def copiar(p=p,z=v):
+                            try:z['exportacao_local']=str(exportar(p))
+                            except Exception as e:z['aviso_exportacao']=str(e)
+                            q.put(('exportado',z))
+                        threading.Thread(target=copiar,daemon=True).start()
+                        continue
+                elif t=='erro':
+                    registrar_status('Erro: '+str(v));finalizar_evidencia('erro')
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
-                for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='normal')
+                for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
@@ -296,6 +342,7 @@ def abrir(parent=None, pasta=None):
                         msg=texto+'\n\nResultados: '+str(Path(origem.get())/SAIDA)
                         if v.get('exportacao_local'):msg+='\nCópia externa: '+v['exportacao_local']+'\nRevise antes de compartilhar.'
                         if v.get('aviso_exportacao'):msg+='\nExportação pendente: '+v['aviso_exportacao']
+                        if v.get('aviso_evidencias'):msg+='\nEvidências pendentes: '+v['aviso_evidencias']
                         l=v.get('linguistica',{})
                         if l:
                             msg+='\nLinguística: '+str(l.get('linhas_provisorias',0))+' linhas provisórias | '+str(l.get('retomadas',0))+' etapas reaproveitadas.'
@@ -310,6 +357,7 @@ def abrir(parent=None, pasta=None):
                         messagebox.showinfo('ESCRIBA — Pesquisa pausada','Checkpoints preservados. Retome pela mesma pasta.',parent=w)
 
         except Empty:pass
+        if st['rodando']:capturar_evidencia('periodica')
         w.after(150,poll)
     actions=ttk.Frame(box);actions.pack(fill='x',pady=10)
     start=ttk.Button(actions,text='Iniciar / continuar análise',style='Continuar.TButton',command=iniciar);start.pack(side='left')
