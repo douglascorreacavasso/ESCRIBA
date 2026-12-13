@@ -35,3 +35,29 @@ with tempfile.TemporaryDirectory() as td:
     assert r2['perfis_retomados']==4 and r2['pares_retomados']==r2['pares_medidos'],r2
     assert r2['grupos_candidatos']==r['grupos_candidatos']
     print(json.dumps(dict(vista=x,controle=y,detalhe=z,capturas=r['capturas'],grupos=r['grupos_candidatos'],pares=r['pares_medidos'],retomadas=r2['pares_retomados'],perfis_retomados=r2['perfis_retomados']),ensure_ascii=False))
+
+# O modo intensivo não depende da busca aproximada para cobertura.
+from escriba import reconciliacao_automatica as ra
+pp,n=ra.plano_pares(5,[(0,4),(0,4),(1,3)],True)
+pp=list(pp);assert n==10 and len(pp)==len(set(pp))==10 and pp[:2]==[(0,4),(1,3)]
+with tempfile.TemporaryDirectory() as td:
+    p=Path(td)
+    for i in range(4):assert cv2.imwrite(str(p/f'{i}.png'),pagina(i+10))
+    orig=ra.candidatos;ra.candidatos=lambda *a:[]
+    try:
+        r=ra.reconciliar(p,exaustiva=True)
+        assert r['pares_possiveis']==r['pares_medidos']==r['pares_novos']==6 and r['percentual_pares']==100,r
+        assert r['pares_prioritarios']==0 and r['faces_confirmadas']==0
+        r2=ra.reconciliar(p,exaustiva=True)
+        assert r2['pares_retomados']==6 and r2['pares_novos']==0 and not r2['inventario_delta']['ausentes'],r2
+        old=(p/'_ESCRIBA_RETROATIVO'/'RECONCILIACAO_FACES.json').read_bytes()
+        # Pausar dentro da comparação deve manter o relatório consolidado.
+        stop=[False]
+        def progresso(s):
+            if '6 pares planejados' in s:stop[0]=True
+        r3=ra.reconciliar(p,lambda:stop[0],progresso,exaustiva=True)
+        assert r3['estado']=='pausado' and (p/'_ESCRIBA_RETROATIVO'/'RECONCILIACAO_FACES.json').read_bytes()==old
+        (p/'3.png').unlink();r4=ra.reconciliar(p,exaustiva=True)
+        assert len(r4['inventario_delta']['ausentes'])==1 and r4['pares_medidos']==3
+    finally:ra.candidatos=orig
+print('Busca exaustiva, prioridade, retomada, pausa e inventário: OK')

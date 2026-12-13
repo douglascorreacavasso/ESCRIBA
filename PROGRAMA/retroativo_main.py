@@ -21,7 +21,7 @@ def base_padrao():
         if (base/'PROCESSAR').is_dir() and next(fontes(base),None) is not None:return base
     return None
 
-def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repetir=False):
+def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repetir=False, exaustiva=False):
     pasta=Path(pasta).resolve()
     if not pasta.is_dir():raise ValueError('Pasta inexistente')
     if not any(t in ('imagem','video') for t,_ in inventario(pasta)):raise ValueError('Não foram encontradas imagens ou vídeos. Prepare ou selecione o acervo primeiro.')
@@ -30,11 +30,14 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
         try:lock.execute('BEGIN IMMEDIATE')
         except sqlite3.OperationalError as e:raise RuntimeError('A análise já está em execução nesta pasta.') from e
         progresso('Etapa 1/5 — reconciliando capturas e faces candidatas')
-        r=reconciliar(pasta,cancelar,progresso)
+        r=reconciliar(pasta,cancelar,progresso,exaustiva=exaustiva,repetir_erros=repetir)
         if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
         progresso('Etapa 2/5 — investigando as imagens e filas existentes')
         z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
-        z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados') if k in r}
+        z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados','pares_novos','pares_com_erro','pares_possiveis','pares_prioritarios','modo_busca','percentual_pares','grupos_isolados','inventario_delta') if k in r}
+        if r.get('inventario_delta',{}).get('ausentes'):
+            z['erros'].append({'fase':'inventario','motivo':'Fontes da investigação anterior ausentes; consultar inventario_delta.'})
+            z['estado']='fila_esgotada_com_pendencias'
         if r.get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
             z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
             if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
@@ -120,7 +123,7 @@ def abrir(parent=None, pasta=None):
         try:w.iconbitmap(default=str(icone()))
         except tk.TclError:pass
     q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False}
-    origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False)
+    origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False);exaustiva=tk.BooleanVar(master=w,value=True)
     mast=ttk.Frame(w,style='Mast.TFrame',padding=(20,12));mast.pack(fill='x')
     ttk.Label(mast,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
     ttk.Label(mast,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
@@ -143,6 +146,7 @@ def abrir(parent=None, pasta=None):
     destino_btn=ttk.Button(dr,text='Escolher destino',command=escolher_destino);destino_btn.pack(side='left')
     row2=ttk.Frame(box);row2.pack(fill='x',pady=8);ttk.Label(row2,text='Amostragem de vídeo (segundos):').pack(side='left');spin=ttk.Spinbox(row2,from_=.25,to=60,increment=.25,textvariable=intervalo,width=7);spin.pack(side='left',padx=8)
     chk=ttk.Checkbutton(row2,text='Repetir tarefas com erro',variable=retry);chk.pack(side='left')
+    busca=ttk.Checkbutton(box,text='Investigação intensiva: comparar TODOS os pares de fotos (pode levar muitas horas)',variable=exaustiva);busca.pack(anchor='w')
     ttk.Label(box,text='02  Mesa de investigação',style='Section.TLabel').pack(anchor='w')
     cards=ttk.Frame(box);cards.pack(fill='x',pady=5)
     metricas={}
@@ -202,13 +206,13 @@ def abrir(parent=None, pasta=None):
     def iniciar(apenas_correlacao=False):
         if st['rodando']:return
         try:
-            p=Path(origem.get().strip()).expanduser();i=float(intervalo.get().replace(',','.'));r=retry.get()
+            p=Path(origem.get().strip()).expanduser();i=float(intervalo.get().replace(',','.'));r=retry.get();ex=exaustiva.get()
             if not origem.get().strip() or not p.is_dir() or not .25<=i<=60:raise ValueError('Escolha uma pasta e um intervalo de 0,25 a 60 segundos.')
         except (ValueError,OSError) as e:messagebox.showerror('ESCRIBA',str(e),parent=w);return
         guardar_preferencias(acervo=str(p.resolve()))
         st['modo']='linguística' if apenas_correlacao else 'completa'
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='disabled')
         pause.configure(state='normal');status.configure(text='Retomando pesquisa linguística…' if apenas_correlacao else 'Inventariando fontes…')
         def run():
             try:
@@ -228,7 +232,7 @@ def abrir(parent=None, pasta=None):
                         elif c['estado']=='aguarda_evidencia':z['estado']='fila_esgotada_com_pendencias'
                         if not stop.is_set():fase_textos(p,out,z,stop.is_set,lambda s:q.put(('status',s)))
                         atomic(out/'RELATORIO.json',z)
-                else:z=executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r)
+                else:z=executar(p,i,stop.is_set,lambda s:q.put(('status',s)),r,exaustiva=ex)
                 if z['estado']!='pausado' and repositorio() is not None:
                     try:z['exportacao_local']=str(exportar(p))
                     except Exception as e:z['aviso_exportacao']=str(e)
@@ -247,7 +251,7 @@ def abrir(parent=None, pasta=None):
             messagebox.showinfo('ESCRIBA','Já existe um acervo local preparado. Ele será reutilizado.',parent=w)
             origem.set(str(dst));return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='disabled')
         pause.configure(state='normal')
         def run():
             try:
@@ -272,7 +276,7 @@ def abrir(parent=None, pasta=None):
                 t,v=q.get_nowait()
                 if t=='status':registrar_status(v);continue
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
-                for b in (start,prep,ent,pick,spin,chk,deep,exp,destino_btn):b.configure(state='normal')
+                for b in (start,prep,ent,pick,spin,chk,busca,deep,exp,destino_btn):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
@@ -326,9 +330,9 @@ def abrir(parent=None, pasta=None):
 
 def main():
     parser=argparse.ArgumentParser(description='ESCRIBA — investigação local automática')
-    parser.add_argument('--pasta');parser.add_argument('--intervalo',type=float,default=2.);parser.add_argument('--repetir-erros',action='store_true');args=parser.parse_args()
+    parser.add_argument('--pasta');parser.add_argument('--intervalo',type=float,default=2.);parser.add_argument('--repetir-erros',action='store_true');parser.add_argument('--exaustiva',action='store_true');args=parser.parse_args()
     if args.pasta:
-        try:r=executar(args.pasta,args.intervalo,progresso=print,repetir=args.repetir_erros);print(json.dumps(r,ensure_ascii=False,indent=2));return 1 if r['erros'] or r['estados_capturas'].get('erro') or r['estados_grafos'].get('erro') else 0
+        try:r=executar(args.pasta,args.intervalo,progresso=print,repetir=args.repetir_erros,exaustiva=args.exaustiva);print(json.dumps(r,ensure_ascii=False,indent=2));return 1 if r['erros'] or r['estados_capturas'].get('erro') or r['estados_grafos'].get('erro') else 0
         except KeyboardInterrupt:print('Interrompido. Retome com o mesmo comando.');return 130
     abrir().mainloop();return 0
 

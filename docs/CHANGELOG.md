@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.12 — investigação intensiva (homologação pendente)
+- Comparação exaustiva de pares habilitada por padrão na interface, busca rápida preservada, prioridade aos pares aproximados e cobertura explícita; correção do prefixo de vídeo de 11 caracteres; retomada e inventário diferencial. A comparação não garante agrupamento correto das 200 faces nem tradução. Testes adicionados.
+
 # ESCRIBA 2.4.11 — homologação pendente
 - 2.4.10 publicada após restauração do acervo integral, testes de código, atualização, processamento e retomada aprovados. 2.4.11 acrescenta catálogo e revisão manual de desenhos; nova bateria Windows necessária.
 
