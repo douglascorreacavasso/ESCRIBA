@@ -1,3 +1,6 @@
+# Desenvolvimento — leitura experimental
+- Cenário alternativo de variantes, revisão de propostas gráficas e tentativa explícita de substituição provisória sem modificar corpus revisado. Comparação de continuidade e resultados do motor separados; zero traduções confirmadas. Testes acrescentados. Consulte auditoria no laboratório linguístico.
+
 # ESCRIBA 2.4.9 — homologação iniciada
 - Primeira homologação interrompida no teste de recuperação: raiz temporária Windows não normalizada antes da verificação de pertencimento. Corrigida a normalização sem relaxar a barreira de caminho; testes de alias e travessia adicionados. Recortes pequenos são rejeitados antes de chamar OpenCV. O teste dos cortes agora exige a melhor alternativa central e mantém as demais como hipóteses, sem impor que todas sejam a mesma posição. Nova execução necessária.
 - Integra recuperação de descritores e cortes gráficos concorrentes. Atualização seletiva será verificada a partir da versão publicada 2.4.8 na nova bateria Windows. A versão 2.4.8 passou a homologação anterior e foi publicada; os testes da 2.4.9 ainda precisam concluir. Não há tradução adicional confirmada.

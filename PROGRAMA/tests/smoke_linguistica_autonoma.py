@@ -28,6 +28,9 @@ with tempfile.TemporaryDirectory() as td:
     c=la.load(out/'CORPUS_PROVISORIO.json');assert all(x['tokens']==['A',None,'C'] for x in c['linhas']),c
     assert r['etapas']['frequencias']['motivos']==[],r
     assert r['etapas']['validacao']['estado']=='aguarda_evidencia'
+    exp=r['etapas']['validacao']['leitura_experimental']
+    assert exp['estado']=='executado_exploratorio' and exp['base']==exp['alternativa'] and exp['traducoes_confirmadas']==0
+    assert len(exp['substituicao_base'])==10 and all(x['estado']=='incompativel_ou_insuficiente' for x in exp['substituicao_base'])
     assert r['referencias_embutidas']==5 and r['referencias_unicas']==5
     assert la.executar(base,out)['retomadas']==6
     assert la.executar(base,out,lambda:True)['estado']=='pausado'
@@ -164,3 +167,19 @@ with tempfile.TemporaryDirectory() as td:
     assert len(list(destino.glob('RESULTADOS_INVESTIGACAO/RELATORIOS_*')))==1
     assert exportar(base,destino)==d
 print('Biblioteca automática, vistas, marcações e destino externo: OK')
+
+# Alternativas não substituem tokens existentes nem lacunas espaciais.
+from escriba.leitura_experimental import cenarios,medir,investigar
+cc={'linhas':[dict(id='L',captura='1:'+('1'*64)+':imagem',face_candidata='F',tokens=['A',None,None,'C'],caixas=[A,B,None,C])]}
+cap=cc['linhas'][0]['captura']
+v=dict(captura=cap,caixa=B,grupo_candidato='A',confirmado=False)
+prior=dict(grupos=[dict(id='A'),dict(id='C')],variantes_caligraficas=dict(propostas=[v]),recuperacao_descritores=dict(itens=[]),segmentacao_grafica=dict(itens=[]))
+orig=json.dumps(cc,sort_keys=True)
+a=cenarios(cc,prior)
+assert a['linhas'][0]['tokens']==['A','A',None,'C'] and a['contagens']['preenchimentos']==1
+assert medir(a['linhas'])['pares_adjacentes']==1 and medir(cc['linhas'])['pares_adjacentes']==0
+assert json.dumps(cc,sort_keys=True)==orig and len(a['fila'])==1
+prior['variantes_caligraficas']['propostas'].append(dict(v,grupo_candidato='C'))
+assert cenarios(cc,prior)['linhas'][0]['tokens']==cc['linhas'][0]['tokens']
+assert investigar(cc,prior,[],lambda:True)['estado']=='pausado'
+print('Leitura alternativa, conflitos, lacunas e isolamento: OK')

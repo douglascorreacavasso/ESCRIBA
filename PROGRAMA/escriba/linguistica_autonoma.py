@@ -14,6 +14,7 @@ from .gramatica import analisar_unidades,investigar_raizes
 from .segmentacao_concorrente import investigar_corpus
 from .texto_prioritario import VERSAO as V_TEXTO
 from .lexico_evidencial import investigar_corpus as investigar_lexico
+from .leitura_experimental import investigar as investigar_leitura, VERSAO as V_LEITURA
 
 VERSAO=1
 def load(p):return json.loads(p.read_text(encoding='utf8'))
@@ -254,7 +255,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
         if h not in vistos:refs.append((m,t,h));vistos.add(h)
     key=digest([VERSAO,c,[(m,h) for m,_,h in locais],hashfile(rev) if rev.is_file() else None])
     # As etapas anteriores não dependem da biblioteca incorporada; manter seus checkpoints.
-    chave_validacao=digest([key,'validacao-2',[(m,h) for m,_,h in refs]])
+    chave_validacao=digest([key,'validacao-3',V_LEITURA,[(m,h) for m,_,h in refs],
+        {k:prior.get(k,{}) for k in ('variantes_caligraficas','recuperacao_descritores','segmentacao_grafica')}])
     arq_ancoras=base/'ANCORAS_SEMANTICAS.json'
     ancoras=[];erro_ancoras=None
     if arq_ancoras.is_file():
@@ -266,12 +268,19 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     def tarefa_contextos():
         if erro_ancoras:return dict(estado='erro',motivo=erro_ancoras)
         return contextos(c,ancoras,cancelar)
+    def tarefa_validacao():
+        r=validacao(base,c,refs,cancelar)
+        if cancelar() or r.get('estado')=='pausado':return dict(estado='pausado')
+        exp=investigar_leitura(c,prior,refs,cancelar,progresso)
+        if cancelar() or exp.get('estado')=='pausado':return dict(estado='pausado')
+        r['leitura_experimental']=exp
+        return r
     def chave_etapa(a):
         if a=='validacao':return chave_validacao
         if a=='gramatica':return digest([key,'gramatica-2'])
         if a=='contextos':return digest([key,'contextos-2',ancoras,erro_ancoras])
         return key
-    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':tarefa_contextos,'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':lambda:validacao(base,c,refs,cancelar)}
+    tasks={'frequencias':lambda:frequencias(c),'estrutura':lambda:estrutura(c,cancelar),'contextos':tarefa_contextos,'gramatica':lambda:gramatica_provisoria(c,cancelar),'segmentacao':lambda:investigar_corpus(c,cancelar,progresso),'validacao':tarefa_validacao}
     feitos={};decisoes=[];cache=0
     with closing(sqlite3.connect(out/'linguistica.sqlite3',timeout=30)) as db:
         db.execute('PRAGMA journal_mode=WAL')
