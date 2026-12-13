@@ -256,7 +256,8 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     key=digest([VERSAO,c,[(m,h) for m,_,h in locais],hashfile(rev) if rev.is_file() else None])
     # As etapas anteriores não dependem da biblioteca incorporada; manter seus checkpoints.
     chave_validacao=digest([key,'validacao-3',V_LEITURA,[(m,h) for m,_,h in refs],
-        {k:prior.get(k,{}) for k in ('variantes_caligraficas','recuperacao_descritores','segmentacao_grafica')}])
+        [prior.get('variantes_caligraficas',{}).get('propostas',[]),
+         prior.get('recuperacao_descritores',{}).get('itens',[]),prior.get('segmentacao_grafica',{}).get('itens',[])]])
     arq_ancoras=base/'ANCORAS_SEMANTICAS.json'
     ancoras=[];erro_ancoras=None
     if arq_ancoras.is_file():

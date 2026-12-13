@@ -1,4 +1,4 @@
-# Desenvolvimento — leitura experimental
+# ESCRIBA 2.4.10 — leitura experimental (homologação pendente)
 - Cenário alternativo de variantes, revisão de propostas gráficas e tentativa explícita de substituição provisória sem modificar corpus revisado. Comparação de continuidade e resultados do motor separados; zero traduções confirmadas. Testes acrescentados. Consulte auditoria no laboratório linguístico.
 
 # ESCRIBA 2.4.9 — homologação iniciada
