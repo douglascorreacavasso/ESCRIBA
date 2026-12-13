@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.11 — homologação pendente
+- 2.4.10 publicada após restauração do acervo integral, testes de código, atualização, processamento e retomada aprovados. 2.4.11 acrescenta catálogo e revisão manual de desenhos; nova bateria Windows necessária.
+
 ## Catálogo gráfico e laboratório de desenho
 - Índice de ocorrências e famílias, exemplar candidato e links para o SVG posicional. Editor nativo de máscaras com lápis, borracha, desfazer, comparação com recorte original e histórico exportável. Revisão não promove significado nem sobrescreve o desenho automático. Testes acrescentados.
 
