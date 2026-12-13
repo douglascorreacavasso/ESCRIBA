@@ -153,6 +153,15 @@ def rotulos(base,reg):
         revisados={g['sha256']:g['face_revisada'] for g in inv['grupos_exatos'] if g['face_revisada']}
     return observados,revisados
 
+def medir_inverso(a,b):
+    """Segunda estratégia: casamento SIFT B→A e A→B não é simétrico.
+    Mantém os limiares originais, normaliza a orientação da cobertura.
+    """
+    r=medir(b,a)
+    if 'cobertura_a' in r and 'cobertura_b' in r:
+        r=dict(r,cobertura_a=r['cobertura_b'],cobertura_b=r['cobertura_a'])
+    return dict(r,metodo='sift_direcao_inversa')
+
 def plano_pares(n,prioritarios,exaustiva=False):
     """Primeiro a busca rápida; depois todos os demais pares, sem duplicatas."""
     primeiros=sorted(set(prioritarios))
@@ -179,6 +188,7 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
     prioritarios=candidatos(perfis,[x['arquivo'] for x in reg],cancelar)
     pares,total=plano_pares(len(reg),prioritarios,exaustiva)
     links=[];cache=0;medidos=0;falhas=0;novos=0;inicio=time.monotonic()
+    prioridade=set(prioritarios);alternativas=[];alt_novos=alt_cache=alt_erros=alt_recuperados=0
     # Não carregar todos os resultados negativos na RAM. O SQLite guarda cada medição.
     progresso(f'Reconciliacao: {total} pares planejados; modo '+('exaustivo' if exaustiva else 'rapido'))
     with closing(sqlite3.connect(out/'reconciliacao.sqlite3',timeout=30)) as db:
@@ -198,11 +208,35 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
                 # Limita perda por desligamento abrupto, sem fsync em cada par.
                 if novos%25==0:db.commit()
             medidos+=1
+            if exaustiva and (i,j) in prioridade and r['estado']=='insuficiente':alternativas.append((i,j))
             if r['estado']=='erro':falhas+=1
             if r['estado']!='insuficiente':links.append(dict(a=i,b=j,**r))
             if medidos%100==0 or medidos==total:
                 progresso(f'Reconciliacao: {medidos}/{total} pares ({cache} retomados; {novos} novos; {falhas} erros) | {100*medidos/max(1,total):.2f}%')
         db.commit()
+        # Segunda passagem distinta, apenas nos negativos da busca aproximada.
+        # Tabela separada: não reescrever o resultado original nem invalidar perfis.
+        if exaustiva and not cancelar():
+            db.execute('CREATE TABLE IF NOT EXISTS pares_inversos(v INTEGER,a TEXT,b TEXT,r TEXT,PRIMARY KEY(v,a,b))')
+            progresso(f'Reconciliacao alternativa: {len(alternativas)} negativos prioritarios; verificando direcao inversa')
+            for i,j in alternativas:
+                if cancelar():break
+                a,b=reg[i]['sha256'],reg[j]['sha256']
+                row=db.execute('SELECT r FROM pares_inversos WHERE v=? AND a=? AND b=?',(VERSAO,a,b)).fetchone()
+                r=json.loads(row[0]) if row else None
+                if r is not None and not (repetir_erros and r['estado']=='erro'):alt_cache+=1
+                else:
+                    try:r=medir_inverso(perfis[i],perfis[j])
+                    except Exception as e:r=dict(estado='erro',motivo=str(e),metodo='sift_direcao_inversa')
+                    db.execute('INSERT OR REPLACE INTO pares_inversos VALUES(?,?,?,?)',(VERSAO,a,b,json.dumps(r,allow_nan=False)))
+                    alt_novos+=1
+                    if alt_novos%25==0:db.commit()
+                if r['estado']=='erro':alt_erros+=1
+                if r['estado'] in ('vista_equivalente','detalhe_candidato'):
+                    links.append(dict(a=i,b=j,**r));alt_recuperados+=1
+                n=alt_novos+alt_cache
+                if n%100==0 or n==len(alternativas):progresso(f'Reconciliacao alternativa: {n}/{len(alternativas)} | {alt_recuperados} correspondencias candidatas')
+            db.commit()
     # Uma pausa não substitui o relatório consolidado anterior por grupos parciais.
     if cancelar():return dict(estado='pausado',fase='pares',pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos)
     # Sem cadeia transitiva: cada membro precisa de evidencia direta com a referencia.
@@ -257,6 +291,6 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
         except (OSError,ValueError,KeyError,TypeError):pass
     atual={x['sha256']:x['arquivo'] for x in reg}
     delta=dict(anterior=len(anterior),atual=len(atual),ausentes=[dict(sha256=h,arquivo=anterior[h]) for h in sorted(anterior.keys()-atual.keys())],novos=[dict(sha256=h,arquivo=atual[h]) for h in sorted(atual.keys()-anterior.keys())])
-    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos,pares_com_erro=falhas,pares_possiveis=len(reg)*(len(reg)-1)//2,pares_prioritarios=len(prioritarios),modo_busca='exaustivo' if exaustiva else 'rapido',percentual_pares=round(100*medidos/max(1,len(reg)*(len(reg)-1)//2),4),segundos_comparacao=round(time.monotonic()-inicio,2),inventario_delta=delta,grupos_isolados=sum(len(g['vistas'])+len(g['detalhes'])==1 for g in grupos),perfis_retomados=cache_perfis,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. A cobertura de pares nao comprova identidade fisica; resultados negativos podem incluir falsos negativos.')
+    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos,pares_com_erro=falhas,pares_possiveis=len(reg)*(len(reg)-1)//2,pares_prioritarios=len(prioritarios),alternativa_inversa=dict(planejados=len(alternativas),medidos=alt_novos+alt_cache,novos=alt_novos,retomados=alt_cache,erros=alt_erros,recuperados=alt_recuperados),modo_busca='exaustivo' if exaustiva else 'rapido',percentual_pares=round(100*medidos/max(1,len(reg)*(len(reg)-1)//2),4),segundos_comparacao=round(time.monotonic()-inicio,2),inventario_delta=delta,grupos_isolados=sum(len(g['vistas'])+len(g['detalhes'])==1 for g in grupos),perfis_retomados=cache_perfis,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. A cobertura de pares nao comprova identidade fisica; resultados negativos podem incluir falsos negativos.')
     atomic(out/'RECONCILIACAO_FACES.json',result);progresso(f'Reconciliacao: {len(grupos)} grupos candidatos, {len(pendentes)} detalhes pendentes')
     return result

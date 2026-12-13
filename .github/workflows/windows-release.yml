@@ -154,7 +154,11 @@ jobs:
           $env:ESCRIBA_TEST_LIVRO='1'
           $bookreport=Join-Path $env:RUNNER_TEMP 'escriba-biblioteca.json'
           $p=Start-Process $exe -ArgumentList @('--self-test-ui',('"'+$bookreport+'"')) -Wait -PassThru
-          if ($p.ExitCode -ne 0 -or !(Test-Path $bookreport)) {throw 'Biblioteca automática não apresentou o acervo processado'}
+          if ($p.ExitCode -ne 0 -or !(Test-Path $bookreport)) {
+            $debug=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\escriba.log'
+            if (Test-Path $debug) {Get-Content -Tail 100 $debug | Write-Host}
+            throw 'Biblioteca automática não apresentou o acervo processado'
+          }
           Copy-Item $bookreport PROGRAMA/dist/installer/TESTE-BIBLIOTECA.json
           Remove-Item Env:ESCRIBA_TEST_LIVRO,Env:ESCRIBA_ACERVO
           Set-Content (Join-Path $env:ESCRIBA_DADOS 'preservar.txt') 'dados do usuario'

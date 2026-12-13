@@ -55,7 +55,11 @@ def guardar_preferencias(**valores):
     return d
 
 def acervo_pesquisado():
-    # Preferência explícita, depois a base com pesquisa já existente.
+    # Override explícito do processo deve prevalecer sobre preferências antigas.
+    override=os.environ.get('ESCRIBA_ACERVO')
+    if override:
+        b=Path(override).expanduser()
+        if b.is_dir():return b
     p=preferencias().get('acervo')
     bases=([Path(p)] if isinstance(p,str) and p else [])+list(acervos())
     for b in bases:

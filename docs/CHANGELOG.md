@@ -1,3 +1,6 @@
+## 2.4.12 — segunda passagem e diagnóstico
+- Homologação anterior passou testes, compilação e processamento instalado, mas falhou no teste da biblioteca automática. Prioridade do acervo explicitamente indicado por ESCRIBA_ACERVO corrigida; logs e mensagens de asserção ampliados. Causa exata ainda não confirmada. Busca intensiva ganha segunda passagem SIFT em direção inversa nos pares prioritários negativos, com cache separado e resultados candidatos sem relaxar limiares. Nova homologação necessária.
+
 # ESCRIBA 2.4.12 — investigação intensiva (homologação pendente)
 - Comparação exaustiva de pares habilitada por padrão na interface, busca rápida preservada, prioridade aos pares aproximados e cobertura explícita; correção do prefixo de vídeo de 11 caracteres; retomada e inventário diferencial. A comparação não garante agrupamento correto das 200 faces nem tradução. Testes adicionados.
 

@@ -103,7 +103,9 @@ class App(tk.Tk):
             except (OSError,ValueError,KeyError,TypeError):pass
     def carregar_acervo_pesquisado(self):
         try:self.pesquisado=LivroPesquisado()
-        except (OSError,ValueError,KeyError,TypeError):return
+        except (OSError,ValueError,KeyError,TypeError):
+            logging.exception('Não foi possível carregar a biblioteca automática')
+            return
         if '@acervo' not in self.ids:
             self.ids.insert(0,'@acervo');self.books.insert(0,'Manuscrito investigado • acervo automático')
         if not self.b:
@@ -364,7 +366,9 @@ class App(tk.Tk):
                 if self.stage.get()=='livro digital':im=self.pesquisado.imagem_digital(self.face_auto,tamanho)
                 else:im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',tamanho,vista=max(0,self.vistas_auto.current()))
                 self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height));self.destacar_inscricao()
-            except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e));self.canvas.delete('all')
+            except (OSError,ValueError,KeyError) as e:
+                logging.exception('Falha na prévia do acervo automático')
+                self.status.configure(text=str(e));self.canvas.delete('all');self.photo=None
             return
         if not self.p:return
         path=self.lab.base/self.b/self.p/(self.stage.get()+'.png')
@@ -543,10 +547,10 @@ def principal():
             app.update()
             assert app.btn_continuar.winfo_ismapped()
             if os.environ.get('ESCRIBA_TEST_LIVRO'):
-                assert '@acervo' in app.ids and app.modo_auto and app.pages.size()>0
-                assert app.photo.width()>0 and app.face_auto is not None
-                assert app.revisao_auto.winfo_ismapped() and app.vistas_auto.winfo_ismapped()
-                assert app.pesquisado.confirmadas==0
+                assert '@acervo' in app.ids and app.modo_auto and app.pages.size()>0, 'Acervo automático ausente ou vazio'
+                assert getattr(app,'photo',None) is not None and app.photo.width()>0 and app.face_auto is not None, 'Prévia da referência ausente: '+str(app.status.cget('text'))
+                assert app.revisao_auto.winfo_ismapped() and app.vistas_auto.winfo_ismapped(), 'Controles da biblioteca não visíveis'
+                assert app.pesquisado.confirmadas==0, 'Faces sintéticas promovidas indevidamente'
                 app.folhear(1);app.update();assert app.face_auto is not None
             app.btn_continuar.invoke();app.update()
             w=app._investigador

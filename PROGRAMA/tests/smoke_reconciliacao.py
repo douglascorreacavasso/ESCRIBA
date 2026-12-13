@@ -61,3 +61,22 @@ with tempfile.TemporaryDirectory() as td:
         assert len(r4['inventario_delta']['ausentes'])==1 and r4['pares_medidos']==3
     finally:ra.candidatos=orig
 print('Busca exaustiva, prioridade, retomada, pausa e inventário: OK')
+
+# Segunda passagem independente no cache, sem promover confirmação física.
+with tempfile.TemporaryDirectory() as td:
+    p=Path(td)
+    for i in range(2):assert cv2.imwrite(str(p/f'{i}.png'),pagina(i+100))
+    orig,med,inv=ra.candidatos,ra.medir,ra.medir_inverso
+    ra.candidatos=lambda *a:[(0,1)]
+    ra.medir=lambda *a:dict(estado='insuficiente')
+    ra.medir_inverso=lambda *a:dict(estado='vista_equivalente',metodo='sift_direcao_inversa',cobertura_a=.9,cobertura_b=.9)
+    try:
+        r=ra.reconciliar(p,exaustiva=True)
+        assert r['alternativa_inversa']['recuperados']==1 and r['alternativa_inversa']['novos']==1 and r['grupos_candidatos']==1,r
+        assert r['faces_confirmadas']==0 and r['pares_medidos']==1
+        r2=ra.reconciliar(p,exaustiva=True)
+        assert r2['alternativa_inversa']['retomados']==1 and r2['pares_retomados']==1,r2
+        ra.medir_inverso=inv;ra.medir=lambda *a:dict(estado='detalhe_candidato',cobertura_a=.2,cobertura_b=.9)
+        t=ra.medir_inverso(None,None);assert t['cobertura_a']==.9 and t['cobertura_b']==.2
+    finally:ra.candidatos,ra.medir,ra.medir_inverso=orig,med,inv
+print('Segunda passagem direcional: seleção, cache e orientação OK')
