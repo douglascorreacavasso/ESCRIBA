@@ -1,3 +1,6 @@
+## Recuperação do acervo oficial
+- A homologação 2.4.10 passou testes e compilação, mas foi bloqueada pelo manifesto: 871/943 quadros. Recuperados os 72 blobs originais da revisão 52115fed, sem modificar os outros quadros, nem enfraquecer o teste de completude. Nova homologação necessária.
+
 # ESCRIBA 2.4.10 — leitura experimental (homologação pendente)
 - Cenário alternativo de variantes, revisão de propostas gráficas e tentativa explícita de substituição provisória sem modificar corpus revisado. Comparação de continuidade e resultados do motor separados; zero traduções confirmadas. Testes acrescentados. Consulte auditoria no laboratório linguístico.
 
