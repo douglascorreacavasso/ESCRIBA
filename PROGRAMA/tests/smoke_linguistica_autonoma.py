@@ -183,3 +183,26 @@ prior['variantes_caligraficas']['propostas'].append(dict(v,grupo_candidato='C'))
 assert cenarios(cc,prior)['linhas'][0]['tokens']==cc['linhas'][0]['tokens']
 assert investigar(cc,prior,[],lambda:True)['estado']=='pausado'
 print('Leitura alternativa, conflitos, lacunas e isolamento: OK')
+
+# Livro digital: traços reais, posição, rejeição de branco, cache, exportação e pausa.
+from escriba.livro_digital import gerar as gerar_livro, rastrear, ARQUIVO
+import cv2,numpy as np,zipfile
+with tempfile.TemporaryDirectory() as td:
+    base=Path(td);out=base/'_ESCRIBA_RETROATIVO';out.mkdir()
+    im=np.full((120,200,3),255,np.uint8);cv2.line(im,(40,32),(40,75),(0,0,0),4);cv2.line(im,(40,75),(65,75),(0,0,0),4)
+    path=base/'a.png';cv2.imwrite(str(path),im);h=hashlib.sha256(path.read_bytes()).hexdigest()
+    ref=dict(sha256=h,arquivo='a.png');g=dict(id='F',referencia=ref,vistas=[ref],detalhes=[],rotulos_candidatos=[])
+    rr={'grupos':[g]};cc={'linhas':[dict(id='L',face_candidata='F',captura='1:'+h+':imagem',tokens=['A',None,None],caixas=[[.1,.15,.45,.8],[.55,.2,.9,.8],None])]}
+    x=gerar_livro(base,out,rr,cc);assert x['regioes']==2 and x['vetorizados']==1,x
+    y=gerar_livro(base,out,rr,cc);assert y['retomadas']==1 and y['vetorizados']==1,y
+    with zipfile.ZipFile(out/ARQUIVO) as z:
+        idx=json.loads(z.read('INDICE.json'));p=idx['paginas'][0];m=json.loads(z.read(p['dados']));s=z.read(p['svg']).decode()
+        assert m['simbolos'][0]['pixels']==[20,18,90,96] and m['simbolos'][0]['grupo']=='A'
+        assert m['simbolos'][1]['estado']=='contraste_insuficiente' and s.count('<path ')==1 and 'translate(20 18)' in s
+        assert z.testzip() is None
+    assert gerar_livro(base,out,rr,cc,lambda:True)['estado']=='pausado' and (out/ARQUIVO).is_file()
+    (out/'RECONCILIACAO_FACES.json').write_text(json.dumps(rr),encoding='utf8')
+    assert LivroPesquisado(base).imagem_digital(0).size==(200,120)
+    dst=base/'externo';dst.mkdir();dest=exportar(base,dst);assert (dest/ARQUIVO).is_file()
+    assert rastrear(np.full((20,20),255,np.uint8))[1] is None
+print('Livro digital, origem, posição, rejeições, cache e exportação: OK')

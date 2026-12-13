@@ -1,3 +1,6 @@
+## Livro digital posicional e rastreio
+- Geração SVG/PNG/JSON por face candidata, fundo azul com respingos decorativos, desenho automático por máscara consensual, coordenadas e origem verificadas, índice de cobertura distinto de tradução. Exportação e camada nativa integradas, retomada por face e testes. Ainda sem homologação desta alteração nem medição no manuscrito.
+
 ## Recuperação do acervo oficial
 - A homologação 2.4.10 passou testes e compilação, mas foi bloqueada pelo manifesto: 871/943 quadros. Recuperados os 72 blobs originais da revisão 52115fed, sem modificar os outros quadros, nem enfraquecer o teste de completude. Nova homologação necessária.
 

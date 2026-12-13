@@ -186,7 +186,7 @@ class App(tk.Tk):
         b=self.ids[self.books.curselection()[0]]
         if b=='@acervo':
             self.modo_auto=True;self.b=None;self.p=None;self.g=None;self.face_auto=None
-            self.stage.configure(values=['original','caixas']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2);self.revisao_auto.pack(fill='x',before=self.canvas)
+            self.stage.configure(values=['original','caixas','livro digital']);self.stage.set('caixas');self.vistas_auto.pack(side='left',padx=2);self.revisao_auto.pack(fill='x',before=self.canvas)
             self.pages.delete(0,'end');self.groups.delete(0,'end');self.members.delete(0,'end');self.canvas.delete('all')
             for i in range(len(self.pesquisado.faces)):self.pages.insert('end',self.pesquisado.nome(i))
             self.status.configure(text=f'Acervo automático • {self.pesquisado.total_grupos} grupos candidatos + {len(self.pesquisado.pendentes)} detalhes sem referência / {self.pesquisado.esperadas} faces esperadas • {self.pesquisado.confirmadas} confirmadas')
@@ -359,9 +359,11 @@ class App(tk.Tk):
     def preview(self):
         if self.modo_auto and self.face_auto is not None:
             try:
-                im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',(int(850*self.zoom),int(1400*self.zoom)),vista=max(0,self.vistas_auto.current()))
+                tamanho=(int(850*self.zoom),int(1400*self.zoom))
+                if self.stage.get()=='livro digital':im=self.pesquisado.imagem_digital(self.face_auto,tamanho)
+                else:im=self.pesquisado.imagem(self.face_auto,self.stage.get()!='original',tamanho,vista=max(0,self.vistas_auto.current()))
                 self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height));self.destacar_inscricao()
-            except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e))
+            except (OSError,ValueError,KeyError) as e:self.status.configure(text=str(e));self.canvas.delete('all')
             return
         if not self.p:return
         path=self.lab.base/self.b/self.p/(self.stage.get()+'.png')

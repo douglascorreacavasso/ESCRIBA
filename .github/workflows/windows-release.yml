@@ -142,6 +142,7 @@ jobs:
           if (!$r.texto_prioritario.correlacao_retomada) { $r.texto_prioritario | ConvertTo-Json -Depth 6; throw 'Correlação prioritária não reaproveitada' }
           if ($null -eq $r.linguistica.cobertura.componentes_sem_grupo -or $null -eq $r.linguistica.cobertura.quebras_espaciais) {throw 'Cobertura linguística incompleta'}
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
+          if ($null -eq $r.livro_digital.vetorizados -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\\LIVRO_DIGITAL.zip'))) {throw 'Livro digital ausente'}
           if ($null -eq $r.linguistica.leitura_experimental.base -or $r.linguistica.leitura_experimental.traducoes_confirmadas -ne 0) {throw 'Leitura experimental ausente ou promovida indevidamente'}
           if ($null -eq $r.linguistica.semantica) {throw 'Indicadores semânticos ausentes'}
           if (!$r.linguistica.etapas.segmentacao) {throw 'Etapa de segmentação concorrente não registrada'}

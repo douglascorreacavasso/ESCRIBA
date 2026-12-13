@@ -11,6 +11,7 @@ from escriba.correlacao_textual import executar as aprofundar
 from escriba.texto_prioritario import executar as priorizar
 from escriba.linguistica_autonoma import executar as linguistica
 from escriba.exportacao import exportar,repositorio
+from escriba.livro_digital import gerar as gerar_livro_digital
 import os
 
 def base_padrao():
@@ -56,6 +57,7 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
 def fase_textos(base,out,z,cancelar,progresso):
     progresso('Etapa 4/5 — aprofundamento textual seletivo com checkpoints')
     z.pop('linguistica',None)
+    z.pop('livro_digital',None)
     z.pop('texto_prioritario',None)
     pronto=False
     try:
@@ -79,6 +81,7 @@ def fase_textos(base,out,z,cancelar,progresso):
 
 def fase_linguistica(base,out,z,cancelar,progresso):
     progresso('Etapa 5/5 — laboratório linguístico autônomo')
+    r={}
     try:
         r=linguistica(base,out,cancelar,progresso)
         z['linguistica']={k:v for k,v in r.items() if k!='etapas'}
@@ -94,6 +97,16 @@ def fase_linguistica(base,out,z,cancelar,progresso):
     except Exception as e:
         z['erros'].append({'fase':'linguistica','motivo':str(e)})
         z['estado']='fila_esgotada_com_pendencias'
+    if not cancelar() and r.get('estado') in ('fila_linguistica_esgotada','fila_linguistica_com_pendencias'):
+        try:
+            progresso('Livro digital — reconstruindo formas nas coordenadas originais')
+            rr=json.loads((out/'RECONCILIACAO_FACES.json').read_text(encoding='utf8'))
+            c=json.loads((out/'CORPUS_PROVISORIO.json').read_text(encoding='utf8'))
+            z['livro_digital']=gerar_livro_digital(base,out,rr,c,cancelar,progresso)
+            if z['livro_digital'].get('erros'):z['estado']='fila_esgotada_com_pendencias'
+        except Exception as e:
+            z['erros'].append({'fase':'livro_digital','motivo':str(e)})
+            z['estado']='fila_esgotada_com_pendencias'
     if cancelar():z['estado']='pausado'
 
 def abrir(parent=None, pasta=None):
@@ -205,7 +218,7 @@ def abrir(parent=None, pasta=None):
                         lock.execute('BEGIN IMMEDIATE')
                         z=json.loads((out/'RELATORIO.json').read_text(encoding='utf8'))
                         # Elimina somente erros de fases que serão executadas novamente.
-                        z['erros']=[e for e in z.get('erros',[]) if e.get('fase') not in ('correlacao_textual','texto_prioritario','linguistica')]
+                        z['erros']=[e for e in z.get('erros',[]) if e.get('fase') not in ('correlacao_textual','texto_prioritario','linguistica','livro_digital')]
                         if not z.get('reconciliacao') or not z.get('capturas'):
                             raise ValueError('Pré-análise incompleta. Use Iniciar / continuar análise primeiro.')
                         z['estado']='fila_esgotada_com_pendencias' if z['erros'] or z.get('estados_capturas',{}).get('erro') or z.get('estados_grafos',{}).get('erro') or z.get('estados_grafos',{}).get('aguarda_evidencia') else 'fila_automatica_esgotada'

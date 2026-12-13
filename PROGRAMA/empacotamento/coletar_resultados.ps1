@@ -48,7 +48,7 @@ if ($OrigemExtra) {$roots+=@{id='ORIGEM_EXTRA';path=$OrigemExtra}}
 $seen=@{}
 $records=New-Object 'System.Collections.Generic.List[object]'
 $warnings=New-Object 'System.Collections.Generic.List[string]'
-$researchExt=@('.json','.jsonl','.csv','.tsv','.txt','.md','.sqlite','.sqlite3','.db','.npz','.npy','.png','.jpg','.jpeg','.webp','.bin')
+$researchExt=@('.json','.jsonl','.csv','.tsv','.txt','.md','.sqlite','.sqlite3','.db','.npz','.npy','.png','.jpg','.jpeg','.webp','.bin','.svg','.zip')
 function Copy-Research($file,$rel,$label) {
     if ($file.Name -match '\.lock\.sqlite3$|\.tmp$|\.sqlite3-shm$|\.sqlite3-wal$') {return}
     if ($file.Extension.ToLowerInvariant() -notin $researchExt) {return}
