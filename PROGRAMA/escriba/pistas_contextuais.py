@@ -102,6 +102,7 @@ def investigar(c,rr,pistas=TEMAS,cancelar=lambda:False):
         candidatos=sum(len(t['candidatos']) for t in resultados),traducoes_confirmadas=0)
 
 def executar(base,out,rr,c,prior,novas,cancelar=lambda:False,progresso=lambda s:None):
+    if cancelar():return dict(estado='pausado')
     base=Path(base);out=Path(out);dest=out/NOME
     arq=base/'ANCORAS_SEMANTICAS.json';anc=[];erro=None
     if arq.is_file():

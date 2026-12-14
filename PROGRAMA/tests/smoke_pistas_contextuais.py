@@ -27,5 +27,5 @@ with tempfile.TemporaryDirectory() as td:
     assert a['traducoes_confirmadas']==0 and not a['retomada']
     assert executar(p,p,rr,c,prior,[])['retomada']
     assert json.dumps(c,sort_keys=True)==old
-    assert executar(p,p,rr,c,prior,[],lambda:True)['estado']=='pausado' or (p/'PISTAS_CONTEXTUAIS.json').is_file()
+    assert executar(p,p,rr,c,prior,[],lambda:True)['estado']=='pausado'
 print('Pistas contextuais: rótulos ausentes, ambíguos, lacunas, contraste e cache OK')
