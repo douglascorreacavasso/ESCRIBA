@@ -556,7 +556,7 @@ def principal():
             w=app._investigador
             assert w.winfo_exists() and 'Investigação automática' in w.title()
             assert w.btn_iniciar.winfo_exists() and w.btn_preparar.winfo_exists()
-            assert w.btn_aprofundar.winfo_ismapped() and w.btn_exportar.winfo_ismapped()
+            assert w.btn_aprofundar.winfo_ismapped() and w.btn_exportar.winfo_ismapped(), 'Rodapé de ações oculto após abrir investigação'
             assert app.state()=='withdrawn' and w.winfo_viewable()
             w2=app.retroativo();app.update()
             assert app._investigador is w

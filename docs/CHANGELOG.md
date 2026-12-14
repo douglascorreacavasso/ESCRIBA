@@ -1,3 +1,6 @@
+## 2.4.13 — correção de layout e recuperação multivista
+- Logs da 2.4.12 localizaram falha no teste de visibilidade do rodapé de ações após carregar acervo. Rodapé fixo e resumo linguístico com altura limitada; 2.4.13 anterior também falhou na abertura. Nova homologação mantém asserções e amplia diagnóstico. Recuperação de regiões recusadas por duas vistas candidatas alinhadas, máscara consensual e cache separado, exportação sem alterar corpus ou livro. Testes sintéticos acrescentados; ganhos no manuscrito ainda não medidos.
+
 # ESCRIBA 2.4.13 — evidências de execução (homologação pendente)
 - Diário por sessão, capturas opcionais da janela própria no Windows no início, etapas, intervalos de cinco minutos e final, limite de 120 tentativas, registro de falhas sem simular prints, arquivo ZIP e índice de hashes exportados. Histórico local preservado. Atualização testada pela última versão estável disponível no início desta alteração (2.4.11). Testes sintéticos acrescentados; captura real em Windows ainda não verificada.
 

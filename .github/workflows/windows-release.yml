@@ -27,6 +27,7 @@ jobs:
             if ($errors.Count) {throw ($errors | Out-String)}
           }
           python -m compileall -q PROGRAMA
+          python PROGRAMA/tests/smoke_multivista.py
           python PROGRAMA/tests/smoke_evidencias_execucao.py
           python PROGRAMA/tests/smoke_reconciliacao.py
           python PROGRAMA/tests/smoke_correlacao.py
@@ -109,7 +110,11 @@ jobs:
           $env:ESCRIBA_DADOS=Join-Path $env:RUNNER_TEMP 'escriba-dados-teste'
           $report=Join-Path $env:RUNNER_TEMP 'escriba-ui.json'
           $p=Start-Process $exe -ArgumentList @('--self-test-ui',('"'+$report+'"')) -Wait -PassThru
-          if ($p.ExitCode -ne 0 -or !(Test-Path $report)) {throw 'Falha na abertura do aplicativo ou no botão'}
+          if ($p.ExitCode -ne 0 -or !(Test-Path $report)) {
+            $debug=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\escriba.log'
+            if (Test-Path $debug) {Get-Content -Tail 100 $debug | Write-Host}
+            throw 'Falha na abertura do aplicativo ou no botão'
+          }
           Get-Content $report
           $ui=Get-Content $report -Raw | ConvertFrom-Json
           if (!$ui.botao_visivel -or !$ui.investigador_aberto -or !$ui.iniciar -or !$ui.preparar -or !$ui.principal_oculta -or !$ui.retorno_botao -or !$ui.retorno_x -or !$ui.sem_duplicacao -or !$ui.navegacao_biblioteca -or !$ui.exportar_visivel -or !$ui.aprofundar_visivel) {throw 'Interface incompleta'}
@@ -143,6 +148,7 @@ jobs:
           if (!$r.texto_prioritario.correlacao_retomada) { $r.texto_prioritario | ConvertTo-Json -Depth 6; throw 'Correlação prioritária não reaproveitada' }
           if ($null -eq $r.linguistica.cobertura.componentes_sem_grupo -or $null -eq $r.linguistica.cobertura.quebras_espaciais) {throw 'Cobertura linguística incompleta'}
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
+          if ($null -eq $r.multivista.regioes_recuperadas -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\RECUPERACAO_MULTIVISTA.zip'))) {throw 'Recuperação multivista ausente'}
           if ($null -eq $r.livro_digital.catalogo.ocorrencias -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\CATALOGO_SIMBOLOS.json'))) {throw 'Catálogo de símbolos ausente'}
           if ($null -eq $r.livro_digital.vetorizados -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\\LIVRO_DIGITAL.zip'))) {throw 'Livro digital ausente'}
           if ($null -eq $r.linguistica.leitura_experimental.base -or $r.linguistica.leitura_experimental.traducoes_confirmadas -ne 0) {throw 'Leitura experimental ausente ou promovida indevidamente'}

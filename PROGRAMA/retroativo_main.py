@@ -13,6 +13,7 @@ from escriba.linguistica_autonoma import executar as linguistica
 from escriba.exportacao import exportar,repositorio
 from escriba.livro_digital import gerar as gerar_livro_digital
 from escriba.evidencias_execucao import Sessao,janela
+from escriba.multivista import executar as recuperar_multivista
 import os
 
 def base_padrao():
@@ -62,6 +63,7 @@ def fase_textos(base,out,z,cancelar,progresso):
     progresso('Etapa 4/5 — aprofundamento textual seletivo com checkpoints')
     z.pop('linguistica',None)
     z.pop('livro_digital',None)
+    z.pop('multivista',None)
     z.pop('texto_prioritario',None)
     pronto=False
     try:
@@ -108,6 +110,10 @@ def fase_linguistica(base,out,z,cancelar,progresso):
             c=json.loads((out/'CORPUS_PROVISORIO.json').read_text(encoding='utf8'))
             z['livro_digital']=gerar_livro_digital(base,out,rr,c,cancelar,progresso)
             if z['livro_digital'].get('erros'):z['estado']='fila_esgotada_com_pendencias'
+            elif not cancelar() and z['livro_digital'].get('estado')!='pausado':
+                progresso('Multivista — recuperando traços com duas fotografias de apoio')
+                z['multivista']=recuperar_multivista(base,out,rr,cancelar,progresso)
+                if z['multivista'].get('erros'):z['estado']='fila_esgotada_com_pendencias'
         except Exception as e:
             z['erros'].append({'fase':'livro_digital','motivo':str(e)})
             z['estado']='fila_esgotada_com_pendencias'
@@ -129,7 +135,8 @@ def abrir(parent=None, pasta=None):
     ttk.Label(mast,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
     ttk.Label(mast,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
     tk.Frame(w,bg=GOLD,height=3).pack(fill='x')
-    box=ttk.Frame(w,padding=16);box.pack(fill='both',expand=True)
+    footer=ttk.Frame(w,padding=(16,4));footer.pack(side='bottom',fill='x')
+    box=ttk.Frame(w,padding=12);box.pack(fill='both',expand=True)
     ttk.Label(box,text='01  Fonte de investigação',style='Section.TLabel').pack(anchor='w')
     ttk.Label(box,text='O acervo existente é localizado automaticamente. Se estiver ausente, use Preparar acervo.\nAs fontes são preservadas. Cada captura tem checkpoint local.').pack(anchor='w',pady=10)
     row=ttk.Frame(box);row.pack(fill='x');ent=ttk.Entry(row,textvariable=origem);ent.pack(side='left',fill='x',expand=True)
@@ -158,7 +165,11 @@ def abrir(parent=None, pasta=None):
         ttk.Label(card,textvariable=v,style='Metric.TLabel').pack(anchor='w')
         ttk.Label(card,text=label,style='Card.TLabel').pack(anchor='w')
     resumo_ling=tk.StringVar(master=w,value='Linguística: aguardando resultados')
-    ttk.Label(box,textvariable=resumo_ling,style='Muted.TLabel',wraplength=950).pack(anchor='w',pady=(4,0))
+    painel_ling=tk.Text(box,height=4,wrap='word',state='disabled',font=('Segoe UI',9),relief='flat')
+    painel_ling.pack(fill='x',pady=(4,0))
+    def mostrar_resumo(*args):
+        painel_ling.configure(state='normal');painel_ling.delete('1.0','end');painel_ling.insert('1.0',resumo_ling.get());painel_ling.configure(state='disabled')
+    resumo_ling.trace_add('write',mostrar_resumo);mostrar_resumo()
     def atualizar_metricas(v):
         rec=v.get('reconciliacao',{});corr=v.get('texto_prioritario') or v.get('correlacao_textual',{})
         for label,valor in [('Capturas',v.get('capturas')),('Faces candidatas',rec.get('grupos_candidatos')),('Grupos gráficos',corr.get('grupos_graficos')),('Sequências',corr.get('sequencias_recorrentes'))]:
@@ -192,7 +203,7 @@ def abrir(parent=None, pasta=None):
         if s:
             try:
                 capturar_evidencia(estado,True,True)
-                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
+                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','multivista','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
                 if isinstance(v,dict):
                     l=v.get('linguistica',{});campos['linguistica']={k:l[k] for k in ('estado','cobertura','leitura_experimental','semantica') if k in l}
                 s.concluir(estado,campos)
@@ -359,14 +370,14 @@ def abrir(parent=None, pasta=None):
         except Empty:pass
         if st['rodando']:capturar_evidencia('periodica')
         w.after(150,poll)
-    actions=ttk.Frame(box);actions.pack(fill='x',pady=10)
+    actions=ttk.Frame(footer);actions.pack(fill='x',pady=(2,4))
     start=ttk.Button(actions,text='Iniciar / continuar análise',style='Continuar.TButton',command=iniciar);start.pack(side='left')
     prep=ttk.Button(actions,text='Preparar acervo de fotos/vídeos',command=preparar);prep.pack(side='left',padx=8)
     w.btn_iniciar=start;w.btn_preparar=prep
     pause=ttk.Button(actions,text='Pausar',command=pausar,state='disabled');pause.pack(side='left',padx=8)
     voltar=ttk.Button(actions,text='Voltar ao laboratório' if parent is not None else 'Fechar',command=fechar);voltar.pack(side='right')
     w.btn_voltar=voltar
-    extras=ttk.Frame(box);extras.pack(fill='x',pady=4)
+    extras=ttk.Frame(footer);extras.pack(fill='x',pady=(0,2))
     deep=ttk.Button(extras,text='Continuar pesquisa linguística',command=lambda:iniciar(True));deep.pack(side='left')
     ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
     exp=ttk.Button(extras,text='Exportar resultados',command=exportar_resultados);exp.pack(side='left')
