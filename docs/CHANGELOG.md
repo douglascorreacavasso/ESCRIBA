@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.15 — pistas contextuais (homologação pendente)
+- 2.4.14 publicada após aprovação (run 49210265697). Pistas temáticas explícitas, inventário de rótulos ausentes/ambíguos, contraste de padrões gráficos de 1 a 4 unidades com outras faces e reavaliação de âncoras localizadas nos cenários base e alternativo. Nenhum significado atribuído por tema. Cache e exportação separados, testes sintéticos e de instalação acrescentados.
+
 # ESCRIBA 2.4.14 — leitura multivista (homologação pendente)
 - Versão 2.4.13 homologada e publicada (run 49202934535). A nova etapa valida máscaras recuperadas, extrai assinatura compatível, procura grupos por dois apoios, mantém conflitos abertos e compara cenários linguísticos com checkpoints. Não altera corpus, não confirma traduções. Testes sintéticos e regressão instalada adicionados.
 
