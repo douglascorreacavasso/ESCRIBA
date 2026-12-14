@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.21 — componentes gráficos reutilizados (homologação pendente)
+- 2.4.20 homologada e publicada (49367893402). As duas execuções 2.4.19 falharam apenas na publicação (HTTP 403); não são releases estáveis. Novo motor de partes em esqueletos: separação por junções, filtro de retas e fragmentos curtos/dominantes, comparação por geometria e dois apoios diretos de outras faces candidatas. Relatório integrado e testes sintéticos. Nenhuma tradução confirmada.
+
 ## 2.4.20 — estruturas internas (homologação pendente)
 - Descritores de esqueleto por afinamento Zhang-Suen, extremidades, junções e orientações. Comparação interna de símbolos sem família entre faces candidatas distintas, mesmo sem referências externas; não altera agrupamentos. Mantém os critérios anteriores da comparação externa e acrescenta concordância estrutural. Testes sintéticos adicionais. Versão separada para evitar sobrescrever a release 2.4.19. Atualização testada pelo workflow a partir da 2.4.18, última release estável na criação desta revisão.
 

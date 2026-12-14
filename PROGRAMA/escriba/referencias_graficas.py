@@ -6,8 +6,9 @@ import cv2,numpy as np
 from .livro_digital import fonte,rastrear,digest,canon,ARQUIVO,CATALOGO
 from .retroativo import gravar
 from .estrutura_glifos import estruturar,descrever,distancia,elegivel
+from .componentes_glifos import investigar as investigar_partes
 
-VERSAO=2
+VERSAO=3
 PASTA='REFERENCIAS_GRAFICAS'
 NOME='COMPARACAO_GRAFICA_EXTERNA.json'
 CAMPOS=('sistema','modo','rotulo','fonte','licenca','colecao')
@@ -182,12 +183,15 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
         if (i+1)%50==0:progresso(f'Estruturas internas: {i+1}/{len(entradas)} alvos')
     for a,q in entradas:
         if a['id'] in melhores:internos.append(dict(ocorrencia=a['id'],face_candidata=a['face_candidata'],sha256_fonte=a['sha256_fonte'],caixa=a['caixa'],candidatos=melhores[a['id']],confirmado=False,significado=None))
+    partes=investigar_partes(entradas,cancelar,progresso)
+    if partes is None or cancelar():return dict(estado='pausado')
     estados=Counter(r['estado'] for r in rows)
     d=dict(versao=VERSAO,chave=key,estado='aguarda_referencias' if not refs else 'executado_exploratorio' if rows else 'aguarda_recortes',
         referencias_validas=len(refs),registros_encontrados=total,referencias_fora_orcamento=max(0,total-MAX_REF),
         referencias=[m for m,_ in refs],erros_referencias=erros,recortes_recusados=recusas,
         alvos_elegiveis=n,alvos_selecionados=len(sel),comparados=len(rows) if refs else 0,estados=dict(estados),resultados=rows,
         estruturas_internas=dict(alvos=len(entradas),esqueletos=sum(q['estrutura'] is not None for _,q in entradas),pares_medidos=medidos,pares_candidatos=aceitos,hipoteses=internos),
+        componentes_reutilizados=partes,
         traducoes_confirmadas=0,fonemas_confirmados=0,
         aviso='Amostras e licenças declaradas pelo operador, não verificadas externamente. Dois critérios de semelhança de máscaras estáticas preservados; concordância estrutural adicional por esqueleto, orientações e junções. Não detectam ordem dos traços nem pronúncia. Referências podem ter distribuições desiguais. Sem classificação de idioma ou transferência de significado.')
     if cancelar():return dict(estado='pausado')
@@ -196,6 +200,7 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
 def resumo(d,reuso):
     return dict(estado=d['estado'],retomada=reuso,referencias_validas=d['referencias_validas'],
         comparados=d['comparados'],estados=d['estados'],estruturas_internas={k:v for k,v in d['estruturas_internas'].items() if k!='hipoteses'},
+        componentes_reutilizados={k:v for k,v in d['componentes_reutilizados'].items() if k!='hipoteses'},
         erros_referencias=len(d['erros_referencias']),
         recortes_recusados=len(d['recortes_recusados']),traducoes_confirmadas=0,fonemas_confirmados=0)
 

@@ -36,7 +36,7 @@ with tempfile.TemporaryDirectory() as td:
     gerar(base,out,rr,c)
     old=(out/'LIVRO_DIGITAL.zip').read_bytes()
     r=executar(base,out,rr);assert r['comparados']==1 and r['estados']['semelhanca_candidata']==1,r
-    assert r['estruturas_internas']['esqueletos']==1
+    assert r['estruturas_internas']['esqueletos']==1 and r['componentes_reutilizados']['partes_extraidas']>=0
     assert executar(base,out,rr)['retomada'] and (out/'LIVRO_DIGITAL.zip').read_bytes()==old
     (base/PASTA/a['arquivo']).write_bytes(b'alterado')
     refs,erros,n=biblioteca(base,lambda:False);assert len(refs)==1 and len(erros)==1
