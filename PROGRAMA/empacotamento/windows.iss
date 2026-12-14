@@ -1,5 +1,5 @@
 #define MyAppName "ESCRIBA"
-#define MyAppVersion "2.4.19"
+#define MyAppVersion "2.4.20"
 #define MyAppPublisher "Douglas Corrêa Cavasso"
 [Setup]
 AppId={{DD7F92D2-E375-482A-9B3D-085AC93AA2B7}
@@ -13,7 +13,7 @@ DisableProgramGroupPage=yes
 UsePreviousAppDir=yes
 UsePreviousTasks=yes
 AppMutex=ESCRIBA.Desktop.Main
-VersionInfoVersion=2.4.19.0
+VersionInfoVersion=2.4.20.0
 VersionInfoDescription=Instalador ESCRIBA
 VersionInfoCompany=Douglas Corrêa Cavasso
 OutputDir=..\dist\installer
@@ -79,7 +79,7 @@ begin
           Versao := Versao + StrToIntDef(Copy(S,1,P-1),0)*100;
           Delete(S,1,P);
           Versao := Versao + StrToIntDef(S,0);
-          Atual := 20419;
+          Atual := 20420;
           if Versao > Atual then begin
             MsgBox('Uma versao mais recente do ESCRIBA ja esta instalada. A instalacao antiga foi bloqueada para preservar o programa e os dados.',mbInformation,MB_OK);
             Result := False;
@@ -148,7 +148,7 @@ begin
     Resumo := 'versao={#MyAppVersion}' + #13#10 + 'modo='+Modo+#13#10+
       'arquivos_a_copiar='+IntToStr(ContagemCopiados)+#13#10+
       'arquivos_iguais='+IntToStr(ContagemIguais)+#13#10;
-    SaveStringToFile(AddBackslash(Pasta)+'instalacao-2.4.19.txt',Resumo,False);
+    SaveStringToFile(AddBackslash(Pasta)+'instalacao-2.4.20.txt',Resumo,False);
     Log(Resumo);
   end;
 end;

@@ -1,5 +1,5 @@
-## 2.4.19 — revisão de estruturas internas
-- Descritores de esqueleto por afinamento Zhang-Suen, extremidades, junções e orientações. Comparação interna de símbolos sem família entre faces candidatas distintas, mesmo sem referências externas; não altera agrupamentos. Mantém os critérios anteriores da comparação externa e acrescenta concordância estrutural. Testes sintéticos adicionais. Primeira homologação 2.4.19 ainda em andamento; esta revisão requer novo ciclo.
+## 2.4.20 — estruturas internas (homologação pendente)
+- Descritores de esqueleto por afinamento Zhang-Suen, extremidades, junções e orientações. Comparação interna de símbolos sem família entre faces candidatas distintas, mesmo sem referências externas; não altera agrupamentos. Mantém os critérios anteriores da comparação externa e acrescenta concordância estrutural. Testes sintéticos adicionais. Versão separada para evitar sobrescrever a release 2.4.19. Atualização testada pelo workflow a partir da 2.4.18, última release estável na criação desta revisão.
 
 # ESCRIBA 2.4.19 — referências gráficas externas (homologação pendente)
 - 2.4.18 homologada (run 49340182223). Importação local de recortes documentados e protegidos por SHA-256, pasta separada dos scanners, comparação de forma por Dice e distância simétrica de tinta, topologia descritiva, ambiguidades e exportação. Nenhuma referência histórica real incorporada nesta rodada; controles sintéticos não são acervo linguístico. Testes acrescentados.

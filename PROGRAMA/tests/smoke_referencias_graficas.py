@@ -44,4 +44,14 @@ with tempfile.TemporaryDirectory() as td:
     # Sem referências, a descrição interna ainda é feita.
     for f in (base/PASTA).glob('*.json'):f.unlink()
     r=executar(base,out,rr);assert r['estado']=='aguarda_referencias' and r['comparados']==0 and r['estruturas_internas']['esqueletos']==1,r
+    # Duas fontes distintas, um símbolo sem grupo, mesma estrutura estática.
+    g2=g.copy();g2[0,0]=254
+    assert cv2.imwrite(str(base/'pagina2.png'),g2)
+    sha2=hashlib.sha256((base/'pagina2.png').read_bytes()).hexdigest()
+    rr['grupos'].append(dict(id='F2',referencia=dict(arquivo='pagina2.png',sha256=sha2)))
+    c['linhas'].append(dict(id='L2',face_candidata='F2',captura='1:'+sha2+':imagem',tokens=[None],caixas=[[0,0,1,1]]))
+    gerar(base,out,rr,c)
+    r=executar(base,out,rr);assert r['estruturas_internas']['pares_medidos']==1 and r['estruturas_internas']['pares_candidatos']==1,r
+    d=json.loads((out/'COMPARACAO_GRAFICA_EXTERNA.json').read_text(encoding='utf8'))
+    assert len(d['estruturas_internas']['hipoteses'])==1 and d['estruturas_internas']['hipoteses'][0]['confirmado'] is False
 print('Referências gráficas: importação, SHA, comparação, isolamento e retomada OK')
