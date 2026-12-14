@@ -1,5 +1,6 @@
 """Testes sintéticos: família completa, cadeia rejeitada, bloqueio por grupo conhecido."""
 import sys,tempfile,json,sqlite3
+from contextlib import closing
 from pathlib import Path
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -20,8 +21,8 @@ assert not r['familias'] and r['recusas'].get('cadeia_ou_ambiguidade')==3,r
 assert familias([row(1,a)],[],lambda:True)['estado']=='pausado'
 with tempfile.TemporaryDirectory() as td:
     p=Path(td)
-    with sqlite3.connect(p/'checkpoint.sqlite3') as db:db.execute('CREATE TABLE tarefas(id TEXT PRIMARY KEY,resultado TEXT)')
-    with sqlite3.connect(p/'texto_prioritario.sqlite3') as db:db.execute('CREATE TABLE extracao(chave TEXT PRIMARY KEY,resultado TEXT)')
+    with closing(sqlite3.connect(p/'checkpoint.sqlite3')) as db,db:db.execute('CREATE TABLE tarefas(id TEXT PRIMARY KEY,resultado TEXT)')
+    with closing(sqlite3.connect(p/'texto_prioritario.sqlite3')) as db,db:db.execute('CREATE TABLE extracao(chave TEXT PRIMARY KEY,resultado TEXT)')
     c=dict(linhas=[]);prior=dict(grupos=[])
     r=executar(p,c,prior,[])
     assert r['familias_novas']==0 and r['rodadas_executadas']==2 and r['traducoes_confirmadas']==0

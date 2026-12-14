@@ -1,3 +1,6 @@
+## 2.4.17 — correção da homologação e gramática concorrente
+- Homologação anterior (49304947637) falhou no encerramento do teste sintético: conexões SQLite mantinham arquivos temporários abertos no Windows. Fechamento explícito com closing, sem suprimir erros. Quatro cenários de leitura comparados com partição fixa, exclusão de formas repetidas, raízes e afixos candidatos, 19 controles de ordem e cache por conteúdo. Novo teste e verificação instalada. Versão continua 2.4.17 porque a anterior não foi publicada.
+
 # ESCRIBA 2.4.17 — famílias gráficas experimentais (homologação pendente)
 - 2.4.16 homologada e publicada (run 49273922783). Duas rodadas seletivas: associação de descritores recuperados e descoberta de famílias sem associação anterior, mínimo três faces candidatas e ligação direta entre todos os membros. Rejeita cadeias e proximidade de grupos originais, cenário separado de leitura e segmentação, cache e exportação. Orçamento explícito de 6000 ocorrências; não é investigação infinita. Testes acrescentados; sem novos resultados reais.
 
