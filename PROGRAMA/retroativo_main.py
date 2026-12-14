@@ -19,6 +19,7 @@ from escriba.pistas_contextuais import executar as investigar_pistas
 from escriba.familias_experimentais import executar as investigar_familias
 from escriba.gramatica_concorrente import executar as comparar_gramatica
 from escriba.hipoteses_escrita import executar as testar_escrita
+from escriba.referencias_graficas import executar as comparar_referencias,abrir_importacao
 import os
 
 def base_padrao():
@@ -74,6 +75,7 @@ def fase_textos(base,out,z,cancelar,progresso):
     z.pop('familias_experimentais',None)
     z.pop('gramatica_concorrente',None)
     z.pop('hipoteses_escrita',None)
+    z.pop('referencias_graficas',None)
     z.pop('texto_prioritario',None)
     pronto=False
     try:
@@ -121,6 +123,13 @@ def fase_linguistica(base,out,z,cancelar,progresso):
             z['livro_digital']=gerar_livro_digital(base,out,rr,c,cancelar,progresso)
             if z['livro_digital'].get('erros'):z['estado']='fila_esgotada_com_pendencias'
             elif not cancelar() and z['livro_digital'].get('estado')!='pausado':
+                try:
+                    progresso('Referências gráficas — comparando recortes com amostras documentadas')
+                    z['referencias_graficas']=comparar_referencias(base,out,rr,cancelar,progresso)
+                    if z['referencias_graficas'].get('erros_referencias') or z['referencias_graficas'].get('recortes_recusados'):z['estado']='fila_esgotada_com_pendencias'
+                except Exception as e:
+                    z['erros'].append({'fase':'referencias_graficas','motivo':str(e)})
+                    z['estado']='fila_esgotada_com_pendencias'
                 progresso('Multivista — recuperando traços com duas fotografias de apoio')
                 z['multivista']=recuperar_multivista(base,out,rr,cancelar,progresso)
                 if z['multivista'].get('erros'):z['estado']='fila_esgotada_com_pendencias'
@@ -245,7 +254,7 @@ def abrir(parent=None, pasta=None):
         if s:
             try:
                 capturar_evidencia(estado,True,True)
-                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','multivista','leitura_multivista','pistas_contextuais','familias_experimentais','gramatica_concorrente','hipoteses_escrita','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
+                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','multivista','leitura_multivista','pistas_contextuais','familias_experimentais','gramatica_concorrente','hipoteses_escrita','referencias_graficas','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
                 if isinstance(v,dict):
                     l=v.get('linguistica',{});campos['linguistica']={k:l[k] for k in ('estado','cobertura','leitura_experimental','semantica') if k in l}
                 s.concluir(estado,campos)
@@ -297,7 +306,7 @@ def abrir(parent=None, pasta=None):
         try:st['evidencia']=Sessao(p/SAIDA,st['modo']+(' intensiva' if ex and not apenas_correlacao else ''),prints.get())
         except OSError as e:messagebox.showerror('ESCRIBA','Não foi possível criar o diário: '+str(e),parent=w);return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn,ref_btn):b.configure(state='disabled')
         pause.configure(state='normal');status.configure(text='Retomando pesquisa linguística…' if apenas_correlacao else 'Inventariando fontes…')
         capturar_evidencia('inicio',True)
         def run():
@@ -334,7 +343,7 @@ def abrir(parent=None, pasta=None):
             messagebox.showinfo('ESCRIBA','Já existe um acervo local preparado. Ele será reutilizado.',parent=w)
             origem.set(str(dst));return
         stop.clear();st['rodando']=True;bar.configure(mode='indeterminate',value=0);bar.start(15)
-        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='disabled')
+        for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn,ref_btn):b.configure(state='disabled')
         pause.configure(state='normal')
         def run():
             try:
@@ -375,7 +384,7 @@ def abrir(parent=None, pasta=None):
                 elif t=='erro':
                     registrar_status('Erro: '+str(v));finalizar_evidencia('erro')
                 st['rodando']=False;bar.stop();pause.configure(state='disabled')
-                for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn):b.configure(state='normal')
+                for b in (start,prep,ent,pick,spin,chk,busca,capturar,deep,exp,destino_btn,ref_btn):b.configure(state='normal')
                 if st['fechando']:w.destroy();return
                 if t=='preparado':
                     origem.set(v);status.configure(text='Acervo preparado. Iniciando análise…');iniciar();continue
@@ -423,6 +432,12 @@ def abrir(parent=None, pasta=None):
     deep=ttk.Button(extras,text='Continuar pesquisa linguística',command=lambda:iniciar(True));deep.pack(side='left')
     ttk.Button(extras,text='Abrir pasta de resultados',command=abrir_resultados).pack(side='left',padx=6)
     exp=ttk.Button(extras,text='Exportar resultados',command=exportar_resultados);exp.pack(side='left')
+    def importar_referencia():
+        try:
+            if not origem.get().strip():raise ValueError('Selecione o acervo primeiro')
+            abrir_importacao(w,Path(origem.get()).expanduser())
+        except Exception as e:messagebox.showerror('Referências gráficas',str(e),parent=w)
+    ref_btn=ttk.Button(extras,text='Importar referência gráfica',command=importar_referencia);ref_btn.pack(side='right')
     w.btn_exportar=exp;w.btn_aprofundar=deep
     ler_anterior()
     w.protocol('WM_DELETE_WINDOW',fechar)

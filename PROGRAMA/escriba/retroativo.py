@@ -31,7 +31,7 @@ def inventario(base):
     for raiz,dirs,files in os.walk(base,followlinks=False):
         p=Path(raiz)
         if p==base and (base/'PROCESSAR').is_dir():dirs[:]=[d for d in dirs if d in ('PROCESSAR','RESERVA')]
-        dirs[:]=sorted(d for d in dirs if d!=SAIDA and not d.startswith('.') and not d.endswith('.tmp') and not (p/d).is_symlink())
+        dirs[:]=sorted(d for d in dirs if d not in (SAIDA,'REFERENCIAS_GRAFICAS') and not d.startswith('.') and not d.endswith('.tmp') and not (p/d).is_symlink())
         interna=any(x.startswith('p_') and len(x)==66 for x in (base.name,*p.relative_to(base).parts))
         for n in sorted(files):
             f=p/n

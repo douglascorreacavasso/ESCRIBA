@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.19 — referências gráficas externas (homologação pendente)
+- 2.4.18 homologada (run 49340182223). Importação local de recortes documentados e protegidos por SHA-256, pasta separada dos scanners, comparação de forma por Dice e distância simétrica de tinta, topologia descritiva, ambiguidades e exportação. Nenhuma referência histórica real incorporada nesta rodada; controles sintéticos não são acervo linguístico. Testes acrescentados.
+
 # ESCRIBA 2.4.18 — hipóteses de escrita (homologação pendente)
 - 2.4.17 homologada e publicada (run 49331245468). Novo experimento de duas classes distribucionais por transições (max-cut aproximado, treino/reserva, 99 controles), comparação textual em quatro cenários e registro explícito de hipóteses visual/fonética ainda não testáveis. Nenhum som inferido. Cache, exportação e testes sintéticos acrescentados.
 

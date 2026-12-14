@@ -24,7 +24,7 @@ def fontes(base):
         if not root.is_dir():continue
         for p in sorted(root.rglob('*')):
             if not p.is_file() or p.is_symlink():continue
-            if any(x.startswith('.') or x.startswith('_ESCRIBA') for x in p.relative_to(base).parts):continue
+            if any(x.startswith('.') or x.startswith('_ESCRIBA') or x=='REFERENCIAS_GRAFICAS' for x in p.relative_to(base).parts):continue
             if p.suffix.lower() not in EXT and p.name!='original.bin' and not (p.parent.name=='fotografias' and p.suffix=='.bin'):continue
             if any(x.startswith('p_') and len(x)==66 for x in p.relative_to(base).parts) and p.name!='original.bin' and not (p.parent.name=='fotografias' and p.suffix=='.bin'):continue
             yield p
