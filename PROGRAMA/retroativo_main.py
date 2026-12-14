@@ -18,6 +18,7 @@ from escriba.leitura_multivista import executar as ler_multivista
 from escriba.pistas_contextuais import executar as investigar_pistas
 from escriba.familias_experimentais import executar as investigar_familias
 from escriba.gramatica_concorrente import executar as comparar_gramatica
+from escriba.hipoteses_escrita import executar as testar_escrita
 import os
 
 def base_padrao():
@@ -72,6 +73,7 @@ def fase_textos(base,out,z,cancelar,progresso):
     z.pop('pistas_contextuais',None)
     z.pop('familias_experimentais',None)
     z.pop('gramatica_concorrente',None)
+    z.pop('hipoteses_escrita',None)
     z.pop('texto_prioritario',None)
     pronto=False
     try:
@@ -143,6 +145,11 @@ def fase_linguistica(base,out,z,cancelar,progresso):
                                 try:z['gramatica_concorrente']=comparar_gramatica(out,c,prior,multi,fam,cancelar,progresso)
                                 except Exception as e:
                                     z['erros'].append({'fase':'gramatica_concorrente','motivo':str(e)})
+                                    z['estado']='fila_esgotada_com_pendencias'
+                            if not cancelar() and fam:
+                                try:z['hipoteses_escrita']=testar_escrita(base,out,c,prior,multi,fam,cancelar,progresso)
+                                except Exception as e:
+                                    z['erros'].append({'fase':'hipoteses_escrita','motivo':str(e)})
                                     z['estado']='fila_esgotada_com_pendencias'
                             if not cancelar():z['pistas_contextuais']=investigar_pistas(base,out,rr,c,prior,novas,cancelar,progresso)
                             if z.get('pistas_contextuais',{}).get('erro_ancoras'):z['estado']='fila_esgotada_com_pendencias'
@@ -238,7 +245,7 @@ def abrir(parent=None, pasta=None):
         if s:
             try:
                 capturar_evidencia(estado,True,True)
-                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','multivista','leitura_multivista','pistas_contextuais','familias_experimentais','gramatica_concorrente','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
+                campos={k:v[k] for k in ('capturas','retomadas','reconciliacao','livro_digital','multivista','leitura_multivista','pistas_contextuais','familias_experimentais','gramatica_concorrente','hipoteses_escrita','novas_traducoes_confirmadas') if k in v} if isinstance(v,dict) else {}
                 if isinstance(v,dict):
                     l=v.get('linguistica',{});campos['linguistica']={k:l[k] for k in ('estado','cobertura','leitura_experimental','semantica') if k in l}
                 s.concluir(estado,campos)

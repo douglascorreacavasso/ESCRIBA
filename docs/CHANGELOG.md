@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.18 — hipóteses de escrita (homologação pendente)
+- 2.4.17 homologada e publicada (run 49331245468). Novo experimento de duas classes distribucionais por transições (max-cut aproximado, treino/reserva, 99 controles), comparação textual em quatro cenários e registro explícito de hipóteses visual/fonética ainda não testáveis. Nenhum som inferido. Cache, exportação e testes sintéticos acrescentados.
+
 ## 2.4.17 — correção da homologação e gramática concorrente
 - Homologação anterior (49304947637) falhou no encerramento do teste sintético: conexões SQLite mantinham arquivos temporários abertos no Windows. Fechamento explícito com closing, sem suprimir erros. Quatro cenários de leitura comparados com partição fixa, exclusão de formas repetidas, raízes e afixos candidatos, 19 controles de ordem e cache por conteúdo. Novo teste e verificação instalada. Versão continua 2.4.17 porque a anterior não foi publicada.
 
