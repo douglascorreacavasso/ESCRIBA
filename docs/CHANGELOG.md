@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.17 — famílias gráficas experimentais (homologação pendente)
+- 2.4.16 homologada e publicada (run 49273922783). Duas rodadas seletivas: associação de descritores recuperados e descoberta de famílias sem associação anterior, mínimo três faces candidatas e ligação direta entre todos os membros. Rejeita cadeias e proximidade de grupos originais, cenário separado de leitura e segmentação, cache e exportação. Orçamento explícito de 6000 ocorrências; não é investigação infinita. Testes acrescentados; sem novos resultados reais.
+
 # ESCRIBA 2.4.16 — terceira passagem ORB (homologação pendente)
 - 2.4.15 homologada e publicada (run 49229641223); correção posterior de cancelamento incluída nesta versão. Busca intensiva ganha descritores ORB independentes do SIFT e miniaturas em quatro orientações para capturas sem vínculos. Correspondências recíprocas, homografia, distribuição espacial e concordância de tinta rigorosas; apenas equivalência candidata de vistas. Cache separado, controles sintéticos e indicadores. Não forçar 200 faces.
 

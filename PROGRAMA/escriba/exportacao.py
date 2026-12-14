@@ -4,7 +4,7 @@ from pathlib import Path
 from .runtime_paths import clones,preferencias
 from .retroativo import SAIDA,gravar
 
-NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json','LIVRO_DIGITAL.json','LIVRO_DIGITAL.zip','CATALOGO_SIMBOLOS.json','EVIDENCIAS_EXECUCAO.json','EVIDENCIAS_EXECUCAO.zip','RECUPERACAO_MULTIVISTA.json','RECUPERACAO_MULTIVISTA.zip','LEITURA_MULTIVISTA.json','PISTAS_CONTEXTUAIS.json')
+NOMES=('RELATORIO.json','RECONCILIACAO_FACES.json','capturas.json','recorrencias.json','grafos.json','CORRELACOES_TEXTUAIS.json','TEXTOS_PRIORITARIOS.json','CORPUS_PROVISORIO.json','RELATORIO_LINGUISTICO.json','LIVRO_DIGITAL.json','LIVRO_DIGITAL.zip','CATALOGO_SIMBOLOS.json','EVIDENCIAS_EXECUCAO.json','EVIDENCIAS_EXECUCAO.zip','RECUPERACAO_MULTIVISTA.json','RECUPERACAO_MULTIVISTA.zip','LEITURA_MULTIVISTA.json','PISTAS_CONTEXTUAIS.json','FAMILIAS_EXPERIMENTAIS.json')
 def repositorio():
     escolhido=preferencias().get('destino')
     if escolhido:return Path(escolhido) if Path(escolhido).is_dir() else None
