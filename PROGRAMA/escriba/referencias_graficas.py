@@ -5,8 +5,9 @@ from collections import Counter,defaultdict
 import cv2,numpy as np
 from .livro_digital import fonte,rastrear,digest,canon,ARQUIVO,CATALOGO
 from .retroativo import gravar
+from .estrutura_glifos import estruturar,descrever,distancia,elegivel
 
-VERSAO=1
+VERSAO=2
 PASTA='REFERENCIAS_GRAFICAS'
 NOME='COMPARACAO_GRAFICA_EXTERNA.json'
 CAMPOS=('sistema','modo','rotulo','fonte','licenca','colecao')
@@ -63,7 +64,7 @@ def forma(m):
     _,hier=cv2.findContours(z,cv2.RETR_CCOMP,cv2.CHAIN_APPROX_SIMPLE)
     holes=int(sum(v[3]>=0 for v in hier[0])) if hier is not None else 0
     return dict(mask=z,dist=cv2.distanceTransform(1-z,cv2.DIST_L2,5)/44.,
-        componentes=int(cv2.connectedComponents(z)[0]-1),lacunas=holes,proporcao=round(w/h,5))
+        componentes=int(cv2.connectedComponents(z)[0]-1),lacunas=holes,proporcao=round(w/h,5),estrutura=estruturar(z))
 
 def biblioteca(base,cancelar):
     root=Path(base).resolve()/PASTA;rows=[];erros=[];vistos={};bloqueados=set()
@@ -97,7 +98,9 @@ def comparar(q,refs):
         dice=2*int((a&b).sum())/(na+nb)
         chamfer=(float(r['dist'][a].mean())+float(q['dist'][b].mean()))/2
         if dice<.72 or chamfer>.035:continue
+        estrut=distancia(q['estrutura'],r['estrutura'])
         rows.append(dict(referencia=meta,dice=round(dice,6),distancia_contornos=round(chamfer,6),
+            estrutura=estrut,concordancia_estrutural=elegivel(estrut),
             diferenca_componentes=abs(q['componentes']-r['componentes']),
             diferenca_lacunas=abs(q['lacunas']-r['lacunas']),confirmado=False,significado=None))
     rows.sort(key=lambda r:(-r['dice'],r['distancia_contornos'],r['referencia']['sha256']))
@@ -128,7 +131,7 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
     # Só reextrair a máscara original, nunca o fundo decorativo do livro.
     by=defaultdict(list)
     for r in sel:by[r['face_candidata']].append(r)
-    if refs:
+    if sel:
         for f,rs in sorted(by.items()):
             if cancelar():return dict(estado='pausado')
             try:
@@ -155,24 +158,45 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
         except (OSError,ValueError):pass
     for i,(r,q) in enumerate(entradas):
         if cancelar():return dict(estado='pausado')
-        v=comparar(q,refs)
+        v=comparar(q,refs) if refs else dict(estado='aguarda_referencias',candidatos_total=0,rotulos_distintos=0,candidatos=[])
         rows.append(dict(ocorrencia=r['id'],grupo=r['grupo'],face_candidata=r['face_candidata'],
             sha256_fonte=r['sha256_fonte'],caixa=r['caixa'],sha256_mascara=r['sha256_mascara'],
-            topologia=dict(componentes=q['componentes'],lacunas=q['lacunas'],proporcao=q['proporcao']),**v))
+            topologia=dict(componentes=q['componentes'],lacunas=q['lacunas'],proporcao=q['proporcao']),estrutura=descrever(q['estrutura']),**v))
         if (i+1)%20==0:progresso(f'Referências gráficas: {i+1}/{len(entradas)} recortes comparados')
+    # Comparação interna independente das referências: somente regiões de faces
+    # candidatas distintas e ao menos um símbolo sem família. Não promove grupos.
+    internos=[];medidos=0;aceitos=0;melhores=defaultdict(list)
+    for i,(a,q) in enumerate(entradas):
+        if cancelar():return dict(estado='pausado')
+        for b,r in entradas[i+1:]:
+            if a['face_candidata']==b['face_candidata'] or (a['grupo'] is not None and b['grupo'] is not None):continue
+            medidos+=1
+            if q['lacunas']!=r['lacunas'] or abs(q['componentes']-r['componentes'])>1:continue
+            d=distancia(q['estrutura'],r['estrutura'])
+            if not elegivel(d):continue
+            aceitos+=1
+            for x,y in ((a,b),(b,a)):
+                if x['grupo'] is not None:continue
+                row=dict(ocorrencia=y['id'],face_candidata=y['face_candidata'],sha256_fonte=y['sha256_fonte'],caixa=y['caixa'],grupo=y['grupo'],**d)
+                buf=melhores[x['id']];buf.append(row);buf.sort(key=lambda z:(z['distancia_esqueleto'],z['distancia_orientacoes'],z['ocorrencia']));del buf[3:]
+        if (i+1)%50==0:progresso(f'Estruturas internas: {i+1}/{len(entradas)} alvos')
+    for a,q in entradas:
+        if a['id'] in melhores:internos.append(dict(ocorrencia=a['id'],face_candidata=a['face_candidata'],sha256_fonte=a['sha256_fonte'],caixa=a['caixa'],candidatos=melhores[a['id']],confirmado=False,significado=None))
     estados=Counter(r['estado'] for r in rows)
-    d=dict(versao=VERSAO,chave=key,estado='executado_exploratorio' if rows else 'aguarda_referencias' if not refs else 'aguarda_recortes',
+    d=dict(versao=VERSAO,chave=key,estado='aguarda_referencias' if not refs else 'executado_exploratorio' if rows else 'aguarda_recortes',
         referencias_validas=len(refs),registros_encontrados=total,referencias_fora_orcamento=max(0,total-MAX_REF),
         referencias=[m for m,_ in refs],erros_referencias=erros,recortes_recusados=recusas,
-        alvos_elegiveis=n,alvos_selecionados=len(sel),comparados=len(rows),estados=dict(estados),resultados=rows,
+        alvos_elegiveis=n,alvos_selecionados=len(sel),comparados=len(rows) if refs else 0,estados=dict(estados),resultados=rows,
+        estruturas_internas=dict(alvos=len(entradas),esqueletos=sum(q['estrutura'] is not None for _,q in entradas),pares_medidos=medidos,pares_candidatos=aceitos,hipoteses=internos),
         traducoes_confirmadas=0,fonemas_confirmados=0,
-        aviso='Amostras e licenças declaradas pelo operador, não verificadas externamente. Dois critérios de semelhança de máscaras estáticas; não detectam ordem dos traços nem pronúncia. Referências podem ter distribuições desiguais. Sem classificação de idioma ou transferência de significado.')
+        aviso='Amostras e licenças declaradas pelo operador, não verificadas externamente. Dois critérios de semelhança de máscaras estáticas preservados; concordância estrutural adicional por esqueleto, orientações e junções. Não detectam ordem dos traços nem pronúncia. Referências podem ter distribuições desiguais. Sem classificação de idioma ou transferência de significado.')
     if cancelar():return dict(estado='pausado')
     gravar(dest,d);return resumo(d,False)
 
 def resumo(d,reuso):
     return dict(estado=d['estado'],retomada=reuso,referencias_validas=d['referencias_validas'],
-        comparados=d['comparados'],estados=d['estados'],erros_referencias=len(d['erros_referencias']),
+        comparados=d['comparados'],estados=d['estados'],estruturas_internas={k:v for k,v in d['estruturas_internas'].items() if k!='hipoteses'},
+        erros_referencias=len(d['erros_referencias']),
         recortes_recusados=len(d['recortes_recusados']),traducoes_confirmadas=0,fonemas_confirmados=0)
 
 def abrir_importacao(parent,base):

@@ -1,38 +1,53 @@
-"""Descritor de regiões de tinta. Janelas não equivalem a glifos validados."""
-import cv2
-import numpy as np
+"""Descritores estáticos de esqueletos. Não inferem ordem ou movimento da pena."""
+import cv2,numpy as np
 
+def afinar(mask):
+    # Zhang-Suen, duas subiterações, sem dependência opencv-contrib.
+    z=np.pad((mask>0).astype(np.uint8),1)
+    for _ in range(max(z.shape)*2):
+        mudou=False
+        for fase in (0,1):
+            p=z[1:-1,1:-1]
+            v=[z[:-2,1:-1],z[:-2,2:],z[1:-1,2:],z[2:,2:],
+               z[2:,1:-1],z[2:,:-2],z[1:-1,:-2],z[:-2,:-2]]
+            n=sum(v);t=sum((a==0)&(b==1) for a,b in zip(v,v[1:]+v[:1]))
+            a,b,c,d=v[0],v[2],v[4],v[6]
+            ok=(a*b*c==0)&(b*c*d==0) if fase==0 else (a*b*d==0)&(a*c*d==0)
+            rem=(p==1)&(n>=2)&(n<=6)&(t==1)&ok
+            if rem.any():p[rem]=0;mudou=True
+        if not mudou:break
+    return z[1:-1,1:-1].copy()
 
-def perfil(contraste, limiar=15):
-    c=np.asarray(contraste)
-    if c.ndim!=2 or min(c.shape)<8 or c.dtype.kind not in 'buif' or not np.isfinite(c).all() or np.any((c<0)|(c>255)) or not 1<=limiar<=255:
-        raise ValueError('Janela ou limiar inválido')
-    b=(c>=limiar).astype(np.uint8)
-    n,l,s,_=cv2.connectedComponentsWithStats(b,connectivity=8)
-    for i in range(1,n):
-        if s[i,cv2.CC_STAT_AREA]<3: b[l==i]=0
-    # Preserva posição e orientação na janela; não recorta cada zona isoladamente.
-    a=cv2.resize(b.astype(np.float32),(24,24),interpolation=cv2.INTER_AREA)
-    return dict(zonas=[a[:6],a[6:18],a[18:]], tinta=int(b.sum()),
-                borda=bool(b[0].any() or b[-1].any() or b[:,0].any() or b[:,-1].any()),
-                mascara=b, validado=False)
+def estruturar(mask):
+    s=afinar(mask)
+    if int(s.sum())<5:return None
+    z=np.pad(s,1);p=z[1:-1,1:-1]
+    v=[z[:-2,1:-1],z[:-2,2:],z[1:-1,2:],z[2:,2:],
+       z[2:,1:-1],z[2:,:-2],z[1:-1,:-2],z[:-2,:-2]]
+    # Número de transições ao redor do pixel, menos sensível a vizinhos diagonais.
+    t=sum((a==0)&(b==1) for a,b in zip(v,v[1:]+v[:1]))
+    ends=int(((p==1)&(t==1)).sum())
+    jun=((p==1)&(t>=3)).astype(np.uint8)
+    junctions=int(cv2.connectedComponents(jun,connectivity=8)[0]-1)
+    # Histograma de adjacências em quatro orientações sem contar a aresta duas vezes.
+    hist=np.array([int((p*u).sum()) for u in (v[2],v[3],v[4],v[5])],np.float64)
+    hist/=max(1,hist.sum())
+    return dict(esqueleto=s,dist=cv2.distanceTransform(1-s,cv2.DIST_L2,5)/max(s.shape),
+        orientacoes=hist,extremidades=ends,ramificacoes=junctions,pixels=int(s.sum()))
 
+def descrever(q):
+    if q is None:return None
+    return dict(extremidades=q['extremidades'],ramificacoes=q['ramificacoes'],pixels=q['pixels'],
+        orientacoes=[round(float(x),6) for x in q['orientacoes']])
 
-def similaridade(a,b):
-    a,b=np.asarray(a),np.asarray(b)
-    if a.shape!=b.shape or a.ndim!=2 or not a.size or any(x.dtype.kind not in 'buif' or not np.isfinite(x).all() or np.any((x<0)|(x>1)) for x in (a,b)):
-        raise ValueError('Descritores incompatíveis')
-    u=np.maximum(a,b).sum()
-    return float(np.minimum(a,b).sum()/u) if u>1e-6 else None
+def distancia(a,b):
+    if a is None or b is None:return None
+    x=a['esqueleto']>0;y=b['esqueleto']>0
+    d=(float(b['dist'][x].mean())+float(a['dist'][y].mean()))/2
+    o=float(np.abs(a['orientacoes']-b['orientacoes']).sum()/2)
+    return dict(distancia_esqueleto=round(d,6),distancia_orientacoes=round(o,6),
+        diferenca_extremidades=abs(a['extremidades']-b['extremidades']),
+        diferenca_ramificacoes=abs(a['ramificacoes']-b['ramificacoes']))
 
-
-def comparar(a,b):
-    if len(a['zonas'])!=3 or len(b['zonas'])!=3: raise ValueError('Três zonas exigidas')
-    return [similaridade(x,y) for x,y in zip(a['zonas'],b['zonas'])]
-
-
-def candidato_modificador(a,b,central=.60,periferico=.35):
-    if not 0<=central<=1 or not 0<=periferico<=1: raise ValueError('Limiares inválidos')
-    s=comparar(a,b)
-    if s[1] is None or s[1]<central: return []
-    return [nome for i,nome in ((0,'superior'),(2,'inferior')) if s[i] is not None and s[i]<=periferico]
+def elegivel(d):
+    return d is not None and d['distancia_esqueleto']<=.025 and d['distancia_orientacoes']<=.20 and d['diferenca_extremidades']<=1 and d['diferenca_ramificacoes']<=1

@@ -4,6 +4,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from escriba.referencias_graficas import importar,biblioteca,forma,comparar,executar,PASTA
 from escriba.livro_digital import gerar,rastrear
+from escriba.estrutura_glifos import estruturar,distancia,elegivel,descrever
 from escriba.reconciliacao_automatica import fontes
 from escriba.retroativo import inventario
 with tempfile.TemporaryDirectory() as td:
@@ -20,6 +21,11 @@ with tempfile.TemporaryDirectory() as td:
     refs,erros,n=biblioteca(base,lambda:False)
     assert len(refs)==2 and not erros
     q=forma(rastrear(g)[1]);v=comparar(q,refs)
+    assert v['candidatos'][0]['concordancia_estrutural']
+    assert elegivel(distancia(q['estrutura'],q['estrutura']))
+    assert not elegivel(distancia(q['estrutura'],forma(rastrear(b)[1])['estrutura']))
+    s=np.zeros((44,44),np.uint8);cv2.line(s,(5,22),(38,22),1,3);cv2.line(s,(22,5),(22,38),1,3)
+    z=descrever(estruturar(s));assert z['extremidades']==4 and z['ramificacoes']>=1,z
     assert v['estado']=='semelhanca_candidata' and v['candidatos'][0]['referencia']['rotulo']=='L',v
     assert cv2.imwrite(str(base/'pagina.png'),g)
     assert len(list(fontes(base)))==1 and len(list(inventario(base)))==1
@@ -30,8 +36,12 @@ with tempfile.TemporaryDirectory() as td:
     gerar(base,out,rr,c)
     old=(out/'LIVRO_DIGITAL.zip').read_bytes()
     r=executar(base,out,rr);assert r['comparados']==1 and r['estados']['semelhanca_candidata']==1,r
+    assert r['estruturas_internas']['esqueletos']==1
     assert executar(base,out,rr)['retomada'] and (out/'LIVRO_DIGITAL.zip').read_bytes()==old
     (base/PASTA/a['arquivo']).write_bytes(b'alterado')
     refs,erros,n=biblioteca(base,lambda:False);assert len(refs)==1 and len(erros)==1
     assert executar(base,out,rr,lambda:True)['estado']=='pausado'
+    # Sem referências, a descrição interna ainda é feita.
+    for f in (base/PASTA).glob('*.json'):f.unlink()
+    r=executar(base,out,rr);assert r['estado']=='aguarda_referencias' and r['comparados']==0 and r['estruturas_internas']['esqueletos']==1,r
 print('Referências gráficas: importação, SHA, comparação, isolamento e retomada OK')

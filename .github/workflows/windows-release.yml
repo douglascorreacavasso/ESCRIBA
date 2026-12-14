@@ -156,6 +156,7 @@ jobs:
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
           if ($null -eq $r.leitura_multivista.propostas -or $r.leitura_multivista.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\LEITURA_MULTIVISTA.json'))) {throw 'Leitura multivista ausente ou promovida indevidamente'}
           if ($null -eq $r.reconciliacao.alternativa_orb.medidos) {throw 'Indicadores ORB ausentes'}
+          if ($null -eq $r.referencias_graficas.estruturas_internas.esqueletos) {throw 'Indicadores de estruturas internas ausentes'}
           if ($null -eq $r.referencias_graficas.referencias_validas -or !$r.referencias_graficas.retomada -or $r.referencias_graficas.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\COMPARACAO_GRAFICA_EXTERNA.json'))) {throw 'Comparação gráfica externa ou retomada ausente'}
           if ($null -eq $r.hipoteses_escrita.cenarios.base -or $r.hipoteses_escrita.analises_retomadas -ne 4 -or $r.hipoteses_escrita.fonemas_confirmados -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\HIPOTESES_ESCRITA.json'))) {throw 'Hipóteses de escrita ou retomada ausentes'}
           if ($null -eq $r.gramatica_concorrente.cenarios.base -or $r.gramatica_concorrente.analises_retomadas -ne 4 -or $r.gramatica_concorrente.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\GRAMATICA_CONCORRENTE.json'))) {throw 'Gramática concorrente ou retomada ausentes'}
