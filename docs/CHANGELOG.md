@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.14 — leitura multivista (homologação pendente)
+- Versão 2.4.13 homologada e publicada (run 49202934535). A nova etapa valida máscaras recuperadas, extrai assinatura compatível, procura grupos por dois apoios, mantém conflitos abertos e compara cenários linguísticos com checkpoints. Não altera corpus, não confirma traduções. Testes sintéticos e regressão instalada adicionados.
+
 ## 2.4.13 — correção de layout e recuperação multivista
 - Logs da 2.4.12 localizaram falha no teste de visibilidade do rodapé de ações após carregar acervo. Rodapé fixo e resumo linguístico com altura limitada; 2.4.13 anterior também falhou na abertura. Nova homologação mantém asserções e amplia diagnóstico. Recuperação de regiões recusadas por duas vistas candidatas alinhadas, máscara consensual e cache separado, exportação sem alterar corpus ou livro. Testes sintéticos acrescentados; ganhos no manuscrito ainda não medidos.
 
