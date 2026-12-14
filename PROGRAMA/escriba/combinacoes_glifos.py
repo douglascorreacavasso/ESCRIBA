@@ -3,6 +3,7 @@ from collections import defaultdict,Counter
 from itertools import combinations
 import random
 from .livro_digital import digest
+from .contextos_componentes import investigar as investigar_contextos
 
 CONTROLES=19
 LIMITE_PADROES=200
@@ -34,7 +35,7 @@ def motivos(slots,classes):
             if k not in vistos:
                 vistos.add(k);yield k,a,b
 
-def investigar(rows,arestas,cancelar=lambda:False,progresso=lambda s:None,reserva=None):
+def investigar(rows,arestas,cancelar=lambda:False,progresso=lambda s:None,reserva=None,corpus=None):
     # Partição anterior ao aprendizado de classes. Permite reserva explícita só nos testes.
     faces=sorted({r['face_candidata'] for r in rows},key=digest)
     if reserva is None:reserva=set(faces[::5]) if len(faces)>=5 else set()
@@ -109,7 +110,10 @@ def investigar(rows,arestas,cancelar=lambda:False,progresso=lambda s:None,reserv
         exemplos_treino=exemplos[k],evidencias_reserva=ev[k],confirmado=False,significado=None) for k in ks[:LIMITE_PADROES]]
     # Denominador fixo: todas as ocorrências com ao menos dois slots classificados.
     counts=Counter(r['ocorrencia'] for r in slots);den=sum(v>=2 for v in counts.values())
+    contextos=investigar_contextos(corpus,list(tr.values()),list(te.values()),classes,atrib,cancelar,progresso)
+    if contextos is None:return None
     return dict(estado='executado_exploratorio' if ctrl else 'aguarda_evidencia',familias_treino=familias,
+        contextos_componentes=contextos,
         partes_treino=len(tr),partes_reserva=len(te),partes_classificadas_reserva=len(atrib),partes_ambiguas_reserva=amb,
         partes_reserva_excluidas_grupo_conhecido=len(atrib)-len(slots),partes_moveis=moveis,
         grupos_treino=sorted(set(faces)-reserva),grupos_reserva=sorted(reserva),recusas=dict(recusas),

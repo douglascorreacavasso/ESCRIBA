@@ -125,7 +125,7 @@ def fase_linguistica(base,out,z,cancelar,progresso):
             elif not cancelar() and z['livro_digital'].get('estado')!='pausado':
                 try:
                     progresso('Referências gráficas — comparando recortes com amostras documentadas')
-                    z['referencias_graficas']=comparar_referencias(base,out,rr,cancelar,progresso)
+                    z['referencias_graficas']=comparar_referencias(base,out,rr,cancelar,progresso,corpus=c)
                     if z['referencias_graficas'].get('erros_referencias') or z['referencias_graficas'].get('recortes_recusados'):z['estado']='fila_esgotada_com_pendencias'
                 except Exception as e:
                     z['erros'].append({'fase':'referencias_graficas','motivo':str(e)})

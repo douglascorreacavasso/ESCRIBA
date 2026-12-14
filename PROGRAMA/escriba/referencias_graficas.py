@@ -8,7 +8,7 @@ from .retroativo import gravar
 from .estrutura_glifos import estruturar,descrever,distancia,elegivel
 from .componentes_glifos import investigar as investigar_partes
 
-VERSAO=4
+VERSAO=5
 PASTA='REFERENCIAS_GRAFICAS'
 NOME='COMPARACAO_GRAFICA_EXTERNA.json'
 CAMPOS=('sistema','modo','rotulo','fonte','licenca','colecao')
@@ -121,7 +121,7 @@ def selecionar(cat):
     if len(sel)<MAX_ALVOS:sel+=ind[n:n+MAX_ALVOS-len(sel)]
     return sel,len(fam)+len(ind)
 
-def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
+def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None,corpus=None):
     if cancelar():return dict(estado='pausado')
     base=Path(base).resolve();out=Path(out);dest=out/NOME
     b=biblioteca(base,cancelar)
@@ -151,7 +151,7 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
                     if m is None or info['sha256_mascara']!=r['sha256_mascara']:raise ValueError('Máscara original divergente')
                     entradas.append((r,forma(m)))
                 except (KeyError,ValueError,cv2.error) as e:recusas.append(dict(ocorrencia=r['id'],motivo=str(e)))
-    key=digest([VERSAO,sel,[m for m,_ in refs],total,erros,recusas,[r['id'] for r,_ in entradas]])
+    key=digest([VERSAO,sel,[m for m,_ in refs],total,erros,recusas,[r['id'] for r,_ in entradas],corpus])
     if dest.is_file():
         try:
             old=json.loads(dest.read_text(encoding='utf8'))
@@ -183,7 +183,7 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
         if (i+1)%50==0:progresso(f'Estruturas internas: {i+1}/{len(entradas)} alvos')
     for a,q in entradas:
         if a['id'] in melhores:internos.append(dict(ocorrencia=a['id'],face_candidata=a['face_candidata'],sha256_fonte=a['sha256_fonte'],caixa=a['caixa'],candidatos=melhores[a['id']],confirmado=False,significado=None))
-    partes=investigar_partes(entradas,cancelar,progresso)
+    partes=investigar_partes(entradas,cancelar,progresso,corpus=corpus)
     if partes is None or cancelar():return dict(estado='pausado')
     estados=Counter(r['estado'] for r in rows)
     d=dict(versao=VERSAO,chave=key,estado='aguarda_referencias' if not refs else 'executado_exploratorio' if rows else 'aguarda_recortes',
@@ -201,7 +201,8 @@ def resumo(d,reuso):
     return dict(estado=d['estado'],retomada=reuso,referencias_validas=d['referencias_validas'],
         comparados=d['comparados'],estados=d['estados'],estruturas_internas={k:v for k,v in d['estruturas_internas'].items() if k!='hipoteses'},
         componentes_reutilizados=dict({k:v for k,v in d['componentes_reutilizados'].items() if k not in ('hipoteses','combinacoes')},
-            combinacoes={k:v for k,v in d['componentes_reutilizados']['combinacoes'].items() if k not in ('familias_treino','padroes','controles','grupos_treino','grupos_reserva')}),
+            combinacoes={k:v for k,v in d['componentes_reutilizados']['combinacoes'].items() if k not in ('familias_treino','padroes','controles','grupos_treino','grupos_reserva','contextos_componentes')},
+            contextos_componentes={k:v for k,v in d['componentes_reutilizados']['combinacoes']['contextos_componentes'].items() if k not in ('padroes','controles')}),
         erros_referencias=len(d['erros_referencias']),
         recortes_recusados=len(d['recortes_recusados']),traducoes_confirmadas=0,fonemas_confirmados=0)
 

@@ -53,7 +53,7 @@ def extrair(q):
     cont['fora_limite_glifo']=max(0,len(itens)-MAX_POR_GLIFO)
     return itens[:MAX_POR_GLIFO],dict(cont)
 
-def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None):
+def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None,corpus=None):
     rows=[];cont=Counter()
     for r,q in entradas:
         if cancelar():return None
@@ -90,7 +90,7 @@ def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None):
         if len(bs)<2:continue
         bs.sort(key=lambda v:(v['distancia_esqueleto'],v['distancia_orientacoes'],v['id']))
         hip.append(dict(publico(a),faces_de_apoio=len(bs),apoios=bs[:5],confirmado=False,significado=None))
-    regras=investigar_combinacoes(rows,arestas,cancelar,progresso)
+    regras=investigar_combinacoes(rows,arestas,cancelar,progresso,corpus=corpus)
     if regras is None:return None
     return dict(estado='executado_exploratorio' if rows else 'aguarda_fragmentos',
         combinacoes=regras,

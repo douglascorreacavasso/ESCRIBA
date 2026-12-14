@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.23 — contextos de componentes (homologação pendente)
+- 2.4.22 homologada e publicada (49387417272). Cruza classes parciais com vizinhos originais contíguos, identidade exata de fonte e caixa, padrões em grupos centrais distintos no treino, formas novas na reserva e 39 permutações de assinaturas por face. Não atravessa lacunas nem altera corpus. Testes e indicadores adicionados.
+
 # ESCRIBA 2.4.22 — combinações espaciais de componentes (homologação pendente)
 - 2.4.21 homologada e publicada (49382919630). Reutiliza correspondências gráficas medidas; aprende classes somente em treino por face candidata, rejeita cadeias e exige apoio direto a todos os membros para atribuição na reserva. Investiga arranjos de duas classes no mesmo símbolo e 19 controles de permutação por face. Não atribui significado. Exportação e testes acrescentados.
 
