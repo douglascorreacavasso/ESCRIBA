@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.24 — grafo integrado de evidências (homologação pendente)
+- 2.4.23 homologada e publicada (49394926225). Grafo de faces, fontes, linhas, ocorrências, grupos, propostas concorrentes, componentes, padrões e pistas contextuais; fila por categoria com prioridades heurísticas, exclusão de relatórios não produzidos/retomados na execução, cache e exportação. Fila de revisão, não executor autônomo. Sem atribuição semântica. Testes acrescentados.
+
 # ESCRIBA 2.4.23 — contextos de componentes (homologação pendente)
 - 2.4.22 homologada e publicada (49387417272). Cruza classes parciais com vizinhos originais contíguos, identidade exata de fonte e caixa, padrões em grupos centrais distintos no treino, formas novas na reserva e 39 permutações de assinaturas por face. Não atravessa lacunas nem altera corpus. Testes e indicadores adicionados.
 
