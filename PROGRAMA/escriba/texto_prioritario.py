@@ -307,7 +307,7 @@ def executar(base,out,cancelar=lambda:False,progresso=lambda s:None):
     h=hashlib.sha256()
     # Contadores de retomada são telemetria, não evidência: mudam a cada execução.
     # Preserve todos os demais campos (inclusive rótulos, conflitos e revisões).
-    evidencia_rr={k:v for k,v in rr.items() if k not in ('pares_retomados','perfis_retomados','pares_novos','segundos_comparacao','inventario_delta','alternativa_inversa')}
+    evidencia_rr={k:v for k,v in rr.items() if k not in ('pares_retomados','perfis_retomados','pares_novos','segundos_comparacao','inventario_delta','alternativa_inversa','alternativa_orb')}
     for obj in (caps,pares,evidencia_rr):
         for chunk in json.JSONEncoder(sort_keys=True,separators=(',',':'),ensure_ascii=False).iterencode(obj):
             if cancelar():return dict(estado='pausado')

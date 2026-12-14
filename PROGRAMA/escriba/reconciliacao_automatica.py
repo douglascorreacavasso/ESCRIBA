@@ -60,6 +60,9 @@ def medir(a,b):
     # H mapeia B para A. Motor original recebe descritores previamente calculados.
     H,r=alinhar(cv2.cvtColor(a['g'],cv2.COLOR_GRAY2BGR),cv2.cvtColor(b['g'],cv2.COLOR_GRAY2BGR),(a['k'],a['d']),(b['k'],b['d']))
     if H is None or r.get('inliers',0)<30 or r.get('proporcao',0)<.55:return dict(estado='insuficiente',geometria=r)
+    return validar_homografia(a,b,H,r)
+
+def validar_homografia(a,b,H,r):
     ha,wa=a['g'].shape;hb,wb=b['g'].shape
     ra=np.float32([[0,0],[wa-1,0],[wa-1,ha-1],[0,ha-1]])
     rb=np.float32([[0,0],[wb-1,0],[wb-1,hb-1],[0,hb-1]])
@@ -162,6 +165,100 @@ def medir_inverso(a,b):
         r=dict(r,cobertura_a=r['cobertura_b'],cobertura_b=r['cobertura_a'])
     return dict(r,metodo='sift_direcao_inversa')
 
+# Terceira passagem: descritores binários independentes do perfil SIFT.
+V_ORB=1
+
+def hashes_rotacao(g):
+    thumb=cv2.resize(g,(32,32),interpolation=cv2.INTER_AREA).astype(np.float32)
+    out=[]
+    for k in range(4):
+        z=cv2.dct(np.ascontiguousarray(np.rot90(thumb,k)))[:8,:8].ravel()[1:]
+        out.append(z>np.median(z))
+    return np.asarray(out)
+
+def plano_orb(perfis,prioritarios,links,cancelar=lambda:False):
+    positivos={tuple(sorted((r['a'],r['b']))) for r in links if r['estado'] in ('vista_equivalente','detalhe_candidato')}
+    ligados={i for par in positivos for i in par}
+    isolados=set(range(len(perfis)))-ligados
+    pares={p for p in prioritarios if p not in positivos and (p[0] in isolados or p[1] in isolados)}
+    if not isolados or len(perfis)<2:return sorted(pares),len(isolados)
+    hs=np.asarray([hashes_rotacao(p['g']) for p in perfis])
+    for i in sorted(isolados):
+        if cancelar():break
+        d=np.count_nonzero(hs!=hs[i,0],axis=2).min(axis=1)
+        js=[int(j) for j in np.argsort(d,kind='stable') if j!=i and d[j]<=20][:12]
+        for j in js:
+            p=tuple(sorted((i,j)))
+            if p not in positivos:pares.add(p)
+    return sorted(pares),len(isolados)
+
+def perfil_orb(p):
+    eq=cv2.createCLAHE(2.,(8,8)).apply(p['g'])
+    return cv2.ORB_create(nfeatures=1800,scaleFactor=1.2,nlevels=8,fastThreshold=12).detectAndCompute(eq,None)
+
+def medir_orb(a,b,oa,ob):
+    ka,da=oa;kb,db=ob
+    def rejeitar(motivo,**kw):
+        return dict(estado='insuficiente',metodo='orb_reciproco',geometria=dict(aceito=False,motivo=motivo,**kw))
+    if da is None or db is None or min(len(da),len(db))<2:return rejeitar('Descritores insuficientes')
+    matcher=cv2.BFMatcher(cv2.NORM_HAMMING)
+    def bons(x,y):
+        return {m.queryIdx:m.trainIdx for pair in matcher.knnMatch(x,y,k=2) if len(pair)==2 for m,n in [pair] if m.distance<.75*n.distance}
+    ba,ab=bons(db,da),bons(da,db)
+    pares=[(i,j) for i,j in ba.items() if ab.get(j)==i]
+    if len(pares)<30:return rejeitar('Poucos pares recíprocos',pares=len(pares))
+    x=np.float32([kb[i].pt for i,j in pares]);y=np.float32([ka[j].pt for i,j in pares])
+    cv2.setRNGSeed(42)
+    H,mask=cv2.findHomography(x,y,cv2.RANSAC,3.)
+    if H is None or mask is None or not np.isfinite(H).all():return rejeitar('Homografia inválida')
+    ok=mask.ravel().astype(bool);n=int(ok.sum());ratio=n/len(pares)
+    if n<30 or ratio<.65:return rejeitar('Poucos inliers',inliers=n,proporcao=round(ratio,4))
+    h,w=b['g'].shape;ha,wa=a['g'].shape
+    cb=float(cv2.contourArea(cv2.convexHull(x[ok])))/(h*w)
+    ca=float(cv2.contourArea(cv2.convexHull(y[ok])))/(ha*wa)
+    err=float(np.median(np.linalg.norm(cv2.perspectiveTransform(x[ok,None,:],H)[:,0]-y[ok],axis=1)))
+    def celulas(p,h,w):
+        return len({(min(3,max(0,int(v[0]*4/w))),min(3,max(0,int(v[1]*4/h)))) for v in p})
+    ga,gb=celulas(y[ok],ha,wa),celulas(x[ok],h,w)
+    if not np.isfinite(err):return rejeitar('Erro geométrico inválido')
+    r=dict(aceito=True,pares=len(pares),inliers=n,proporcao=round(ratio,4),cobertura_pontos=round(cb,4),
+        cobertura_pontos_destino=round(ca,4),erro_mediano_px=round(err,4),celulas_a=ga,celulas_b=gb)
+    if min(ca,cb)<.10 or err>2 or min(ga,gb)<6:return rejeitar('Distribuição espacial insuficiente',**{k:v for k,v in r.items() if k!='aceito'})
+    r=validar_homografia(a,b,H,r)
+    if r['estado']!='vista_equivalente' or r.get('correlacao',0)<.75 or r.get('tinta',0)<.48 or min(r.get('cobertura_a',0),r.get('cobertura_b',0))<.72:
+        r['estado']='insuficiente'
+    return dict(r,metodo='orb_reciproco')
+
+def terceira_passagem(db,reg,perfis,prioritarios,links,cancelar,progresso,repetir_erros):
+    pares,isolados=plano_orb(perfis,prioritarios,links,cancelar)
+    d=dict(planejados=len(pares),isolados_antes=isolados,medidos=0,novos=0,retomados=0,erros=0,recuperados=0)
+    db.execute('CREATE TABLE IF NOT EXISTS pares_orb(v INTEGER,a TEXT,b TEXT,r TEXT,PRIMARY KEY(v,a,b))')
+    perf={}
+    progresso(f'Reconciliacao ORB: {len(pares)} pares de capturas isoladas')
+    for i,j in pares:
+        if cancelar():break
+        a,b=reg[i]['sha256'],reg[j]['sha256']
+        row=db.execute('SELECT r FROM pares_orb WHERE v=? AND a=? AND b=?',(V_ORB,a,b)).fetchone()
+        r=json.loads(row[0]) if row else None
+        if r is not None and not (repetir_erros and r['estado']=='erro'):d['retomados']+=1
+        else:
+            try:
+                for k in (i,j):
+                    if k not in perf:perf[k]=perfil_orb(perfis[k])
+                r=medir_orb(perfis[i],perfis[j],perf[i],perf[j])
+            except Exception as e:r=dict(estado='erro',motivo=str(e),metodo='orb_reciproco')
+            db.execute('INSERT OR REPLACE INTO pares_orb VALUES(?,?,?,?)',(V_ORB,a,b,json.dumps(r,allow_nan=False)))
+            d['novos']+=1
+            if d['novos']%25==0:db.commit()
+        d['medidos']+=1
+        if r['estado']=='erro':d['erros']+=1
+        elif r['estado']=='vista_equivalente':
+            links.append(dict(a=i,b=j,**r));d['recuperados']+=1
+        if d['medidos']%100==0 or d['medidos']==len(pares):
+            progresso(f"Reconciliacao ORB: {d['medidos']}/{len(pares)} | {d['recuperados']} equivalencias candidatas")
+    db.commit()
+    return d
+
 def plano_pares(n,prioritarios,exaustiva=False):
     """Primeiro a busca rápida; depois todos os demais pares, sem duplicatas."""
     primeiros=sorted(set(prioritarios))
@@ -189,6 +286,7 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
     pares,total=plano_pares(len(reg),prioritarios,exaustiva)
     links=[];cache=0;medidos=0;falhas=0;novos=0;inicio=time.monotonic()
     prioridade=set(prioritarios);alternativas=[];alt_novos=alt_cache=alt_erros=alt_recuperados=0
+    orb=dict(planejados=0,medidos=0,novos=0,retomados=0,erros=0,recuperados=0,isolados_antes=0)
     # Não carregar todos os resultados negativos na RAM. O SQLite guarda cada medição.
     progresso(f'Reconciliacao: {total} pares planejados; modo '+('exaustivo' if exaustiva else 'rapido'))
     with closing(sqlite3.connect(out/'reconciliacao.sqlite3',timeout=30)) as db:
@@ -237,6 +335,8 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
                 n=alt_novos+alt_cache
                 if n%100==0 or n==len(alternativas):progresso(f'Reconciliacao alternativa: {n}/{len(alternativas)} | {alt_recuperados} correspondencias candidatas')
             db.commit()
+        if exaustiva and not cancelar():
+            orb=terceira_passagem(db,reg,perfis,prioritarios,links,cancelar,progresso,repetir_erros)
     # Uma pausa não substitui o relatório consolidado anterior por grupos parciais.
     if cancelar():return dict(estado='pausado',fase='pares',pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos)
     # Sem cadeia transitiva: cada membro precisa de evidencia direta com a referencia.
@@ -291,6 +391,6 @@ def reconciliar(base, cancelar=lambda:False, progresso=lambda s:None, exaustiva=
         except (OSError,ValueError,KeyError,TypeError):pass
     atual={x['sha256']:x['arquivo'] for x in reg}
     delta=dict(anterior=len(anterior),atual=len(atual),ausentes=[dict(sha256=h,arquivo=anterior[h]) for h in sorted(anterior.keys()-atual.keys())],novos=[dict(sha256=h,arquivo=atual[h]) for h in sorted(atual.keys()-anterior.keys())])
-    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos,pares_com_erro=falhas,pares_possiveis=len(reg)*(len(reg)-1)//2,pares_prioritarios=len(prioritarios),alternativa_inversa=dict(planejados=len(alternativas),medidos=alt_novos+alt_cache,novos=alt_novos,retomados=alt_cache,erros=alt_erros,recuperados=alt_recuperados),modo_busca='exaustivo' if exaustiva else 'rapido',percentual_pares=round(100*medidos/max(1,len(reg)*(len(reg)-1)//2),4),segundos_comparacao=round(time.monotonic()-inicio,2),inventario_delta=delta,grupos_isolados=sum(len(g['vistas'])+len(g['detalhes'])==1 for g in grupos),perfis_retomados=cache_perfis,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. A cobertura de pares nao comprova identidade fisica; resultados negativos podem incluir falsos negativos.')
+    result=dict(versao=VERSAO,estado=estado,faces_fisicas_esperadas=200,faces_confirmadas=len(set(revisados.values())),rotulos_observados=sorted(set(observados.values())),grupos_candidatos=len(grupos),capturas=len(reg),duplicatas_exatas=duplicatas,pares_planejados=total,pares_medidos=medidos,pares_retomados=cache,pares_novos=novos,pares_com_erro=falhas,pares_possiveis=len(reg)*(len(reg)-1)//2,pares_prioritarios=len(prioritarios),alternativa_inversa=dict(planejados=len(alternativas),medidos=alt_novos+alt_cache,novos=alt_novos,retomados=alt_cache,erros=alt_erros,recuperados=alt_recuperados),alternativa_orb=orb,modo_busca='exaustivo' if exaustiva else 'rapido',percentual_pares=round(100*medidos/max(1,len(reg)*(len(reg)-1)//2),4),segundos_comparacao=round(time.monotonic()-inicio,2),inventario_delta=delta,grupos_isolados=sum(len(g['vistas'])+len(g['detalhes'])==1 for g in grupos),perfis_retomados=cache_perfis,grupos=grupos,detalhes_sem_referencia=pendentes,conflitos=ambiguos,links=outlinks,erros=erros,aviso='Grupos de vistas candidatos, nao faces fisicas confirmadas. Nao forcar 200, nao inferir frente/verso ou ordem. Aproximacoes sem correspondencia continuam disponiveis. A cobertura de pares nao comprova identidade fisica; resultados negativos podem incluir falsos negativos.')
     atomic(out/'RECONCILIACAO_FACES.json',result);progresso(f'Reconciliacao: {len(grupos)} grupos candidatos, {len(pendentes)} detalhes pendentes')
     return result

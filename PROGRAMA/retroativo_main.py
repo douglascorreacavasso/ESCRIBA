@@ -38,11 +38,11 @@ def executar(pasta, intervalo=2., cancelar=lambda:False, progresso=print, repeti
         if cancelar():return dict(estado='pausado',capturas=0,retomadas=0,pares_candidatos=0,erros=[],estados_capturas={},estados_grafos={})
         progresso('Etapa 2/5 — investigando as imagens e filas existentes')
         z=executar_motor(pasta,intervalo,cancelar,progresso,repetir)
-        z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados','pares_novos','pares_com_erro','pares_possiveis','pares_prioritarios','modo_busca','percentual_pares','grupos_isolados','inventario_delta','alternativa_inversa') if k in r}
+        z['reconciliacao']={k:r[k] for k in ('estado','faces_fisicas_esperadas','faces_confirmadas','grupos_candidatos','capturas','pares_planejados','pares_medidos','pares_retomados','pares_novos','pares_com_erro','pares_possiveis','pares_prioritarios','modo_busca','percentual_pares','grupos_isolados','inventario_delta','alternativa_inversa','alternativa_orb') if k in r}
         if r.get('inventario_delta',{}).get('ausentes'):
             z['erros'].append({'fase':'inventario','motivo':'Fontes da investigação anterior ausentes; consultar inventario_delta.'})
             z['estado']='fila_esgotada_com_pendencias'
-        if r.get('erros') or r.get('alternativa_inversa',{}).get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
+        if r.get('erros') or r.get('alternativa_inversa',{}).get('erros') or r.get('alternativa_orb',{}).get('erros') or any(x.get('estado')=='erro' for x in r.get('links',[])):
             z['erros'].append({'fase':'reconciliacao','motivo':'Consultar RECONCILIACAO_FACES.json'})
             if z['estado']!='pausado':z['estado']='fila_esgotada_com_pendencias'
         if not cancelar():

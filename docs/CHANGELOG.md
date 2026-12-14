@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.16 — terceira passagem ORB (homologação pendente)
+- 2.4.15 homologada e publicada (run 49229641223); correção posterior de cancelamento incluída nesta versão. Busca intensiva ganha descritores ORB independentes do SIFT e miniaturas em quatro orientações para capturas sem vínculos. Correspondências recíprocas, homografia, distribuição espacial e concordância de tinta rigorosas; apenas equivalência candidata de vistas. Cache separado, controles sintéticos e indicadores. Não forçar 200 faces.
+
 # ESCRIBA 2.4.15 — pistas contextuais (homologação pendente)
 - 2.4.14 publicada após aprovação (run 49210265697). Pistas temáticas explícitas, inventário de rótulos ausentes/ambíguos, contraste de padrões gráficos de 1 a 4 unidades com outras faces e reavaliação de âncoras localizadas nos cenários base e alternativo. Nenhum significado atribuído por tema. Cache e exportação separados, testes sintéticos e de instalação acrescentados.
 

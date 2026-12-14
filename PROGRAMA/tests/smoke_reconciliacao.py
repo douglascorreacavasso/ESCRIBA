@@ -80,3 +80,27 @@ with tempfile.TemporaryDirectory() as td:
         t=ra.medir_inverso(None,None);assert t['cobertura_a']==.9 and t['cobertura_b']==.2
     finally:ra.candidatos,ra.medir,ra.medir_inverso=orig,med,inv
 print('Segunda passagem direcional: seleção, cache e orientação OK')
+
+# Visão real com imagens sintéticas e rotação forte; SIFT simulado apenas na integração.
+with tempfile.TemporaryDirectory() as td:
+    p=Path(td);a=pagina(712);b=pagina(999)
+    assert cv2.imwrite(str(p/'a.png'),a)
+    assert cv2.imwrite(str(p/'b.png'),cv2.rotate(a,cv2.ROTATE_90_CLOCKWISE))
+    assert cv2.imwrite(str(p/'c.png'),b)
+    ps=[perfil(p/n) for n in ('a.png','b.png','c.png')]
+    os=[ra.perfil_orb(x) for x in ps]
+    x=ra.medir_orb(ps[0],ps[1],os[0],os[1]);y=ra.medir_orb(ps[0],ps[2],os[0],os[2])
+    assert x['estado']=='vista_equivalente',x
+    assert y['estado']=='insuficiente',y
+    pares,n=ra.plano_orb(ps,[],[]);assert (0,1) in pares and n==3
+    orig,med,inv=ra.candidatos,ra.medir,ra.medir_inverso
+    ra.candidatos=lambda *a:[]
+    ra.medir=lambda *a:dict(estado='insuficiente')
+    ra.medir_inverso=ra.medir
+    try:
+        r=ra.reconciliar(p,exaustiva=True);assert r['alternativa_orb']['recuperados']>=1,r
+        assert r['faces_confirmadas']==0 and any(v.get('metodo')=='orb_reciproco' for v in r['links'])
+        r2=ra.reconciliar(p,exaustiva=True)
+        assert r2['alternativa_orb']['retomados']==r['alternativa_orb']['medidos'] and r2['alternativa_orb']['novos']==0,r2
+    finally:ra.candidatos,ra.medir,ra.medir_inverso=orig,med,inv
+print('ORB: rotação de 90 graus, controle negativo, recuperação e cache OK')
