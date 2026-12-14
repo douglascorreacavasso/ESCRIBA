@@ -15,6 +15,7 @@ def r(i,g=None):
     return dict(id=str(i),face_candidata=str(i),sha256_fonte=str(i)*64,caixa=[0,0,1,1],grupo=g)
 res=investigar([(r(1),q),(r(2),q),(r(3),q)])
 assert res['partes_avaliadas']==3 and res['pares_medidos']==3 and res['partes_com_apoio']==3,res
+assert res['combinacoes']['estado']=='aguarda_evidencia'
 assert all(h['faces_de_apoio']==2 and h['confirmado'] is False for h in res['hipoteses'])
 assert investigar([(r(1),q),(r(2),q)])['partes_com_apoio']==0
 assert investigar([(r(i,'G'),q) for i in range(1,4)])['pares_medidos']==0

@@ -1,3 +1,6 @@
+# ESCRIBA 2.4.22 — combinações espaciais de componentes (homologação pendente)
+- 2.4.21 homologada e publicada (49382919630). Reutiliza correspondências gráficas medidas; aprende classes somente em treino por face candidata, rejeita cadeias e exige apoio direto a todos os membros para atribuição na reserva. Investiga arranjos de duas classes no mesmo símbolo e 19 controles de permutação por face. Não atribui significado. Exportação e testes acrescentados.
+
 # ESCRIBA 2.4.21 — componentes gráficos reutilizados (homologação pendente)
 - 2.4.20 homologada e publicada (49367893402). As duas execuções 2.4.19 falharam apenas na publicação (HTTP 403); não são releases estáveis. Novo motor de partes em esqueletos: separação por junções, filtro de retas e fragmentos curtos/dominantes, comparação por geometria e dois apoios diretos de outras faces candidatas. Relatório integrado e testes sintéticos. Nenhuma tradução confirmada.
 

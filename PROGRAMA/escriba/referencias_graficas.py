@@ -8,7 +8,7 @@ from .retroativo import gravar
 from .estrutura_glifos import estruturar,descrever,distancia,elegivel
 from .componentes_glifos import investigar as investigar_partes
 
-VERSAO=3
+VERSAO=4
 PASTA='REFERENCIAS_GRAFICAS'
 NOME='COMPARACAO_GRAFICA_EXTERNA.json'
 CAMPOS=('sistema','modo','rotulo','fonte','licenca','colecao')
@@ -200,7 +200,8 @@ def executar(base,out,rr,cancelar=lambda:False,progresso=lambda s:None):
 def resumo(d,reuso):
     return dict(estado=d['estado'],retomada=reuso,referencias_validas=d['referencias_validas'],
         comparados=d['comparados'],estados=d['estados'],estruturas_internas={k:v for k,v in d['estruturas_internas'].items() if k!='hipoteses'},
-        componentes_reutilizados={k:v for k,v in d['componentes_reutilizados'].items() if k!='hipoteses'},
+        componentes_reutilizados=dict({k:v for k,v in d['componentes_reutilizados'].items() if k not in ('hipoteses','combinacoes')},
+            combinacoes={k:v for k,v in d['componentes_reutilizados']['combinacoes'].items() if k not in ('familias_treino','padroes','controles','grupos_treino','grupos_reserva')}),
         erros_referencias=len(d['erros_referencias']),
         recortes_recusados=len(d['recortes_recusados']),traducoes_confirmadas=0,fonemas_confirmados=0)
 

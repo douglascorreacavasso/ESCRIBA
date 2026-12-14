@@ -1,4 +1,4 @@
-name: ESCRIBA instalador Windows 2.4.21
+name: ESCRIBA instalador Windows 2.4.22
 on:
   push:
     paths:
@@ -32,6 +32,7 @@ jobs:
           python PROGRAMA/tests/smoke_hipoteses_escrita.py
           python PROGRAMA/tests/smoke_referencias_graficas.py
           python PROGRAMA/tests/smoke_componentes_glifos.py
+          python PROGRAMA/tests/smoke_combinacoes_glifos.py
           python PROGRAMA/tests/smoke_pistas_contextuais.py
           python PROGRAMA/tests/smoke_leitura_multivista.py
           python PROGRAMA/tests/smoke_multivista.py
@@ -72,9 +73,9 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $dest = Join-Path $env:RUNNER_TEMP 'ESCRIBA-installed'
           $setup = (Resolve-Path 'PROGRAMA\dist\installer\ESCRIBA-Setup-Windows-x64.exe').Path
-          $old=Join-Path $env:RUNNER_TEMP 'ESCRIBA-2.4.20.exe'
-          Invoke-WebRequest -Uri 'https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.4.20-windows/ESCRIBA-Setup-Windows-x64.exe' -OutFile $old
-          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '85be54748d1f6c26aec19be989ac5de2b2619f88d5509e0e1b33593a3781004c') {throw 'Hash do instalador anterior divergente'}
+          $old=Join-Path $env:RUNNER_TEMP 'ESCRIBA-2.4.21.exe'
+          Invoke-WebRequest -Uri 'https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.4.21-windows/ESCRIBA-Setup-Windows-x64.exe' -OutFile $old
+          if ((Get-FileHash $old -Algorithm SHA256).Hash -ne '12a7a0c5340004dc4bd997815cbe058e43ee0c1bcc8c21b4276040c4deee117a') {throw 'Hash do instalador anterior divergente'}
           $p=Start-Process $old -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese',('/DIR="'+$dest+'"'),'/TASKS=desktopicon') -Wait -PassThru
           if ($p.ExitCode -ne 0) {throw 'Falha ao instalar versão anterior'}
           $oldHash=(Get-FileHash (Join-Path $dest 'ESCRIBA.exe')).Hash
@@ -83,7 +84,7 @@ jobs:
           Set-Content (Join-Path $preservar 'preservar-upgrade.txt') 'dados anteriores'
           # Sem /DIR: a atualização deve reutilizar a pasta registrada pela 2.1.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=brazilianportuguese') -Wait -PassThru
-          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.4.20 -> 2.4.21'}
+          if ($p.ExitCode -ne 0) {throw 'Falha de atualização 2.4.21 -> 2.4.22'}
           if ((Get-FileHash (Join-Path $dest 'ESCRIBA.exe')).Hash -eq $oldHash) {throw 'Executável anterior não atualizado'}
           if ((Get-Content (Join-Path $preservar 'preservar-upgrade.txt')) -ne 'dados anteriores') {throw 'Dados anteriores alterados'}
           $seed=Join-Path $env:LOCALAPPDATA 'ESCRIBA\ACERVO_OFICIAL'
@@ -94,7 +95,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) {throw 'Integridade da instalação/acervo falhou'}
           $sample=Get-ChildItem (Join-Path $seed 'PROCESSAR/QUADROS') -File | Select-Object -First 1
           $stamp=$sample.LastWriteTimeUtc
-          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.4.21.txt'
+          $log=Join-Path $env:LOCALAPPDATA 'ESCRIBA\logs\instalacao-2.4.22.txt'
           Copy-Item $log PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt
           # Reinstalar a mesma versão: nenhum arquivo do manifesto deve ser copiado.
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
@@ -108,7 +109,7 @@ jobs:
           $p=Start-Process $setup -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART') -Wait -PassThru
           if ($p.ExitCode -ne 0) {throw 'Falha ao reparar arquivo'}
           if ((Get-Content $log -Raw) -notmatch '(?m)^arquivos_a_copiar=1\s*$') {throw 'Reparo não seletivo'}
-          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.4.21') {throw 'Arquivo não reparado'}
+          if ((Get-Content (Join-Path $dest 'versao.json') -Raw | ConvertFrom-Json).versao -ne '2.4.22') {throw 'Arquivo não reparado'}
           Copy-Item $log PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt
           Copy-Item 'PROGRAMA/empacotamento/manifesto_instalacao.json' PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json
           if ($p.ExitCode -ne 0) {throw 'Falha instalação'}
@@ -157,6 +158,7 @@ jobs:
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
           if ($null -eq $r.leitura_multivista.propostas -or $r.leitura_multivista.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\LEITURA_MULTIVISTA.json'))) {throw 'Leitura multivista ausente ou promovida indevidamente'}
           if ($null -eq $r.reconciliacao.alternativa_orb.medidos) {throw 'Indicadores ORB ausentes'}
+          if ($null -eq $r.referencias_graficas.componentes_reutilizados.combinacoes.padroes_testados -or $r.referencias_graficas.componentes_reutilizados.combinacoes.traducoes_confirmadas -ne 0) {throw 'Indicadores combinatórios ausentes'}
           if ($null -eq $r.referencias_graficas.componentes_reutilizados.partes_avaliadas) {throw 'Indicadores de partes reutilizadas ausentes'}
           if ($null -eq $r.referencias_graficas.estruturas_internas.esqueletos) {throw 'Indicadores de estruturas internas ausentes'}
           if ($null -eq $r.referencias_graficas.referencias_validas -or !$r.referencias_graficas.retomada -or $r.referencias_graficas.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\COMPARACAO_GRAFICA_EXTERNA.json'))) {throw 'Comparação gráfica externa ou retomada ausente'}
@@ -209,9 +211,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $tag='v2.4.21-windows'
+          $tag='v2.4.22-windows'
           $exe='PROGRAMA/dist/installer/ESCRIBA-Setup-Windows-x64.exe'
           gh release view $tag --repo $env:GITHUB_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0) { throw 'A versão já possui release; não sobrescrever sem incrementar versão.' }
-          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-IA-LOCAL.json' 'PROGRAMA/dist/installer/TESTE-BIBLIOTECA.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.4.21 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.4.20 para 2.4.21, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, fila linguística com corpus provisório, gramática compartilhada com investigação de raízes em formas inéditas, segmentação concorrente por motivos aprendidos, controles por permutação, léxico de pistas localizadas, fila de revisão contextual, biblioteca histórica de cinco idiomas e comparação por amostras equivalentes, planejador offline Qwen2.5-0.5B-Instruct Q4_K_M incorporado, runtime llama.cpp CPU e Vulkan, inferência CPU real testada (GPU física ainda não homologada), cache por lote, biblioteca automática com fotografias, marcações interativas, ocorrências e registro de pistas, retomada da correlação final, variantes caligráficas candidatas com dois suportes e checkpoints por alvo, recuperação exploratória de descritores por dupla binarização, cortes gráficos concorrentes, leitura provisória alternativa, tentativas explícitas de substituição sem alterar o corpus, livro digital posicional SVG/PNG, catálogo gráfico, editor de desenho com revisões separadas, busca exaustiva opcional de pares de fotos com checkpoints e terceira passagem ORB recíproca em capturas isoladas e inventário diferencial, registro local de sessões, capturas opcionais da janela, recuperação multivista e leitura concorrente de máscaras recuperadas, investigação contextual descritiva, duas rodadas de descritores recuperados e famílias gráficas desconhecidas, gramática concorrente com controles de ordem, hipótese de classes alternantes com 99 permutações e registro de referências ausentes, importação de referências gráficas locais e comparação por duas métricas de forma e estruturas estáticas internas e investigação de partes gráficas reutilizadas, fila de revisão de pistas, destino externo persistente, avisos separados e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
+          gh release create $tag $exe 'PROGRAMA/dist/installer/SHA256.txt' 'PROGRAMA/dist/installer/TESTE-INTERFACE.json' 'PROGRAMA/dist/installer/TESTE-IA-LOCAL.json' 'PROGRAMA/dist/installer/TESTE-BIBLIOTECA.json' 'PROGRAMA/dist/installer/TESTE-RETOMADA.json' 'PROGRAMA/dist/installer/TESTE-ATUALIZACAO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO.txt' 'PROGRAMA/dist/installer/TESTE-REPARO-UM-ARQUIVO.txt' 'PROGRAMA/dist/installer/MANIFESTO-INSTALACAO.json' --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'ESCRIBA 2.4.22 — Windows x64' --notes 'Instalador gráfico per-user, aplicativo completo, botão Continuar análise na tela principal, preparação e reconciliação local, checkpoints. Testes de instalação, interface, processamento, retomada e desinstalação executados em Windows Server 2022. Acervo oficial de 1.006 imagens incluído. Atualização 2.4.21 para 2.4.22, reparo seletivo por SHA-256 e preservação de dados testados. Identidade editorial, painel de pesquisa, correlação gráfica de sequências, aprofundamento textual seletivo, fila linguística com corpus provisório, gramática compartilhada com investigação de raízes em formas inéditas, segmentação concorrente por motivos aprendidos, controles por permutação, léxico de pistas localizadas, fila de revisão contextual, biblioteca histórica de cinco idiomas e comparação por amostras equivalentes, planejador offline Qwen2.5-0.5B-Instruct Q4_K_M incorporado, runtime llama.cpp CPU e Vulkan, inferência CPU real testada (GPU física ainda não homologada), cache por lote, biblioteca automática com fotografias, marcações interativas, ocorrências e registro de pistas, retomada da correlação final, variantes caligráficas candidatas com dois suportes e checkpoints por alvo, recuperação exploratória de descritores por dupla binarização, cortes gráficos concorrentes, leitura provisória alternativa, tentativas explícitas de substituição sem alterar o corpus, livro digital posicional SVG/PNG, catálogo gráfico, editor de desenho com revisões separadas, busca exaustiva opcional de pares de fotos com checkpoints e terceira passagem ORB recíproca em capturas isoladas e inventário diferencial, registro local de sessões, capturas opcionais da janela, recuperação multivista e leitura concorrente de máscaras recuperadas, investigação contextual descritiva, duas rodadas de descritores recuperados e famílias gráficas desconhecidas, gramática concorrente com controles de ordem, hipótese de classes alternantes com 99 permutações e registro de referências ausentes, importação de referências gráficas locais e comparação por duas métricas de forma e estruturas estáticas internas e investigação de partes gráficas reutilizadas e combinações espaciais com reserva e controles, fila de revisão de pistas, destino externo persistente, avisos separados e controles de navegação. Preservação dos checkpoints. Download completo do instalador; cópia local incremental. OCR e tradução de idiomas conhecidos exigem motores e modelos opcionais.'
           if ($LASTEXITCODE -ne 0) {throw 'Publicação da release falhou'}

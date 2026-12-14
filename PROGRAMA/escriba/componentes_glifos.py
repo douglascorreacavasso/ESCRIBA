@@ -5,6 +5,7 @@ from collections import Counter,defaultdict
 import cv2,numpy as np
 from .estrutura_glifos import estruturar,distancia,elegivel
 from .livro_digital import digest
+from .combinacoes_glifos import investigar as investigar_combinacoes
 
 MAX_PARTES=1024
 MAX_POR_GLIFO=6
@@ -63,7 +64,7 @@ def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None):
                 sha256_fonte=r['sha256_fonte'],caixa=r['caixa'],grupo=r['grupo']))
     rows.sort(key=lambda a:digest(a['id']))
     total=len(rows);rows=rows[:MAX_PARTES]
-    pares=aceitos=0;matches=defaultdict(dict)
+    pares=aceitos=0;matches=defaultdict(dict);arestas=[]
     def publico(r):return {k:v for k,v in r.items() if k!='estrutura'}
     for i,a in enumerate(rows):
         if cancelar():return None
@@ -76,7 +77,7 @@ def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None):
             pares+=1
             d=distancia(a['estrutura'],b['estrutura'])
             if not elegivel(d) or d['distancia_esqueleto']>.018:continue
-            aceitos+=1
+            aceitos+=1;arestas.append((a['id'],b['id']))
             for x,y in ((a,b),(b,a)):
                 f=y['face_candidata'];v=dict(publico(y),**d)
                 ant=matches[x['id']].get(f)
@@ -89,7 +90,10 @@ def investigar(entradas,cancelar=lambda:False,progresso=lambda s:None):
         if len(bs)<2:continue
         bs.sort(key=lambda v:(v['distancia_esqueleto'],v['distancia_orientacoes'],v['id']))
         hip.append(dict(publico(a),faces_de_apoio=len(bs),apoios=bs[:5],confirmado=False,significado=None))
+    regras=investigar_combinacoes(rows,arestas,cancelar,progresso)
+    if regras is None:return None
     return dict(estado='executado_exploratorio' if rows else 'aguarda_fragmentos',
+        combinacoes=regras,
         partes_extraidas=total,partes_avaliadas=len(rows),fora_orcamento=max(0,total-MAX_PARTES),
         pares_medidos=pares,pares_candidatos=aceitos,partes_com_apoio=len(hip),recusas=dict(cont),
         hipoteses=hip,
