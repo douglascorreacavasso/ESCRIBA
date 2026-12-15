@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "product": "ESCRIBA",
+  "version": "2.4.24",
+  "platform": "windows",
+  "arch": "x64",
+  "distribution": "github-release",
+  "reason": "Installer exceeds Git single-file limit; root index points to actual artifact.",
+  "artifact": "ESCRIBA-Setup-Windows-x64.exe",
+  "bytes": 644947483,
+  "sha256": "d072b65dd0081d6c2d7841056b41f5abfc243f195970fc9803c2326d5ab34146",
+  "url": "https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.4.24-windows/ESCRIBA-Setup-Windows-x64.exe",
+  "source_commit": "2a2f4426ca709226d94a147517a7abc033e89a2f",
+  "status": "release_publicado_metadados_verificados",
+  "evidence": [
+    "TESTE-ATUALIZACAO.txt",
+    "TESTE-REPARO.txt",
+    "TESTE-REPARO-UM-ARQUIVO.txt"
+  ]
+}
