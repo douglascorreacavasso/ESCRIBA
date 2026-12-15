@@ -160,7 +160,7 @@ jobs:
           if ($r.linguistica.referencias_embutidas -ne 5) {throw 'Biblioteca offline ausente no aplicativo instalado'}
           if ($null -eq $r.leitura_multivista.propostas -or $r.leitura_multivista.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\LEITURA_MULTIVISTA.json'))) {throw 'Leitura multivista ausente ou promovida indevidamente'}
           if ($null -eq $r.reconciliacao.alternativa_orb.medidos) {throw 'Indicadores ORB ausentes'}
-          if ($null -eq $r.grafo_evidencias.nos -or !$r.grafo_evidencias.retomada -or $r.grafo_evidencias.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\GRAFO_EVIDENCIAS.json'))) {throw 'Grafo integrado ou retomada ausentes'}
+          if ($null -eq $r.grafo_evidencias.nos -or !$r.grafo_evidencias.retomada -or $r.grafo_evidencias.traducoes_confirmadas -ne 0 -or !(Test-Path (Join-Path $base '_ESCRIBA_RETROATIVO\GRAFO_EVIDENCIAS.json'))) { $r.grafo_evidencias | ConvertTo-Json -Depth 12 | Write-Host; $r.erros | ConvertTo-Json -Depth 12 | Write-Host; throw 'Grafo integrado ou retomada ausentes'}
           if ($null -eq $r.referencias_graficas.componentes_reutilizados.contextos_componentes.padroes_testados -or $r.referencias_graficas.componentes_reutilizados.contextos_componentes.estado -eq 'aguarda_corpus') {throw 'Contextos de componentes ausentes'}
           if ($null -eq $r.referencias_graficas.componentes_reutilizados.combinacoes.padroes_testados -or $r.referencias_graficas.componentes_reutilizados.combinacoes.traducoes_confirmadas -ne 0) {throw 'Indicadores combinatórios ausentes'}
           if ($null -eq $r.referencias_graficas.componentes_reutilizados.partes_avaliadas) {throw 'Indicadores de partes reutilizadas ausentes'}

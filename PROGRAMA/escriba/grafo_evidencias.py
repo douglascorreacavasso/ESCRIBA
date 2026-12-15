@@ -6,7 +6,7 @@ from .livro_digital import digest
 from .correlacao_textual import caixa
 from .retroativo import gravar
 
-VERSAO=1
+VERSAO=2
 NOME='GRAFO_EVIDENCIAS.json'
 # Apenas relatórios produzidos/retomados na execução atual.
 FONTES={'texto_prioritario':'TEXTOS_PRIORITARIOS.json','leitura_multivista':'LEITURA_MULTIVISTA.json',
@@ -154,7 +154,7 @@ def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
         saida.extend(rs[:LIMITE_FILA])
     saida.sort(key=lambda r:(-r['prioridade'],r['tipo'],r['alvo']))
     progresso('Grafo integrado — evidências e prioridades consolidadas')
-    return dict(versao=VERSAO,estado='executado_exploratorio',nos=list(nodes.values()),
+    return dict(versao=VERSAO,estado='executado_exploratorio',nos=sorted(nodes.values(),key=lambda r:r['id']),
         arestas=[dict(origem=a,destino=b,relacao=t,fonte=f) for a,b,t,f in sorted(edges)],
         tipos_nos=dict(Counter(r['tipo'] for r in nodes.values())),recusas=dict(rec),
         prioridades=saida,contagens_fila=contagens,traducoes_confirmadas=0,
@@ -170,14 +170,17 @@ def executar(out,rr,c,etapas,cancelar=lambda:False,progresso=lambda s:None):
         p=out/n
         if not p.is_file():ausentes.append(k);continue
         rel[k]=json.loads(p.read_text(encoding='utf8'))
-    key=digest([VERSAO,rr['grupos'],c,rel,ausentes])
+    # Hash apenas dos campos efetivamente consumidos pelo grafo.
+    # Telemetria de retomada e tempos dos motores não são evidências.
+    # Projetar o resultado determinístico para excluir inclusive telemetria aninhada.
+    d=construir(rr,c,rel,cancelar,progresso)
+    if d is None or cancelar():return dict(estado='pausado')
+    key=digest([VERSAO,d,sorted(rel),ausentes])
     if dest.is_file():
         try:
             old=json.loads(dest.read_text(encoding='utf8'))
             if old.get('chave')==key:return resumo(old,True)
         except (OSError,ValueError):pass
-    d=construir(rr,c,rel,cancelar,progresso)
-    if d is None or cancelar():return dict(estado='pausado')
     d.update(chave=key,relatorios_usados=[FONTES[k] for k in rel],etapas_ausentes=ausentes)
     gravar(dest,d);return resumo(d,False)
 

@@ -1,3 +1,6 @@
+## Correção 2.4.24
+- Homologação 49400277670 falhou na verificação instalada do grafo/retomada. Corrigido hash para usar grafo determinístico em vez de relatórios com telemetria variável. Reconstrução leve do grafo precede verificação de cache; reutiliza arquivo se conteúdo idêntico. Teste de mudança de contadores e diagnóstico de falha adicionados. Nova homologação pendente.
+
 # ESCRIBA 2.4.24 — grafo integrado de evidências (homologação pendente)
 - 2.4.23 homologada e publicada (49394926225). Grafo de faces, fontes, linhas, ocorrências, grupos, propostas concorrentes, componentes, padrões e pistas contextuais; fila por categoria com prioridades heurísticas, exclusão de relatórios não produzidos/retomados na execução, cache e exportação. Fila de revisão, não executor autônomo. Sem atribuição semântica. Testes acrescentados.
 

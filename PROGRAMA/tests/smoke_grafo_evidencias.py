@@ -22,6 +22,9 @@ with tempfile.TemporaryDirectory() as td:
     assert 'conflito' not in a['contagens_fila'] and a['contagens_fila']['revisar_proposta']['total']==1,a
     assert 'leitura_multivista' in a['etapas_ausentes']
     assert executar(out,rr,c,{'texto_prioritario':{'estado':'concluido_com_revisao'}})['retomada']
+    prior['retomadas']=99;prior['correlacao_retomada']=True
+    (out/'TEXTOS_PRIORITARIOS.json').write_text(json.dumps(prior))
+    assert executar(out,rr,c,{'texto_prioritario':{'estado':'concluido_com_revisao'}})['retomada']
     z=executar(out,rr,c,{'texto_prioritario':{'estado':'concluido_com_revisao'},'leitura_multivista':{'estado':'executado_exploratorio'}})
     assert not z['retomada'] and z['contagens_fila']['conflito']['total']==1,z
 print('Grafo de evidências: conflito, proveniência, cache e isolamento de relatórios OK')
