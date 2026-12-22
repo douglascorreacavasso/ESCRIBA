@@ -123,9 +123,13 @@ def construir(l, c=None, a=None):
       aviso='Fila com prioridades heurísticas, não probabilidades. Relato, léxico e alinhamento derivados não são evidências independentes. Não há propagação semântica por arestas nem tradução automática.')
 
 
-def reconstruir(pasta, ident, alinhamento=None):
+def reconstruir(pasta, ident, alinhamento=None, *, revisao_lab=None):
     l=dict(listar(pasta))[ident];l=avaliar(pasta,l)
-    return construir(l,contraste(l,carregar(pasta)),alinhamento)
+    g=construir(l,contraste(l,carregar(pasta)),alinhamento)
+    if revisao_lab is not None:
+        from .aprender_revisao import sugerir
+        g['fila_lab']=sugerir(g,revisao_lab['manuscrito'],revisao_lab.get('revisoes',[]))
+    return g
 
 
 def guardar(pasta,r):

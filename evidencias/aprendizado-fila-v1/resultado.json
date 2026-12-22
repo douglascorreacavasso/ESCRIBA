@@ -1,0 +1,44 @@
+{
+  "treino_manuscritos": 4,
+  "treino_pareceres": 32,
+  "holdout_manuscritos": 5,
+  "nativa_top1_nao_urgente": 0,
+  "candidato_top1_nao_urgente": 5,
+  "heuristica_controles_top1_nao_urgente": 5,
+  "nativa_inalterada": true,
+  "urgencia_respeitada": true,
+  "sem_promover_rejeitado": true,
+  "linhas": [
+    {
+      "manuscrito": "holdout0",
+      "nativa": false,
+      "candidato": true,
+      "heuristica_controles": true
+    },
+    {
+      "manuscrito": "holdout1",
+      "nativa": false,
+      "candidato": true,
+      "heuristica_controles": true
+    },
+    {
+      "manuscrito": "holdout2",
+      "nativa": false,
+      "candidato": true,
+      "heuristica_controles": true
+    },
+    {
+      "manuscrito": "holdout3",
+      "nativa": false,
+      "candidato": true,
+      "heuristica_controles": true
+    },
+    {
+      "manuscrito": "holdout4",
+      "nativa": false,
+      "candidato": true,
+      "heuristica_controles": true
+    }
+  ],
+  "escopo": "dados sintéticos e gabarito controlado; não é decifração, OCR, tradução ou ganho em manuscrito real"
+}

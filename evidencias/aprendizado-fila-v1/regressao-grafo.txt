@@ -1,0 +1,1 @@
+1000/1000: deduplicação, rastreabilidade, não propagação, determinismo, incompatibilidade e fila; revisão SQLite e persistência OK
