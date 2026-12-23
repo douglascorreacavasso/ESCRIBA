@@ -1,0 +1,55 @@
+--- a/index.html
++++ b/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'"><title>ESCRIBA · réplica visual</title><link rel="stylesheet" href="studio.css"><body><div id="viewport"><main id="studio"></main></div><script defer src="layouts.js"></script><script defer src="studio.js"></script><script defer src="functional.js"></script><script defer src="scale-panel.js"></script><script defer src="observacao.js"></script><script defer src="restauro-comparar.js"></script><script defer src="video-r5.js"></script><script defer src="import-r6.js"></script><script defer src="lote-r7.js"></script><script defer src="revisao-r9.js"></script></body></html>
++<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; object-src 'none'"><title>ESCRIBA · réplica visual</title><link rel="stylesheet" href="studio.css"><body><div id="viewport"><main id="studio"></main></div><script defer src="layouts.js"></script><script defer src="studio.js"></script><script defer src="functional.js"></script><script defer src="scale-panel.js"></script><script defer src="observacao.js"></script><script defer src="restauro-comparar.js"></script><script defer src="video-r5.js"></script><script defer src="import-r6.js"></script><script defer src="lote-r7.js"></script><script defer src="revisao-r9.js"></script><script defer src="livro3d-link.js"></script></body></html>
+--- a/native_lab.py
++++ b/native_lab.py
+@@ -11,6 +11,7 @@
+ PIN = 'e57ac5c832484fcd525727295f254e1e4ae7a127'
+ WEB = Path(__file__).resolve().parent
+ FILES = {'index.html':'text/html','studio.css':'text/css','studio.js':'text/javascript','layouts.js':'text/javascript','functional.js':'text/javascript','scale-panel.js':'text/javascript','observacao.js':'text/javascript'}
++FILES.update({'livro3d.html':'text/html','livro3d.css':'text/css','livro3d.js':'text/javascript','livro3d-link.js':'text/javascript'})
+ def select_modules(src):
+     rev=subprocess.check_output(['git','-C',str(src),'rev-parse','HEAD'],timeout=8,text=True).strip()
+     if rev!=PIN:raise ValueError('ESCRIBA original precisa estar no commit pinado.')
+--- a/revisao_r9.py
++++ b/revisao_r9.py
+@@ -1,5 +1,6 @@
+ """R9 local fixture/review host. Reuses R6/R7 except narrow review routes."""
+-import argparse,json,re,secrets
++import argparse,json,re,secrets,subprocess
++from livro3d_local import ocr
+ from pathlib import Path
+ from http.server import HTTPServer
+ 
+@@ -15,6 +16,15 @@
+  old=runtime.handler(mods,engines,token,report,runtime.Imports(8*1024**2,75))
+  class Handler(old):
+   def do_POST(self):
++   if self.path=="/api/ocr-livro3d":
++    if (not self.valid() or self.headers.get_all("Origin")!=[f"http://127.0.0.1:{self.server.server_port}"] or self.headers.get_all("X-Escriba-Lab")!=[token] or self.headers.get_all("Content-Type")!=["application/json"] or self.headers.get("Transfer-Encoding") is not None):
++     return self.reply(403,{"erro":"Autorização local obrigatória."})
++    try:
++     ls=self.headers.get_all("Content-Length",[])
++     if len(ls)!=1 or not re.fullmatch(r"[0-9]{1,8}",ls[0]) or not 1<=int(ls[0])<=17*1024**2:raise ValueError("Tamanho inválido")
++     return self.reply(200,ocr(json.loads(self.rfile.read(int(ls[0])))["image"]))
++    except (ValueError,TypeError,KeyError,subprocess.SubprocessError):
++     return self.reply(422,{"erro":"OCR não disponível ou imagem inválida."})
+    route=self.path.removeprefix("/api/")
+    if not self.path.startswith("/api/") or route not in ROUTES:return super().do_POST()
+    self.close_connection=True
+@@ -43,11 +53,11 @@
+  return Handler
+ def main():
+  p=argparse.ArgumentParser();p.add_argument("checkout",type=Path);p.add_argument("--perfil",required=True,type=Path)
+- p.add_argument("--recibo-escala",type=Path);p.add_argument("--ocrota-source",type=Path);p.add_argument("--votra-source",type=Path)
++ p.add_argument("--port",type=int,default=0);p.add_argument("--recibo-escala",type=Path);p.add_argument("--ocrota-source",type=Path);p.add_argument("--votra-source",type=Path)
+  a=p.parse_args();mods=native.select_modules(a.checkout.resolve())
+  engines=optical.bind(optical.local_blob(a.ocrota_source,optical.OCROTA),optical.local_blob(a.votra_source,optical.VOTRA),
+                       optical.local_blob(a.votra_source,optical.VOTRA_DEP))
+- with HTTPServer(("127.0.0.1",0),setup(mods,engines,secrets.token_urlsafe(24),load_report(a.recibo_escala),Profile(a.perfil))) as h:
++ with HTTPServer(("127.0.0.1",a.port),setup(mods,engines,secrets.token_urlsafe(24),load_report(a.recibo_escala),Profile(a.perfil))) as h:
+   print(f"http://127.0.0.1:{h.server_port}",flush=True)
+   try:h.serve_forever()
+   except KeyboardInterrupt:pass
