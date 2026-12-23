@@ -1,0 +1,395 @@
+{
+  "checks": [
+    "Dezoito linhas sintéticas com hashes diferentes",
+    "Baseline sem treino abstém todas palavras",
+    "Correção incompatível não modifica perfil",
+    "Reenvio e teste de linha ensinada recusados",
+    "Nenhum campo textual ou original alterado",
+    "Backup íntegro inclui perfil sem guardar recortes de treinamento",
+    "Imagem e desenho originais byte por byte",
+    "Reabertura preserva perfil, texto e aba",
+    "Restauração inválida recusada mesmo com hash correto",
+    "Sugestão reproduzível após restauração",
+    "Sem erros JS e sem rede externa permitida"
+  ],
+  "approved": 11,
+  "baseline_known_correct": 0,
+  "baseline_all_abstain": 12,
+  "holdout": [
+    {
+      "expected": [
+        "pão",
+        "coração",
+        "amanhã"
+      ],
+      "suggestions": [
+        "pão",
+        "coração",
+        "amanhã"
+      ],
+      "details": [
+        "1: pão · distância 0.01 · margem 0.21",
+        "2: coração · distância 0.001 · margem 0.215",
+        "3: amanhã · distância 0.014 · margem 0.181"
+      ]
+    },
+    {
+      "expected": [
+        "açúcar",
+        "ação",
+        "café"
+      ],
+      "suggestions": [
+        "açúcar",
+        "ação",
+        "café"
+      ],
+      "details": [
+        "1: açúcar · distância 0.008 · margem 0.125",
+        "2: ação · distância 0.009 · margem 0.136",
+        "3: café · distância 0.011 · margem 0.184"
+      ]
+    },
+    {
+      "expected": [
+        "café",
+        "nuvem",
+        "ação"
+      ],
+      "suggestions": [
+        "café",
+        "[?]",
+        "ação"
+      ],
+      "details": [
+        "1: café · distância 0.004 · margem 0.25",
+        "2: [?] · distância 0.244 · margem 0.01",
+        "3: ação · distância 0.002 · margem 0.213"
+      ]
+    },
+    {
+      "expected": [
+        "janela",
+        "pão",
+        "dado"
+      ],
+      "suggestions": [
+        "[?]",
+        "pão",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.118 · margem 0.001",
+        "2: pão · distância 0.003 · margem 0.175",
+        "3: [?] · distância 0.125 · margem 0.017"
+      ]
+    }
+  ],
+  "metrics": {
+    "tokens": 12,
+    "known": 9,
+    "correct_known": 9,
+    "wrong_accepted": 0,
+    "known_abstained": 0,
+    "unknown": 3,
+    "unknown_abstained": 3
+  },
+  "accent_challenge": [
+    {
+      "expected": [
+        "pao",
+        "cafe",
+        "acao"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.299 · margem 0.008",
+        "2: [?] · distância 0.03 · margem 0.196",
+        "3: [?] · distância 0.252 · margem 0.012"
+      ]
+    },
+    {
+      "expected": [
+        "pao",
+        "cafe",
+        "acao"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.11 · margem 0.115",
+        "2: [?] · distância 0.016 · margem 0.171",
+        "3: [?] · distância 0.183 · margem 0.009"
+      ]
+    },
+    {
+      "expected": [
+        "coracao",
+        "amanha",
+        "acucar"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.32 · margem 0.001",
+        "2: [?] · distância 0.031 · margem 0.143",
+        "3: [?] · distância 0.26 · margem 0.034"
+      ]
+    },
+    {
+      "expected": [
+        "coracao",
+        "amanha",
+        "acucar"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.223 · margem 0.009",
+        "2: [?] · distância 0.008 · margem 0.091",
+        "3: [?] · distância 0.197 · margem 0.01"
+      ]
+    }
+  ],
+  "accent_false_accepted": 0,
+  "fresh_reserve": [
+    {
+      "expected": [
+        "lapis",
+        "vovo",
+        "mae",
+        "orgao",
+        "avo",
+        "lívro"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.021 · margem 0.182",
+        "2: [?] · distância 0.247 · margem 0.042",
+        "3: [?] · distância 0.23 · margem 0.01",
+        "4: [?] · distância 0.288 · margem 0.024",
+        "5: [?] · distância 0.199 · margem 0.028",
+        "6: [?] · distância 0.014 · margem 0.229"
+      ]
+    },
+    {
+      "expected": [
+        "lapis",
+        "vovo",
+        "mae",
+        "orgao",
+        "avo",
+        "lívro"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.016 · margem 0.145",
+        "2: [?] · distância 0.19 · margem 0.011",
+        "3: [?] · distância 0.155 · margem 0.04",
+        "4: [?] · distância 0.102 · margem 0.068",
+        "5: [?] · distância 0.24 · margem 0.003",
+        "6: [?] · distância 0.017 · margem 0.132"
+      ]
+    },
+    {
+      "expected": [
+        "mãe",
+        "lápis",
+        "avó",
+        "órgão",
+        "vovó",
+        "livro"
+      ],
+      "suggestions": [
+        "mãe",
+        "lápis",
+        "avó",
+        "órgão",
+        "vovó",
+        "livro"
+      ],
+      "details": [
+        "1: mãe · distância 0.016 · margem 0.237",
+        "2: lápis · distância 0 · margem 0.208",
+        "3: avó · distância 0.024 · margem 0.251",
+        "4: órgão · distância 0.008 · margem 0.14",
+        "5: vovó · distância 0.017 · margem 0.157",
+        "6: livro · distância 0 · margem 0.251"
+      ]
+    },
+    {
+      "expected": [
+        "mãe",
+        "lápis",
+        "avó",
+        "órgão",
+        "vovó",
+        "livro"
+      ],
+      "suggestions": [
+        "mãe",
+        "lápis",
+        "avó",
+        "órgão",
+        "vovó",
+        "livro"
+      ],
+      "details": [
+        "1: mãe · distância 0.009 · margem 0.123",
+        "2: lápis · distância 0.005 · margem 0.159",
+        "3: avó · distância 0.012 · margem 0.157",
+        "4: órgão · distância 0.012 · margem 0.099",
+        "5: vovó · distância 0.011 · margem 0.079",
+        "6: livro · distância 0.002 · margem 0.158"
+      ]
+    }
+  ],
+  "fresh_false_accepted": 0,
+  "fresh_correct": 12,
+  "fresh2_reserve": [
+    {
+      "expected": [
+        "medico",
+        "voce",
+        "coco",
+        "figado",
+        "historia",
+        "regua"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]"
+      ]
+    },
+    {
+      "expected": [
+        "medico",
+        "voce",
+        "coco",
+        "figado",
+        "historia",
+        "regua"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]",
+        "[?]"
+      ]
+    },
+    {
+      "expected": [
+        "cása",
+        "fíta",
+        "río"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ]
+    },
+    {
+      "expected": [
+        "cása",
+        "fíta",
+        "río"
+      ],
+      "suggestions": [
+        "[?]",
+        "[?]",
+        "[?]"
+      ]
+    },
+    {
+      "expected": [
+        "fígado",
+        "médico",
+        "côco",
+        "você",
+        "régua",
+        "história",
+        "casa",
+        "fita",
+        "rio"
+      ],
+      "suggestions": [
+        "fígado",
+        "médico",
+        "côco",
+        "você",
+        "régua",
+        "história",
+        "casa",
+        "fita",
+        "rio"
+      ]
+    },
+    {
+      "expected": [
+        "fígado",
+        "médico",
+        "côco",
+        "você",
+        "régua",
+        "história",
+        "casa",
+        "fita",
+        "rio"
+      ],
+      "suggestions": [
+        "fígado",
+        "médico",
+        "côco",
+        "você",
+        "régua",
+        "história",
+        "casa",
+        "fita",
+        "rio"
+      ]
+    }
+  ],
+  "fresh2_false_accepted": 0,
+  "fresh2_correct": 18,
+  "promotion": true,
+  "external_attempts_blocked": 3,
+  "limits": [
+    "Sintético com duas fontes instaladas, não autores independentes",
+    "Vocabulário fechado e segmentação por espaços; não HTR integral",
+    "Não aplica texto automaticamente; confiança operacional, não calibrada para livros reais"
+  ]
+}

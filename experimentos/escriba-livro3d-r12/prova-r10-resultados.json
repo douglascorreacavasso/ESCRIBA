@@ -1,0 +1,38 @@
+{
+  "aprovados": 27,
+  "casos": [
+    "16 telas R9 e nova ligação",
+    "Navegação real das 16 bancadas preservada",
+    "Texto fiel separado, quebras e dúvida",
+    "Revisão separada",
+    "Verso tem seu próprio campo",
+    "Frente recuperada",
+    "Subaba com pivô X e aninhamento 3D",
+    "Três abas, duas irmãs",
+    "Pivôs independentes",
+    "Livro fechado",
+    "Holdout glifo novo reconhecido",
+    "Glifo distinto gera abstenção [?]",
+    "Par real sem repetir faces: verso folha 1 e frente folha 2",
+    "Abas opostas independentes e subaba aberta",
+    "Selecionar verso enfrentado",
+    "Virar folha seleciona frente seguinte",
+    "Retorno preserva ID, orientação e posição da subaba",
+    "Hash original preservado após virar",
+    "Modo folha individual",
+    "SHA256 do backup",
+    "Imagens originais independentes e dados persistidos",
+    "Imagem e desenho originais byte por byte",
+    "Reabertura do livro e três abas",
+    "Backup corrompido recusado",
+    "Backup íntegro restaura",
+    "Sem erros JS nem requisições externas de aplicação (injeção antivírus separada)",
+    "Tesseract por local retorna candidato OCR sem alterar livro"
+  ],
+  "dados": "sintéticos",
+  "injeções externas antivírus observadas": 34,
+  "limites": [
+    "CSS3D sem colisões físicas",
+    "glifo isolado, não HTR cursivo integral"
+  ]
+}

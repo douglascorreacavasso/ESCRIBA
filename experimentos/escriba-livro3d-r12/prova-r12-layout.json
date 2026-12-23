@@ -1,0 +1,557 @@
+{
+  "checks": [
+    "R11 1366 sem erros JS, externo bloqueado",
+    "R11 1920 sem erros JS, externo bloqueado",
+    "1366 leitura: documento não rola e palco todo visível",
+    "1366 leitura: três campos visíveis e conteúdo preservado",
+    "1366 duas faces e três abas",
+    "1366 navegação por teclado",
+    "1366 aprendizagem não desloca palco",
+    "1366 painel independente tem altura limitada",
+    "1366 alternância HTR/glifos não perde sugestão",
+    "1366 aba e HTR simultâneos com palco visível",
+    "1366 ampliação fiel usa a mesma imagem",
+    "1366 zoom do original independente",
+    "1366 foco retorna ao fechar original",
+    "1366 preferência visual e livro recuperados",
+    "1366 novo recorte sem rótulo anterior",
+    "R12 1366 sem erros JS, externo bloqueado",
+    "1920 leitura: documento não rola e palco todo visível",
+    "1920 leitura: três campos visíveis e conteúdo preservado",
+    "1920 duas faces e três abas",
+    "1920 navegação por teclado",
+    "1920 aprendizagem não desloca palco",
+    "1920 painel independente tem altura limitada",
+    "1920 alternância HTR/glifos não perde sugestão",
+    "1920 aba e HTR simultâneos com palco visível",
+    "1920 ampliação fiel usa a mesma imagem",
+    "1920 zoom do original independente",
+    "1920 foco retorna ao fechar original",
+    "1920 preferência visual e livro recuperados",
+    "1920 novo recorte sem rótulo anterior",
+    "R12 1920 sem erros JS, externo bloqueado",
+    "Original sintético todas imagens byte a byte"
+  ],
+  "approved": 31,
+  "measurements": [
+    {
+      "version": 11,
+      "size": [
+        1366,
+        768
+      ],
+      "reading": {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scrollHeight": 1996,
+        "scrollY": 0,
+        "stage": {
+          "x": 298,
+          "y": 238,
+          "width": 730,
+          "height": 410,
+          "bottom": 648,
+          "visibleHeight": 410
+        },
+        "world": {
+          "x": 483,
+          "y": 292,
+          "width": 393,
+          "height": 289,
+          "bottom": 580,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 298,
+          "y": 862,
+          "width": 730,
+          "height": 536,
+          "bottom": 1398,
+          "visibleHeight": 0
+        },
+        "rightPanel": 1983.875,
+        "fields": [
+          {
+            "x": 1068,
+            "y": 231,
+            "width": 272,
+            "height": 114,
+            "bottom": 345,
+            "visibleHeight": 114
+          },
+          {
+            "x": 1068,
+            "y": 381,
+            "width": 272,
+            "height": 114,
+            "bottom": 495,
+            "visibleHeight": 114
+          },
+          {
+            "x": 1068,
+            "y": 625,
+            "width": 272,
+            "height": 75,
+            "bottom": 700,
+            "visibleHeight": 75
+          }
+        ]
+      },
+      "learning": {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scrollHeight": 1996,
+        "scrollY": 1228,
+        "stage": {
+          "x": 298,
+          "y": -990,
+          "width": 730,
+          "height": 410,
+          "bottom": -580,
+          "visibleHeight": 0
+        },
+        "world": {
+          "x": 483,
+          "y": -936,
+          "width": 393,
+          "height": 289,
+          "bottom": -648,
+          "visibleHeight": 0
+        },
+        "photo": {
+          "x": 298,
+          "y": -366,
+          "width": 730,
+          "height": 536,
+          "bottom": 170,
+          "visibleHeight": 170
+        },
+        "rightPanel": 755.875,
+        "fields": [
+          {
+            "x": 1068,
+            "y": -997,
+            "width": 272,
+            "height": 114,
+            "bottom": -883,
+            "visibleHeight": 0
+          },
+          {
+            "x": 1068,
+            "y": -847,
+            "width": 272,
+            "height": 114,
+            "bottom": -733,
+            "visibleHeight": 0
+          },
+          {
+            "x": 1068,
+            "y": -603,
+            "width": 272,
+            "height": 75,
+            "bottom": -528,
+            "visibleHeight": 0
+          }
+        ]
+      },
+      "external_attempts_blocked": 2
+    },
+    {
+      "version": 11,
+      "size": [
+        1920,
+        1080
+      ],
+      "reading": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scrollHeight": 1996,
+        "scrollY": 0,
+        "stage": {
+          "x": 298,
+          "y": 238,
+          "width": 1284,
+          "height": 410,
+          "bottom": 648,
+          "visibleHeight": 410
+        },
+        "world": {
+          "x": 760,
+          "y": 292,
+          "width": 393,
+          "height": 289,
+          "bottom": 580,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 298,
+          "y": 845,
+          "width": 1284,
+          "height": 536,
+          "bottom": 1381,
+          "visibleHeight": 235
+        },
+        "rightPanel": 1983.875,
+        "fields": [
+          {
+            "x": 1622,
+            "y": 231,
+            "width": 272,
+            "height": 114,
+            "bottom": 345,
+            "visibleHeight": 114
+          },
+          {
+            "x": 1622,
+            "y": 381,
+            "width": 272,
+            "height": 114,
+            "bottom": 495,
+            "visibleHeight": 114
+          },
+          {
+            "x": 1622,
+            "y": 625,
+            "width": 272,
+            "height": 75,
+            "bottom": 700,
+            "visibleHeight": 75
+          }
+        ]
+      },
+      "learning": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scrollHeight": 1996,
+        "scrollY": 916,
+        "stage": {
+          "x": 298,
+          "y": -678,
+          "width": 1284,
+          "height": 410,
+          "bottom": -268,
+          "visibleHeight": 0
+        },
+        "world": {
+          "x": 760,
+          "y": -624,
+          "width": 393,
+          "height": 289,
+          "bottom": -336,
+          "visibleHeight": 0
+        },
+        "photo": {
+          "x": 298,
+          "y": -71,
+          "width": 1284,
+          "height": 536,
+          "bottom": 465,
+          "visibleHeight": 465
+        },
+        "rightPanel": 1067.875,
+        "fields": [
+          {
+            "x": 1622,
+            "y": -685,
+            "width": 272,
+            "height": 114,
+            "bottom": -571,
+            "visibleHeight": 0
+          },
+          {
+            "x": 1622,
+            "y": -535,
+            "width": 272,
+            "height": 114,
+            "bottom": -421,
+            "visibleHeight": 0
+          },
+          {
+            "x": 1622,
+            "y": -291,
+            "width": 272,
+            "height": 75,
+            "bottom": -216,
+            "visibleHeight": 0
+          }
+        ]
+      },
+      "external_attempts_blocked": 2
+    },
+    {
+      "fresh_style": "Segoe Print; not seen in training",
+      "words": [
+        "coração",
+        "amanhã",
+        "pão"
+      ],
+      "result": "Sugestão experimental: [?] [?] [?]",
+      "not_generalized": true
+    },
+    {
+      "version": 12,
+      "size": [
+        1366,
+        768
+      ],
+      "reading": {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scrollHeight": 768,
+        "scrollY": 0,
+        "stage": {
+          "x": 258,
+          "y": 195,
+          "width": 755,
+          "height": 345,
+          "bottom": 540,
+          "visibleHeight": 345
+        },
+        "world": {
+          "x": 456,
+          "y": 216,
+          "width": 393,
+          "height": 289,
+          "bottom": 505,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 258,
+          "y": 663,
+          "width": 755,
+          "height": 85,
+          "bottom": 748,
+          "visibleHeight": 85
+        },
+        "rightPanel": 759,
+        "fields": [
+          {
+            "x": 1044,
+            "y": 271,
+            "width": 299,
+            "height": 73,
+            "bottom": 343,
+            "visibleHeight": 73
+          },
+          {
+            "x": 1044,
+            "y": 377,
+            "width": 299,
+            "height": 73,
+            "bottom": 450,
+            "visibleHeight": 73
+          },
+          {
+            "x": 1044,
+            "y": 577,
+            "width": 299,
+            "height": 64,
+            "bottom": 641,
+            "visibleHeight": 64
+          }
+        ]
+      },
+      "learning": {
+        "viewport": [
+          1366,
+          768
+        ],
+        "scrollHeight": 768,
+        "scrollY": 0,
+        "stage": {
+          "x": 258,
+          "y": 195,
+          "width": 755,
+          "height": 345,
+          "bottom": 540,
+          "visibleHeight": 345
+        },
+        "world": {
+          "x": 456,
+          "y": 216,
+          "width": 393,
+          "height": 289,
+          "bottom": 505,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 258,
+          "y": 663,
+          "width": 755,
+          "height": 85,
+          "bottom": 748,
+          "visibleHeight": 85
+        },
+        "rightPanel": 759,
+        "fields": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          }
+        ]
+      },
+      "external_attempts_blocked": 3
+    },
+    {
+      "version": 12,
+      "size": [
+        1920,
+        1080
+      ],
+      "reading": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scrollHeight": 1080,
+        "scrollY": 0,
+        "stage": {
+          "x": 333,
+          "y": 195,
+          "width": 1101,
+          "height": 464,
+          "bottom": 659,
+          "visibleHeight": 464
+        },
+        "world": {
+          "x": 704,
+          "y": 276,
+          "width": 393,
+          "height": 289,
+          "bottom": 565,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 333,
+          "y": 767,
+          "width": 1101,
+          "height": 293,
+          "bottom": 1060,
+          "visibleHeight": 293
+        },
+        "rightPanel": 1071,
+        "fields": [
+          {
+            "x": 1466,
+            "y": 271,
+            "width": 431,
+            "height": 110,
+            "bottom": 381,
+            "visibleHeight": 110
+          },
+          {
+            "x": 1466,
+            "y": 414,
+            "width": 431,
+            "height": 110,
+            "bottom": 524,
+            "visibleHeight": 110
+          },
+          {
+            "x": 1466,
+            "y": 652,
+            "width": 431,
+            "height": 64,
+            "bottom": 716,
+            "visibleHeight": 64
+          }
+        ]
+      },
+      "learning": {
+        "viewport": [
+          1920,
+          1080
+        ],
+        "scrollHeight": 1080,
+        "scrollY": 0,
+        "stage": {
+          "x": 333,
+          "y": 195,
+          "width": 1101,
+          "height": 464,
+          "bottom": 659,
+          "visibleHeight": 464
+        },
+        "world": {
+          "x": 704,
+          "y": 276,
+          "width": 393,
+          "height": 289,
+          "bottom": 565,
+          "visibleHeight": 289
+        },
+        "photo": {
+          "x": 333,
+          "y": 767,
+          "width": 1101,
+          "height": 293,
+          "bottom": 1060,
+          "visibleHeight": 293
+        },
+        "rightPanel": 1071,
+        "fields": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "bottom": 0,
+            "visibleHeight": 0
+          }
+        ]
+      },
+      "external_attempts_blocked": 3
+    }
+  ],
+  "limits": [
+    "R12 layout only, HTR algorithm unchanged",
+    "No real author or book validation",
+    "Third style one synthetic line only"
+  ]
+}
