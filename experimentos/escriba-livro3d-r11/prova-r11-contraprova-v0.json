@@ -1,0 +1,175 @@
+{
+  "checks": [
+    "Oito linhas sintéticas com hashes diferentes",
+    "Baseline sem treino abstém todas palavras",
+    "Correção incompatível não modifica perfil",
+    "Reenvio e teste de linha ensinada recusados",
+    "Nenhum campo textual ou original alterado",
+    "Backup íntegro inclui perfil sem guardar recortes de treinamento",
+    "Imagem e desenho originais byte por byte",
+    "Reabertura preserva perfil, texto e aba",
+    "Restauração inválida recusada mesmo com hash correto",
+    "Sugestão reproduzível após restauração",
+    "Sem erros JS e sem rede externa permitida"
+  ],
+  "approved": 11,
+  "baseline_known_correct": 0,
+  "baseline_all_abstain": 12,
+  "holdout": [
+    {
+      "expected": [
+        "pão",
+        "coração",
+        "amanhã"
+      ],
+      "suggestions": [
+        "pão",
+        "coração",
+        "amanhã"
+      ],
+      "details": [
+        "1: pão · distância 0.01 · margem 0.21",
+        "2: coração · distância 0.001 · margem 0.215",
+        "3: amanhã · distância 0.014 · margem 0.329"
+      ]
+    },
+    {
+      "expected": [
+        "açúcar",
+        "ação",
+        "café"
+      ],
+      "suggestions": [
+        "açúcar",
+        "ação",
+        "café"
+      ],
+      "details": [
+        "1: açúcar · distância 0.008 · margem 0.125",
+        "2: ação · distância 0.009 · margem 0.205",
+        "3: café · distância 0.011 · margem 0.184"
+      ]
+    },
+    {
+      "expected": [
+        "café",
+        "nuvem",
+        "ação"
+      ],
+      "suggestions": [
+        "café",
+        "[?]",
+        "ação"
+      ],
+      "details": [
+        "1: café · distância 0.004 · margem 0.25",
+        "2: [?] · distância 0.244 · margem 0.048",
+        "3: ação · distância 0.002 · margem 0.257"
+      ]
+    },
+    {
+      "expected": [
+        "janela",
+        "pão",
+        "dado"
+      ],
+      "suggestions": [
+        "[?]",
+        "pão",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.189 · margem 0.02",
+        "2: pão · distância 0.003 · margem 0.175",
+        "3: [?] · distância 0.237 · margem 0.099"
+      ]
+    }
+  ],
+  "metrics": {
+    "tokens": 12,
+    "known": 9,
+    "correct_known": 9,
+    "wrong_accepted": 0,
+    "known_abstained": 0,
+    "unknown": 3,
+    "unknown_abstained": 3
+  },
+  "accent_challenge": [
+    {
+      "expected": [
+        "pao",
+        "cafe",
+        "acao"
+      ],
+      "suggestions": [
+        "[?]",
+        "café",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.308 · margem 0.033",
+        "2: café · distância 0.03 · margem 0.196",
+        "3: [?] · distância 0.277 · margem 0.07"
+      ]
+    },
+    {
+      "expected": [
+        "pao",
+        "cafe",
+        "acao"
+      ],
+      "suggestions": [
+        "pão",
+        "café",
+        "[?]"
+      ],
+      "details": [
+        "1: pão · distância 0.11 · margem 0.135",
+        "2: café · distância 0.016 · margem 0.171",
+        "3: [?] · distância 0.232 · margem 0.114"
+      ]
+    },
+    {
+      "expected": [
+        "coracao",
+        "amanha",
+        "acucar"
+      ],
+      "suggestions": [
+        "[?]",
+        "amanhã",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.32 · margem 0.001",
+        "2: amanhã · distância 0.031 · margem 0.312",
+        "3: [?] · distância 0.26 · margem 0.083"
+      ]
+    },
+    {
+      "expected": [
+        "coracao",
+        "amanha",
+        "acucar"
+      ],
+      "suggestions": [
+        "[?]",
+        "amanhã",
+        "[?]"
+      ],
+      "details": [
+        "1: [?] · distância 0.223 · margem 0.079",
+        "2: amanhã · distância 0.008 · margem 0.331",
+        "3: [?] · distância 0.197 · margem 0.124"
+      ]
+    }
+  ],
+  "accent_false_accepted": 5,
+  "promotion": false,
+  "external_attempts_blocked": 3,
+  "limits": [
+    "Sintético com duas fontes instaladas, não autores independentes",
+    "Vocabulário fechado e segmentação por espaços; não HTR integral",
+    "Não aplica texto automaticamente; confiança operacional, não calibrada para livros reais"
+  ]
+}
