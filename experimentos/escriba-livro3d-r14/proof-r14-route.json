@@ -1,0 +1,14 @@
+{
+  "schema": "escriba.flap.route.r14.qa/1",
+  "checks": {
+    "new_route_native_200_sha": true,
+    "new_route_js_mime": true,
+    "original_CSP_unchanged": true,
+    "wrong_host_denied": true,
+    "unlisted_source_denied": true,
+    "actual_html_loads_new_script": true,
+    "server_closed": true
+  },
+  "new_asset_sha256": "d916c6251f8f0d5e6d3b0212caca203efbb8292df842111a1e21c66913797269",
+  "scope": "actual loopback Handler GET only; no OCR, GUI, browser, external network, manuscript"
+}
