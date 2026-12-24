@@ -1,0 +1,33 @@
+{
+  "checks": [
+    "R12 no durable review UI",
+    "R12 no JS errors",
+    "candidate review UI visible",
+    "malicious crop bounds refused",
+    "manual visual gate",
+    "unknown no label or training",
+    "duplicate unknown ignored",
+    "explicit correction persists event and one sample",
+    "unchanged original and literal/revision/translation",
+    "no copied pixels in journal",
+    "annotated page replacement blocked",
+    "new heldout back face stays independent",
+    "new flap face independently bound",
+    "reopen preserves journal and training count",
+    "reopen original hash preserved",
+    "legacy backup migration",
+    "tampered source hash rejected",
+    "no JS errors",
+    "all nonlocal requests denied by QA route"
+  ],
+  "passed": 19,
+  "scope": "synthetic authored strokes, local isolated browser; no real handwriting recognition claim",
+  "cpu_affinity_one": true,
+  "nonlocal_requests_blocked_by_QA_route": {
+    "me.kis.v2.scr.kaspersky-labs.com": 2
+  },
+  "no_nonlocal_requests_permitted_by_QA_route": true,
+  "original_fixture_sha256": "aa989892da7fda0286005eef4b887bcd26c3b2db4f10b0ef49d142f61fb740bf",
+  "before_png_sha256": "6098bf32f7cbd0adbaf85cb2e8bddbe4efd15f13fe8ca6222322a597faa5d48d",
+  "after_png_sha256": "640a8ad1afc65d3d17b046b39e1861f81cc160a9dfabf133d4755dbdc14e59fa"
+}
