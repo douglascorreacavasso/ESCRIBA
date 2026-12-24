@@ -1,0 +1,17 @@
+{
+  "schema": "escriba.flap-thickness-r15.route/1",
+  "checks": {
+    "new_native_route_exact": true,
+    "mime": true,
+    "csp_unchanged": true,
+    "wrong_host_denied": true,
+    "original_source_not_served": true,
+    "native_html_opt_in_asset": true,
+    "only_allowlist_new": true,
+    "server_closed": true
+  },
+  "passed": 8,
+  "total": 8,
+  "asset_sha256": "c9eb031b4f408ec937934ab8bae4af7d022671f781dcb36f3f0419857d4d3d49",
+  "scope": "loopback actual native Handler GET only; no OCR or browser"
+}

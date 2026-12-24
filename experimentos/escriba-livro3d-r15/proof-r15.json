@@ -1,0 +1,80 @@
+{
+  "schema": "escriba.flap-thickness-r15.qa/1",
+  "checks": {
+    "240_new_pairs_oracle": true,
+    "swap_invariant": true,
+    "no_mutation": true,
+    "parallel_gap_0": true,
+    "parallel_gap_1.9": true,
+    "parallel_gap_2": true,
+    "parallel_gap_2.00005": true,
+    "parallel_gap_2.0002": true,
+    "parallel_gap_2.1": true,
+    "old_misses_parallel_nonzero_solid": true,
+    "edge_touch": true,
+    "corner_touch": true,
+    "rotated_aabb_false_positive": true,
+    "native_pose_same": true,
+    "nested_native_lift_exposes_overlap": true,
+    "nested_touch_two_px": true,
+    "nested_gap_one_px": true,
+    "nested_source_intact": true,
+    "invalid_axis_length": true,
+    "invalid_axis_parallel": true,
+    "invalid_axis_handedness": true,
+    "invalid_axis_nan": true,
+    "invalid_t_zero": true,
+    "invalid_t_over20": true,
+    "invalid_t_nan": true,
+    "invalid_hierarchy": true,
+    "disabled_describe_empty": true,
+    "describe_labels_virtual_not_physical": true,
+    "describe_invalid_abstention": true,
+    "actual_hook_default_disabled": true,
+    "actual_hook_enabled": true,
+    "actual_hook_missing_page": true,
+    "native_three_handlers": true,
+    "old_persistence_byte_identity": true,
+    "default_opt_in_native_checkbox": true,
+    "script_order": true,
+    "r14_geometry_byte_identical": true
+  },
+  "passed": 37,
+  "total": 37,
+  "counts": {
+    "n": 240,
+    "truth": {
+      "volume-overlap": 111,
+      "separate": 129
+    },
+    "nativeR14": {
+      "interior-crossing": 105,
+      "separate": 135
+    },
+    "coarseAABB": {
+      "volume-overlap": 138,
+      "separate": 102
+    },
+    "sat": {
+      "volume-overlap": 111,
+      "separate": 129
+    },
+    "nativeMissedVolume": 6,
+    "nativeFalseVolumeProxy": 0,
+    "coarseFalseVolume": 27,
+    "candidateMismatch": 0,
+    "swapMismatch": 0,
+    "mutation": 0
+  },
+  "elapsed_seconds": 0.06495797,
+  "source_sha256": {
+    "flap-geometry.js": "d916c6251f8f0d5e6d3b0212caca203efbb8292df842111a1e21c66913797269",
+    "flap-thickness.js": "c9eb031b4f408ec937934ab8bae4af7d022671f781dcb36f3f0419857d4d3d49",
+    "livro3d.js": "693eb16b6a252c55a25329e098f036d28defc3d25cd45e73b714da7dc1e6a419",
+    "livro3d.html": "bace6bd4651f9da1df1095860639018d0794986eba2938cd6519341db1a15b41",
+    "livro3d_local.py": "984d9ef98c636986a915ecb2394394b58f322bd32764c346aa53837ba35600a6",
+    "prereg.json": "7f89c47aa45e1acf825a74dcfac92568170a8991b27ecfae983ce7906a05fd6b",
+    "prereg-lock.json": "211a0b725f713879e829e7aa70e778214201f7f080a9a632ef0fd65fed47be54"
+  },
+  "scope": "authored synthetic static virtual rectangular solids, one face only, independent halfspace oracle, no physical/trajectory/browser/OCR/HTR or real drawings"
+}
