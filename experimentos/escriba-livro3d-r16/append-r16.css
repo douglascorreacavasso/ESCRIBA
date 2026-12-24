@@ -1,0 +1,9 @@
+
+/* R16: let the diagnostic text flow at its natural height; keep stage/typography. */
+#geometry{min-width:0;max-width:100%;box-sizing:border-box;min-height:0;max-height:none;overflow:visible;overflow-wrap:anywhere;white-space:normal;flex:0 0 auto}
+#geometry:focus-visible{outline:2px solid #1a6bdd;outline-offset:2px}
+/* A bounded compact center may scroll if a long diagnostic needs more height.
+   Keep both axes available rather than silently clipping any content. */
+@media(min-width:1100px) and (min-height:700px){
+ .center{min-height:0;overflow:auto;overscroll-behavior-y:contain}
+}

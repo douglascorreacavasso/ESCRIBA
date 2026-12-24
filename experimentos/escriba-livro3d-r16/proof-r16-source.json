@@ -1,0 +1,27 @@
+{
+  "schema": "escriba.r16.source-contract/1",
+  "checks": {
+    "all_11_original_source_pins": true,
+    "all_11_files_retained": true,
+    "only_css_html_changed": true,
+    "css_exact_append": true,
+    "html_exact_attribute_only": true,
+    "natural_note_flow": true,
+    "scroll_fallback_both_axes": true,
+    "no_typography_stage_or_mask_override": true,
+    "focus_ring": true,
+    "named_keyboard_region": true,
+    "default_off_retained": true,
+    "original_stage_font_and_app_inherited": true
+  },
+  "passed": 12,
+  "total": 12,
+  "changed_sha256": {
+    "livro3d.css": "19172784092d47b5ca3b99034f08c0136713ffa019e8e7ac7b035124a3f2fc8e",
+    "livro3d.html": "a62856c016859d52c48227b902f613eca8b22f04be21899ee222b9b114860f22"
+  },
+  "prereg_lock_sha256": "fa5517d65aaf485fd06d614cbc285eea37532118093ea52ebe9d11e49211f503",
+  "decision": "source_contract_pass",
+  "visual": "pending actual browser gate, R15 visual HOLD remains",
+  "scope": "static source structural contract only, no rendering, no old suite replay, no HTR or manuscripts"
+}
