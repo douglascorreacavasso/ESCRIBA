@@ -1,0 +1,57 @@
+{
+  "review-core.js": {
+    "commit": "d74f14e8f69a7aae2fa639f602c75611b2f530e9",
+    "git_blob": "a0fb315cabefbe59b20421c00ffc42db16fa506e",
+    "sha256": "a2e086f2801b61a83129529e118ceefb28a7556e9ba4ef0589ac5a0ba63d10dd"
+  },
+  "review-ui.js": {
+    "commit": "d74f14e8f69a7aae2fa639f602c75611b2f530e9",
+    "git_blob": "638d23abebc85a0f653cc16ed43760af655079db",
+    "sha256": "ed36254962617da5db42b5e9dff1a5ac37fbbc60d175c34dbca7b95af354c384"
+  },
+  "livro3d.css": {
+    "commit": "b28c681a8f174467cae8ebdbfa53f69d49f774c5",
+    "git_blob": "173bcee05d55dd26ab1dd998fb35aa06c118da1e",
+    "sha256": "19172784092d47b5ca3b99034f08c0136713ffa019e8e7ac7b035124a3f2fc8e"
+  },
+  "htr-ui.js": {
+    "commit": "78e41bf41808110a84c2c9b729dec479028fe8cd",
+    "git_blob": "6a185fec6d9e606f3a8b721d6e19f3894d162135",
+    "sha256": "9bba395c12a160efe5da623b139146e7196d692e58524ec3e7ca13c49c221ea3"
+  },
+  "livro3d-layout.js": {
+    "commit": "78e41bf41808110a84c2c9b729dec479028fe8cd",
+    "git_blob": "81c51ca66badebb15d7bdbd663b960dabbed572b",
+    "sha256": "ffc9e60f46a26bc661ea3febd88c160e17b8a18bcd2ab164a39b8dcefe381b4b"
+  },
+  "htr-core.js": {
+    "commit": "6c84c9397e92a92af7ae2653ee34b66378a6a9a8",
+    "git_blob": "6cacb4658f64df31e11353a51f1dcd275061ffb5",
+    "sha256": "c710f33fd02525c060a94ec61a1878468017497601c1e2df7b0e1f39781a999c"
+  },
+  "flap-geometry.js": {
+    "commit": "7f7275e53f588a914ccd8667538d3337e643a691",
+    "git_blob": "b0a33ec9c8ab119a6c012c22790ba4613a1150d7",
+    "sha256": "d916c6251f8f0d5e6d3b0212caca203efbb8292df842111a1e21c66913797269"
+  },
+  "flap-thickness.js": {
+    "commit": "7f7275e53f588a914ccd8667538d3337e643a691",
+    "git_blob": "289fef0ab335ac9ade0538dc52c3e1dcc3352fae",
+    "sha256": "c9eb031b4f408ec937934ab8bae4af7d022671f781dcb36f3f0419857d4d3d49"
+  },
+  "livro3d.js": {
+    "commit": "7f7275e53f588a914ccd8667538d3337e643a691",
+    "git_blob": "0a953a0a9c4d21c3afb196e7157716cadb1eaabb",
+    "sha256": "693eb16b6a252c55a25329e098f036d28defc3d25cd45e73b714da7dc1e6a419"
+  },
+  "livro3d.html": {
+    "commit": "b28c681a8f174467cae8ebdbfa53f69d49f774c5",
+    "git_blob": "f45dd4ea79328b5e327fbf0cf1c8784729a3bcc6",
+    "sha256": "a62856c016859d52c48227b902f613eca8b22f04be21899ee222b9b114860f22"
+  },
+  "livro3d_local.py": {
+    "commit": "7f7275e53f588a914ccd8667538d3337e643a691",
+    "git_blob": "fbb11f8798ef560dfe0c3bc559c54b1de369102b",
+    "sha256": "984d9ef98c636986a915ecb2394394b58f322bd32764c346aa53837ba35600a6"
+  }
+}
