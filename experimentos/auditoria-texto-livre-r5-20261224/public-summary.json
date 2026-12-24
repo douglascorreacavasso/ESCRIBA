@@ -1,0 +1,524 @@
+{
+  "summary": {
+    "dev": {
+      "native": {
+        "clear": 14,
+        "passed": 0,
+        "omissions": 5,
+        "fusion": 0,
+        "fragmentation": 9,
+        "inadequate": 0,
+        "control": 0,
+        "total_proposals": 71
+      },
+      "r2": {
+        "clear": 14,
+        "passed": 8,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 6,
+        "inadequate": 0,
+        "control": 0,
+        "total_proposals": 39
+      },
+      "r3": {
+        "clear": 14,
+        "passed": 8,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 3,
+        "inadequate": 3,
+        "control": 0,
+        "total_proposals": 19
+      },
+      "r4": {
+        "clear": 14,
+        "passed": 7,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 6,
+        "inadequate": 1,
+        "control": 0,
+        "total_proposals": 24
+      },
+      "r5": {
+        "clear": 14,
+        "passed": 9,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 3,
+        "inadequate": 2,
+        "control": 0,
+        "total_proposals": 21
+      }
+    },
+    "reserve": {
+      "native": {
+        "clear": 24,
+        "passed": 0,
+        "omissions": 7,
+        "fusion": 0,
+        "fragmentation": 11,
+        "inadequate": 6,
+        "control": 251,
+        "total_proposals": 458
+      },
+      "r2": {
+        "clear": 24,
+        "passed": 7,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 14,
+        "inadequate": 3,
+        "control": 0,
+        "total_proposals": 62
+      },
+      "r3": {
+        "clear": 24,
+        "passed": 13,
+        "omissions": 0,
+        "fusion": 2,
+        "fragmentation": 4,
+        "inadequate": 5,
+        "control": 0,
+        "total_proposals": 26
+      },
+      "r4": {
+        "clear": 24,
+        "passed": 13,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 5,
+        "inadequate": 6,
+        "control": 0,
+        "total_proposals": 29
+      },
+      "r5": {
+        "clear": 24,
+        "passed": 15,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 4,
+        "inadequate": 5,
+        "control": 0,
+        "total_proposals": 28
+      }
+    }
+  },
+  "gate_passed": false,
+  "gate": "reserve >=80% single matched IoU, beats best of R2/R3/R4, no extra omissions or fusion/fragmentation, no control proposals; no promotion if failed",
+  "selection": {
+    "params": [
+      0.23,
+      0.08,
+      0.1
+    ],
+    "score": [
+      9,
+      -3,
+      0,
+      -2
+    ]
+  },
+  "source_bytes_preserved": true,
+  "semantic_approved": false,
+  "no_translation": true,
+  "coverage": "four new faces, six selected lines and one diagram; not full pages",
+  "reviewed_regions": 50,
+  "new_clear_regions": 38,
+  "receipt_count": 7,
+  "strata": [
+    {
+      "subset": "dev-A",
+      "methods": {
+        "native": {
+          "clear": 7,
+          "passed": 0,
+          "omissions": 5,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 9
+        },
+        "r2": {
+          "clear": 7,
+          "passed": 7,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        },
+        "r3": {
+          "clear": 7,
+          "passed": 7,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        },
+        "r4": {
+          "clear": 7,
+          "passed": 7,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 10
+        },
+        "r5": {
+          "clear": 7,
+          "passed": 7,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        }
+      }
+    },
+    {
+      "subset": "dev-B",
+      "methods": {
+        "native": {
+          "clear": 7,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 7,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 62
+        },
+        "r2": {
+          "clear": 7,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 6,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 32
+        },
+        "r3": {
+          "clear": 7,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 3,
+          "inadequate": 3,
+          "control": 0,
+          "total_proposals": 12
+        },
+        "r4": {
+          "clear": 7,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 6,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 14
+        },
+        "r5": {
+          "clear": 7,
+          "passed": 2,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 3,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 14
+        }
+      }
+    },
+    {
+      "subset": "reserve-C",
+      "methods": {
+        "native": {
+          "clear": 5,
+          "passed": 0,
+          "omissions": 1,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 28
+        },
+        "r2": {
+          "clear": 5,
+          "passed": 2,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 3,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        },
+        "r3": {
+          "clear": 5,
+          "passed": 3,
+          "omissions": 0,
+          "fusion": 2,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 4
+        },
+        "r4": {
+          "clear": 5,
+          "passed": 4,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 1,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 6
+        },
+        "r5": {
+          "clear": 5,
+          "passed": 5,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 5
+        }
+      }
+    },
+    {
+      "subset": "reserve-D",
+      "methods": {
+        "native": {
+          "clear": 6,
+          "passed": 0,
+          "omissions": 2,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 33
+        },
+        "r2": {
+          "clear": 6,
+          "passed": 3,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 15
+        },
+        "r3": {
+          "clear": 6,
+          "passed": 6,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 6
+        },
+        "r4": {
+          "clear": 6,
+          "passed": 6,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 6
+        },
+        "r5": {
+          "clear": 6,
+          "passed": 6,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        }
+      }
+    },
+    {
+      "subset": "reserve-E",
+      "methods": {
+        "native": {
+          "clear": 5,
+          "passed": 0,
+          "omissions": 2,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 51
+        },
+        "r2": {
+          "clear": 5,
+          "passed": 2,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 3,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 10
+        },
+        "r3": {
+          "clear": 5,
+          "passed": 3,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 5
+        },
+        "r4": {
+          "clear": 5,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 3,
+          "control": 0,
+          "total_proposals": 6
+        },
+        "r5": {
+          "clear": 5,
+          "passed": 3,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 5
+        }
+      }
+    },
+    {
+      "subset": "reserve-F",
+      "methods": {
+        "native": {
+          "clear": 8,
+          "passed": 0,
+          "omissions": 2,
+          "fusion": 0,
+          "fragmentation": 5,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 95
+        },
+        "r2": {
+          "clear": 8,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 6,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 30
+        },
+        "r3": {
+          "clear": 8,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 4,
+          "inadequate": 3,
+          "control": 0,
+          "total_proposals": 11
+        },
+        "r4": {
+          "clear": 8,
+          "passed": 3,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 3,
+          "control": 0,
+          "total_proposals": 11
+        },
+        "r5": {
+          "clear": 8,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 4,
+          "inadequate": 3,
+          "control": 0,
+          "total_proposals": 11
+        }
+      }
+    },
+    {
+      "subset": "reserve-diagram",
+      "methods": {
+        "native": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 251,
+          "total_proposals": 251
+        },
+        "r2": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        },
+        "r3": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        },
+        "r4": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        },
+        "r5": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        }
+      }
+    }
+  ],
+  "native_component_ids_existing": 54301,
+  "faces_existing": 28,
+  "recognition_claim": "none",
+  "parent_r4_commit": "7b8e0f80d903e5ea430b9e85b3dd7e464c7265be",
+  "reference_frozen_before_run": true,
+  "configuration_count": 8,
+  "native_source_preserved": true
+}
