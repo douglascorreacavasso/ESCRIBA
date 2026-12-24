@@ -1,0 +1,94 @@
+{
+  "schema": "escriba.r15.gui.sanitized/1",
+  "candidate": "7f7275e53f588a914ccd8667538d3337e643a691",
+  "functional": {
+    "passed": 21,
+    "total": 21,
+    "checks": [
+      "default_disabled",
+      "nested_native_ui",
+      "empty_images_only",
+      "native_baseline_saved_hash",
+      "virtual_1px_separate",
+      "virtual_2px_contact",
+      "virtual_3px_overlap",
+      "geometry_stage_visible_1366",
+      "geometry_stage_visible_1920",
+      "invalid_no_old_overlap",
+      "disabled_clears_old_advisory",
+      "no_project_mutation",
+      "no_database_mutation",
+      "closed_no_stale_advisory",
+      "opposite_face_no_stale_overlap",
+      "reload_default_disabled",
+      "saved_book_unchanged_after_reload",
+      "no_page_errors",
+      "runtime_completed",
+      "native_server_closed",
+      "source_bytes_unchanged"
+    ],
+    "elapsed_seconds": 7.523195500019938,
+    "blocked_nonlocal_requests": 2,
+    "uncaught_page_errors": 0
+  },
+  "visual": {
+    "decision": "HOLD",
+    "inspected": 6,
+    "low_resolution": "1366x768: enabled thickness advisory last line clipped, despite bounding box visible; warning details/disclaimer truncated",
+    "high_resolution": "1920x1080: advisory readable and nested virtual front view visible",
+    "screenshots": [
+      {
+        "name": "r15-00-default-off-1366.png",
+        "sha256": "0b3ed7128fe767e2676b1c5cc8ccac45bf7360cf844377233ce8c0b86e82cb43",
+        "width": 1366,
+        "height": 768,
+        "private_artifact": true
+      },
+      {
+        "name": "r15-01-separate-1366.png",
+        "sha256": "f3750a0c4e471fc040970cd27a905a76b1093a88c615499e9ba218265a715b26",
+        "width": 1366,
+        "height": 768,
+        "private_artifact": true
+      },
+      {
+        "name": "r15-02-contact-1366.png",
+        "sha256": "3fc04c80c21aa510656eceb751d0a68ae831244172544c6e0823d653f98c35aa",
+        "width": 1366,
+        "height": 768,
+        "private_artifact": true
+      },
+      {
+        "name": "r15-03-overlap-1366.png",
+        "sha256": "ed28642fa1623121d7a19e8f06cd075504095f563e6a3e7468246eaced9f0f0b",
+        "width": 1366,
+        "height": 768,
+        "private_artifact": true
+      },
+      {
+        "name": "r15-04-overlap-1920.png",
+        "sha256": "9498cd421a65a92b80fda5a4d0e10721dd00bcd769efcb8216d45ed6e0052edd",
+        "width": 1920,
+        "height": 1080,
+        "private_artifact": true
+      },
+      {
+        "name": "r15-05-reopened-default-1920.png",
+        "sha256": "61b264d0420bb4416b792b7af0216dd62f3b641ead47c729bb5201225c0e17b3",
+        "width": 1920,
+        "height": 1080,
+        "private_artifact": true
+      }
+    ]
+  },
+  "proofs": {
+    "actual_gui_sha256": "644e7c689791821591ec6c10abc19142df9b365af1fd68acf10b5f5e089d2609",
+    "first_attempt_negative_sha256": "7c091579e73b7e34565713266367212106011e0f36ed79e1dcf9a988686a5b14",
+    "first_attempt_passed": 5,
+    "first_attempt_total": 6,
+    "first_attempt_reason": "CSP rejected string-evaluating automation wait; no screenshot, no protective setting changed",
+    "retry_runner_sha256": "a97da5e017b1b0e3b07338c47ea1a194cd84d24a24d54f17d1143f3efd7abe20",
+    "retry_scope": "Three normal locator waits changed, source unchanged; fresh isolated context"
+  },
+  "scope": "Owned synthetic blank book created by actual native GUI in isolated Edge; no actual manuscripts or HTR, no physical/trajectory/cross-page certification, no installed application or data modifications. No images or private raw proof published."
+}
