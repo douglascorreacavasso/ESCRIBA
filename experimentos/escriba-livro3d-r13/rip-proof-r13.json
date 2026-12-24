@@ -1,0 +1,18 @@
+{
+  "checks": [
+    "actual IPC imported external receipt",
+    "one actual card",
+    "duplicate ignored",
+    "three legacy cards unchanged",
+    "no false RIP program generation",
+    "completion false"
+  ],
+  "card": {
+    "id": "intake-escriba-r13-revisao-glifo",
+    "status": "external-verified",
+    "complete": false
+  },
+  "proof_sha256": "e20473eb8520133e1990419325fd7658e896e79b7a85c1f86b077a0e1de06212",
+  "renderer_nonlocal_blocked": 0,
+  "scope": "isolated RIP candidate profile; installed profile unchanged"
+}
