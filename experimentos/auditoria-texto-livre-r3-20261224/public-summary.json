@@ -1,0 +1,275 @@
+{
+  "summary": {
+    "dev": {
+      "native": {
+        "clear": 6,
+        "passed": 0,
+        "omissions": 3,
+        "fusion": 0,
+        "fragmentation": 2,
+        "inadequate": 1,
+        "control": 0,
+        "total_proposals": 128
+      },
+      "r2": {
+        "clear": 6,
+        "passed": 1,
+        "omissions": 0,
+        "fusion": 0,
+        "fragmentation": 4,
+        "inadequate": 1,
+        "control": 0,
+        "total_proposals": 33
+      },
+      "r3": {
+        "clear": 6,
+        "passed": 2,
+        "omissions": 0,
+        "fusion": 2,
+        "fragmentation": 1,
+        "inadequate": 1,
+        "control": 0,
+        "total_proposals": 11
+      }
+    },
+    "reserve": {
+      "native": {
+        "clear": 14,
+        "passed": 0,
+        "omissions": 11,
+        "fusion": 0,
+        "fragmentation": 1,
+        "inadequate": 2,
+        "control": 150,
+        "total_proposals": 227
+      },
+      "r2": {
+        "clear": 14,
+        "passed": 9,
+        "omissions": 0,
+        "fusion": 2,
+        "fragmentation": 3,
+        "inadequate": 0,
+        "control": 0,
+        "total_proposals": 30
+      },
+      "r3": {
+        "clear": 14,
+        "passed": 7,
+        "omissions": 0,
+        "fusion": 6,
+        "fragmentation": 0,
+        "inadequate": 1,
+        "control": 0,
+        "total_proposals": 15
+      }
+    }
+  },
+  "gate_passed": false,
+  "gate": "reserve >=80% single matched IoU, beats R2, no extra omissions or fusion/fragmentation, no control proposals; no promotion if failed",
+  "selection": {
+    "params": [
+      0.23,
+      2
+    ],
+    "score": [
+      2,
+      -3,
+      0,
+      -1
+    ]
+  },
+  "source_bytes_preserved": true,
+  "semantic_approved": false,
+  "no_translation": true,
+  "coverage": "four new faces, four selected lines and one diagram; not full pages",
+  "reviewed_regions": 31,
+  "new_clear_regions": 20,
+  "receipt_count": 5,
+  "strata": [
+    {
+      "subset": "dev-A",
+      "methods": {
+        "native": {
+          "clear": 2,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 50
+        },
+        "r2": {
+          "clear": 2,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 7
+        },
+        "r3": {
+          "clear": 2,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 2
+        }
+      }
+    },
+    {
+      "subset": "dev-B",
+      "methods": {
+        "native": {
+          "clear": 4,
+          "passed": 0,
+          "omissions": 3,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 78
+        },
+        "r2": {
+          "clear": 4,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 2,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 26
+        },
+        "r3": {
+          "clear": 4,
+          "passed": 1,
+          "omissions": 0,
+          "fusion": 2,
+          "fragmentation": 1,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 9
+        }
+      }
+    },
+    {
+      "subset": "reserve-C",
+      "methods": {
+        "native": {
+          "clear": 5,
+          "passed": 0,
+          "omissions": 4,
+          "fusion": 0,
+          "fragmentation": 1,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 52
+        },
+        "r2": {
+          "clear": 5,
+          "passed": 4,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 1,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 19
+        },
+        "r3": {
+          "clear": 5,
+          "passed": 5,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 11
+        }
+      }
+    },
+    {
+      "subset": "reserve-D",
+      "methods": {
+        "native": {
+          "clear": 9,
+          "passed": 0,
+          "omissions": 7,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 2,
+          "control": 0,
+          "total_proposals": 25
+        },
+        "r2": {
+          "clear": 9,
+          "passed": 5,
+          "omissions": 0,
+          "fusion": 2,
+          "fragmentation": 2,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 11
+        },
+        "r3": {
+          "clear": 9,
+          "passed": 2,
+          "omissions": 0,
+          "fusion": 6,
+          "fragmentation": 0,
+          "inadequate": 1,
+          "control": 0,
+          "total_proposals": 4
+        }
+      }
+    },
+    {
+      "subset": "reserve-diagram",
+      "methods": {
+        "native": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 150,
+          "total_proposals": 150
+        },
+        "r2": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        },
+        "r3": {
+          "clear": 0,
+          "passed": 0,
+          "omissions": 0,
+          "fusion": 0,
+          "fragmentation": 0,
+          "inadequate": 0,
+          "control": 0,
+          "total_proposals": 0
+        }
+      }
+    }
+  ],
+  "native_pins_sha256": {
+    "preparo": "ea7561507659536ffe981fecb48b8622212a033813c118ec6627843bd0431f63",
+    "recorte": "85e35f8408722900850b4f308ec10d80ff7c44ce32e4babac684c01751d5b58e",
+    "r1_review": "2f928393be2d348c6b00671a3c7719e1089ea933732d53d649240d78f117bb75",
+    "r2_adaptive": "39b50c3e3cc6b00d7437671b5d72cdf5127607d5b58061123e8beb3d0b74b98b"
+  },
+  "native_component_ids_existing": 54301,
+  "faces_existing": 28,
+  "recognition_claim": "none"
+}
