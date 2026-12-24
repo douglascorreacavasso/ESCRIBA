@@ -1,0 +1,10 @@
+{
+  "checks": [
+    "export SHA validated",
+    "journal no pixel copy",
+    "actual backup restored into fresh context",
+    "backup original SHA identical"
+  ],
+  "passed": 4,
+  "scope": "distinct synthetic authored scan, fresh contexts, actual UI export and restore, no original books or published pixels"
+}
