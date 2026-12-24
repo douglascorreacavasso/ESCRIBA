@@ -1,0 +1,11 @@
+--- a/revisao_r9.py
++++ b/revisao_r9.py
+@@ -12,7 +12,7 @@
+ 
+ ROUTES={"reviewinit","reviewget","reviewapply","reviewexport"}
+ def setup(mods,engines,token,report,profile):
+- native.FILES["revisao-r9.js"]="text/javascript";native.FILES["htr-core.js"]="text/javascript";native.FILES["htr-ui.js"]="text/javascript";native.FILES["livro3d-layout.js"]="text/javascript"
++ native.FILES["revisao-r9.js"]="text/javascript";native.FILES["htr-core.js"]="text/javascript";native.FILES["htr-ui.js"]="text/javascript";native.FILES["livro3d-layout.js"]="text/javascript";native.FILES["review-core.js"]="text/javascript";native.FILES["review-ui.js"]="text/javascript"
+  old=runtime.handler(mods,engines,token,report,runtime.Imports(8*1024**2,75))
+  class Handler(old):
+   def do_POST(self):
