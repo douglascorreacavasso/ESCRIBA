@@ -25,3 +25,9 @@ Região e polígono do contorno pai anotados por operador, pré-registro e DEV l
 
 ## Sétima rodada BIM
 Fila 32→33; um recibo R22 negativo: e467bd393ccd0f86f6e5834dce88a8e84a096bd9ef540a675ef9aefce64bfb36. 16 backups SQLite, quick_check, restauração bytes iguais em cópia, dry-run, uma revisão, duplicata 0, tarefa pending, demais preservadas, fila inativa. BIM verifica evidência, não executa scanner nem promove versão.
+
+## R23 — referência geométrica independente
+Duas fontes inéditas, 31 anotações congeladas antes da consulta ao scanner (27 contornos aproximados por elipses/polígonos, quatro abstenções por ambiguidade interna). Coordenadas nativas existentes transformadas pela matriz inversa correta; 4/27 correspondências IoU≥0,5, 23 lacunas/fragmentações, 0/17 e 4/10 por face. Família visual circular recorrente, sem afirmar identidade de glifo, significado ou ordem física. Esboços são aproximações, não máscaras pixel a pixel; base de referência inicial insuficiente para treino; exigir revisão independente e separação por fonte/grupo. Feedback local por IDs, scanner anterior e imagens intactos, nenhuma reexecução, nenhum treino ou tradução.
+
+## Oitava rodada BIM
+Fila 33→34, recibo de R23: ee42a0dcf3d253580455ddae8caf546296ad35e3daf968d10b7b833367e74dc0. 16 backups SQLite, quick_check e restauração bytes iguais, dry-run, revisão 1 e duplicata 0, tarefa pending, demais preservadas, fila inativa. BIM certifica revisão de evidência, não execução/treinamento do scanner.
