@@ -1,0 +1,87 @@
+{
+  "source_commit": "e57ac5c832484fcd525727295f254e1e4ae7a127",
+  "previous_candidate": "ea9ce5fc32cbe0b98afff1b08128649934937cd3",
+  "stable_exe_sha256": "bec2d91bda0924d340679a66b337e6fa8ebc7669a8624afda5e7ac8a4ff00fbf",
+  "qa": {
+    "native_entrypoint_exit": 0,
+    "original_ui_flags": 12,
+    "screens_validated": [
+      "principal",
+      "investigacao",
+      "biblioteca",
+      "tela_emblemas",
+      "tela_conceitos_contextuais",
+      "tela_grafo_investigativo",
+      "tela_grafos_cruzados",
+      "tela_recorrencias",
+      "tela_lexico_evidencial"
+    ],
+    "scope": "empty synthetic fixture, actual navigation open and integrated close, no corpus, no real scanner action, no final installation",
+    "controls_per_screen": 3,
+    "native_title": false,
+    "native_rim": false,
+    "sizegrip": true
+  },
+  "files": [
+    {
+      "file": "main.py",
+      "source_sha256": "6d5d6af04e9cee3fa24853e27c9ac2d878704c4f752dbed50a55952b21a5a11a",
+      "candidate_sha256": "3093944f5f8b0bcb7fff50e35a598b7c4ce5f3fe4f1defd146bf53ea657d8a07",
+      "patch": "main.py.patch"
+    },
+    {
+      "file": "retroativo_main.py",
+      "source_sha256": "a1bf683a9c41fbfb661e59cadbb77cffc15c3e92199b4726217ed359f6779dcb",
+      "candidate_sha256": "da673353dcb1a4b60c6da0a787c288f7ffbebbea1a4083ead2d938835eebce38",
+      "patch": "retroativo_main.py.patch"
+    },
+    {
+      "file": "escriba/tela_lingua.py",
+      "source_sha256": "b0342e8fe597f9983dd6ce486fe396bd7fe22d788a568bc1cee84c642a2c06a8",
+      "candidate_sha256": "179db2daa1bdad731876c3f9f4adb157f224e61bd6f8e9595db2a8dec457e1ea",
+      "patch": "escriba_tela_lingua.py.patch"
+    },
+    {
+      "file": "escriba/frameless.py",
+      "source_sha256": null,
+      "candidate_sha256": "8470e6172903793e96b133f8933e7b72c8bbfaba2c3d5a9c0da232b1f7e03a8e",
+      "new_source": "frameless.py"
+    },
+    {
+      "file": "escriba/tela_emblemas.py",
+      "source_sha256": "ef01d7e703e96452bb94c923a57151433e884caedcb82c75f4bb66d18bbfc090",
+      "candidate_sha256": "f5a050265a45b22c8062674560d8eecafb81396b38559fa57f9ffc847db1178e",
+      "patch": "escriba_tela_emblemas.py.patch"
+    },
+    {
+      "file": "escriba/tela_conceitos_contextuais.py",
+      "source_sha256": "47d41efbd50028c8a4684aa1417c45a7cdb4fcb73d0b1e0ef12ecc19e39072bd",
+      "candidate_sha256": "2603d83e95f99f7cf5cbf55711dcef8ce4a0eae02d1875147b33c4eb7c7f8e3d",
+      "patch": "escriba_tela_conceitos_contextuais.py.patch"
+    },
+    {
+      "file": "escriba/tela_grafo_investigativo.py",
+      "source_sha256": "ad29dac36af903bb910643f5197d89a648f7be484b28e1b89a38dbe430ef37a7",
+      "candidate_sha256": "8d15b882abdb29fc12cf8888c5fe25e3a83b7bd9e307f00e93fdbb1c8f72a8b8",
+      "patch": "escriba_tela_grafo_investigativo.py.patch"
+    },
+    {
+      "file": "escriba/tela_grafos_cruzados.py",
+      "source_sha256": "33f9549b4c0c84078dae2da286a0094529d888ddc6bd876f1b02acad819be42c",
+      "candidate_sha256": "22d4642cedbd78b8b463903a75bbfff56c083c676af0aadbac119a4521a722bc",
+      "patch": "escriba_tela_grafos_cruzados.py.patch"
+    },
+    {
+      "file": "escriba/tela_recorrencias.py",
+      "source_sha256": "52e8c55ed8f036b08d90f504ed625cb289a3b6f006352e90edda0fbcb76e4a5a",
+      "candidate_sha256": "3e4e3fc0f0d1eade56e7223ab3e29a8eb9048bc180460d30d3fcc5efe363c9a0",
+      "patch": "escriba_tela_recorrencias.py.patch"
+    },
+    {
+      "file": "escriba/tela_lexico_evidencial.py",
+      "source_sha256": "f504e274c06fdfe97217caba9a3c0147e063723b8a40456a8cfd803a60908e85",
+      "candidate_sha256": "26f859717b8e7d85803f7872c51341135dd91b18ab86315c5b8c0ff6f71e0572",
+      "patch": "escriba_tela_lexico_evidencial.py.patch"
+    }
+  ]
+}
