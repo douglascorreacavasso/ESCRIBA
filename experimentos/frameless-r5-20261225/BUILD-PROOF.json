@@ -1,0 +1,24 @@
+{
+  "candidate_exe_sha256": "30e7a4c067a654f912cf23e630796eddb4ade498903cf9781681298a8772be9a",
+  "exe_bytes": 8062145,
+  "pyinstaller": "6.22.3",
+  "python": "3.14.3",
+  "build_exit": 0,
+  "tree_files": 1068,
+  "tree_bytes": 210845914,
+  "tree_manifest_sha256": "178754dd2541d4bae8ae29b752d5c8d3b9022ce86dc635b0abfc7a5a69e43768",
+  "resource_sha_match_count": 4,
+  "source_ui": {
+    "native_entrypoint_exit": 0,
+    "original_flags_passed": 12,
+    "windows_validated": 37,
+    "static_constructor_points": 48
+  },
+  "frozen_ui_test": "pending natural closure of original installed executable; same mutex intentionally preserved, do not run concurrently",
+  "installed": false,
+  "remaining": {
+    "preserved_essential_modals": 3,
+    "pending_content": 8
+  },
+  "scope": "native source UI synthetic only; build isolated; no private data or packaged resources published"
+}
