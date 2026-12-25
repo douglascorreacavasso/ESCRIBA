@@ -1,0 +1,15 @@
+--- a/escriba/tela_grafos_cruzados.py
++++ b/escriba/tela_grafos_cruzados.py
+@@ -4,7 +4,11 @@
+ 
+ def abrir(parent,pasta):
+     w=tk.Toplevel(parent);w.title('Cruzamento de grafos do livro');w.geometry('920x680')
+-    ttk.Label(w,text='Selecione os grafos salvos deste livro (Ctrl/Shift). Revisões antigas não contam como novas provas.').pack(anchor='w')
++    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
++    heading=ttk.Label(head,text='Selecione os grafos salvos deste livro (Ctrl/Shift). Revisões antigas não contam como novas provas.',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
++    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
++    from .frameless import install
++    install(w,head,(heading,),compact=True)
+     lb=tk.Listbox(w,selectmode='extended',height=7,exportselection=False);lb.pack(fill='x')
+     txt=tk.Text(w,wrap='word');txt.pack(fill='both',expand=True)
+     bar=ttk.Frame(w);bar.pack(fill='x');status=ttk.Label(w,text='Salve grafos na ferramenta Grafo e fila antes de cruzar.');status.pack(fill='x')
