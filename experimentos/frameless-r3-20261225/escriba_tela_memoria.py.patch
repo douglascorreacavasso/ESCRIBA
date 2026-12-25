@@ -1,0 +1,11 @@
+--- a/escriba/tela_memoria.py
++++ b/escriba/tela_memoria.py
+@@ -8,6 +8,8 @@
+     m=Memoria(app.lab,app.b)
+     win=tk.Toplevel(app);win.title("Memória e grafo local");win.geometry("850x600")
+     bar=ttk.Frame(win);bar.pack(fill="x")
++    from .frameless import install
++    install(win,bar,compact=True)
+     out=tk.Text(win,wrap="word");out.pack(fill="both",expand=True)
+     def atualizar():
+         r=m.sincronizar()

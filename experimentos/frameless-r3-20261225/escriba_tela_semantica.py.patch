@@ -1,0 +1,15 @@
+--- a/escriba/tela_semantica.py
++++ b/escriba/tela_semantica.py
+@@ -6,7 +6,11 @@
+     if not app.p:return messagebox.showinfo("Escriba","Selecione uma página.")
+     m=Semantica(app.lab,app.b,app.p);w=tk.Toplevel(app);w.title("Composições experimentais");w.geometry("900x650")
+     regs=m.q.estado()
+-    ttk.Label(w,text="Marque os quadros na tela Quadros antes de investigar.").pack()
++    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
++    heading=ttk.Label(head,text="Marque os quadros na tela Quadros antes de investigar.",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
++    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
++    from .frameless import install
++    install(w,head,(heading,),compact=True)
+     bar=ttk.Frame(w);bar.pack(fill="x")
+     e=ttk.Combobox(bar,values=[x["id"] for x in regs if x["tipo"]=="elemento"],state="readonly",width=8);e.pack(side="left")
+     r=ttk.Combobox(bar,values=[x["id"] for x in regs if x["tipo"]=="receita"],state="readonly",width=8);r.pack(side="left")

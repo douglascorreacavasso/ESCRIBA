@@ -1,0 +1,20 @@
+--- a/main.py
++++ b/main.py
+@@ -19,6 +19,8 @@
+         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
+         ttk.Label(marca,text='ESCRIBA',style='Mast.TLabel').pack(anchor='w')
+         ttk.Label(marca,text='LABORATÓRIO DE LÍNGUAS, MANUSCRITOS E SÍMBOLOS',style='MastSub.TLabel').pack(anchor='w')
++        from escriba.frameless import install
++        install(self,bar,(marca,*marca.winfo_children()))
+         tk.Frame(self,bg=GOLD,height=3).pack(fill='x')
+         ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
+         ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
+@@ -92,7 +94,7 @@
+         investigacao.add_command(label='Executar investigação automática completa',command=self.retroativo)
+         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
+         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
+-        menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
++        ttk.Menubutton(tools,text='Investigação',menu=investigacao).pack(side='left',padx=2)
+         self.status=ttk.Label(self,text='ESCRIBA 2.4.24  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+         self.bind('<FocusIn>',self.atualizar_biblioteca_ao_voltar,add='+')
+         self.refresh()
