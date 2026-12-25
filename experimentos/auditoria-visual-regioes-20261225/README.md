@@ -31,3 +31,9 @@ Duas fontes inéditas, 31 anotações congeladas antes da consulta ao scanner (2
 
 ## Oitava rodada BIM
 Fila 33→34, recibo de R23: ee42a0dcf3d253580455ddae8caf546296ad35e3daf968d10b7b833367e74dc0. 16 backups SQLite, quick_check e restauração bytes iguais, dry-run, revisão 1 e duplicata 0, tarefa pending, demais preservadas, fila inativa. BIM certifica revisão de evidência, não execução/treinamento do scanner.
+
+## R24 — segunda rodada de anotações independentes
+Duas novas fontes distintas; 37 referências visuais congeladas: 31 não-abstidas (contornos aproximados de círculos/polígonos e caixas de traços isolados), seis abstenções por sobreposição/reflexo. Comparação existente com matriz inversa: 10/31 IoU≥0,5 brutos, 21 lacunas. Contagem conservadora: 8 IDs nativos distintos, 7 regiões de correspondência não ambígua; um ID comum a três regiões estruturais não equivale a três reconhecimentos. R23+R24: 68 referências, 10 abstenções, 14/58 correspondências regionais brutas antes de colisões. Preservar família visual e agrupamento por fonte/hashes; validar novos contornos por segundo revisor antes de uso para treino, em partição independente por fonte, não por símbolo. Nenhuma identidade física/semântica, tradução ou HTR confirmada; nenhum scanner reexecutado, sem treino. Dados privados preservados localmente.
+
+## Nona rodada BIM
+Fila 34→35; recibo R24: 53b5b631f6b67f85395327fba4910a5223e93c702943b490f7c81eb225bbf0ef. 16 SQLite backups, quick_check, restauração bytes iguais, dry-run, 1 revisão, duplicata 0, tarefa pending e outras tarefas preservadas, fila inativa. BIM valida recibo, não executa scanner nem promove aprendizado.
