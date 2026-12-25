@@ -1,0 +1,42 @@
+{
+  "proof": {
+    "target": "ESCRIBA 2.4.24",
+    "native_source": "e57ac5c832484fcd525727295f254e1e4ae7a127",
+    "qa": "main.py --self-test-ui exit 0; 12 original UI flags true; 3 tested native windows; menu 5 original items and invoke(2) opened investigator; real min/max/restore, close via protocol, Tk Sizegrip synthetic event changed geometry; no WS_CAPTION/WS_THICKFRAME; rounded clip; remaining secondary/modal Toplevels not converted",
+    "scope": [
+      "principal",
+      "investigacao",
+      "biblioteca"
+    ],
+    "stable_exe_sha256": "bec2d91bda0924d340679a66b337e6fa8ebc7669a8624afda5e7ac8a4ff00fbf"
+  },
+  "files": [
+    {
+      "file": "main.py",
+      "source_sha256": "6d5d6af04e9cee3fa24853e27c9ac2d878704c4f752dbed50a55952b21a5a11a",
+      "backup_sha256": "6d5d6af04e9cee3fa24853e27c9ac2d878704c4f752dbed50a55952b21a5a11a",
+      "candidate_sha256": "3093944f5f8b0bcb7fff50e35a598b7c4ce5f3fe4f1defd146bf53ea657d8a07",
+      "patch": "main.py.patch"
+    },
+    {
+      "file": "retroativo_main.py",
+      "source_sha256": "a1bf683a9c41fbfb661e59cadbb77cffc15c3e92199b4726217ed359f6779dcb",
+      "backup_sha256": "a1bf683a9c41fbfb661e59cadbb77cffc15c3e92199b4726217ed359f6779dcb",
+      "candidate_sha256": "da673353dcb1a4b60c6da0a787c288f7ffbebbea1a4083ead2d938835eebce38",
+      "patch": "retroativo_main.py.patch"
+    },
+    {
+      "file": "escriba/tela_lingua.py",
+      "source_sha256": "b0342e8fe597f9983dd6ce486fe396bd7fe22d788a568bc1cee84c642a2c06a8",
+      "backup_sha256": "b0342e8fe597f9983dd6ce486fe396bd7fe22d788a568bc1cee84c642a2c06a8",
+      "candidate_sha256": "179db2daa1bdad731876c3f9f4adb157f224e61bd6f8e9595db2a8dec457e1ea",
+      "patch": "escriba_tela_lingua.py.patch"
+    },
+    {
+      "file": "escriba/frameless.py",
+      "source_sha256": null,
+      "candidate_sha256": "90cd08d192b9b7de070f22d7d575c575e8473541d8ae4b0fe6683cdab3b15924",
+      "new_source": "frameless.py"
+    }
+  ]
+}
