@@ -13,3 +13,9 @@ Duas tomadas da mesma face candidata, uma girada, apresentaram 15 âncoras estru
 
 ## Quinta rodada BIM
 Fila candidata 30→31, um recibo nativo novo de revisão ESCRIBA: 40a07be79cd5b5960e7e884352e9ebed51a683ee62487804f12a3d69fdc6d1e5. 16 backups SQLite, quick_check e restauração byte a byte em cópia; dry-run idêntico, revisão 1, duplicata 0, tarefa pending, demais tarefas preservadas, fila inativa. Verificação de evidência, não despacho de programa nem homologação do scanner.
+
+## R21 — segmentação assistida por recortes, candidata reprovada
+Hipótese: recortar região ampla em torno de elemento interno, executar preparação e segmentação nativas e mapear inversamente para coordenadas originais. O operador selecionou ROI separada da referência visual; não é detector automático. Pré-registro anterior à comparação, 4 regiões DEV em três fontes, três regiões de uma quarta fonte inédita holdout, DEV lock anterior à abertura. Sete crops nativos executados (2,69 s, CPU1), sem recalcular scanner completo. DEV correspondências 1→1, IoU médio 0,3891→0,3775; holdout 1→0, IoU médio 0,2960→0,2894. 3/6 critérios, REPROVADO. Ganhos pontuais não compensam perda (0,7803→0,4422 em agrupamento interior). Índice impresso controle DEV não usado para aprendizado. Nenhum ganho automático, tradução, HTR ou treino comprovado. Fontes, coordenadas antigas, IDs, provas e holdout preservados localmente; nenhuma versão promovida. Não ajustar com o holdout; próxima proposta precisa ser outro mecanismo causal e fonte inédita independente, não repetição deste.
+
+## Sexta rodada de supervisão BIM
+Fila 31→32, um recibo nativo R21 negativo: 7777805c042d9dbb34ce3d54a69dba1e3714d3bfe45bb21c6af633f7ab9ec7a4. 16 backups SQLite, quick_check e restauração byte a byte, dry-run, uma revisão e duplicata 0. Tarefa pending, demais tarefas intactas, fila inativa. Verificação de evidência, não execução de programa nem promoção.
