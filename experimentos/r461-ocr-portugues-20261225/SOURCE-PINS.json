@@ -1,0 +1,24 @@
+{
+  "schema": "escriba-ocr-native-source/1",
+  "repo": "ESCRIBA",
+  "ref": "e57ac5c832484fcd525727295f254e1e4ae7a127",
+  "native": {
+    "escriba/__init__.py": "d0c957b3f246faa72b9c8fdcc71e6c913abea34144a483389efb8397ad55a5ce",
+    "escriba/alfabeto_global.py": "4da3273b182dc16fd99feb179527fe4ebee458b5f58fc00a4d31046c2b679bb8",
+    "escriba/laboratorio.py": "6348c8fe91936722b3c1ceda703c7955ce3e0fc94489abd56d2db029adc424b3",
+    "escriba/ocr_local.py": "b7330c5439e1e5be6aeadb55999b77d37c08371f2017be0cd5263c514daf7859",
+    "escriba/preparo.py": "ea7561507659536ffe981fecb48b8622212a033813c118ec6627843bd0431f63",
+    "escriba/qualidade_visual.py": "cee256ecedb7bf7839c4d32f21b1115b7ede4d79f0f68d70ed6d714594393d67",
+    "escriba/recorte.py": "85e35f8408722900850b4f308ec10d80ff7c44ce32e4babac684c01751d5b58e",
+    "escriba/util.py": "ca153307c2f4d0dc5d50f1fcbe7b3b89fc344b64c9cf5ddd85919c61583551b0"
+  },
+  "Tesseract": {
+    "exe_sha256": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3",
+    "version": "5.5.0.20241111",
+    "por_sha256": "016c6a371bb1e4c48fe521908cf3ba3d751fade0ab846ad5d4086b563f5c528c",
+    "por_bytes": 15336931,
+    "lstm_component": true,
+    "ownership": "third-party pretrained"
+  },
+  "historical_scope": "existing ESCRIBA scanner, manuscripts and private graph not opened or modified; new candidate graph only synthetic"
+}

@@ -1,0 +1,848 @@
+{
+  "scope": "printed synthetic Portuguese, no HTR/manuscript/translation R28; Tesseract pretrained, no OCR weight training",
+  "prereg_sha": "a513169941e4d032cd0d41f0243e5844542b0d5dbdf5e3555d95dc2167ce29aa",
+  "results": [
+    {
+      "i": 0,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "Ação em português: revisão de texto.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1449.4965999620035,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 1,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A biblioteca abre às oito horas.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1119.1181000322104,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 2,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O jardim\npossui flores amarelas.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1262.5821999972686,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 3,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O relógio marca três e meia.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1008.1946999998763,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 4,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A oficina preparou novas amostras.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1081.6832000855356,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 5,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O relatório\ncontém quatro páginas.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1167.3558000475168,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 6,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A ponte recebe luz ao amanhecer.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1096.5174000011757,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 7,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "Consulta rápida de informações.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1210.9373999992386,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 8,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O professor\ncorrigiu os exercícios.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1110.8655999414623,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 9,
+      "split": "train",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A árvore cresce perto da janela.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1254.8477000091225,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 10,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A feira começa no próximo sábado.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1018.337499932386,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 11,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A gráfica entregou vinte cartazes.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1096.7970999190584,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 12,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O painel mostra\na previsão diária.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1333.4295999957249,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 13,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A coleção reúne livros de ciência.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1222.8300001006573,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 14,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "As crianças fizeram uma experiência.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1188.218399998732,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 15,
+      "split": "dev",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O comércio funciona\naté as dezoito.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1077.2709000157192,
+      "nativeApproved": true,
+      "reason": null
+    },
+    {
+      "i": 16,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A estação recebeu novos visitantes.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1318.992399959825,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 922.2069999668747,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A estação recebeu novos visitantes.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 17,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A praça central tem iluminação pública.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1267.0100999530405,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 862.2053998988122,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A praça central tem iluminação pública.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 18,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A pesquisa\nregistrou três observações.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1375.5518000107259,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 850.0249000499025,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A pesquisa\nregistrou três observações.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 19,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O museu preserva histórias da região.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1333.3055999828503,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 978.0394999543205,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O museu preserva histórias da região.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 20,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O restaurante organiza o cardápio.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1455.7730000233278,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 941.6922000236809,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O restaurante organiza o cardápio.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 21,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A viagem começa\ndepois do almoço.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1322.4840000038967,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 911.5732999052852,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A viagem começa\ndepois do almoço.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 22,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A escola oferece cursos de música.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1522.891000029631,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 810.3740999940783,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A escola oferece cursos de música.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 23,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A cerâmica recebeu acabamento azul.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1363.9892999781296,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 850.4177000140771,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A cerâmica recebeu acabamento azul.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 24,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O catálogo ganhou\numa nova edição.",
+        "nativeApproved": true
+      },
+      "cold_ms": 1434.429100016132,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 732.9726999159902,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O catálogo ganhou\numa nova edição.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 25,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A recepção confirmou o horário.",
+        "nativeApproved": true
+      },
+      "cold_ms": 933.5527999792248,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 656.5244999947026,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A recepção confirmou o horário.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 26,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O calendário contém datas importantes.",
+        "nativeApproved": true
+      },
+      "cold_ms": 933.6649999022484,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 678.3900000154972,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O calendário contém datas importantes.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 27,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O teatro apresentou\numa peça breve.",
+        "nativeApproved": true
+      },
+      "cold_ms": 967.2897000564262,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 689.9210000410676,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O teatro apresentou\numa peça breve.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 28,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O arquivo registrou versões anteriores.",
+        "nativeApproved": true
+      },
+      "cold_ms": 923.0667999945581,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 667.2234999714419,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "O arquivo registrou versões anteriores.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 29,
+      "split": "holdout",
+      "oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A exposição reúne objetos históricos.",
+        "nativeApproved": true
+      },
+      "cold_ms": 999.1742999991402,
+      "nativeApproved": true,
+      "reason": null,
+      "warm_ms": 689.0450000064448,
+      "warm_oracle": {
+        "pass": true,
+        "exact": true,
+        "cer": 0.0,
+        "routeExact": true,
+        "boxes": true,
+        "observed": "A exposição reúne objetos históricos.",
+        "nativeApproved": true
+      },
+      "fresh_native": true,
+      "same_text": true
+    },
+    {
+      "i": 30,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 266.55469997785985,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 31,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 278.16849993541837,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 32,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 310.5659999419004,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 33,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 289.62099994532764,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 34,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 266.73179992940277,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 35,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 311.121900100261,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 36,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 277.5133000686765,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 37,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 299.657900002785,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 38,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 277.77980000246316,
+      "nativeApproved": false,
+      "reason": "preflight rejected"
+    },
+    {
+      "i": 39,
+      "split": "negative",
+      "oracle": {
+        "pass": true,
+        "exact": false,
+        "cer": null,
+        "routeExact": null
+      },
+      "cold_ms": 811.3042999757454,
+      "nativeApproved": false,
+      "reason": null
+    }
+  ],
+  "verified": 40,
+  "total": 40,
+  "by_split": {
+    "train": {
+      "n": 10,
+      "oracle_pass": 10
+    },
+    "dev": {
+      "n": 6,
+      "oracle_pass": 6
+    },
+    "holdout": {
+      "n": 14,
+      "oracle_pass": 14
+    },
+    "negative": {
+      "n": 10,
+      "oracle_pass": 10
+    }
+  },
+  "holdout_exact_repeat": 14,
+  "cold": {
+    "n": 14,
+    "p50_ms": 1320.7381999818608,
+    "p95_ms": 1522.891000029631
+  },
+  "warm": {
+    "n": 14,
+    "p50_ms": 830.1995000219904,
+    "p95_ms": 978.0394999543205
+  },
+  "restart": {
+    "replay": true,
+    "no_new_native_receipt": true,
+    "coordinates_reload": true,
+    "conflicting_id_rejected": true,
+    "split_mismatch_rejected": true,
+    "corrupt_route_rejected": true,
+    "corrupt_preflight_rejected": true
+  },
+  "negative_graph": 0,
+  "non_train_coordinate_training": 0,
+  "weights_unchanged": true,
+  "promotion": false,
+  "stats": {
+    "revision": "38915794a44abb3183ef94185624a0b7cb2d3b86b87de042fdf779e5bde4657e",
+    "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+    "tables": {
+      "preflight": 40,
+      "links": 45,
+      "receipts": 54,
+      "graph_evidence": 44,
+      "route_cache": 2,
+      "train_proofs": 10,
+      "coordinates": 13,
+      "validation": 44,
+      "mmc30_afirmacoes": 44,
+      "mmc30_falhas": 10
+    },
+    "preflight_hits": 0,
+    "preflight_misses": 0,
+    "route_hits": 0,
+    "route_misses": 0
+  }
+}

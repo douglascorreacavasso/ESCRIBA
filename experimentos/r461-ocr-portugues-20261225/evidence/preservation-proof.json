@@ -1,0 +1,24 @@
+{
+  "source_files_unchanged": {
+    "escriba/__init__.py": true,
+    "escriba/alfabeto_global.py": true,
+    "escriba/laboratorio.py": true,
+    "escriba/ocr_local.py": true,
+    "escriba/preparo.py": true,
+    "escriba/qualidade_visual.py": true,
+    "escriba/recorte.py": true,
+    "escriba/util.py": true
+  },
+  "ocr_local_git_blob_lf": "0537b79b734e0c3ae944bd511d5d8dff26813efd",
+  "expected_canonical_blob": "0537b79b734e0c3ae944bd511d5d8dff26813efd",
+  "canonical_match": true,
+  "third_party_model_sha256": "016c6a371bb1e4c48fe521908cf3ba3d751fade0ab846ad5d4086b563f5c528c",
+  "third_party_runtime_sha256": "ccd044d6cf16eaaad151260e1fcc5e3e1504cd1b8644e940b4f7ae3e315dd0d3",
+  "no_private_book_or_graph_opened": true,
+  "candidate_only": true,
+  "negative_graph": 0,
+  "non_train_coordinate_training": 0,
+  "regression_original": "blocked_missing_DejaVuSans.ttf",
+  "regression_adapted_fixture": "pass, only Arial font substituted in memory, original test unchanged; English text HELLO WORLD 123, distinct OCR record IDs, identity translation",
+  "demo": "pass, synthetic printed Portuguese, CER0"
+}

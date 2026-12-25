@@ -1,0 +1,21 @@
+{
+  "schema": "escriba-r461-ocr-package/1",
+  "files": {
+    "adapter.py": "236cd51420f38870e66440a027862107b959af655ee801ee533895be373cc044",
+    "oracle.py": "fa7f3c9168a569df630990c1194b4e02f45a72122b4ff235df889c8f1b1cacb0",
+    "benchmark.py": "bdd45698d62a368595f774c00970e046f78e2a8d8ba9f09fe4bde119e2879e27",
+    "prepare_local.py": "33b8be011026abd62bebd35f8b14ecda96e2a66ade2885d14766396eb47aaa9b",
+    "demo.py": "afcb3dfe5bd63b4ecda8f368fd43048124290bee510f7b77b49ce6fe1533233e",
+    "LAUNCH-ESCRIBA-OCR-QA.cmd": "b8264664dcac2e1076de9c1ee94d076e17134e38ee258f241c86a6b475158fc4",
+    "PORTABLE-CONTRACT.json": "c4aae49298c229e30dee1c35970d8b3e5afb8b3bd674d1b072f0e04a73b31ef5",
+    "FACTORY-PINS.json": "5a099b05e8d45051b4d1850bc1e1dab080034cc94841a3714b6e2efc0aae60fd",
+    "SOURCE-PINS.json": "c84b3a70ff64f04c801b802e42033cecf6028b04a61790001f36291fbd60a1e0",
+    "README.md": "fc43baf61313baeefb2da0a23478fc506206f795edb5a0c46aaeb6d8c35c9f0b",
+    "DOCUMENTACAO-BASE.md": "a5271cd87b95ee023e7caa906061d7977c5fb9fa77128a9f003a81c224c6750c",
+    "evidence/prereg.json": "a513169941e4d032cd0d41f0243e5844542b0d5dbdf5e3555d95dc2167ce29aa",
+    "evidence/summary.json": "37ebcff5f298ee54be371b7a828c75fd36c98259b4797432f137d75b8c8ef61a",
+    "evidence/coordinates-proof.json": "b3cdc51bed6d3b2d620082e0a2e0b73c3e03de95fa6e44140d3ec8c6b05dffd9",
+    "evidence/preservation-proof.json": "9be1bed716f4aa8e8d29f3f111b8df4aed1a3110b75d80e30ebbc6a8c2f48755"
+  },
+  "scope": "code and synthetic proof only; no native OCR binary, model, private material or existing graph"
+}

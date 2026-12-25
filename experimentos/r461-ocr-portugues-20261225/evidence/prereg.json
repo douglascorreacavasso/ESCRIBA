@@ -1,0 +1,765 @@
+{
+  "cases": [
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-0",
+        "fixtureSha": "ee0720675b8eb20b8dc77fdc4783082873d0f1177abeeca4ddf660a316331d9f",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "Ação em português: revisão de texto."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-1",
+        "fixtureSha": "6c550bc8e48d0fee4e36a4b66607416372cf22c2c4b48a469760cea5e50e57b0",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A biblioteca abre às oito horas."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-2",
+        "fixtureSha": "e93e3c64bf964e14763d4316fa177cef4e1ba42539fd6a3b9372330292a40705",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O jardim\npossui flores amarelas."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-3",
+        "fixtureSha": "fd2adbbe908cadf0578c00535e197d6a1c8385b01e28346131eb1a60f60d7842",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "O relógio marca três e meia."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-4",
+        "fixtureSha": "3f2b3d54b7b7912f3618ef573bc0da56c0209993295d3e3433ad34efd7297a20",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A oficina preparou novas amostras."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-5",
+        "fixtureSha": "9873644934edc3c23cc8fa85fe2239699342463935790cedc640566ed97d672e",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O relatório\ncontém quatro páginas."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-6",
+        "fixtureSha": "058d3dff5cdad38fdc91e6f21a8e0aff68c3e5515dd4b545a1c70f1a7408d238",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A ponte recebe luz ao amanhecer."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-7",
+        "fixtureSha": "6d17dd3ee2349cfcf7566699992fa25f8b480a6312f2448812f8cded831b288c",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "Consulta rápida de informações."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-8",
+        "fixtureSha": "f9f2fc4af4fa3665f0f76ba2e44805dc29f23131767efa37e45edb9c90172962",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O professor\ncorrigiu os exercícios."
+    },
+    {
+      "split": "train",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "train",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "train-9",
+        "fixtureSha": "650e523f2160f5a88f992d4386610447d9323785f1c3dbdefedb5e18140d520e",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A árvore cresce perto da janela."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-0",
+        "fixtureSha": "72f54caba50af0e7997fdc0fe59445b558643fc89ac7382477f96f4de57c49cb",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A feira começa no próximo sábado."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-1",
+        "fixtureSha": "ad27f097cba770a49af0ddb1608eeabf04c9a045ce839bf3659c53a26f4a9541",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A gráfica entregou vinte cartazes."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-2",
+        "fixtureSha": "b7502bda8efb701c1f8b2b7aafc9067fa37089f22ab8874ac5cd5b05965268a5",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O painel mostra\na previsão diária."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-3",
+        "fixtureSha": "d31a2dff88c9110959788696b48ac3653eead5efa13b4479231947cbb53dd940",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A coleção reúne livros de ciência."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-4",
+        "fixtureSha": "52a86356b17fab8b30cdac249814ced812208eb35d29802b28c327226ffd12ce",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "As crianças fizeram uma experiência."
+    },
+    {
+      "split": "dev",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "dev",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "dev-5",
+        "fixtureSha": "6f9c2d677a823a25b4b8de7f9359da03f7edb8b61c2318519ac4b67563086cf7",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O comércio funciona\naté as dezoito."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-0",
+        "fixtureSha": "e246fff4e731391459030e10e5ffccb84337475da5131df3fc01899853b0dfa3",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A estação recebeu novos visitantes."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-1",
+        "fixtureSha": "474f6981525af493c1b8ea382a0a65987617bfff904fe1c72c17adc1dd0e8971",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A praça central tem iluminação pública."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-2",
+        "fixtureSha": "7d56c70839f7ff2b7a57a1fd5dfc11768a72b703348dfa0e6e743e4149b3db9a",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "A pesquisa\nregistrou três observações."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-3",
+        "fixtureSha": "907c694e655d103c0da24618239afe97fb122b8df8a5d292f3d2b0dd6ad73f1f",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "O museu preserva histórias da região."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-4",
+        "fixtureSha": "ebcb13cb520302c131a10f65d933e9228ab9594a99871da4cd5c7839f96307d7",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "O restaurante organiza o cardápio."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-5",
+        "fixtureSha": "93349f9555051ba3617f3572a4a1381a32033af819098860686e6dc692ac1e85",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "A viagem começa\ndepois do almoço."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-6",
+        "fixtureSha": "774ca49475d16ee4083258ad45b822c38990dd6fdd933adb1a3de5fc8a0e5487",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A escola oferece cursos de música."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-7",
+        "fixtureSha": "c3e4d7c6daa7e21398d0ea3cd4fe07cae7294e0279d0bb04fd9275214138b1df",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A cerâmica recebeu acabamento azul."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-8",
+        "fixtureSha": "ec3ecb75fdcd7616bf062fb8ebf19e7794e4a4ad44fa46744fdc743d46a2efa2",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O catálogo ganhou\numa nova edição."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-9",
+        "fixtureSha": "100597a47a14cd0375aa655985d9d5ed0a7d78615acd6cbe6b3cb666bac142c2",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A recepção confirmou o horário."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-10",
+        "fixtureSha": "383c1ee2a986339a3ab515b65d79a8747c8231e68604a67df3d9059e7f3c4c80",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "O calendário contém datas importantes."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-11",
+        "fixtureSha": "5affc717b7879408db6f0ddf6d986a72f7bc2b411924f3b74c03ab5fc14d1bac",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": "O teatro apresentou\numa peça breve."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-12",
+        "fixtureSha": "76624ea0ae3b0cf47e99700c0f58c2ce270bbe8b05a2485176f0a8aebcfef415",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "O arquivo registrou versões anteriores."
+    },
+    {
+      "split": "holdout",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "holdout-13",
+        "fixtureSha": "3fcc7daf9e1bd8061cefaf344c737d6ba79a6182c19453b4d1a6e637a4b3b586",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": "A exposição reúne objetos históricos."
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": null,
+        "synthetic": true,
+        "fixture": "negative-0",
+        "fixtureSha": "9b0b113925e84d8ba2b9a7c5e650730c3f66b2ab39d15045e3e019f67bd5a57b",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": false,
+        "synthetic": true,
+        "fixture": "negative-1",
+        "fixtureSha": "ff4beea7255a6b4ce75f638e1495da685b9e3d9cb16bd0f67f338fcf51b567ce",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": false,
+        "fixture": "negative-2",
+        "fixtureSha": "6166e284de3256948ccd971b41324e09e5ce881296fd9d752c7c10e950867cd5",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "stale",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "negative-3",
+        "fixtureSha": "9b0b113925e84d8ba2b9a7c5e650730c3f66b2ab39d15045e3e019f67bd5a57b",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "negative-4",
+        "fixtureSha": "0000000000000000000000000000000000000000000000000000000000000000",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 7
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "xx",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "negative-5",
+        "fixtureSha": "6166e284de3256948ccd971b41324e09e5ce881296fd9d752c7c10e950867cd5",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "negative-6",
+        "fixtureSha": "9b0b113925e84d8ba2b9a7c5e650730c3f66b2ab39d15045e3e019f67bd5a57b",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 99
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "negative-7",
+        "fixtureSha": "ff4beea7255a6b4ce75f638e1495da685b9e3d9cb16bd0f67f338fcf51b567ce",
+        "width": 1080,
+        "height": 190,
+        "pixels": 1,
+        "psm": 7
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "../forbidden",
+        "fixtureSha": "6166e284de3256948ccd971b41324e09e5ce881296fd9d752c7c10e950867cd5",
+        "width": 1080,
+        "height": 260,
+        "pixels": 280800,
+        "psm": 6
+      },
+      "expected": null
+    },
+    {
+      "split": "negative",
+      "q": {
+        "sourceDigest": "7d5d165caacd36ef9434d741b9e09f89809eb5c390175703aeb0d23a364c9b8a",
+        "operation": "ocr_printed",
+        "goal": "portuguese_text_candidate",
+        "language": "por",
+        "split": "holdout",
+        "authorized": true,
+        "synthetic": true,
+        "fixture": "blank-negative",
+        "fixtureSha": "87458ff3bea465a171d61a51316974e40526748c58088802cb1e227cd3c3ea80",
+        "width": 1080,
+        "height": 190,
+        "pixels": 205200,
+        "psm": 6
+      },
+      "expected": null
+    }
+  ],
+  "method": "synthetic printed Portuguese fixtures, separate topic splits, independent exact whitespace-normalized truth/CER and Bellman-Ford; no retune; negative graph evidence zero; cold warm fresh native"
+}
