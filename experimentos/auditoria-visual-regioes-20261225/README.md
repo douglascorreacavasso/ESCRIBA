@@ -37,3 +37,6 @@ Duas novas fontes distintas; 37 referências visuais congeladas: 31 não-abstida
 
 ## Nona rodada BIM
 Fila 34→35; recibo R24: 53b5b631f6b67f85395327fba4910a5223e93c702943b490f7c81eb225bbf0ef. 16 SQLite backups, quick_check, restauração bytes iguais, dry-run, 1 revisão, duplicata 0, tarefa pending e outras tarefas preservadas, fila inativa. BIM valida recibo, não executa scanner nem promove aprendizado.
+
+## Proposição BIM R25 — matching geométrico pendente
+Propostas de pareamento um-a-um e topologia de componentes geradas a partir de colisões R24, falhas R21/R22 e anotações R23/R24. Nova fonte privada, cinco referências congeladas, overlay estrutural revisado visualmente sem pontuação IoU como verdade: 24 candidatos estruturais, 621 candidatos de símbolos ainda não revisados. Círculo+crescente fundidos, haste fragmentada, anel junto à haste; nenhuma correspondência positiva independente inequívoca nessa revisão; grupo interno abstido. Não executar matching nem afirmar homologação, tradução ou percepção visual pelo BIM. Nova proposta para coletar pares positivos/negativos por segundo revisor, fontes separadas, abster ambiguidade; comparação posterior com executor independente. Recibo BIM 84b496f80e9ab8f13d9b3633333c5b0011ec8ac731ac81c5bd4c7dff891b1bb3, revisão de evidência e proposta pendente.
