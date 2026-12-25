@@ -19,3 +19,9 @@ Hipótese: recortar região ampla em torno de elemento interno, executar prepara
 
 ## Sexta rodada de supervisão BIM
 Fila 31→32, um recibo nativo R21 negativo: 7777805c042d9dbb34ce3d54a69dba1e3714d3bfe45bb21c6af633f7ab9ec7a4. 16 backups SQLite, quick_check e restauração byte a byte, dry-run, uma revisão e duplicata 0. Tarefa pending, demais tarefas intactas, fila inativa. Verificação de evidência, não execução de programa nem promoção.
+
+## R22 — máscara explícita de interior, interromper mecanismo
+Região e polígono do contorno pai anotados por operador, pré-registro e DEV lock antes de ler holdout. Comparadores: full scanner anterior, mesmo ROI nativo sem máscara, ROI nativo com máscara (pixels internos preservados; exterior substituído por mediana). 3 DEV em duas fontes; holdout em fonte nova, dois interiores e um índice impresso controle. Dez crops reais, 3,84 s. 4/6 critérios, REPROVADO. Holdout interior 0→0 correspondências, IoU médio 0,227225→0,187 (full antigo 0,28324); DEV 0,34956→0,25816. Controle impresso bytes/resultado iguais; IDs interiores distintos. Cobertura do bbox alvo ~82,5–94,8%, potencial recorte. Não retunar, nem repetir mecanismo. Gargalo é anotação geométrica independente e segmentação fina, não tradução. Sem semântica, treino, reexecução full ou alteração estável; provas privadas preservadas.
+
+## Sétima rodada BIM
+Fila 32→33; um recibo R22 negativo: e467bd393ccd0f86f6e5834dce88a8e84a096bd9ef540a675ef9aefce64bfb36. 16 backups SQLite, quick_check, restauração bytes iguais em cópia, dry-run, uma revisão, duplicata 0, tarefa pending, demais preservadas, fila inativa. BIM verifica evidência, não executa scanner nem promove versão.
