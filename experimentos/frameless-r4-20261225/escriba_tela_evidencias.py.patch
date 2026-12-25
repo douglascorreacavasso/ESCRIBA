@@ -1,0 +1,11 @@
+--- a/escriba/tela_evidencias.py
++++ b/escriba/tela_evidencias.py
+@@ -9,6 +9,8 @@
+     pasta=app.lab.base/app.b
+     win=tk.Toplevel(app);win.title("Atlas de evidências");win.geometry("1000x650")
+     barra=ttk.Frame(win);barra.pack(fill="x")
++    from .frameless import install
++    install(win,barra,compact=True)
+     body=ttk.Panedwindow(win,orient="horizontal");body.pack(fill="both",expand=True)
+     left=ttk.Frame(body);right=ttk.Frame(body);body.add(left,weight=1);body.add(right,weight=2)
+     lista=tk.Listbox(left,exportselection=False,width=45);lista.pack(fill="both",expand=True)

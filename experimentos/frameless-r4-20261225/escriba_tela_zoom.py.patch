@@ -1,0 +1,15 @@
+--- a/escriba/tela_zoom.py
++++ b/escriba/tela_zoom.py
+@@ -12,7 +12,11 @@
+     ms=separar(crop);vs["Tinta sem linhas (experimental)"]=(255*(1-ms["alternativa"])).astype("uint8")
+     vs["Linhas candidatas"]=(255*(1-ms["linhas_candidatas"])).astype("uint8")
+     win=tk.Toplevel(parent);win.title('Zoom isolado — '+titulo);win.geometry('1000x680')
+-    ttk.Label(win,text=f"Pixels nativos: {q['largura_nativa']} × {q['altura_nativa']} | Caixa: {coords} | Contraste: {q['contraste_p05_p95']}").pack(anchor='w',padx=8)
++    head=ttk.Frame(win,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
++    heading=ttk.Label(head,text=f"Pixels nativos: {q['largura_nativa']} × {q['altura_nativa']} | Caixa: {coords} | Contraste: {q['contraste_p05_p95']}",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
++    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
++    from .frameless import install
++    install(win,head,(heading,),compact=True)
+     bar=ttk.Frame(win);bar.pack(fill='x',padx=8)
+     modo=tk.StringVar(value='Contraste local');fator=tk.StringVar(value='4');pixel=tk.BooleanVar(value=False)
+     ttk.Label(bar,text='Variante:').pack(side='left');m=ttk.Combobox(bar,textvariable=modo,values=tuple(vs),state='readonly',width=24);m.pack(side='left')

@@ -1,0 +1,14 @@
+--- a/escriba/tela_atlas.py
++++ b/escriba/tela_atlas.py
+@@ -13,7 +13,10 @@
+     win=tk.Toplevel(app);win.title("Atlas visual — candidatos, não traduções")
+     page=tk.StringVar(value=app.p if app.p in paginas else paginas[0])
+     tipo=tk.StringVar(value="texto_candidato")
+-    ttk.Combobox(win,textvariable=page,values=paginas,state="readonly",width=45).pack()
++    head=ttk.Frame(win);head.pack(fill="x")
++    ttk.Combobox(head,textvariable=page,values=paginas,state="readonly",width=45).pack(side="left")
++    from .frameless import install
++    install(win,head,compact=True)
+     ttk.Combobox(win,textvariable=tipo,values=["texto_candidato","micro","estrutura","todos"],state="readonly").pack()
+     status=ttk.Label(win);status.pack()
+     grid=ttk.Frame(win);grid.pack()

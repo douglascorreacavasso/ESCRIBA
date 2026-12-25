@@ -1,0 +1,11 @@
+--- a/escriba/tela_ocr.py
++++ b/escriba/tela_ocr.py
+@@ -7,6 +7,8 @@
+     pasta=app.lab.base/app.b/app.p
+     win=tk.Toplevel(app); win.title("OCR e tradução local"); win.geometry("900x600")
+     bar=ttk.Frame(win);bar.pack(fill="x")
++    from .frameless import install
++    install(win,bar,compact=True)
+     try: disponiveis=idiomas()
+     except (RuntimeError,OSError): disponiveis=[]
+     lang=ttk.Combobox(bar,values=disponiveis,width=15);lang.set("por");lang.pack(side="left")

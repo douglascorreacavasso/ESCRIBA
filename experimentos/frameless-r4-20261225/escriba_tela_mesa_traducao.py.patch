@@ -1,0 +1,11 @@
+--- a/escriba/tela_mesa_traducao.py
++++ b/escriba/tela_mesa_traducao.py
+@@ -18,6 +18,8 @@
+         self.label=ttk.Label(header,text=self.m.dados['rotulo']);self.label.pack(side='left',padx=12)
+         ttk.Button(header,text='Identificar face',command=self.rotulo).pack(side='right')
+         ttk.Button(header,text='Língua / OCR',command=self.lingua).pack(side='right',padx=4)
++        from .frameless import install
++        install(self,header,tuple(x for x in header.winfo_children() if isinstance(x,ttk.Label)),compact=True)
+         tools=ttk.Frame(self,padding=(8,3));tools.pack(fill='x')
+         for v,vals,w in [(self.modo,['Marcar','Selecionar','Corrigir traço','Ajustar contorno'],16),(self.tipo,TIPOS,12),(self.forma,['oval','retângulo'],10)]:ttk.Combobox(tools,textvariable=v,values=vals,state='readonly',width=w).pack(side='left',padx=2)
+         for text,fn in [('−',lambda:self.zoom(.8)),('+',lambda:self.zoom(1.25)),('Escanear página',lambda:self.scan(False)),('Escanear seleção',lambda:self.scan(True))]:ttk.Button(tools,text=text,command=fn).pack(side='left',padx=2)

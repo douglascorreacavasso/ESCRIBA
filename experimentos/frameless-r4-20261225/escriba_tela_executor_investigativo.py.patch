@@ -1,0 +1,15 @@
+--- a/escriba/tela_executor_investigativo.py
++++ b/escriba/tela_executor_investigativo.py
+@@ -8,7 +8,11 @@
+ def abrir(parent,pasta,grafo):
+     w=tk.Toplevel(parent);w.title('Executor investigativo local');w.geometry('900x700')
+     ex=Executor(pasta,grafo);fila=Queue();stop=Event();estado={'rodando':False,'fechando':False}
+-    status=ttk.Label(w,text='Checkpoint por tarefa. Nenhuma tradução é confirmada automaticamente.');status.pack(fill='x')
++    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
++    status=ttk.Label(head,text='Checkpoint por tarefa. Nenhuma tradução é confirmada automaticamente.',style='MastSub.TLabel',wraplength=600);status.pack(side='left',fill='x',expand=True)
++    head.bind('<Configure>',lambda e:status.configure(wraplength=max(240,e.width-240)),add='+')
++    from .frameless import install
++    install(w,head,(status,),compact=True)
+     barra=ttk.Frame(w);barra.pack(fill='x');txt=tk.Text(w,wrap='word');txt.pack(fill='both',expand=True)
+     def atualizar():
+         r=ex.relatorio();txt.delete('1.0','end');txt.insert('end',json.dumps(r,ensure_ascii=False,indent=2));status.configure(text=str(r['estados']))
