@@ -1,0 +1,269 @@
+{
+  "source_commit": "e57ac5c832484fcd525727295f254e1e4ae7a127",
+  "previous_candidate": "40caf3b995fc8635d350efc9a5615afa56eeafe8",
+  "stable_exe_sha256": "bec2d91bda0924d340679a66b337e6fa8ebc7669a8624afda5e7ac8a4ff00fbf",
+  "qa": {
+    "native_source_entrypoint_exit": 0,
+    "R5_original_ui_flags": 12,
+    "screens_validated": [
+      "principal",
+      "investigacao",
+      "biblioteca",
+      "tela_emblemas",
+      "tela_conceitos_contextuais",
+      "tela_grafo_investigativo",
+      "tela_grafos_cruzados",
+      "tela_recorrencias",
+      "tela_lexico_evidencial",
+      "tela_decifracao",
+      "tela_dicionario",
+      "tela_morfologia",
+      "tela_semantica",
+      "tela_contextos_cruzados",
+      "tela_memoria",
+      "tela_ocr",
+      "tela_evidencias",
+      "tela_mesa_traducao",
+      "tela_investigacao",
+      "tela_narrativas",
+      "tela_notacao",
+      "tela_quadros",
+      "tela_segmentacao",
+      "tela_zoom",
+      "tela_exemplares",
+      "tela_atlas",
+      "tela_ciclo_investigativo",
+      "tela_executor_investigativo",
+      "atlas-variantes",
+      "atlas-interpaginas",
+      "atlas-referencias",
+      "atlas-modificadores",
+      "atlas-catalogo",
+      "zoom-selecao",
+      "zoom-perfil",
+      "mesa-contextos",
+      "mesa-ocr",
+      "main-ocorrencias",
+      "main-fusao",
+      "desenho",
+      "atlas-ref-fonetica",
+      "mesa-analise",
+      "narrativa-escolha",
+      "zoom-nova-foto",
+      "zoom-consenso"
+    ],
+    "R6_fixture_calls": [
+      "fusion-dialog",
+      "fusion-result",
+      "drawing-mask",
+      "drawing-history",
+      "atlas-data",
+      "atlas-thumbnail",
+      "atlas-variants",
+      "atlas-thumbnail",
+      "phonetic-report",
+      "mesa-report",
+      "narrative-result",
+      "narrative-save",
+      "zoom-view-masks",
+      "zoom-picture-dialog",
+      "zoom-compare-report",
+      "zoom-consensus-dialog",
+      "zoom-consensus-report"
+    ],
+    "R6_fixture_scope": "only precomputed synthetic UI data; no scanner, analysis provider, book or private content",
+    "R6_controls_verified": 9,
+    "drawing_dirty_close_refuse_accept": true,
+    "static_window_constructor_points": 48,
+    "native_essential_modal_points": 3,
+    "native_modal_preservation": [
+      "particao_glifos.py unchanged",
+      "referencias_graficas.py unchanged",
+      "Janela.escolher AST identical"
+    ],
+    "pending_nonmodal_content_points": 0,
+    "installed": false
+  },
+  "files": [
+    {
+      "file": "main.py",
+      "source_sha256": "6d5d6af04e9cee3fa24853e27c9ac2d878704c4f752dbed50a55952b21a5a11a",
+      "candidate_sha256": "06e79048e501574f29beac3ebc32c5e94131a3c87e5874b489a7b8feeb97034e",
+      "patch": "main.py.patch"
+    },
+    {
+      "file": "retroativo_main.py",
+      "source_sha256": "a1bf683a9c41fbfb661e59cadbb77cffc15c3e92199b4726217ed359f6779dcb",
+      "candidate_sha256": "da673353dcb1a4b60c6da0a787c288f7ffbebbea1a4083ead2d938835eebce38",
+      "patch": "retroativo_main.py.patch"
+    },
+    {
+      "file": "escriba/tela_lingua.py",
+      "source_sha256": "b0342e8fe597f9983dd6ce486fe396bd7fe22d788a568bc1cee84c642a2c06a8",
+      "candidate_sha256": "179db2daa1bdad731876c3f9f4adb157f224e61bd6f8e9595db2a8dec457e1ea",
+      "patch": "escriba_tela_lingua.py.patch"
+    },
+    {
+      "file": "escriba/frameless.py",
+      "source_sha256": null,
+      "candidate_sha256": "bea2a65139b58e15f2a0ef5b2b21e0d87ce0869290b54e63dfbcf95d39040596",
+      "new_source": "frameless.py"
+    },
+    {
+      "file": "escriba/tela_emblemas.py",
+      "source_sha256": "ef01d7e703e96452bb94c923a57151433e884caedcb82c75f4bb66d18bbfc090",
+      "candidate_sha256": "f5a050265a45b22c8062674560d8eecafb81396b38559fa57f9ffc847db1178e",
+      "patch": "escriba_tela_emblemas.py.patch"
+    },
+    {
+      "file": "escriba/tela_conceitos_contextuais.py",
+      "source_sha256": "47d41efbd50028c8a4684aa1417c45a7cdb4fcb73d0b1e0ef12ecc19e39072bd",
+      "candidate_sha256": "2603d83e95f99f7cf5cbf55711dcef8ce4a0eae02d1875147b33c4eb7c7f8e3d",
+      "patch": "escriba_tela_conceitos_contextuais.py.patch"
+    },
+    {
+      "file": "escriba/tela_grafo_investigativo.py",
+      "source_sha256": "ad29dac36af903bb910643f5197d89a648f7be484b28e1b89a38dbe430ef37a7",
+      "candidate_sha256": "8d15b882abdb29fc12cf8888c5fe25e3a83b7bd9e307f00e93fdbb1c8f72a8b8",
+      "patch": "escriba_tela_grafo_investigativo.py.patch"
+    },
+    {
+      "file": "escriba/tela_grafos_cruzados.py",
+      "source_sha256": "33f9549b4c0c84078dae2da286a0094529d888ddc6bd876f1b02acad819be42c",
+      "candidate_sha256": "22d4642cedbd78b8b463903a75bbfff56c083c676af0aadbac119a4521a722bc",
+      "patch": "escriba_tela_grafos_cruzados.py.patch"
+    },
+    {
+      "file": "escriba/tela_recorrencias.py",
+      "source_sha256": "52e8c55ed8f036b08d90f504ed625cb289a3b6f006352e90edda0fbcb76e4a5a",
+      "candidate_sha256": "3e4e3fc0f0d1eade56e7223ab3e29a8eb9048bc180460d30d3fcc5efe363c9a0",
+      "patch": "escriba_tela_recorrencias.py.patch"
+    },
+    {
+      "file": "escriba/tela_lexico_evidencial.py",
+      "source_sha256": "f504e274c06fdfe97217caba9a3c0147e063723b8a40456a8cfd803a60908e85",
+      "candidate_sha256": "26f859717b8e7d85803f7872c51341135dd91b18ab86315c5b8c0ff6f71e0572",
+      "patch": "escriba_tela_lexico_evidencial.py.patch"
+    },
+    {
+      "file": "escriba/tela_decifracao.py",
+      "source_sha256": "7c067a6c9f887ebd61be483b7a74fc9a13781779607508a82ee31affd0e7220d",
+      "candidate_sha256": "77e27df3214d371844aaa622f3a2f2dab3be7ca1dc1bfd3f2f770b219c29320c",
+      "patch": "escriba_tela_decifracao.py.patch"
+    },
+    {
+      "file": "escriba/tela_dicionario.py",
+      "source_sha256": "ed277457dffcbd6e3ce69deef5dc0b3253fe4d8d8eeb4d44c577977ac2f08035",
+      "candidate_sha256": "5deb6c24e67d8cfd8894152404946f2109d637078ae46588476e40ba082c27fe",
+      "patch": "escriba_tela_dicionario.py.patch"
+    },
+    {
+      "file": "escriba/tela_morfologia.py",
+      "source_sha256": "8595541fc24902fd2896f2ef2afa95e8f654f852c7dba5664ef3fddb0058ec39",
+      "candidate_sha256": "db964df9f3fe5361004fede85d8a2637ae16ed8f3ead77037dcebd3f042d496a",
+      "patch": "escriba_tela_morfologia.py.patch"
+    },
+    {
+      "file": "escriba/tela_semantica.py",
+      "source_sha256": "45bff2ca4fb100e17de3d8be2c9a76bcd8bf06615d705a0c78c97e91dce057e5",
+      "candidate_sha256": "9cfc1913cda620ca4907cfd27ce054d6275602e7ec067f47fe632edd3c70498f",
+      "patch": "escriba_tela_semantica.py.patch"
+    },
+    {
+      "file": "escriba/tela_contextos_cruzados.py",
+      "source_sha256": "e948ddc0556160a592293ed5869d45e051f141992f733e3e6798c8ceb8569639",
+      "candidate_sha256": "d53789a46f467ca18540b50eb1ede81885890b1f111e0cc8f64719a087f4ac46",
+      "patch": "escriba_tela_contextos_cruzados.py.patch"
+    },
+    {
+      "file": "escriba/tela_memoria.py",
+      "source_sha256": "37da5a00189db64ae613a661a9e66f2883d2b3f579b45f7a2bebb2fa750b4083",
+      "candidate_sha256": "3b83788776f0f1b5f079c3a9dd424bca2bb25c990352b0c10edfa343143514eb",
+      "patch": "escriba_tela_memoria.py.patch"
+    },
+    {
+      "file": "escriba/tela_ocr.py",
+      "source_sha256": "8a5d794d48676786764a5cd7b6bfe846e0a5485376e57f8bb71954786c2aa1ea",
+      "candidate_sha256": "87b8425e099e12ee6af8a4f1d1e5c71f49a69c4b4b49b26952e9b1dca853438a",
+      "patch": "escriba_tela_ocr.py.patch"
+    },
+    {
+      "file": "escriba/tela_evidencias.py",
+      "source_sha256": "40456dfc37d1ab324563c32ce9f3d4bc8ef9d06b505791af07a4c75b0929473d",
+      "candidate_sha256": "b556ddfa13335954fcb7b9a9aae8c6efbf2200a6234de352f569f0c3189a17a0",
+      "patch": "escriba_tela_evidencias.py.patch"
+    },
+    {
+      "file": "escriba/tela_mesa_traducao.py",
+      "source_sha256": "d2723e6eb8135b390417aaed22b4913524061feb32bec26eb22b4d46148c3d54",
+      "candidate_sha256": "3c4eb656ea7b3263d7b92f9f9030fbb7ccda6505dcf3b13a88e803ca89c210e9",
+      "patch": "escriba_tela_mesa_traducao.py.patch"
+    },
+    {
+      "file": "escriba/tela_investigacao.py",
+      "source_sha256": "a48874f4b28a4f3736e0e5b52573b7b4c6980f5674edf110e39bfaf21d79b849",
+      "candidate_sha256": "2f7589fbf0388dce4a0086d307b2936851b685cdbaa3529b3fad375877fb5faf",
+      "patch": "escriba_tela_investigacao.py.patch"
+    },
+    {
+      "file": "escriba/tela_narrativas.py",
+      "source_sha256": "4b99a47286bcb81179d6be4128ad1655d8cc55584c3da58b8dc7a9cf02548ed2",
+      "candidate_sha256": "eb443c802b1c85e9b9d8002440ede094bad3ff541591bf0ad719c090c1295c56",
+      "patch": "escriba_tela_narrativas.py.patch"
+    },
+    {
+      "file": "escriba/tela_notacao.py",
+      "source_sha256": "b601c570d929b25be51d0814a6cbc52200f933855b96a79a76525013ab249ac3",
+      "candidate_sha256": "cfa79cc1a555b3e926572e63e2981b23c0fe503863b3060ba182b85c7b9e58d3",
+      "patch": "escriba_tela_notacao.py.patch"
+    },
+    {
+      "file": "escriba/tela_quadros.py",
+      "source_sha256": "363165e6dbe10a01f97d2e43943d3278570777453b9b04cc3816b2fe4d60a89e",
+      "candidate_sha256": "3c97138a781358cf92bb58b7bb909154a2401549aae219b9f55a25edc2dea233",
+      "patch": "escriba_tela_quadros.py.patch"
+    },
+    {
+      "file": "escriba/tela_segmentacao.py",
+      "source_sha256": "b1c9d5e2ae2ee7dc315a2248e68108f6cd075f1c3d88160f1c7b76a57af54751",
+      "candidate_sha256": "fc5a72520dbe115fd223f701552e71a3dab740732fe38ca5bb5080186d3c1a5f",
+      "patch": "escriba_tela_segmentacao.py.patch"
+    },
+    {
+      "file": "escriba/tela_zoom.py",
+      "source_sha256": "5a6dd2ae9f55c28c4a020b32278f20daa368fccd2fef76ac1f674a37c0637fe6",
+      "candidate_sha256": "0ecb2d81c843d1a924b5bb1c967c0aaddc1c3354d08f7ac5acb27c4a5b88a042",
+      "patch": "escriba_tela_zoom.py.patch"
+    },
+    {
+      "file": "escriba/tela_exemplares.py",
+      "source_sha256": "b61eff6cf6ac9fde2a1a5c8c4f1c171dedcd485a1f96c6db18e4919d4088c23a",
+      "candidate_sha256": "682a4b74a2cf7afb962767ac2a3e485cdbfeb2865a89d9805ec496192e35c6ab",
+      "patch": "escriba_tela_exemplares.py.patch"
+    },
+    {
+      "file": "escriba/tela_atlas.py",
+      "source_sha256": "9f4abc7dc88b61acb0abfec31b8d990e4924653d6e3e7842ec4fa16143009dc8",
+      "candidate_sha256": "ac2213895d87637fd5c13e2efadeb828f8810ec522634c5f60164c8114f577b4",
+      "patch": "escriba_tela_atlas.py.patch"
+    },
+    {
+      "file": "escriba/tela_ciclo_investigativo.py",
+      "source_sha256": "23a9d3ae67ee69425421e08fa992d360a40159ca0045d2e66311aa2c6bb2ae48",
+      "candidate_sha256": "3a4bf38ff122e6c2a04b8a85168da0cc876f2db69df39af58744718266d71348",
+      "patch": "escriba_tela_ciclo_investigativo.py.patch"
+    },
+    {
+      "file": "escriba/tela_executor_investigativo.py",
+      "source_sha256": "4cb823db52569641c1bf7ba6113d26cc3acd23da16d4a80586b7bb8a49bfd917",
+      "candidate_sha256": "cefb662c933d742bb90e5234176c5ddb543de5956074277bb60bd4921dd2bccd",
+      "patch": "escriba_tela_executor_investigativo.py.patch"
+    },
+    {
+      "file": "escriba/desenho_simbolos.py",
+      "source_sha256": "d31e76bf99259df301fea7b7195f69cb7685d54c2fe16a154eef71ec004d4669",
+      "candidate_sha256": "6a38d973cd3fc75a31472083ca71da52751c0d15d900c9179322c223e4c144b9",
+      "patch": "escriba_desenho_simbolos.py.patch"
+    }
+  ]
+}

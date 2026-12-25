@@ -1,0 +1,15 @@
+--- a/escriba/tela_grafo_investigativo.py
++++ b/escriba/tela_grafo_investigativo.py
+@@ -8,7 +8,11 @@
+ 
+ def abrir(parent,pasta):
+     w=tk.Toplevel(parent);w.title('Grafo e fila de investigação');w.geometry('960x720')
+-    ttk.Label(w,text='Escolha uma investigação léxica. Recalcular relê as revisões locais.').pack(anchor='w')
++    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
++    heading=ttk.Label(head,text='Escolha uma investigação léxica. Recalcular relê as revisões locais.',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
++    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
++    from .frameless import install
++    install(w,head,(heading,),compact=True)
+     cb=ttk.Combobox(w,state='readonly');cb.pack(fill='x')
+     ac=ttk.Combobox(w,state='readonly');ac.pack(fill='x')
+     dados={'lexicos':[],'alinhamentos':[],'resultado':None}

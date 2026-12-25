@@ -1,0 +1,137 @@
+[
+  {
+    "label": "main-ocorrencias",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      690,
+      513
+    ],
+    "new_size": [
+      722,
+      531
+    ]
+  },
+  {
+    "label": "main-fusao",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      620,
+      527
+    ],
+    "new_size": [
+      658,
+      545
+    ]
+  },
+  {
+    "label": "desenho",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      930,
+      683
+    ],
+    "new_size": [
+      962,
+      701
+    ]
+  },
+  {
+    "label": "atlas-parent-variant",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      475,
+      292
+    ],
+    "new_size": [
+      513,
+      310
+    ]
+  },
+  {
+    "label": "atlas-ref-fonetica",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      615,
+      341
+    ],
+    "new_size": [
+      653,
+      359
+    ]
+  },
+  {
+    "label": "mesa-analise",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      916,
+      689
+    ],
+    "new_size": [
+      954,
+      707
+    ]
+  },
+  {
+    "label": "narrativa-escolha",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      766,
+      459
+    ],
+    "new_size": [
+      804,
+      477
+    ]
+  },
+  {
+    "label": "zoom-nova-foto",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      716,
+      519
+    ],
+    "new_size": [
+      754,
+      537
+    ]
+  },
+  {
+    "label": "zoom-consenso",
+    "maximize": true,
+    "restore": true,
+    "minimize": true,
+    "resize": true,
+    "old_size": [
+      936,
+      689
+    ],
+    "new_size": [
+      974,
+      707
+    ]
+  }
+]

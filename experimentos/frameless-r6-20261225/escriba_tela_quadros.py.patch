@@ -1,0 +1,13 @@
+--- a/escriba/tela_quadros.py
++++ b/escriba/tela_quadros.py
+@@ -10,6 +10,10 @@
+     win=tk.Toplevel(app);win.title('Quadros de referência — comparação experimental');win.geometry('1100x760')
+     left=ttk.Frame(win);left.pack(side='left',fill='both',expand=True)
+     right=ttk.Frame(win,padding=8);right.pack(side='right',fill='both',expand=True)
++    head=ttk.Frame(right);head.pack(fill='x')
++    caption=ttk.Label(head,text='Quadros',style='Section.TLabel');caption.pack(side='left',padx=4)
++    from .frameless import install
++    install(win,head,(caption,),compact=True)
+     im=Image.fromarray(cv2.cvtColor(q.im,cv2.COLOR_BGR2RGB));im.thumbnail((600,620));sx=im.width/q.W;sy=im.height/q.H
+     photo=ImageTk.PhotoImage(im);c=tk.Canvas(left,width=im.width,height=im.height);c.pack();c.photo=photo
+     lst=tk.Listbox(right,height=12,exportselection=False);lst.pack(fill='x')

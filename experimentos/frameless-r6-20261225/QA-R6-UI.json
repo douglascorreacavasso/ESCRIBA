@@ -1,0 +1,34 @@
+{
+  "source_ui_only": true,
+  "validated": [
+    "main-ocorrencias",
+    "main-fusao",
+    "desenho",
+    "atlas-ref-fonetica",
+    "mesa-analise",
+    "narrativa-escolha",
+    "zoom-nova-foto",
+    "zoom-consenso"
+  ],
+  "fixture_calls": [
+    "fusion-dialog",
+    "fusion-result",
+    "drawing-mask",
+    "drawing-history",
+    "atlas-data",
+    "atlas-thumbnail",
+    "atlas-variants",
+    "atlas-thumbnail",
+    "phonetic-report",
+    "mesa-report",
+    "narrative-result",
+    "narrative-save",
+    "zoom-view-masks",
+    "zoom-picture-dialog",
+    "zoom-compare-report",
+    "zoom-consensus-dialog",
+    "zoom-consensus-report"
+  ],
+  "dirty_close_refused_then_accepted": true,
+  "no_scanner_or_analysis_provider_called": true
+}

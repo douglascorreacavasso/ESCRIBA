@@ -1,0 +1,14 @@
+--- a/escriba/desenho_simbolos.py
++++ b/escriba/desenho_simbolos.py
+@@ -75,7 +75,10 @@
+     rows=meta['simbolos']
+     if not rows:return messagebox.showinfo('Desenho','Nenhuma região rastreada nesta face.',parent=parent)
+     win=tk.Toplevel(parent);win.title('Laboratório de desenho — revisão não confirmada');win.geometry('920x650');win.transient(parent)
+-    ttk.Label(win,text='Original à esquerda • máscara editável à direita • revisão separada do livro automático').pack(pady=6)
++    head=ttk.Frame(win);head.pack(fill='x')
++    heading=ttk.Label(head,text='Original à esquerda • máscara editável à direita • revisão separada do livro automático');heading.pack(side='left',fill='x',expand=True)
++    from escriba.frameless import install
++    install(win,head,(heading,),compact=True)
+     top=ttk.Frame(win);top.pack(fill='both',expand=True)
+     lista=tk.Listbox(top,width=30,exportselection=False);lista.pack(side='left',fill='y')
+     for x in rows:lista.insert('end',x['id'][:8]+' | '+str(x['grupo'] or 'sem grupo')+' | '+x['estado'])

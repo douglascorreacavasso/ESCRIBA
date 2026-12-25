@@ -1,0 +1,41 @@
+--- a/main.py
++++ b/main.py
+@@ -19,6 +19,8 @@
+         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
+         ttk.Label(marca,text='ESCRIBA',style='Mast.TLabel').pack(anchor='w')
+         ttk.Label(marca,text='LABORATÓRIO DE LÍNGUAS, MANUSCRITOS E SÍMBOLOS',style='MastSub.TLabel').pack(anchor='w')
++        from escriba.frameless import install
++        install(self,bar,(marca,*marca.winfo_children()))
+         tk.Frame(self,bg=GOLD,height=3).pack(fill='x')
+         ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
+         ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
+@@ -92,7 +94,7 @@
+         investigacao.add_command(label='Executar investigação automática completa',command=self.retroativo)
+         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
+         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
+-        menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
++        ttk.Menubutton(tools,text='Investigação',menu=investigacao).pack(side='left',padx=2)
+         self.status=ttk.Label(self,text='ESCRIBA 2.4.24  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+         self.bind('<FocusIn>',self.atualizar_biblioteca_ao_voltar,add='+')
+         self.refresh()
+@@ -403,7 +405,10 @@
+         if not self.inscricao:return messagebox.showinfo('Ocorrências','Selecione uma unidade agrupada na fotografia de referência.',parent=self)
+         l,j=self.inscricao;g=l['tokens'][j];rows=self.pesquisado.ocorrencias[g]
+         win=tk.Toplevel(self);win.title('Ocorrências gráficas • '+g);win.geometry('680x480');win.transient(self)
+-        ttk.Label(win,text=f'{len(rows)} ocorrências em {len({i for i,_,_ in rows})} grupos candidatos. Não são significados confirmados.',wraplength=640).pack(padx=12,pady=12)
++        head=ttk.Frame(win);head.pack(fill='x')
++        heading=ttk.Label(head,text=f'{len(rows)} ocorrências em {len({i for i,_,_ in rows})} grupos candidatos. Não são significados confirmados.',wraplength=640);heading.pack(side='left',fill='x',expand=True)
++        from escriba.frameless import install
++        install(win,head,(heading,),compact=True)
+         box=tk.Listbox(win,exportselection=False);box.pack(fill='both',expand=True,padx=12)
+         for i,ln,k in rows:box.insert('end',self.pesquisado.nome(i)+' • faixa '+ln['id'][:8]+' • unidade '+str(k+1))
+         def ir():
+@@ -481,6 +486,8 @@
+             from escriba.fotografias import registrar
+             path,reports=registrar(self.lab,self.b,self.p,files)
+             win=tk.Toplevel(self);win.title('Fusão experimental • revise o alinhamento')
++            from escriba.frameless import report_header
++            report_header(win,'Fusão experimental')
+             im=Image.open(path);im.thumbnail((850,650));photo=ImageTk.PhotoImage(im)
+             label=ttk.Label(win,image=photo);label.image=photo;label.pack()
+             ttk.Label(win,text=f"{sum(r['aceito'] for r in reports)}/{len(reports)} fotografias alinhadas. Original preservado.").pack()
