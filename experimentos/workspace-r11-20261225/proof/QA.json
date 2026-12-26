@@ -1,0 +1,31 @@
+{
+  "passed": 25,
+  "checks": [
+    "one-gap-splits-runs",
+    "no-fabricated-pair-across-gap",
+    "entropy-native-finite",
+    "native-composition-result",
+    "adjacent-table-exact",
+    "native-sequence-control",
+    "conditional-probs-normalize",
+    "legacy-profile-visible",
+    "native-corpora-compare",
+    "legacy-profile-intact",
+    "graphic-native-no-phoneme",
+    "phonetic-hypothesis-ledger",
+    "phonetic-hypothesis-readback",
+    "native-decipher-result",
+    "model-run-linked",
+    "transcription-aligned",
+    "translation-draft-guard",
+    "translation-hypothesis-separated",
+    "translation-hypothesis-readback",
+    "decipher-retest-valid",
+    "decipher-stale-reset",
+    "r10-r9-gallery-return",
+    "r10-factory-preserved",
+    "r10-digestor-preserved",
+    "original-and-indices-unchanged"
+  ],
+  "synthetic_only": true
+}

@@ -1,0 +1,63 @@
+{
+  "version": "R11",
+  "parent": "0b74df162d17ddf9441483d729035533562b1fe1",
+  "production_changes": {
+    "escriba/workspace_r8.py": {
+      "previous": "386e25ccf9172313ab5959c716b86587c36322c490a13c546510499687c7d3a9",
+      "candidate": "cd8f1f00150c9b0e436cf9804b0144495e19b836bcf904b923482998b08fac75"
+    },
+    "escriba/projeto_revisao.py": {
+      "previous": "3163ae6c544dfed386c2265ba91a1e6fe8700cf90f8ac3be5e59d7f94ec4b4c7",
+      "candidate": "efa5d340d6f9390b49dcdd1db1f79360408c04d72ef4f271247b6c3ad3fa3d6d"
+    },
+    "escriba/r11_linguistics.py": {
+      "previous": null,
+      "candidate": "86dbbe333aabcb8df5db10f6b2e013b4ab5ace090ba8cc5871ba18248ca7e6f3"
+    },
+    "escriba/r11_views.py": {
+      "previous": null,
+      "candidate": "b98a320bb18eb536a45e53ba1a0ed421301d858644b2fb29201aad8c659791e3"
+    }
+  },
+  "unchanged_python": 145,
+  "qa": {
+    "passed": 25,
+    "checks": [
+      "one-gap-splits-runs",
+      "no-fabricated-pair-across-gap",
+      "entropy-native-finite",
+      "native-composition-result",
+      "adjacent-table-exact",
+      "native-sequence-control",
+      "conditional-probs-normalize",
+      "legacy-profile-visible",
+      "native-corpora-compare",
+      "legacy-profile-intact",
+      "graphic-native-no-phoneme",
+      "phonetic-hypothesis-ledger",
+      "phonetic-hypothesis-readback",
+      "native-decipher-result",
+      "model-run-linked",
+      "transcription-aligned",
+      "translation-draft-guard",
+      "translation-hypothesis-separated",
+      "translation-hypothesis-readback",
+      "decipher-retest-valid",
+      "decipher-stale-reset",
+      "r10-r9-gallery-return",
+      "r10-factory-preserved",
+      "r10-digestor-preserved",
+      "original-and-indices-unchanged"
+    ],
+    "synthetic_only": true
+  },
+  "capture_sha256": {
+    "01-composition.png": "c2f4511f275352bf135abb4a60a5ff9f57dfbafaeef8488badcc234498040463",
+    "02-repetitions.png": "4e21b9254ec14bdf4e7a6a6b7938935cb2511e153a8276b15987c0dcf0404626",
+    "03-languages.png": "0c16ff6f33af15c02b50a600b747e994de0b7813616f295c0710ba9d21aaecfa",
+    "04-graphic-profile.png": "e945567de40f79a154c99d7510f4dab82b759552da80e62748797d733c7f1801",
+    "05-decipher.png": "d5e2ff9a7ee9c1aeb644beafc0615c342ecd2e835b845eaa37cd2fbce5f23db6",
+    "06-translation.png": "b0eb8048c64a8908784644e5f8fe053591a04a3c66948e25fb8e02cb34a97d5c"
+  },
+  "scope": "source candidate; synthetic QA only; no installation"
+}
