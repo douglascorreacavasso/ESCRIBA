@@ -12,7 +12,7 @@ from escriba.runtime_paths import raiz_usuario
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.5.0 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(min(1200,max(1000,self.winfo_screenwidth()-32)),min(700,max(600,self.winfo_screenheight()-56)))
+        super().__init__(); self.title('ESCRIBA 2.5.1 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(min(1200,max(1000,self.winfo_screenwidth()-32)),min(700,max(600,self.winfo_screenheight()-56)))
         self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False;self.vista_auto=0;self.inscricao=None
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
@@ -44,7 +44,7 @@ class App(tk.Tk):
         page=ttk.Frame(self.tabs);self.tabs.add(page,text='Documento original')
         controls=ttk.Frame(page);controls.pack(fill='x');self.stage=ttk.Combobox(controls,state='readonly',values=['original','folha','sem_fundo','tinta','sem_linhas','reflexos_candidatos','caixas']);self.stage.set('caixas');self.stage.pack(side='left');self.stage.bind('<<ComboboxSelected>>',lambda e:self.preview())
         for name,delta in [('−',-0.2),('+',0.2)]:ttk.Button(controls,text=name,command=lambda d=delta:self.changezoom(d)).pack(side='left')
-        ttk.Button(controls,text='Identificar página',command=self.identificar_pagina).pack(side='left',padx=3)
+        ttk.Button(controls,text='Identificar folha / lado',command=self.identificar_pagina).pack(side='left',padx=3)
         ttk.Button(controls,text='Plano de novas fotos',command=self.plano_fotos).pack(side='left',padx=3)
         ttk.Button(controls,text='◀',command=lambda:self.folhear(-1)).pack(side='left',padx=2)
         ttk.Button(controls,text='▶',command=lambda:self.folhear(1)).pack(side='left',padx=2)
@@ -95,7 +95,7 @@ class App(tk.Tk):
         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
         ttk.Menubutton(tools,text='Investigação',menu=investigacao).pack(side='left',padx=2)
-        self.status=ttk.Label(self,text='ESCRIBA 2.5.0  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+        self.status=ttk.Label(self,text='ESCRIBA 2.5.1  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
         self._project_technical=False
         self.bind('<FocusIn>',self.atualizar_biblioteca_ao_voltar,add='+')
         self.ids=self.lab.livros()
@@ -104,9 +104,10 @@ class App(tk.Tk):
         self.project_panel=Workspace(self,{tools:dict(fill='x'),faixa:dict(fill='x'),body:dict(fill='both',expand=True,padx=8,pady=8)})
         self._project_legacy_header=[w for w in bar.winfo_children() if isinstance(w,ttk.Button)]
         self._project_legacy_header_pack={w:w.pack_info() for w in self._project_legacy_header}
-        ttk.Button(tools,text='Projetos',command=self.project_panel.home).pack(side='left',padx=2,before=tools.winfo_children()[0])
+        ttk.Button(tools,text='← Menu principal',command=self.project_panel.home).pack(side='left',padx=2,before=tools.winfo_children()[0])
         self.project_panel.home()
         def close_project_window():
+            if not messagebox.askyesno('Sair do ESCRIBA','Você está encerrando o programa inteiro.\n\nPara fechar apenas a bancada, escolha Não e use Menu principal.',parent=self):return
             if not self.project_panel.safe_leave():return
             self.destroy()
         self.protocol('WM_DELETE_WINDOW',close_project_window)
@@ -287,6 +288,8 @@ class App(tk.Tk):
             self.result.insert("end",json.dumps(a,ensure_ascii=False,indent=2))
         self.safe(work)
     def identificar_pagina(self):
+        if self.modo_auto or (not self.b and self.project_panel.proj):
+            self.project_panel.r21_action('miningvideo');return
         if not self.b or not self.p:return messagebox.showinfo('Escriba','Selecione uma página.')
         from escriba.laboratorio import save
         def work():
@@ -547,7 +550,7 @@ def principal():
                 user.IsWindowVisible.argtypes=[ctypes.c_void_p]
                 user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int]
                 user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
-                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.5.0 • Laboratório de símbolos'):
+                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.5.1 • Laboratório de símbolos'):
                     h=user.FindWindowW(None,title)
                     if h and user.IsWindowVisible(h):
                         user.ShowWindow(h,9);user.SetForegroundWindow(h);break
@@ -598,7 +601,7 @@ def principal():
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.5.0'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.5.1'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:
@@ -614,4 +617,3 @@ def principal():
             kernel.CloseHandle(mutex)
 
 if __name__=='__main__':sys.exit(principal())
-

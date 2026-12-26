@@ -46,7 +46,7 @@ class R21Design:
             self._r21_header_compact=compact;style=ttk.Style(self.app)
             for k in ('R21Global.TButton','R21GlobalActive.TButton'):style.configure(k,font=('Segoe UI Semibold',8 if compact else 10),padding=(3,5) if compact else (7,7))
             for b in controls.winfo_children():
-                if isinstance(b,ttk.Button):b.configure(width=2 if compact else 4)
+                if isinstance(b,ttk.Button):b.configure(width=6 if b.cget('text')=='Sair' else 2 if compact else 4)
             brand=next((w for w in head.winfo_children() if isinstance(w,ttk.Frame) and w not in (controls,self.r21_global)),None)
             if brand:
                 for w in brand.winfo_children():
@@ -69,11 +69,24 @@ class R21Design:
         self.r21_title=title
         c=self._base_shell(title,active)
         return c
+    def technical(self):
+        # Legacy screens remain available, but must not present a clipped, misleading active module bar.
+        super().technical()
+        if not getattr(self.app,'_project_technical',False):return
+        if getattr(self,'r21_global',None):self.r21_global.pack_forget()
+        if getattr(self,'r21_help_button',None):self.r21_help_button.pack_forget()
+        head=self.app._frame_controls.master
+        brand=next((x for x in head.winfo_children() if isinstance(x,ttk.Frame) and x is not self.app._frame_controls and x is not getattr(self,'r21_global',None)),None)
+        if brand:
+            for w in brand.winfo_children():
+                if isinstance(w,ttk.Label) and w.cget('text')=='ESCRIBA':w.configure(foreground='#ffffff')
+        shorts={'Dados locais':'Dados locais','Retomar mesa':'Retomar','Imagem avulsa':'Imagem avulsa','Mesa de tradução':'Tradução'}
+        for w in self.app._project_legacy_header:
+            text=str(w.cget('text'));w.configure(text=shorts.get(text,text),padding=(5,4))
+        self.app.status.configure(text='Ferramentas técnicas existentes | Menu principal para retornar | Sair encerra o programa.')
     def r21_pick_module(self,name):
         if not self.safe_leave():return
-        if getattr(self,'r21_subbar',None) and self.r21_subbar.winfo_exists():
-            self.r21_expose(name)
-        elif name=='Documentos':self.r21_creation()
+        if name=='Documentos':self.r21_action('15')
         elif name=='Digestor IA':self.digestor()
         elif self.proj:
             self.r21_action(GROUPS[name][0][1])
@@ -91,7 +104,8 @@ class R21Design:
         ttk.Button(bar,text='‹ Menu principal',style='WButton.TButton',command=self.home).pack(side='right',padx=2)
         ttk.Button(bar,text='Biblioteca',style='WButton.TButton',command=self.r21_library).pack(side='right',padx=2)
         self.r21_subbar=ttk.Frame(bar,style='WInner.TFrame');self.r21_subbar.pack(side='left',fill='x',expand=True)
-        selected=next((g for g,v in GROUPS.items() if any(k==code for _,k in v)),'Mineração' if self.proj else 'Documentos')
+        preferred=getattr(self,'r21_module',None)
+        selected=preferred if preferred in GROUPS and any(k==code for _,k in GROUPS[preferred]) else next((g for g,v in GROUPS.items() if any(k==code for _,k in v)),'Mineração' if self.proj else 'Documentos')
         self.r21_expose(selected)
         self.r21_footer_parent=content
         self.r21_build_footer(code)

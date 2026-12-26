@@ -82,7 +82,7 @@ class Workspace(R21Documents,R21Mining,R21Analysis,R21Profiles,R21HomeArt,R21Hub
     def _base_modern_header(self):
         s=ttk.Style(self.app)
         s.configure('Mast.TFrame',background=CARD);s.configure('Mast.TLabel',background=CARD,foreground=TEXT,font=('Segoe UI Semibold',23));s.configure('MastSub.TLabel',background=CARD,foreground=MUTED,font=('Segoe UI',9))
-        for b,t in zip(self.app._frame_controls.winfo_children(),('—','□','×')):b.configure(text=t,width=4,style='WButton.TButton')
+        for b,t in zip(self.app._frame_controls.winfo_children(),('−','□','Sair')):b.configure(text=t,width=4 if t!='Sair' else 6,style='WButton.TButton')
         self.app.configure(bg=BG)
         # Existing native header, no extra Windows title strip. Reference geometric blue mark.
         head=self.app._frame_controls.master;brand=next(w for w in head.winfo_children() if isinstance(w,ttk.Frame) and w is not self.app._frame_controls)
@@ -347,7 +347,7 @@ class Workspace(R21Documents,R21Mining,R21Analysis,R21Profiles,R21HomeArt,R21Hub
         if getattr(self,'brandmark',None):self.brandmark.pack_forget()
         if getattr(self,'brand_sub',None):self.brand_sub.pack(anchor='w')
         self.app.status.configure(style='TLabel')
-        for b,t in zip(self.app._frame_controls.winfo_children(),('Minimizar','Maximizar / restaurar','Fechar')):b.configure(text=t,width=0,style='TButton')
+        for b,t in zip(self.app._frame_controls.winfo_children(),('Minimizar','Maximizar / restaurar','Sair do ESCRIBA')):b.configure(text=t,width=0,style='TButton')
         super().technical()
     def command_palette(self,e=None):
         if not self.winfo_ismapped():return
