@@ -4,7 +4,7 @@
 
 ## Estado do repositório
 
-A distribuição Windows 2.4 usa um instalador gráfico nativo e o aplicativo desktop completo, com runtime incorporado. Consulte a publicação oficial em Releases; não confunda os scripts de desenvolvimento com a instalação final. O acervo oficial de 1.006 imagens já está no GitHub e incluído no instalador desde a versão 2.2. O manuscrito deste projeto foi expressamente autorizado pelo autor para publicação pública em 12/12/2026. A autorização se limita ao acervo do manuscrito; outras bases privadas permanecem locais.
+A distribuição Windows 2.5.2 usa um instalador gráfico nativo e runtime incorporado. Baixe a versão atual em [Releases](https://github.com/douglascorreacavasso/ESCRIBA/releases/tag/v2.5.2-windows); a instalação anterior 2.4.24 permanece no histórico. A atualização local preserva dados existentes e não embute acervo privado. A rodada R23 melhora a mineração, a validação visual e a configuração do livro.
 
 ## Objetivos
 

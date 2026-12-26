@@ -1,20 +1,19 @@
 {
-  "schema": 1,
-  "product": "ESCRIBA",
-  "version": "2.4.24",
-  "platform": "windows",
-  "arch": "x64",
-  "distribution": "github-release",
-  "reason": "Installer exceeds Git single-file limit; root index points to actual artifact.",
-  "artifact": "ESCRIBA-Setup-Windows-x64.exe",
-  "bytes": 644947483,
-  "sha256": "d072b65dd0081d6c2d7841056b41f5abfc243f195970fc9803c2326d5ab34146",
-  "url": "https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.4.24-windows/ESCRIBA-Setup-Windows-x64.exe",
-  "source_commit": "2a2f4426ca709226d94a147517a7abc033e89a2f",
   "status": "release_publicado_metadados_verificados",
+  "distribution": "github-release",
+  "sha256": "cce7e5a27b1d9d2b464d50cf5019f2865d37a0a679c8fa9f52c1120a5eefa5cb",
+  "arch": "x64",
+  "version": "2.5.2",
+  "product": "ESCRIBA",
+  "platform": "windows",
+  "reason": "Instalador local homologado, publicado sem acervo privado.",
+  "url": "https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.5.2-windows/ESCRIBA-Setup-Windows-x64.exe",
+  "schema": 1,
+  "artifact": "ESCRIBA-Setup-Windows-x64.exe",
   "evidence": [
-    "TESTE-ATUALIZACAO.txt",
-    "TESTE-REPARO.txt",
-    "TESTE-REPARO-UM-ARQUIVO.txt"
-  ]
+    "SHA256.txt",
+    "docs/ESCRIBA-R23-USABILIDADE.md"
+  ],
+  "source_commit": "c3454939162d376473485716b01346211b60ab3a",
+  "bytes": 65335201
 }
