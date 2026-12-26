@@ -1,0 +1,7 @@
+# ESCRIBA R12 — revisao integrada candidata
+
+Candidata cumulativa R11, 4 modulos de interface alterados. Fonte isolada, tema claro, 16 entradas canonicas. Corrigidos truncamentos reais do acervo e inspetor na janela menor: grade com rolagem propria e paginacao fixa, inspetores rolaveis e Fábrica sem dois scrolls internos conflitantes, tabela clara, selecao visivel no menu, recorte ampliado sem alterar pixels da origem, guarda de troca de projeto (sem troca parcial em falha) e acesso explicito a vista tecnica. A revisao de 25 referencias com gaps esta em REFERENCE-MATRIX.md.
+
+QA integrado sintetico 71/71: inicializacao sem carregar projeto, 16 rotas em 2 tamanhos, callbacks sem erros, scroll ate fim, pagina real com caixa/recorte/feedback, restauracao de feedback na reinicializacao, sete controles sem contexto com mensagem, 29 metodos legados presentes, acesso tecnico associado ao projeto, hash da origem intacto. Primeira tentativa revelou estilo de scrollbar invalido e segunda mostrou truncamento na janela estreita: corrigidos no lote final. Provas R7-R11 anteriores nao foram contadas novamente como novas.
+
+O executavel deve ser avaliado em perfil descartavel somente depois que o processo instalado fechar normalmente; nao alterar mutex, dados, corpus ou treinamento. Nenhum atalho aponta a candidata enquanto houver risco de abrir a instancia em uso. Sem instalacao ou promocao; nao alegamos reproducao visual integral, nem implementacao completa dos motores especificados.
