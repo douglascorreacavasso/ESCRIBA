@@ -1,0 +1,18 @@
+# ESCRIBA R9 — cinco novas bancadas claras (candidato)
+  
+Base ESCRIBA R8 2c004c4a7993ef07de5ad6b6fe56f3cafb3964c1. Preservar R8, R7, R6, instalação e acervo. Programa executável existente não alterado; código candidato separado. PDF final 16 mesas, sem colapsar rotas, padrão claro. A aproximação visual não foi aprovada pelo usuário e não se declara igualdade aos 25 prints. Cinco vistas novas:
+  
+02 Melhoria & Extração: original lado a lado com prévia tratada, contraste/nitidez/mediana, ajuste de sombra, binarização Sauvola local via Pillow+NumPy, inversão. Prévia em memória limitada a 1400, exportação de prévia até 1800 px com resolução e parâmetros reais em recibo SHA, nunca substitui fotografia; preparação técnica original acessível. Dewarp/deskew e nova extração automática dedicada ainda pendentes. Pillow+NumPy não precisam de OpenCV nesta operação de tratamento, não significa fallback de toda a aplicação.
+  
+03 Estrutura: bandas reais do índice com SHA de captura correspondente, seleção de região, caixa, polígono, classificação manual texto/diagrama/legenda/indeterminado. Ledger separado, revisão recuperada e renderizada; sem inferência automática, sem alteração no scanner ou reconciliação. Edição livre de vértice/relacionar regiões e motor específico permanecem pendentes.
+  
+04 Ensino: exemplo selecionável na imagem ou lista, consulta das ocorrências candidatas já indexadas no mesmo grupo, recorte real, confirma/rejeita e recupera status com SHA de exemplo e alvo. Não treina, não recalcula grau de similaridade, não altera grupos/pesos. Revisão manual R8 e editor avulso permanecem. Busca de reconhecimento de grupo desconhecido e aprendizado por poucas amostras ainda não homologados.
+  
+06 Cruzamento: oito transformações por rotação/mirror, opção inversão tonal, cálculo real do comparador nativo comparacao_atlas em matriz 8×8. Distância geométrica, não confiança de tradução. Incompatíveis abstêm. Cartões e heatmap reais. Sem fusionar grafo ou símbolos automaticamente.
+  
+14 Grafo: nós páginas/grupos, relações de ocorrência vinculadas a SHA no índice. Canvas, filtro, seleção, zoom, paginação apenas visual, JSON opcional e exportação da vista ou índice completo (sem truncar o export). Nenhuma relação semântica inventada e fila não é executada. Caminhos para grafo/fila/memória técnicos originais. Layout bipartido e não force-directed; docking e minimapa especiais pendentes.
+  
+## Testes e escopo
+30/30 num único lote GUI Tk e controles numéricos com 14 fólios geométricos sintéticos. Média de janela contra oráculo independente, Sauvola, inversão, prévia/recibo, polígono e rascunho, recuperação de região, confirmação/rejeição/estado, 64 comparações reais, inversão e distância igual zero da mesma geometria, grafo 12 nós/20 relações, JSON parity, filtro, export completo e janela de paginação explícita. Retorno ao fluxo R8 e SHA de todas as 14 imagens e 2 índices invariável. Capturas reais da GUI candidata com QA identificado. Nenhum livro real ou dados pessoais usados.
+  
+Cobertura dedicada candidata: 01 biblioteca/acervo, 02 melhoria, 03 estrutura, 04 ensino/revisão, 05 léxico, 06 cruzamento, 07 atlas compartilhado, 14 grafo de ocorrências. Oito rótulos de mesa com novas vistas operacionais (05/07 compartilham atlas), não oito homologações completas. 08 composições, 09 repetições, 10 línguas, 11 língua cantada, 12 decifração, 13 tradução, 15 fábrica, 16 digestor ainda em rotas techniques ou explícitas pendentes; próximas bancadas em escopo separado. Todas funções originais permanecem no modo técnico. Não substituir original enquanto aberto. Sem merge main; build frozen e perfil isolado pendentes de fechamento seguro e testes de instalação/backup.

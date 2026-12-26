@@ -1,0 +1,21 @@
+{
+  "base": "2c004c4a7993ef07de5ad6b6fe56f3cafb3964c1",
+  "candidate_only": true,
+  "source_original": {
+    "main.py": "37e6f5f34fddf13fb3ebe4d7433bf7a5c3c57a1d9ac314e0be1f51d29b3c8ac2",
+    "escriba/workspace_r8.py": "1904df96d6c1c044d2caf1d04b78e75951fd93f01becd5d12185a2f4494ec0b6",
+    "escriba/projeto_revisao.py": "8eaa2cd596c9446c5ddf7a1b8842c13af33ea6fa005bd965b0fa023675aa6633"
+  },
+  "files": {
+    "main.py": "8dcbf56dfcc4d57ddce9e98c0ac294f7ae2985ba8afbe6afe4662be0dc2abb65",
+    "escriba/workspace_r8.py": "460bca1cb2d50943ccaa2bf1193fc455110cced45e4bc788406ae1258d378170",
+    "escriba/projeto_revisao.py": "3163ae6c544dfed386c2265ba91a1e6fe8700cf90f8ac3be5e59d7f94ec4b4c7",
+    "escriba/r9_engines.py": "5185b1679fe34765f6899e27f42dfee4ee2e09a85cff130f99ab28de5050e6d5",
+    "escriba/r9_views.py": "a74fe57e9c4d0b2f80fc7a3b35aae70fe8ab61b04900ca2592305b7412c1d1fe",
+    "qa/qa_r9.py": "5c34bea973930196b8a6bb1120b0976556c89d7d4e1696fbe84f8469868ccaa3",
+    "proof/QA.json": "4e3f9707b2ea52e40bd9add38bf5d829ccfc9cd972cf22017530b2d68d8db8d7"
+  },
+  "untouched_python_files": 143,
+  "test_count": 30,
+  "production_mutex": "ESCRIBA.Desktop.Main"
+}
