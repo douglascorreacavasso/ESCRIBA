@@ -158,15 +158,90 @@ class MiningStore:
     def save(self):
         self.state['updated']=utc();_atomic_json(self.state_path,self.state)
     def book_config(self):
-        return dict(self.state.get('book_config') or {'kind':'paginado','leaves':self.state['expected_leaves'],'width_mm':None,'height_mm':None,'numbering':'faces'})
-    def configure_book(self,kind,leaves,width_mm,height_mm,numbering):
+        z=dict(self.state.get('book_config') or {'kind':'paginado','leaves':self.state['expected_leaves'],'width_mm':None,'height_mm':None,'numbering':'faces'})
+        z.setdefault('title','');z.setdefault('special_surfaces',[]);return z
+    @staticmethod
+    def extra_surfaces():
+        return [{'id':k,'name':name,'note':'','capture_status':'nao_verificada'} for k,name in [('capa-frente','Capa anterior (externa)'),('capa-frente-interna','Contracapa interna anterior'),('folha-inicial-frente','Folha inicial sem número — frente'),('folha-inicial-verso','Folha inicial sem número — verso'),('folha-final-frente','Folha final sem número — frente'),('folha-final-verso','Folha final sem número — verso'),('capa-final-interna','Capa posterior (interna)'),('capa-final-externa','Capa posterior (externa)'),('lombada','Lombada')]]
+    def set_special_surfaces(self,enabled=True):
+        with self.lock:
+            config=self.book_config();old=config['special_surfaces']
+            if not enabled and (any(r.get('special_surface_id') for r in self.state['candidates'].values()) or any(x.get('id','').startswith('extra-') for x in old)):raise ValueError('Há superfícies já vinculadas. Preserve o cadastro.')
+            config['special_surfaces']=(old or self.extra_surfaces()) if enabled else []
+            self.state['book_config']=config;self.save();return config
+    def add_special_page(self):
+        """One additional unnumbered face; never changes the numbered inventory."""
+        with self.lock:
+            config=self.book_config();surfaces=list(config['special_surfaces'])
+            n=1
+            ids={x['id'] for x in surfaces}
+            while f'extra-{n:04d}' in ids:n+=1
+            surface={'id':f'extra-{n:04d}','name':f'Página extra {n:02d}','note':'','capture_status':'nao_verificada'}
+            surfaces.append(surface);config['special_surfaces']=surfaces
+            _atomic_json(self.root/'surface-feedback'/(uuid.uuid4().hex+'.json'),{'surface':surface,'at':utc(),'kind':'additional_unnumbered_page'})
+            self.state['book_config']=config;self.save();return surface
+    def attach_special_photo(self,surface_id,path):
+        p=Path(path).resolve(strict=True)
+        if p.suffix.lower() not in PHOTOS:raise ValueError('Escolha uma fotografia.')
+        with Image.open(p) as f:im=ImageOps.exif_transpose(f).convert('RGB')
+        if surface_id not in {x['id'] for x in self.book_config()['special_surfaces']}:raise ValueError('Superfície não cadastrada.')
+        sid=self.source(p);cid,_=self.add(sid,0.,im,[0,0,im.width,im.height],'foto_extra_manual')
+        self.review_special(cid,surface_id);return cid
+    def save_surface_note(self,surface_id,note):
+        with self.lock:
+            config=self.book_config();surface=next((x for x in config['special_surfaces'] if x['id']==surface_id),None)
+            if surface is None:raise ValueError('Selecione uma superfície especial.')
+            old=surface['note'];surface['note']=str(note).strip()[:1000]
+            _atomic_json(self.root/'surface-feedback'/(uuid.uuid4().hex+'.json'),{'surface':surface_id,'old':old,'note':surface['note'],'at':utc(),'kind':'author_description_not_capture_confirmation'})
+            self.state['book_config']=config;self.save()
+    def review_special(self,cid,surface_id):
+        with self.lock:
+            config=self.book_config()
+            if surface_id not in {x['id'] for x in config['special_surfaces']}:raise ValueError('Superfície não cadastrada.')
+            r=self.state['candidates'][cid];self.verify_source(r['source'])
+            if sha256(self.root/r['image'])!=r['image_sha256']:raise ValueError('Recorte alterado.')
+            if r.get('status') in ('discard','illegible') or r.get('capture_quality')=='recapturar':raise ValueError('Escolha uma captura utilizável.')
+            if r.get('special_surface_id') not in (None,surface_id):raise ValueError('Esta imagem já está vinculada a outra superfície.')
+            if r.get('number') is not None:raise ValueError('Remova a identificação numérica antes de vincular a superfície.')
+            event={'id':uuid.uuid4().hex,'candidate':cid,'source_sha256':r['source'],'crop_sha256':r['image_sha256'],'surface':surface_id,'old':r.get('special_surface_id'),'at':utc(),'kind':'special_surface_manual_identification'}
+            _atomic_json(self.root/'surface-feedback'/(event['id']+'.json'),event)
+            r.update(status='special',special_surface_id=surface_id,number=None,leaf=None,side=None);self.save();return event
+    def record_annotation(self,cid,kind,points):
+        from .r23_annotations import normalize
+        points,box=normalize(kind,points)
+        with self.lock:
+            r=self.state['candidates'][cid];self.verify_source(r['source'])
+            if sha256(self.root/r['image'])!=r['image_sha256']:raise ValueError('Recorte alterado.')
+            event={'id':uuid.uuid4().hex,'candidate':cid,'kind':kind,'points':points,'box':box,'source_sha256':r['source'],'crop_sha256':r['image_sha256'],'seconds':r['seconds'],'at':utc(),'scope':'author_annotation_exemplar_not_confirmed_identity'}
+            _atomic_json(self.root/'annotation-feedback'/(event['id']+'.json'),event);r.setdefault('annotations',[]).append(event)
+            if kind=='numeral':r['manual_digit_box']=box
+            self.save();return event
+    def read_marked_numeral(self,cid,box):
+        # Only the region the user marked, never the rest of the page.
+        with self.lock:
+            r=self.state['candidates'][cid];self.verify_source(r['source']);p=self.root/r['image']
+            if sha256(p)!=r['image_sha256']:raise ValueError('Recorte alterado.')
+            with Image.open(p) as im:crop=crop_normalized(im.convert('RGB'),box)
+        limit=self.state['expected_leaves'] if self.book_config()['numbering']=='folios' else self.state['expected_faces']
+        guesses=[];exe=shutil.which('tesseract')
+        if exe:
+            buf=io.BytesIO();ImageOps.autocontrast(ImageOps.grayscale(crop)).save(buf,format='PNG')
+            try:
+                out=subprocess.run([exe,'stdin','stdout','--psm','7','-c','tessedit_char_whitelist=0123456789'],input=buf.getvalue(),capture_output=True,timeout=5,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+                v=out.stdout.decode('utf8','ignore').strip()
+                if out.returncode==0 and re.fullmatch(r'[0-9]{1,4}',v) and 1<=int(v)<=limit:guesses.append(int(v))
+            except (OSError,subprocess.TimeoutExpired):pass
+        learned=FeedbackDigitModel(self.root/('ml-folios' if self.book_config()['numbering']=='folios' else 'ml')).predict(crop)
+        if learned and 1<=learned['value']<=limit:guesses.append(learned['value'])
+        return next(iter(set(guesses))) if len(set(guesses))==1 else None
+    def configure_book(self,kind,leaves,width_mm,height_mm,numbering,title=None):
         if numbering not in ('faces','folios') or isinstance(leaves,bool) or not isinstance(leaves,int) or not 1<=leaves<=10000:raise ValueError('Informe a quantidade de folhas e o tipo de numeração.')
         if not all(isinstance(x,(int,float)) and not isinstance(x,bool) and math.isfinite(x) and 1<=x<=2000 for x in (width_mm,height_mm)):raise ValueError('Dimensões inválidas.')
         with self.lock:
             if leaves!=self.state['expected_leaves'] and (self.state['feedback'] or any(r.get('number') for r in self.state['candidates'].values())):raise ValueError('Há revisões registradas; não altere a quantidade de folhas sem uma migração.')
             if any(r.get('range') and r['range']['last_leaf']>leaves for r in self.state['sources'].values()):raise ValueError('Há um intervalo registrado fora do tamanho proposto.')
             old=self.book_config()
-            config={'kind':str(kind).strip(),'leaves':leaves,'width_mm':float(width_mm),'height_mm':float(height_mm),'numbering':numbering}
+            config={**old,'kind':str(kind).strip(),'leaves':leaves,'width_mm':float(width_mm),'height_mm':float(height_mm),'numbering':numbering,'title':str(title).strip()[:160] if title is not None else old.get('title','')}
             event={'at':utc(),'old':old,'new':config,'kind':'book_config'}
             _atomic_json(self.root/'book-config-events'/(uuid.uuid4().hex+'.json'),event)
             if old['numbering']!=numbering:
@@ -181,6 +256,7 @@ class MiningStore:
         if not isinstance(number,int) or not 1<=number<=self.state['expected_faces']:return 'Sem identificação'
         return f'Folha {(number+1)//2:02d} · '+('Frente' if number%2 else 'Verso') if self.book_config()['numbering']=='folios' else f'Face {number:02d}'
     def format_candidate(self,r):
+        if r.get('special_surface_id'):return 'Superfície: '+next((x['name'] for x in self.book_config()['special_surfaces'] if x['id']==r['special_surface_id']),r['special_surface_id'])
         if r.get('identity_needs_review'):return f"Identificação antiga {r.get('number')} — revisar"
         if r.get('number'):return self.face_label(r['number'])
         n=r.get('ocr',{}).get('value')
@@ -213,7 +289,7 @@ class MiningStore:
             conf={r['number'] for r in rows if r['status'] in ('confirmed','additional') and not r.get('identity_needs_review') and r['number'] in valid}
             rng=self.state['sources'][sid].get('range')
             within=conf & set(range(rng['first'],rng['last']+1)) if rng else conf
-            out={'candidates':len(rows),'confirmed':len(within),'pending':sum(r['status'] in ('pending','duplicate') or r.get('identity_needs_review',False) for r in rows),'out_of_range':len(conf-within),'range':rng,'eligible_unique_images':len({r['pixel_sha256'] for r in rows if r['status'] not in ('discard','illegible') and r.get('capture_quality')!='recapturar'})}
+            out={'candidates':len(rows),'confirmed':len(within),'pending':sum(r['status'] in ('pending','duplicate') or r.get('identity_needs_review',False) for r in rows),'out_of_range':len(conf-within),'range':rng,'eligible_unique_images':len({r['pixel_sha256'] for r in rows if r['status'] not in ('discard','illegible','special') and r.get('capture_quality')!='recapturar'})}
             if rng:
                 out['unconfirmed_in_range']=sorted(set(range(rng['first'],rng['last']+1))-within)
                 out['missing_count']=max(0,rng['expected_visible_faces']-len(within))
@@ -228,7 +304,7 @@ class MiningStore:
             _atomic_json(self.root/'quality-feedback'/(e['id']+'.json'),e);r['capture_quality']=quality;self.save();return e
     def review_face(self,cid,action,leaf=None,side=None,digit_box=None):
         number=self.face_id(leaf,side) if action in ('confirm','correct') else None
-        return self.review(cid,action,number,digit_box=digit_box,printed_number=leaf if side=='frente' else None,explicit_folio=True)
+        return self.review(cid,action,number,digit_box=digit_box or self.state['candidates'][cid].get('manual_digit_box'),printed_number=leaf if side=='frente' else None,explicit_folio=True)
     def source(self,path,allow_native_capture=False):
         p=Path(path).resolve(strict=True)
         if p.suffix.lower() not in MEDIA|PHOTOS and not (allow_native_capture and p.suffix.lower()=='.bin'):raise ValueError('Formato de mídia não suportado.')
@@ -312,7 +388,7 @@ class MiningStore:
                 if number is None and action=='confirm' and self.book_config()['numbering']!='folios':number=rec['ocr']['value']
                 if isinstance(number,bool) or not isinstance(number,int) or not 1<=number<=self.state['expected_faces']:raise ValueError('Confirme um número entre 1 e 200.')
             else:number=None
-            old={'status':rec['status'],'number':rec['number']};status='confirmed' if action in {'confirm','correct'} else ('pending' if action=='pending' else action)
+            old={'status':rec['status'],'number':rec['number'],'special_surface_id':rec.get('special_surface_id')};rec.pop('special_surface_id',None);status='confirmed' if action in {'confirm','correct'} else ('pending' if action=='pending' else action)
             rec.update(status=status,number=number,leaf=(number+1)//2 if number else None,side=('frente' if number%2 else 'verso') if number else None,identity_needs_review=False)
             event={'id':uuid.uuid4().hex,'session':self.state['session'],'source_sha256':rec['source'],'crop_sha256':rec['image_sha256'],'candidate':candidate_id,'seconds':rec['seconds'],'old':old,'action':action,'label':number,'leaf':rec['leaf'],'side':rec['side'],'printed_number':printed_number if explicit_folio else number,'operator':operator,'at':utc(),'ml_training':'example_recorded_not_model_trained'}
             _atomic_json(self.root/'feedback'/f"{event['id']}.json",event);self.state['feedback'].append(event);self.save()
@@ -352,14 +428,15 @@ class MiningStore:
             valid=sorted(set(refs)-set(conflicts)-contradictory)
             leaves={i:(2*i-1 in valid and 2*i in valid) for i in range(1,self.state['expected_leaves']+1)}
             missing=sorted(set(range(1,self.state['expected_faces']+1))-set(valid))
-            return {'expected_faces':self.state['expected_faces'],'expected_leaves':self.state['expected_leaves'],'confirmed_unique':len(valid),'complete_leaves':sum(leaves.values()),'fronts':sum(n%2==1 for n in valid),'versos':sum(n%2==0 for n in valid),'candidates':len(rows),'pending':sum(x['status']=='pending' or x.get('identity_needs_review',False) for x in rows),'exact_duplicates':sum(x['exact_duplicate_of'] is not None for x in rows),'additional_photos':sum(x['status']=='additional' for x in rows),'discarded':sum(x['status']=='discard' for x in rows),'illegible':sum(x['status']=='illegible' for x in rows),'missing':missing,'conflicts':sorted(set(conflicts)|contradictory),'confirmed_numbers':valid,'training_examples':len(self.state['feedback']),'complete':not missing and not conflicts and not contradictory}
+            quality_blocked=[n for n in valid if all(self.state['candidates'][i].get('capture_quality') in ('recapturar','incerta') for i in refs[n]) ]
+            return {'expected_faces':self.state['expected_faces'],'expected_leaves':self.state['expected_leaves'],'confirmed_unique':len(valid),'complete_leaves':sum(leaves.values()),'fronts':sum(n%2==1 for n in valid),'versos':sum(n%2==0 for n in valid),'candidates':len(rows),'pending':sum(x['status']=='pending' or x.get('identity_needs_review',False) for x in rows),'exact_duplicates':sum(x['exact_duplicate_of'] is not None for x in rows),'additional_photos':sum(x['status']=='additional' for x in rows),'discarded':sum(x['status']=='discard' for x in rows),'illegible':sum(x['status']=='illegible' for x in rows),'missing':missing,'conflicts':sorted(set(conflicts)|contradictory),'confirmed_numbers':valid,'training_examples':len(self.state['feedback']),'quality_blocked':quality_blocked,'complete':not missing and not conflicts and not contradictory and not quality_blocked}
     def export_inventory(self):
         with self.lock:
             z=self.accounting()
             if not z['complete']:raise ValueError('Inventário incompleto ou com conflitos. Nenhuma exportação final.')
             validated=[];verified_sources=set()
             for n in range(1,self.state['expected_faces']+1):
-                r=next(x for x in self.state['candidates'].values() if x['status']=='confirmed' and not x.get('identity_needs_review') and x['number']==n)
+                r=next(x for x in self.state['candidates'].values() if x['status']=='confirmed' and not x.get('identity_needs_review') and x['number']==n and x.get('capture_quality') not in ('recapturar','incerta'))
                 if r['source'] not in verified_sources:
                     if sha256(self.verify_source(r['source']))!=r['source']:raise ValueError('Fonte divergente.')
                     verified_sources.add(r['source'])
@@ -456,12 +533,12 @@ class R21Mining:
         body.columnconfigure(0,weight=1,uniform='mine-cols');body.columnconfigure(1,weight=1,uniform='mine-cols');body.rowconfigure(0,weight=1)
         left=panel(body);right=panel(body);left.grid(row=0,column=0,columnspan=2,sticky='nsew');right.grid(row=0,column=0,columnspan=2,sticky='nsew');right.grid_remove()
         # Proportional width, no rigid pane splitting or oversized widget geometry.
-        left.columnconfigure(0,weight=0,minsize=230);left.columnconfigure(1,weight=1);left.rowconfigure(2,weight=1,minsize=125)
+        left.columnconfigure(0,weight=0,minsize=195);left.columnconfigure(1,weight=0,minsize=260);left.columnconfigure(2,weight=1);left.rowconfigure(2,weight=1,minsize=170)
         right.columnconfigure(0,weight=1);right.columnconfigure(1,weight=0,minsize=305);right.rowconfigure(1,weight=1,minsize=180)
         lhead=tk.Frame(left,bg=CARD);lhead.grid(row=0,column=0,columnspan=2,sticky='ew',padx=10,pady=(8,4))
         media_title=tk.StringVar(value='ESTÚDIO DE EXTRAÇÃO DE VÍDEO / FOTOS');label(lhead,textvariable=media_title,font=('Segoe UI Semibold',11)).pack(fill='x')
         media_meta=tk.StringVar(value='Selecione uma mídia original do livro para iniciar a mineração.');label(lhead,textvariable=media_meta,fg=MUTED,font=('Segoe UI',8)).pack(fill='x')
-        source_row=tk.Frame(left,bg=CARD);source_row.grid(row=1,column=0,rowspan=2,sticky='nsew',padx=(10,6),pady=(0,4));source_row.configure(width=235);source_row.pack_propagate(False)
+        source_row=tk.Frame(left,bg=CARD);source_row.grid(row=1,column=0,rowspan=2,sticky='nsew',padx=(10,6),pady=(0,4));source_row.configure(width=200);source_row.pack_propagate(False)
         source_ids=[];selected_source=tk.StringVar(value='');source=ttk.Combobox(source_row,state='readonly',textvariable=selected_source,width=10)
         toolbar=tk.Frame(source_row,bg=CARD);toolbar.pack(side='top',fill='x',padx=2)
         source_filter=tk.StringVar(value='Vídeos' if any(r['kind']=='video' for r in store.state['sources'].values()) else 'Fotos / índice')
@@ -469,10 +546,17 @@ class R21Mining:
         list_host=tk.Frame(source_row,bg=CARD);list_host.pack(fill='both',expand=True,pady=3)
         source_list=tk.Listbox(list_host,height=4,width=22,exportselection=False,activestyle='none',font=('Segoe UI',9));source_list.pack(side='left',fill='both',expand=True)
         source_scroll=ttk.Scrollbar(list_host,orient='vertical',command=source_list.yview);source_scroll.pack(side='right',fill='y');source_list.configure(yscrollcommand=source_scroll.set)
-        player=tk.Frame(left,bg='#111a2b');player.grid(row=1,column=1,rowspan=2,sticky='nsew',padx=(0,10),pady=(0,4));player.columnconfigure(0,weight=1);player.rowconfigure(1,weight=1)
-        frame_top=tk.Frame(player,bg='#111a2b');frame_top.grid(row=0,column=0,sticky='ew',padx=7,pady=(5,1));label(frame_top,'PREVIEW DA FONTE',font=('Segoe UI Semibold',8),fg='#d9e5f4',bg='#111a2b').pack(side='left')
+        player=tk.Frame(left,bg='#111a2b');player.grid(row=1,column=2,rowspan=2,sticky='nsew',padx=(0,10),pady=(0,4));player.columnconfigure(0,weight=1);player.rowconfigure(1,weight=1)
+        frame_top=tk.Frame(player,bg='#111a2b');frame_top.grid(row=0,column=0,sticky='ew',padx=7,pady=(5,1));preview_title=tk.StringVar(value='PRÉVIA DO VÍDEO');label(frame_top,textvariable=preview_title,font=('Segoe UI Semibold',8),fg='#d9e5f4',bg='#111a2b').pack(side='left')
         framing=tk.StringVar(value='Sem fotograma');label(frame_top,textvariable=framing,font=('Segoe UI Semibold',8),fg='#71e0b6',bg='#111a2b').pack(side='right')
         canvas=tk.Canvas(player,bg='#111a2b',highlightthickness=0,height=1,width=1);canvas.grid(row=1,column=0,sticky='nsew')
+        preview_tools=tk.Frame(left,bg=CARD);preview_tools.grid(row=0,column=2,sticky='new',padx=(0,10),pady=(8,2))
+        ttk.Button(preview_tools,style='WButton.TButton',text='Vídeo',command=lambda:restore_video_preview()).pack(side='left',padx=2)
+        ttk.Button(preview_tools,style='WButton.TButton',text='Página selecionada',command=lambda:choose_carousel(view.get('candidate'))).pack(side='left',padx=2)
+        ttk.Button(preview_tools,style='WButton.TButton',text='−',command=lambda:zoom_extract(1/1.25)).pack(side='left',padx=2)
+        ttk.Button(preview_tools,style='WButton.TButton',text='+',width=3,command=lambda:zoom_extract(1.25)).pack(side='left',padx=2)
+        ttk.Button(preview_tools,style='WButton.TButton',text='Ajustar',command=lambda:zoom_extract(reset=True)).pack(side='left',padx=2)
+        ttk.Button(preview_tools,style='WButton.TButton',text='Ampliar tela',command=lambda:open_expanded('page' if view['preview_kind']=='candidate' else 'video')).pack(side='right',padx=2)
         timeline=tk.Frame(player,bg='#192438');timeline.grid(row=2,column=0,sticky='ew',padx=0,pady=0)
         pos=tk.DoubleVar(value=0.);stamp=label(timeline,'Sem vídeo',font=('Segoe UI',8),fg='#e6edf7',bg='#192438',width=17);stamp.pack(side='right',padx=6)
         scale=ttk.Scale(timeline,from_=0,to=1,variable=pos);scale.pack(side='right',fill='x',expand=True,padx=7,pady=4)
@@ -481,7 +565,7 @@ class R21Mining:
         strip_top=tk.Frame(strip_frame,bg=CARD);strip_top.pack(fill='x');label(strip_top,'FOTOGRAMAS EXTRAÍDOS & DETECÇÃO DE FACES',font=('Segoe UI Semibold',9)).pack(side='left');strip_count=tk.StringVar(value='0 candidatos');label(strip_top,textvariable=strip_count,font=('Segoe UI',8),fg=MUTED).pack(side='right')
         film=tk.Canvas(strip_frame,bg='#edf2f8',height=78,width=1,highlightthickness=0);film.pack(fill='x',pady=(3,0))
         bar=ttk.Scrollbar(strip_frame,orient='horizontal',command=film.xview);bar.pack(fill='x');film.configure(xscrollcommand=bar.set)
-        extraction_strip=tk.Frame(left,bg=CARD);extraction_strip.grid(row=4,column=0,columnspan=2,sticky='ew',padx=10,pady=2)
+        extraction_strip=tk.Frame(left,bg=CARD);extraction_strip.grid(row=4,column=0,columnspan=3,sticky='ew',padx=10,pady=2);extraction_strip.grid_remove()
         extract_top=tk.Frame(extraction_strip,bg=CARD);extract_top.pack(fill='x')
         label(extract_top,'PÁGINAS EXTRAÍDAS DESTE VÍDEO',font=('Segoe UI Semibold',9)).pack(side='left')
         extract_count=tk.StringVar(value='0 recortes');label(extract_top,textvariable=extract_count,fg=MUTED).pack(side='right')
@@ -504,7 +588,22 @@ class R21Mining:
             else:
                 digit_panel.grid();evidence.columnconfigure(1,weight=0,minsize=135)
             draw_review();draw_digit()
-        ttk.Button(zoom_row,text='Recorte do numeral (opcional)',command=toggle_digit).pack(side='left',padx=3)
+        ttk.Button(zoom_row,text='Numeral ampliado',command=toggle_digit).pack(side='left',padx=2)
+        tool_text=tk.StringVar(value='Navegar')
+        def set_annotation_tool(kind):
+            view['annotation_tool']=kind;view['annotation_points']=[]
+            tool_text.set({'none':'Navegar','pagina':'Contorno da página','numeral':'Marcar número','simbolo':'Marca-texto (opcional)'}[kind])
+            status.configure(text={'none':'Use a roda para zoom e botão direito para arrastar.','pagina':'Contorne a página: traço livre fechado, exemplo para localização.','numeral':'Arraste uma caixa apenas sobre o numeral impresso, se houver.','simbolo':'Opcional: passe por cima de um símbolo grande; a extração definitiva ocorre depois.'}[kind])
+        tools_row=tk.Frame(rhead,bg=CARD);tools_row.pack(fill='x',pady=(2,1))
+        for k,txt in [('none','Navegar'),('pagina','Contorno da página'),('numeral','Marcar número'),('simbolo','Marca-texto símbolo')]:
+            b=ttk.Button(tools_row,text=txt,command=lambda k=k:set_annotation_tool(k));b.pack(side='left',padx=2)
+            if k=='simbolo':
+                def tip_enter(e,b=b):
+                    tip=tk.Toplevel(b);tip.overrideredirect(True);tip.geometry(f'+{b.winfo_rootx()}+{b.winfo_rooty()+b.winfo_height()}');tk.Label(tip,text='Opcional: marcar símbolo grande. A extração de símbolos é na próxima etapa.',bg='#fff4c7',fg='#25354f',padx=8,pady=5).pack();b._tip=tip
+                def tip_leave(e,b=b):
+                    if getattr(b,'_tip',None):b._tip.destroy();b._tip=None
+                b.bind('<Enter>',tip_enter);b.bind('<Leave>',tip_leave)
+        label(tools_row,textvariable=tool_text,fg=BLUE).pack(side='left',padx=5)
         label(zoom_row,textvariable=zoom_var,fg=MUTED).pack(side='left',padx=5)
         label(zoom_row,'Roda: zoom | botão direito: arrastar',fg=MUTED,font=('Segoe UI',8)).pack(side='right')
         evidence=tk.Frame(right,bg=CARD);evidence.grid(row=1,column=0,rowspan=2,sticky='nsew',padx=10,pady=(3,4));evidence.columnconfigure(0,weight=1);evidence.columnconfigure(1,weight=0);evidence.rowconfigure(0,weight=1)
@@ -538,24 +637,138 @@ class R21Mining:
         body.bind('<Configure>',adapt_mining_size,add='+')
         view={'reader':None,'playing':False,'after':None,'image':None,'candidate':None,'photos':[],'scanner':None,'thread':None,'viewport':None,'start':None,'rect':None}
         events=queue.Queue()
-        view.update(source_id=None,film_page=0,visible_ids=[],work_mode='extraction',review_zoom=1.,review_pan=(0.,0.))
+        from .r23_carousel import VerticalCarousel
+        from .r23_annotations import similar_examples
+        carousel=VerticalCarousel(left,lambda cid:choose_carousel(cid),lambda cid,approved:card_quality(cid,approved),lambda cid,num,side:card_identify(cid,num,side),lambda cid:card_mark(cid),lambda d:change_film_page(d))
+        carousel.grid(row=1,column=1,rowspan=2,sticky='nsew',padx=(0,7),pady=(0,4))
+        view.update(extract_zoom=1.,extract_pan=(0.,0.))
+        def choose_carousel(cid):
+            if not cid or cid not in view['visible_ids']:return
+            select_candidate(cid);view.update(preview_kind='candidate',extract_zoom=1.,extract_pan=(0.,0.));view['playing']=False;render_extraction_preview()
+        def card_quality(cid,approved):
+            try:
+                if approved:store.quality_review(cid,'nitida')
+                else:store.review_face(cid,'discard') if store.book_config()['numbering']=='folios' else store.review(cid,'discard')
+                refresh_film()
+                if approved and cid in view['visible_ids']:choose_carousel(cid)
+                elif view.get('candidate'):choose_carousel(view['candidate'])
+                else:restore_video_preview()
+                status.configure(text='Captura aprovada; folha/lado são registrados separadamente.' if approved else 'Recorte rejeitado; vídeo original preservado.')
+            except (ValueError,OSError,KeyError) as e:messagebox.showerror('Revisar recorte',str(e),parent=self.app)
+        def card_identify(cid,num,sd):
+            try:
+                n=int(num);r=store.state['candidates'][cid]
+                if store.book_config()['numbering']=='folios':event=store.review_face(cid,'correct',n,sd,digit_box=r.get('manual_digit_box'))
+                else:event=store.review(cid,'correct',n,digit_box=r.get('manual_digit_box'))
+                carousel.drafts.pop(cid,None);refresh_film();choose_carousel(cid)
+                status.configure(text='Identificação salva. '+('Exemplo do numeral processado.' if event.get('model_update') else 'Sem numeral marcado para aprendizado.'))
+            except (ValueError,OSError,KeyError) as e:messagebox.showerror('Identificar folha',str(e),parent=self.app)
+        def card_mark(cid):
+            if cid not in view['visible_ids']:return
+            select_candidate(cid);show_mode('validation');set_annotation_tool('numeral')
+        def restore_video_preview():
+            view['preview_kind']='source';render_extraction_preview()
+        def zoom_extract(mult=1.,reset=False):
+            if view['preview_kind']!='candidate':return
+            view['extract_zoom']=1. if reset else max(1.,min(8.,view['extract_zoom']*mult))
+            if reset:view['extract_pan']=(0.,0.)
+            render_extraction_preview()
+        def render_extraction_preview():
+            if view['preview_kind']=='candidate':
+                r=store.state['candidates'].get(view.get('candidate'));im=getattr(review,'_mine_image',None)
+                if im is None or not r:placeholder(canvas,'Selecione uma página.','#d9e5f4');return
+                preview_title.set('PÁGINA EXTRAÍDA • '+store.format_candidate(r));framing.set(f"{r['seconds']:.1f}s • {view['extract_zoom']*100:.0f}%")
+                cw,ch=max(1,canvas.winfo_width()),max(1,canvas.winfo_height());ratio=min(cw/im.width,ch/im.height)*view['extract_zoom'];ratio=min(ratio,8192/max(im.size));z=im.resize((max(1,round(im.width*ratio)),max(1,round(im.height*ratio))),Image.Resampling.LANCZOS);photo=ImageTk.PhotoImage(z);canvas.delete('all');canvas.create_image((cw-z.width)//2+view['extract_pan'][0],(ch-z.height)//2+view['extract_pan'][1],image=photo,anchor='nw');canvas._mine_ref=photo
+            elif view['image'] is not None:
+                preview_title.set('PRÉVIA DO VÍDEO / FONTE');view['viewport']=paint(canvas,view['image'],view.get('overlay'));framing.set('Fotograma da fonte')
+            else:placeholder(canvas,'Selecione uma fonte válida.','#d9e5f4')
+        def extract_pan_start(e):
+            if view['preview_kind']=='candidate':view['extract_pan_start']=(e.x,e.y,*view['extract_pan'])
+        def extract_pan_move(e):
+            if view.get('extract_pan_start'):
+                x,y,px,py=view['extract_pan_start'];view['extract_pan']=(px+e.x-x,py+e.y-y);render_extraction_preview()
+        canvas.bind('<MouseWheel>',lambda e:zoom_extract(1.25 if e.delta>0 else 1/1.25))
+        canvas.bind('<ButtonPress-3>',extract_pan_start);canvas.bind('<B3-Motion>',extract_pan_move);canvas.bind('<ButtonRelease-3>',lambda e:view.pop('extract_pan_start',None))
+
+        view.update(source_id=None,film_page=0,visible_ids=[],work_mode='extraction',review_zoom=1.,review_pan=(0.,0.),preview_kind='source',frame_identity=None,annotation_tool='none',annotation_points=[])
         media_range=tk.StringVar(value='Selecione um vídeo.')
-        range_box=tk.Frame(left,bg=CARD);range_box.grid(row=3,column=0,columnspan=2,sticky='ew',padx=10,pady=3)
+        range_box=tk.Frame(left,bg=CARD);range_box.grid(row=3,column=0,columnspan=3,sticky='ew',padx=10,pady=3)
         label(range_box,textvariable=media_range,font=('Segoe UI',8),fg=MUTED,wraplength=520,justify='left').pack(side='left',fill='x',expand=True)
         range_buttons=tk.Frame(range_box,bg=CARD);range_buttons.pack(side='right',padx=2);capture_settings=tk.Frame(range_buttons,bg=CARD);capture_settings.grid(row=1,column=1,columnspan=2,sticky='ew')
         def cfg_dialog():
             if view['thread'] and view['thread'].is_alive():return
-            old=store.book_config();w=tk.Toplevel(self.app);w.title('Configurar livro');w.transient(self.app);w.geometry('415x300')
-            fields=[('Tipo',old['kind'] if old['kind']!='paginado' else 'Livro de atas sem margem'),('Folhas',str(old['leaves'])),('Largura (mm)',str(old['width_mm'] or 200)),('Altura (mm)',str(old['height_mm'] or 298))]
+            old=store.book_config();w=tk.Toplevel(self.app);w.title('Configurar livro');w.transient(self.app);w.geometry('460x440')
+            fields=[('Nome do livro',old.get('title','')),('Tipo',old['kind'] if old['kind']!='paginado' else 'Livro de atas sem margem'),('Folhas',str(old['leaves'])),('Largura (mm)',str(old['width_mm'] or 200)),('Altura (mm)',str(old['height_mm'] or 298))]
             vals=[]
             for i,(title,v) in enumerate(fields):
                 ttk.Label(w,text=title).grid(row=i,column=0,sticky='w',padx=12,pady=5);var=tk.StringVar(value=v);ttk.Entry(w,textvariable=var,width=24).grid(row=i,column=1,sticky='ew',padx=12);vals.append(var)
             mode=tk.StringVar(value='Folhas: frente numerada, verso sem número' if old.get('numbering')=='folios' or old['kind']=='paginado' else 'Faces numeradas em sequência')
-            ttk.Label(w,text='Numeração').grid(row=4,column=0,sticky='w',padx=12,pady=5);ttk.Combobox(w,textvariable=mode,state='readonly',values=['Folhas: frente numerada, verso sem número','Faces numeradas em sequência'],width=36).grid(row=5,column=0,columnspan=2,padx=12,sticky='ew')
-            def commit():
-                try:store.configure_book(vals[0].get(),int(vals[1].get()),float(vals[2].get().replace(',','.')),float(vals[3].get().replace(',','.')),'folios' if mode.get().startswith('Folhas:') else 'faces');w.destroy();refresh_film();select_candidate(view['candidate']) if view['candidate'] else None
+            ttk.Label(w,text='Numeração').grid(row=5,column=0,sticky='w',padx=12,pady=5);ttk.Combobox(w,textvariable=mode,state='readonly',values=['Folhas: frente numerada, verso sem número','Faces numeradas em sequência'],width=36).grid(row=6,column=0,columnspan=2,padx=12,sticky='ew')
+            extra_enabled=tk.BooleanVar(value=bool(old.get('special_surfaces')));ttk.Checkbutton(w,text='Incluir capa, lombada e folhas sem número',variable=extra_enabled).grid(row=7,column=0,columnspan=2,sticky='w',padx=12,pady=4)
+            def commit(add_page=False):
+                try:
+                    store.configure_book(vals[1].get(),int(vals[2].get()),float(vals[3].get().replace(',','.')),float(vals[4].get().replace(',','.')),'folios' if mode.get().startswith('Folhas:') else 'faces',title=vals[0].get());store.set_special_surfaces(extra_enabled.get() or add_page);w.destroy();refresh_film();select_candidate(view['candidate']) if view['candidate'] else None
+                    if add_page:special_dialog(add_page=True)
                 except (ValueError,OSError) as e:messagebox.showerror('Livro',str(e),parent=w)
-            ttk.Button(w,text='Salvar configuração',command=commit,style='WPrimary.TButton').grid(row=6,column=0,columnspan=2,pady=12)
+            ttk.Button(w,text='+ Página',command=lambda:commit(True),style='WButton.TButton').grid(row=8,column=0,sticky='ew',padx=12,pady=8)
+            ttk.Button(w,text='Salvar configuração',command=commit,style='WPrimary.TButton').grid(row=8,column=1,sticky='ew',padx=12,pady=8)
+        def special_dialog(add_page=False):
+            if add_page:store.add_special_page()
+            cfg=store.book_config();surfaces=cfg['special_surfaces']
+            if not surfaces:messagebox.showinfo('Superfícies','Habilite capa, lombada e folhas sem número em Configurar livro.',parent=self.app);return
+            w=tk.Toplevel(self.app);w.title('Superfícies sem numeração — '+(cfg['title'] or 'Livro'));w.geometry('860x500');w.transient(self.app)
+            ttk.Label(w,text='Fora das folhas numeradas | descreva a superfície e, quando tiver foto, vincule o recorte.',wraplength=780).pack(padx=12,pady=8)
+            host=ttk.Frame(w);host.pack(fill='both',expand=True,padx=10)
+            lst=tk.Listbox(host,width=42,exportselection=False);lst.pack(side='left',fill='both',expand=True)
+            pane=ttk.Frame(host);pane.pack(side='right',fill='both',expand=True,padx=8)
+            photo_preview=ttk.Label(pane,text='Sem foto vinculada',anchor='center');photo_preview.pack(fill='x',pady=4)
+            note=tk.Text(pane,height=7,width=42,wrap='word');note.pack(fill='both',expand=True)
+            desc=tk.StringVar();ttk.Label(pane,textvariable=desc,wraplength=350).pack(fill='x',pady=4)
+            def update():
+                old=lst.curselection();lst.delete(0,'end')
+                for x in store.book_config()['special_surfaces']:
+                    n=sum(r.get('special_surface_id')==x['id'] and r['status']=='special' for r in store.candidates())
+                    lst.insert('end',x['name']+(' | foto vinculada' if n else ' | não verificada'))
+                if old:lst.selection_set(old[0])
+                else:lst.selection_set(0)
+                select()
+            def get():
+                i=lst.curselection();return store.book_config()['special_surfaces'][i[0]] if i else None
+            def select(e=None):
+                x=get()
+                if not x:return
+                note.delete('1.0','end');note.insert('1.0',x['note']);desc.set('Descrição do autor, não confirmação de presença no vídeo.')
+                linked=next((r for r in store.candidates() if r.get('special_surface_id')==x['id'] and r['status']=='special'),None)
+                photo_preview.configure(image='',text='Sem foto vinculada');photo_preview.image=None
+                if linked:
+                    try:
+                        with Image.open(store.root/linked['image']) as im:
+                            thumb=im.convert('RGB');thumb.thumbnail((210,125),Image.Resampling.LANCZOS)
+                        photo_preview.image=ImageTk.PhotoImage(thumb);photo_preview.configure(image=photo_preview.image,text='')
+                    except OSError:photo_preview.configure(text='Foto indisponível')
+            def save_note():
+                x=get()
+                if x:store.save_surface_note(x['id'],note.get('1.0','end-1c'));update()
+            def link():
+                x=get();cid=view.get('candidate')
+                if not x or not cid:return
+                try:store.review_special(cid,x['id']);refresh_film();update()
+                except (ValueError,OSError,KeyError) as e:messagebox.showerror('Superfície',str(e),parent=w)
+            def add_extra():
+                store.add_special_page();update();lst.selection_clear(0,'end');lst.selection_set('end');lst.see('end');select()
+            def attach_photo():
+                x=get()
+                if not x:return
+                path=filedialog.askopenfilename(parent=w,title='Anexar foto da página extra',filetypes=[('Imagens','*.jpg *.jpeg *.png *.webp *.bmp *.tif *.tiff')])
+                if not path:return
+                try:store.attach_special_photo(x['id'],path);refresh_sources();refresh_film();update()
+                except (ValueError,OSError,KeyError) as e:messagebox.showerror('Foto',str(e),parent=w)
+            ttk.Button(pane,text='+ Página',style='WButton.TButton',command=add_extra).pack(fill='x',pady=2)
+            ttk.Button(pane,text='Anexar foto',command=attach_photo).pack(fill='x',pady=2)
+            ttk.Button(pane,text='Salvar descrição',style='WPrimary.TButton',command=save_note).pack(fill='x',pady=3)
+            ttk.Button(pane,text='Vincular recorte selecionado',command=link).pack(fill='x',pady=3)
+            ttk.Button(pane,text='Voltar',command=w.destroy).pack(fill='x',pady=3);lst.bind('<<ListboxSelect>>',select);update()
+            if add_page:lst.selection_clear(0,'end');lst.selection_set('end');lst.see('end');select()
         def source_range_dialog():
             if not get_sid() or (view['thread'] and view['thread'].is_alive()):return
             sid=get_sid();row=store.state['sources'][sid];rng=row.get('range') or {};hint=store.source_range_hint(sid)
@@ -574,7 +787,7 @@ class R21Mining:
                 except (ValueError,OSError) as e:messagebox.showerror('Intervalo',str(e),parent=w)
             ttk.Button(w,text='Salvar intervalo',style='WPrimary.TButton',command=commit).pack(pady=10)
         ttk.Button(range_buttons,text='Configurar livro',command=cfg_dialog).grid(row=0,column=0,sticky='ew',padx=1)
-        ttk.Button(range_buttons,text='Definir intervalo',command=source_range_dialog).grid(row=0,column=2,sticky='ew',padx=1)
+        ttk.Button(range_buttons,text='Definir intervalo',command=source_range_dialog).grid(row=0,column=2,sticky='ew',padx=1);ttk.Button(range_buttons,text='Capas / extras',command=special_dialog).grid(row=0,column=3,sticky='ew',padx=1)
         ttk.Button(range_buttons,text='Reanalisar 0,5 s',command=lambda:start(True)).grid(row=1,column=0,sticky='ew',padx=1)
 
         self.r21_media_view=view;self.r21_media_widgets={'review':review,'numeral':digit_canvas,'player':canvas,'accounting':accounting}
@@ -618,6 +831,15 @@ class R21Mining:
             z=im.resize((ww,hh),Image.Resampling.LANCZOS);photo=ImageTk.PhotoImage(z);review.delete('all');review.create_image(px,py,image=photo,anchor='nw');review._mine_ref=photo
             for box in over or []:review.create_rectangle(px+box[0]*ww/im.width,py+box[1]*hh/im.height,px+box[2]*ww/im.width,py+box[3]*hh/im.height,outline='#209565',width=2)
             view['review_viewport']=(px,py,ww,hh)
+            r=store.state['candidates'].get(view.get('candidate'),{})
+            for a in r.get('annotations',[]):
+                coords=[z for pt in a['points'] for z in (px+pt[0]*ww,py+pt[1]*hh)]
+                if a['kind']=='numeral':review.create_rectangle(px+a['box'][0]*ww,py+a['box'][1]*hh,px+a['box'][2]*ww,py+a['box'][3]*hh,outline='#1f9d75',width=3)
+                elif a['kind']=='pagina' and len(coords)>=6:review.create_line(*coords,*coords[:2],fill='#2679ea',width=3)
+                elif a['kind']=='simbolo' and len(coords)>=4:review.create_line(*coords,fill='#f2ce31',width=12,stipple='gray50',capstyle='round')
+            suggest=view.get('annotation_suggestion')
+            if suggest:
+                b=suggest['box'];review.create_rectangle(px+b[0]*ww,py+b[1]*hh,px+b[2]*ww,py+b[3]*hh,outline='#d38b35',dash=(4,4),width=2)
         def zoom_review(multiplier=1.,reset=False):
             if reset:view['review_zoom']=1.;view['review_pan']=(0.,0.)
             else:view['review_zoom']=min(8.,max(1.,view['review_zoom']*multiplier))
@@ -629,12 +851,16 @@ class R21Mining:
         def pan_end(e):view.pop('pan_start',None)
         review.bind('<MouseWheel>',lambda e:zoom_review(1.25 if e.delta>0 else 1/1.25))
         review.bind('<ButtonPress-3>',pan_start);review.bind('<B3-Motion>',pan_move);review.bind('<ButtonRelease-3>',pan_end)
-        def show_image(im):
+        def clear_source_preview():
+            view.update(image=None,viewport=None,frame_identity=None,crop_box=None,start=None,rect=None,preview_kind='source')
+            canvas.delete('all');placeholder(canvas,'Sem fotograma disponível.','#d9e5f4')
+        def show_image(im,source_id=None,seconds=None):
+            view.update(frame_identity=(source_id if source_id is not None else get_sid(),float(pos.get() if seconds is None else seconds)),crop_box=None,start=None,rect=None,preview_kind='source')
             view['image']=im;rows=faces_from_frame(im);view['overlay']=[r['box'] for r in rows];view['viewport']=paint(canvas,im,view['overlay']);framing.set('Enquadramento candidato' if rows else 'Sem enquadramento')
 
         def get_sid():return view.get('source_id') if view.get('source_id') in source_ids else None
         def refresh_count():
-            z=store.accounting();cfg=store.book_config();book_badge.set(f"{z['expected_leaves']} folhas / {z['expected_faces']} faces")
+            z=store.accounting();cfg=store.book_config();book_badge.set((cfg.get('title')+' | ' if cfg.get('title') else '')+f"{z['expected_leaves']} folhas / {z['expected_faces']} faces")
             folio=cfg['numbering']=='folios';number_caption.set(f"Folha (1–{z['expected_leaves']})" if folio else f"Face (1–{z['expected_faces']})");side_combo.configure(state='readonly' if folio else 'disabled')
             progress.configure(maximum=z['expected_faces'])
             if get_sid():
@@ -654,7 +880,8 @@ class R21Mining:
                 number.set('' if r.get('identity_needs_review') else str(r.get('leaf') or (r['ocr'].get('value') if r.get('ocr_numbering')=='folios' else '') or ''));side.set(r['side'].capitalize() if r.get('side') and not r.get('identity_needs_review') else 'Escolher lado')
             else:number.set(str(r['number'] or r['ocr'].get('value') or ''));side.set('Escolher lado')
             with Image.open(store.root/r['image']) as f:im=f.convert('RGB')
-            review._mine_image=im;view['digit_box']=None;view['suggested_digit_box']=None;view['review_zoom']=1.;view['review_pan']=(0.,0.);zoom_var.set('100% do ajuste')
+            review._mine_image=im;view['digit_box']=r.get('manual_digit_box');view['suggested_digit_box']=None;view['review_zoom']=1.;view['review_pan']=(0.,0.);zoom_var.set('100% do ajuste')
+            view['annotation_suggestion']=similar_examples(store,cid,'pagina') if not any(a['kind']=='pagina' for a in r.get('annotations',[])) else None
             suggestions=[x for x in r['ocr'].get('evidence',[]) if isinstance(x,dict) and len(x.get('box',[]))==4]
             if len(suggestions)==1:view['suggested_digit_box']=list(suggestions[0]['box'])
             feedback_title.set(store.format_candidate(r)+' · identifique a folha e o lado' if store.book_config()['numbering']=='folios' else store.format_candidate(r)+' · confirmar face?')
@@ -670,6 +897,7 @@ class R21Mining:
                 if idx>=0:
                     for cv in (film,film_extract):
                         visible=max(1,cv.winfo_width());cv.xview_moveto(max(0.,min(1.,(idx*107-visible/2)/total)))
+            carousel.highlight(cid,scroll=True)
         def refresh_film():
             sid=get_sid()
             rows=sorted([r for r in store.candidates() if r['source']==sid and r['status'] not in ('discard','illegible')],key=lambda r:(r['seconds'],r['box'],r['id'])) if sid else []
@@ -686,7 +914,7 @@ class R21Mining:
                     film_extract.create_image(x+50,31,image=pic,tags=tag);film_extract.create_text(x+50,64,text=caption,font=('Segoe UI',7),width=96,tags=tag);film_extract.create_text(x+50,74,text=f"{r['seconds']:.1f}s",font=('Segoe UI',7),tags=tag);film_extract.tag_bind(tag,'<Button-1>',lambda e,k=r['id']:select_candidate(k));x+=107
                 except OSError:continue
             film.configure(scrollregion=(0,0,max(1,x),82));film_extract.configure(scrollregion=(0,0,max(1,x),82));refresh_count()
-            strip_count.set(f"{len(rows)} ativos | lote {view['film_page']+1}/{maxpage+1}");extract_count.set(strip_count.get())
+            strip_count.set(f"{len(rows)} ativos | lote {view['film_page']+1}/{maxpage+1}");extract_count.set(strip_count.get());carousel.render(rows[30*view['film_page']:30*(view['film_page']+1)],store.root,store.book_config()['numbering']=='folios',view['film_page'],maxpage,len(rows),view['candidate'],store.short_candidate)
             if view['candidate'] not in view['visible_ids']:view['candidate']=None
             if not view['candidate'] and rows:select_candidate(rows[30*view['film_page']]['id'])
             if not rows:
@@ -743,7 +971,9 @@ class R21Mining:
             except tk.TclError:pass
             header=ttk.Frame(w);header.pack(fill='x',padx=12,pady=5)
             ttk.Label(header,text=store.state['sources'][sid]['name'],style='WHead.TLabel').pack(side='left')
-            mode=tk.StringVar(value=initial);desc=tk.StringVar();exp_zoom=[1.];exp_pan=[0.,0.];exp_start=[];exp_zoom_text=tk.StringVar(value='100%');focused=tk.Canvas(w,bg='#101827',highlightthickness=0);focused.pack(fill='both',expand=True,padx=12,pady=4)
+            mode=tk.StringVar(value=initial);desc=tk.StringVar();exp_zoom=[1.];exp_pan=[0.,0.];exp_start=[];exp_zoom_text=tk.StringVar(value='100%')
+            markbar=ttk.Frame(w);markbar.pack(fill='x',padx=12,pady=(0,3));exp_tool=tk.StringVar(value='none');exp_hint=tk.StringVar(value='Roda: zoom | botão direito: arrastar');exp_mark={'points':[],'cid':None,'viewport':None}
+            focused=tk.Canvas(w,bg='#101827',highlightthickness=0);focused.pack(fill='both',expand=True,padx=12,pady=4)
             timebar=ttk.Frame(w);timebar.pack(fill='x',padx=12)
             ttk.Label(timebar,text='Posição do vídeo').pack(side='left');time_scale=ttk.Scale(timebar,from_=0,to=view['reader'].duration if view.get('reader') else 1,variable=pos);time_scale.pack(side='left',fill='x',expand=True,padx=8)
             ttk.Label(w,textvariable=desc).pack(fill='x',padx=12)
@@ -758,8 +988,49 @@ class R21Mining:
                 r=store.state['candidates'].get(view.get('candidate'));im=view.get('image') if mode.get()=='video' else getattr(review,'_mine_image',None)
                 if im is not None:
                     cw,ch=max(1,focused.winfo_width()),max(1,focused.winfo_height());ratio=min(cw/im.width,ch/im.height)*exp_zoom[0];ratio=min(ratio,8192/max(im.size));z=im.resize((max(1,round(im.width*ratio)),max(1,round(im.height*ratio))),Image.Resampling.LANCZOS);pic=ImageTk.PhotoImage(z);focused.delete('all');focused.create_image((cw-z.width)//2+exp_pan[0],(ch-z.height)//2+exp_pan[1],image=pic,anchor='nw');focused._mine_ref=pic
-                else:placeholder(focused,'Nenhum recorte selecionado.','#fff')
+                    px=(cw-z.width)//2+exp_pan[0];py=(ch-z.height)//2+exp_pan[1]
+                    exp_mark['viewport']=(px,py,z.width,z.height) if mode.get()=='page' else None
+                    if mode.get()=='page' and r:
+                        for a in r.get('annotations',[]):
+                            xy=[v for pt in a['points'] for v in (px+pt[0]*z.width,py+pt[1]*z.height)]
+                            if a['kind']=='numeral':focused.create_rectangle(px+a['box'][0]*z.width,py+a['box'][1]*z.height,px+a['box'][2]*z.width,py+a['box'][3]*z.height,outline='#1f9d75',width=3)
+                            elif a['kind']=='pagina' and len(xy)>=6:focused.create_line(*xy,*xy[:2],fill='#2679ea',width=3)
+                            elif a['kind']=='simbolo' and len(xy)>=4:focused.create_line(*xy,fill='#f2ce31',width=12,stipple='gray50',capstyle='round')
+                else:exp_mark['viewport']=None;placeholder(focused,'Nenhum recorte selecionado.','#fff')
                 desc.set(('Vídeo | '+f'{pos.get():.2f}s') if mode.get()=='video' else (store.format_candidate(r)+' | '+str(r.get('capture_quality','nitidez a conferir')) if r else 'Escolha uma miniatura deste vídeo'))
+            def set_exp_tool(kind):
+                exp_tool.set(kind);exp_mark['points']=[];exp_mark['cid']=None;focused.delete('exp_temp')
+                if kind!='none' and mode.get()!='page':switch('page')
+                exp_hint.set({'none':'Roda: zoom | botão direito: arrastar','pagina':'Contorne os limites da página','numeral':'Marque apenas o número impresso, se existir','simbolo':'Opcional: destaque um símbolo grande (extração na próxima etapa)'}[kind])
+                focused.configure(cursor='crosshair' if kind!='none' else '')
+            def exp_point(e,strict=False):
+                vp=exp_mark['viewport']
+                if mode.get()!='page' or not vp:return None
+                x,y,a,b=vp
+                if strict and not (x<=e.x<=x+a and y<=e.y<=y+b):return None
+                return [max(0.,min(1.,(e.x-x)/max(1,a))),max(0.,min(1.,(e.y-y)/max(1,b)))]
+            def exp_down(e):
+                if exp_tool.get()=='none' or not view.get('candidate'):return
+                p=exp_point(e,True)
+                if p is not None:exp_mark.update(points=[p],cid=view['candidate'])
+            def exp_motion(e):
+                pts=exp_mark['points'];p=exp_point(e)
+                if not pts or p is None or exp_mark['cid']!=view.get('candidate'):return
+                x,y,a,b=exp_mark['viewport'];start=pts[-1]
+                if exp_tool.get()=='numeral':
+                    focused.delete('exp_temp');focused.create_rectangle(x+start[0]*a,y+start[1]*b,x+p[0]*a,y+p[1]*b,outline='#1f9d75',width=3,tags='exp_temp')
+                else:
+                    pts.append(p);focused.create_line(x+start[0]*a,y+start[1]*b,x+p[0]*a,y+p[1]*b,fill='#2679ea' if exp_tool.get()=='pagina' else '#f2ce31',width=3 if exp_tool.get()=='pagina' else 12,tags='exp_temp')
+            def exp_up(e):
+                pts=exp_mark['points'];cid=exp_mark['cid'];exp_mark.update(points=[],cid=None);p=exp_point(e)
+                if pts and p is not None and cid==view.get('candidate'):
+                    pts.append(p);persist_annotation(cid,exp_tool.get(),pts);draw();thumbs()
+            for k,txt in [('none','Navegar'),('pagina','Contorno da página'),('numeral','Marcar número'),('simbolo','Marca-texto símbolo')]:
+                ttk.Button(markbar,text=txt,command=lambda k=k:set_exp_tool(k),style='WButton.TButton').pack(side='left',padx=2)
+            ttk.Label(markbar,textvariable=exp_hint).pack(side='left',padx=8)
+            focused.bind('<ButtonPress-1>',exp_down);focused.bind('<B1-Motion>',exp_motion);focused.bind('<ButtonRelease-1>',exp_up)
+            # Expose only for isolated native GUI test; same callbacks as visible controls.
+            self.r21_media_actions['expanded_marks']={'set_tool':set_exp_tool,'down':exp_down,'motion':exp_motion,'up':exp_up,'viewport':lambda:exp_mark['viewport'],'canvas':focused}
             def thumbs():
                 ef.delete('all');refs.clear()
                 ids=view['visible_ids'][30*view['film_page']:30*(view['film_page']+1)]
@@ -784,7 +1055,7 @@ class R21Mining:
             def choose(cid):
                 select_candidate(cid);mode.set('page');zoom_exp(reset=True);thumbs()
             def switch(m):
-                mode.set(m);draw()
+                mode.set(m);exp_mark.update(points=[],cid=None);draw()
             def seek_exp(e=None):
                 seek();mode.set('video');draw()
             def quality(q):
@@ -810,20 +1081,48 @@ class R21Mining:
             ttk.Button(header,text='Voltar',command=close).pack(side='right')
             ttk.Button(timebar,text='Capturar neste ponto',command=lambda:(capture_frame(),mode.set('page'),draw(),thumbs())).pack(side='right',padx=4)
             ttk.Button(bottom,text='✓ Nítida',command=lambda:quality('nitida')).pack(side='left',padx=3)
-            ttk.Button(bottom,text='Recapturar',command=lambda:quality('recapturar')).pack(side='left',padx=3)
+            ttk.Button(bottom,text='Recapturar',command=lambda:quality('recapturar')).pack(side='left',padx=3);ttk.Button(bottom,text='Ilegível — descartar',command=lambda:(review_action('discard',True),draw(),thumbs())).pack(side='left',padx=3)
             ttk.Button(bottom,text='Confirmar e próxima',style='WPrimary.TButton',command=confirm).pack(side='left',padx=3)
             ttk.Button(bottom,text='Lote anterior',command=lambda:page_delta(-1)).pack(side='right',padx=3)
             ttk.Button(bottom,text='Próximo lote',command=lambda:page_delta(1)).pack(side='right',padx=3)
             time_scale.bind('<ButtonRelease-1>',seek_exp);focused.bind('<Configure>',lambda e:draw());w.protocol('WM_DELETE_WINDOW',close);w.bind('<Escape>',lambda e:close());w.update_idletasks();draw();thumbs();sync_video()
         ttk.Button(range_buttons,text='Expandir vídeo',command=lambda:open_expanded('video')).grid(row=0,column=1,sticky='ew',padx=1);range_buttons.columnconfigure(0,weight=1);range_buttons.columnconfigure(1,weight=1)
         ttk.Button(action,text='Ampliar página',command=lambda:open_expanded('page')).pack(side='left',padx=2)
+        def normalized_point(e):
+            if not view.get('review_viewport'):return None
+            x,y,w,h=view['review_viewport'];return [max(0.,min(1.,(e.x-x)/max(1,w))),max(0.,min(1.,(e.y-y)/max(1,h)))]
         def digit_down(e):
-            view['digit_start']=(e.x,e.y)
+            if view['annotation_tool']=='none' or not view.get('candidate'):return
+            p=normalized_point(e)
+            if p:view['annotation_points']=[p];view['annotation_sid']=view['candidate']
+        def digit_motion(e):
+            pts=view.get('annotation_points',[])
+            if not pts or view.get('annotation_sid')!=view.get('candidate'):return
+            p=normalized_point(e)
+            if not p:return
+            x,y,w,h=view['review_viewport']
+            if view['annotation_tool']=='numeral':
+                review.delete('annotation_temp');a=pts[0];review.create_rectangle(x+a[0]*w,y+a[1]*h,x+p[0]*w,y+p[1]*h,width=2,outline='#1f9d75',tags='annotation_temp')
+            else:
+                a=pts[-1];pts.append(p);review.create_line(x+a[0]*w,y+a[1]*h,x+p[0]*w,y+p[1]*h,fill='#2679ea' if view['annotation_tool']=='pagina' else '#f2ce31',width=3 if view['annotation_tool']=='pagina' else 12,tags='annotation_temp')
         def digit_up(e):
-            if not view.get('digit_start') or not view.get('review_viewport'):return
-            x,y,w,h=view['review_viewport'];ax,ay=view.pop('digit_start');b=[max(0.,min(1.,(min(ax,e.x)-x)/max(1,w))),max(0.,min(1.,(min(ay,e.y)-y)/max(1,h))),max(0.,min(1.,(max(ax,e.x)-x)/max(1,w))),max(0.,min(1.,(max(ay,e.y)-y)/max(1,h)))]
-            if b[2]-b[0]>.004 and b[3]-b[1]>.004:
-                view['digit_box']=b;digit_info.set('Recorte manual');draw_review();draw_digit();status.configure(text='Recorte do numeral selecionado para aprendizado após confirmação.')
+            pts=view.pop('annotation_points',[]);view['annotation_points']=[]
+            if not pts or view.get('annotation_sid')!=view.get('candidate'):return
+            p=normalized_point(e)
+            if not p:return
+            pts.append(p);persist_annotation(view['candidate'],view['annotation_tool'],pts)
+        def persist_annotation(cid,kind,pts):
+            try:
+                ev=store.record_annotation(cid,kind,pts)
+                if kind=='numeral':
+                    view['digit_box']=ev['box'];digit_info.set('Numeral marcado. Lendo recorte…')
+                    def work():
+                        try:val=store.read_marked_numeral(cid,ev['box']);events.put(('digit_result',cid,ev['id'],val))
+                        except (ValueError,OSError,RuntimeError) as ex:events.put(('digit_result',cid,ev['id'],None))
+                    threading.Thread(target=work,daemon=True).start()
+                else:status.configure(text='Anotação registrada como exemplo de localização; não confirma identidade.')
+                draw_review();draw_digit();refresh_film()
+            except (OSError,ValueError,KeyError) as ex:status.configure(text=str(ex));draw_review()
         def queue_dialog():
             dialog=tk.Toplevel(self.app);dialog.title('Fila de validação');dialog.geometry('670x490');sid=get_sid();rows=[r for r in store.candidates() if r['source']==sid];lst=tk.Listbox(dialog);lst.pack(fill='both',expand=True,padx=10,pady=10)
             for r in rows:lst.insert('end',f"{r['status']} | {store.format_candidate(r)} | {r['seconds']:.2f}s | {r['id'][:8]}")
@@ -876,22 +1175,22 @@ class R21Mining:
             if len(imported)==1 and new and store.state['sources'][new]['kind']=='video' and not store.state['sources'][new].get('range'):
                 source_range_dialog()
         def open_source(e=None):
-            if not get_sid():return
             if view['thread'] and view['thread'].is_alive():return
-            close_reader();sid=get_sid()
+            close_reader();clear_source_preview();sid=get_sid()
+            if not sid:return
             try:
                 p=store.verify_source(sid);r=store.state['sources'][sid];media_title.set('ESTÚDIO DE EXTRAÇÃO — '+r['name']);media_meta.set(f"{r['kind'].title()} • {r['size']/1024/1024:.1f} MiB • SHA256 {sid[:12]}…")
                 if r['kind']=='video':
-                    rd=VideoReader(p);view['reader']=rd;media_meta.set(f"Duração: {rd.duration:.1f}s • {rd.fps:.2f} FPS • {rd.frames} fotogramas da fonte");scale.configure(to=rd.duration);pos.set(0.);stamp.configure(text=f"0.0 / {rd.duration:.1f}s");show_image(rd.get(0.))
+                    rd=VideoReader(p);view['reader']=rd;media_meta.set(f"Duração: {rd.duration:.1f}s • {rd.fps:.2f} FPS • {rd.frames} fotogramas da fonte");scale.configure(to=rd.duration);pos.set(0.);stamp.configure(text=f"0.0 / {rd.duration:.1f}s");show_image(rd.get(0.),sid,0.)
                 else:
-                    with Image.open(p) as f:show_image(ImageOps.exif_transpose(f).convert('RGB'))
+                    with Image.open(p) as f:show_image(ImageOps.exif_transpose(f).convert('RGB'),sid,0.)
                     pos.set(0.);scale.configure(to=1);stamp.configure(text='Foto')
-            except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as e:status.configure(text=str(e))
+            except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as e:clear_source_preview();status.configure(text=str(e))
         def seek(e=None):
             if view['thread'] and view['thread'].is_alive():return
             if view['reader']:
-                try:show_image(view['reader'].get(pos.get()));stamp.configure(text=f"{pos.get():.1f} / {view['reader'].duration:.1f}s")
-                except (OSError,RuntimeError,subprocess.SubprocessError) as ex:status.configure(text=str(ex));view['playing']=False
+                try:show_image(view['reader'].get(pos.get()),get_sid(),pos.get());stamp.configure(text=f"{pos.get():.1f} / {view['reader'].duration:.1f}s")
+                except (OSError,RuntimeError,subprocess.SubprocessError) as ex:clear_source_preview();status.configure(text=str(ex));view['playing']=False
         def tick():
             if not c.winfo_exists():close_reader();return
             if not view['playing'] or not view['reader']:return
@@ -903,6 +1202,7 @@ class R21Mining:
             view['playing']=not view['playing']
             if view['playing']:tick()
         def manual_crop_down(e):
+            if view['preview_kind']!='source' or not view['frame_identity']:return
             view['start']=(e.x,e.y)
             if view['rect']:canvas.delete(view['rect']);view['rect']=None
         def manual_crop_move(e):
@@ -916,13 +1216,13 @@ class R21Mining:
                 if b[2]-b[0]>=20 and b[3]-b[1]>=20:view['crop_box']=b
             view['start']=None
         def capture_frame():
-            if not view['image'] or not get_sid():return
+            if not view['image'] or not get_sid() or view['preview_kind']!='source' or not view['frame_identity'] or view['frame_identity'][0]!=get_sid():status.configure(text='Nenhum fotograma válido da fonte selecionada.');return
             if view['thread'] and view['thread'].is_alive():return
-            sid=get_sid();im=view['image'];box=view.pop('crop_box',None)
+            sid,timestamp=view['frame_identity'];im=view['image'];box=view.pop('crop_box',None)
             if box:rows=[{'image':im.crop(box),'box':box,'method':'recorte manual'}]
             else:rows=faces_from_frame(im)
             for r in rows:
-                cid,_=store.add(sid,pos.get(),r['image'],r['box'],r['method'],detect_number=ocr.get());select_candidate(cid)
+                cid,_=store.add(sid,timestamp,r['image'],r['box'],r['method'],detect_number=ocr.get());select_candidate(cid)
             refresh_sources();refresh_film()
         def start(reanalyse=False):
             if not get_sid():return
@@ -976,7 +1276,11 @@ class R21Mining:
             while True:
                 try:event=events.get_nowait()
                 except queue.Empty:break
-                if event[0]=='progress':status.configure(text=f'Amostras analisadas: {event[1]}/{event[2]} • {event[3]:.2f}s. Candidatos ainda não confirmados.');refresh=True
+                if event[0]=='digit_result':
+                    if event[1]==view.get('candidate') and store.state['candidates'][event[1]].get('annotations',[])[-1]['id']==event[2]:
+                        val=event[3];digit_info.set('Sugestão do recorte: '+str(val) if val else 'Sem leitura inequívoca no recorte');status.configure(text='OCR do recorte: '+(str(val) if val else 'sem leitura inequívoca')+' — confira e confirme manualmente.')
+                        if val and not number.get().strip():number.set(str(val))
+                elif event[0]=='progress':status.configure(text=f'Amostras analisadas: {event[1]}/{event[2]} • {event[3]:.2f}s. Candidatos ainda não confirmados.');refresh=True
                 elif event[0]=='retry':status.configure(text=f"Faces distintas candidatas insuficientes ({event[1]}/{event[2]}). Uma reanálise a 0,5 s iniciada.");refresh=True
                 elif event[0]=='done':refresh_sources();status.configure(text='Amostragem encerrada • revisar contabilidade/ausências.');refresh=True
                 elif event[0]=='import_done':
@@ -993,7 +1297,7 @@ class R21Mining:
         ttk.Button(capture_settings,text='Índice',command=import_index,style='WButton.TButton').pack(side='left',padx=2)
         ttk.Button(action,text='Revisar fila completa',style='WButton.TButton',command=queue_dialog).pack(side='left',padx=2)
         proceed=ttk.Button(action,text='Salvar inventário para decifração',style='WPrimary.TButton',command=export_manifest);proceed.pack(side='right',padx=2)
-        source.bind('<<ComboboxSelected>>',open_source);canvas.bind('<Button-1>',manual_crop_down);canvas.bind('<B1-Motion>',manual_crop_move);canvas.bind('<ButtonRelease-1>',manual_crop_up);canvas.bind('<Configure>',lambda e:view.update(viewport=paint(canvas,view['image'],view.get('overlay'))) if view['image'] is not None else placeholder(canvas,'Selecione um vídeo ou fotos para iniciar a extração.','#d9e5f4'));review.bind('<Configure>',lambda e:draw_review());digit_canvas.bind('<Configure>',lambda e:draw_digit());review.bind('<Button-1>',digit_down);review.bind('<ButtonRelease-1>',digit_up)
+        source.bind('<<ComboboxSelected>>',open_source);canvas.bind('<Button-1>',manual_crop_down);canvas.bind('<B1-Motion>',manual_crop_move);canvas.bind('<ButtonRelease-1>',manual_crop_up);canvas.bind('<Configure>',lambda e:render_extraction_preview());review.bind('<Configure>',lambda e:draw_review());digit_canvas.bind('<Configure>',lambda e:draw_digit());review.bind('<Button-1>',digit_down);review.bind('<B1-Motion>',digit_motion);review.bind('<ButtonRelease-1>',digit_up)
         def destroy_mining(e):
             if e.widget is not c:return
             view['closing']=True;stop();close_reader()
@@ -1011,7 +1315,7 @@ class R21Mining:
                     child.configure(style='R22MinePrimary.TButton' if child.cget('style')=='WPrimary.TButton' else 'R22Mine.TButton')
                 compact_widgets(child)
         compact_widgets(body);compact_widgets(footer)
-        self.r21_media_actions.update(select_candidate=select_candidate,seek=seek,position=pos,open_expanded=open_expanded,open_source=open_source,refresh_film=refresh_film);refresh_sources();refresh_film();view['poll_id']=c.after(250,poll)
+        self.r21_media_actions.update(select_candidate=select_candidate,seek=seek,position=pos,open_expanded=open_expanded,open_source=open_source,refresh_film=refresh_film,choose_carousel=choose_carousel,card_quality=card_quality,card_identify=card_identify,capture_frame=capture_frame,carousel=carousel,special_dialog=special_dialog,set_annotation_tool=set_annotation_tool,digit_down=digit_down,digit_motion=digit_motion,digit_up=digit_up);refresh_sources();refresh_film();view['poll_id']=c.after(250,poll)
         if source_ids:open_source()
 
 def main():

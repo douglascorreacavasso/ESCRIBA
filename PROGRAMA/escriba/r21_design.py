@@ -46,7 +46,7 @@ class R21Design:
             self._r21_header_compact=compact;style=ttk.Style(self.app)
             for k in ('R21Global.TButton','R21GlobalActive.TButton'):style.configure(k,font=('Segoe UI Semibold',8 if compact else 10),padding=(3,5) if compact else (7,7))
             for b in controls.winfo_children():
-                if isinstance(b,ttk.Button):b.configure(width=6 if b.cget('text')=='Sair' else 2 if compact else 4)
+                if isinstance(b,ttk.Button):b.configure(width=2 if compact else 4)
             brand=next((w for w in head.winfo_children() if isinstance(w,ttk.Frame) and w not in (controls,self.r21_global)),None)
             if brand:
                 for w in brand.winfo_children():
