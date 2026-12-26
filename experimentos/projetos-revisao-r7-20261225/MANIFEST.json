@@ -1,0 +1,14 @@
+{
+  "based_on": "ba177498eeab50a09087ff8f3e8adbae3bd70665",
+  "r6_main_sha256": "06e79048e501574f29beac3ebc32c5e94131a3c87e5874b489a7b8feeb97034e",
+  "candidate_only": true,
+  "new": {
+    "main.py": "828116c817020fd2189b8acdff6847f6410a8da29c15c358806a65575460c0a3",
+    "escriba/projeto_revisao.py": "454a4caa03643ef7453574a9954fc331a38ef7cf2c2f6b77d692de7cf950c9f2",
+    "qa_projects.py": "fbb4faf5f99f029f1cd631f180f920db9a79f6168c8b18ca659e82deeeef8f5c",
+    "QA.json": "a738d348b4948eb0ab8501a6c1684822cd3fe06cb5ac47d9a41c51666a8bccee"
+  },
+  "production_mutex": "ESCRIBA.Desktop.Main",
+  "scanner_changed": false,
+  "references": "R7 functional baseline, before final reference-based visual rebuild"
+}
