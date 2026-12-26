@@ -9,6 +9,10 @@ def abrir(app):
     win=tk.Toplevel(app);win.title('Escriba — Estrutura e evidências');win.geometry('1100x760')
     left=ttk.Frame(win);left.pack(side='left',fill='both',expand=True)
     right=ttk.Frame(win,padding=8);right.pack(side='right',fill='both',expand=True)
+    head=ttk.Frame(right);head.pack(fill='x')
+    caption=ttk.Label(head,text='Estrutura',style='Section.TLabel');caption.pack(side='left',padx=4)
+    from .frameless import install
+    install(win,head,(caption,),compact=True)
     im=Image.open(inv.lab.base/inv.livro/inv.pagina/'caixas.png'); W,H=im.size;im.thumbnail((590,680));sx=im.width/W;sy=im.height/H
     photo=ImageTk.PhotoImage(im); canvas=tk.Canvas(left,width=im.width,height=im.height);canvas.pack();canvas.photo=photo
     lst=tk.Listbox(right,height=12,exportselection=False);lst.pack(fill='x')

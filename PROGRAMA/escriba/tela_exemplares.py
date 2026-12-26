@@ -17,7 +17,11 @@ def abrir(parent,path,caixa,crop,consenso=None):
     except Exception as e:
         messagebox.showerror("Exemplares",str(e),parent=parent);return
     w=tk.Toplevel(parent);w.title("Biblioteca gráfica — revisão de exemplares");w.geometry("800x570")
-    ttk.Label(w,text="Identifique a mesma página lógica com o mesmo rótulo em todas as fotografias.").pack(anchor="w",padx=8)
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text="Identifique a mesma página lógica com o mesmo rótulo em todas as fotografias.",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     frame=ttk.Frame(w);frame.pack(fill="x",padx=8,pady=5)
     pag=tk.StringVar();fam=tk.StringVar();nota=tk.StringVar();dec=tk.StringVar(value="incerto")
     for i,(label,var) in enumerate((("Página lógica",pag),("Família gráfica",fam),("Nota",nota))):

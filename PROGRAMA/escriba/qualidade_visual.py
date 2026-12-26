@@ -24,8 +24,10 @@ def eixo(im):
     if f<1:g=cv2.resize(g,None,fx=f,fy=f)
     edges=cv2.Canny(g,45,130)
     lines=cv2.HoughLinesP(edges,1,np.pi/180,threshold=max(15,min(g.shape)//12),minLineLength=max(12,min(g.shape)//5),maxLineGap=max(3,min(g.shape)//25))
-    if lines is None:return 0.,0.,0.
-    d=lines[:,0,2:]-lines[:,0,:2]; w=np.hypot(d[:,0],d[:,1])
+    from .vision_adapter import hough_segments
+    lines=hough_segments(lines)
+    if not len(lines):return 0.,0.,0.
+    d=lines[:,2:]-lines[:,:2]; w=np.hypot(d[:,0],d[:,1])
     a=(np.degrees(np.arctan2(d[:,1],d[:,0]))+90)%180-90
     horizontal=np.abs(a)<=22; vertical=np.abs(a)>=68
     ang=float(np.median(a[horizontal])) if horizontal.any() else 0.

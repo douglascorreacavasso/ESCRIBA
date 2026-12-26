@@ -39,6 +39,8 @@ def abrir(app):
     win.geometry("1080x760")
     ferramentas = ttk.Frame(win)
     ferramentas.pack(fill="x")
+    from .frameless import install
+    install(win,ferramentas,compact=True)
     ferramenta = tk.StringVar(value="lapis")
     modo = tk.StringVar(value="Sobreposição" if alinhada else "Máscara corrigida")
     raio = tk.IntVar(value=3)

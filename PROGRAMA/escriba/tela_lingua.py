@@ -7,7 +7,10 @@ from .investigacao import teste_sequencias
 def abrir(app):
     bib=Biblioteca(app.lab.base.parent/'linguas')
     w=tk.Toplevel(app);w.title('Biblioteca linguística local');w.geometry('850x580')
-    ttk.Label(w,text='Comparação exploratória • não identifica idiomas nem traduz').pack(pady=8)
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    ttk.Label(head,text='Comparação exploratória • não identifica idiomas nem traduz').pack(side='left',pady=8)
+    from .frameless import install
+    install(w,head,tuple(head.winfo_children()))
     out=tk.Text(w,wrap='word');out.pack(fill='both',expand=True)
     def mostrar(d):
         out.delete('1.0','end');out.insert('end',json.dumps(d,ensure_ascii=False,indent=2))

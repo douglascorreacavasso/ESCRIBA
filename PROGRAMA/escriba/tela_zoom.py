@@ -12,7 +12,11 @@ def abrir(parent,path,caixa,titulo='Inscrição'):
     ms=separar(crop);vs["Tinta sem linhas (experimental)"]=(255*(1-ms["alternativa"])).astype("uint8")
     vs["Linhas candidatas"]=(255*(1-ms["linhas_candidatas"])).astype("uint8")
     win=tk.Toplevel(parent);win.title('Zoom isolado — '+titulo);win.geometry('1000x680')
-    ttk.Label(win,text=f"Pixels nativos: {q['largura_nativa']} × {q['altura_nativa']} | Caixa: {coords} | Contraste: {q['contraste_p05_p95']}").pack(anchor='w',padx=8)
+    head=ttk.Frame(win,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text=f"Pixels nativos: {q['largura_nativa']} × {q['altura_nativa']} | Caixa: {coords} | Contraste: {q['contraste_p05_p95']}",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(win,head,(heading,),compact=True)
     bar=ttk.Frame(win);bar.pack(fill='x',padx=8)
     modo=tk.StringVar(value='Contraste local');fator=tk.StringVar(value='4');pixel=tk.BooleanVar(value=False)
     ttk.Label(bar,text='Variante:').pack(side='left');m=ttk.Combobox(bar,textvariable=modo,values=tuple(vs),state='readonly',width=24);m.pack(side='left')
@@ -44,6 +48,8 @@ def abrir(parent,path,caixa,titulo='Inscrição'):
             r=investigar(p,[{'id':titulo,'legenda':caixa}],livro/'referencias_foneticas' if livro else None)
             if livro:guardar(livro,r)
             t=tk.Toplevel(win);t.title('Perfil gráfico e hipóteses fonéticas');t.geometry('820x580')
+            from .frameless import report_header
+            report_header(t,'Perfil gráfico')
             txt=tk.Text(t,wrap='word');txt.pack(fill='both',expand=True);txt.insert('end',json.dumps(r,ensure_ascii=False,indent=2));txt.configure(state='disabled')
         except Exception as e:messagebox.showerror('Escriba',str(e),parent=win)
     ttk.Button(bar,text='Investigar forma e fonética',command=investigar_forma).pack(side='left',padx=5)
@@ -60,6 +66,8 @@ def abrir(parent,path,caixa,titulo='Inscrição'):
             p=Path(path)
             if p.name=='original.bin':save(p.parent/('recaptura_'+uuid.uuid4().hex+'.json'),r)
             t=tk.Toplevel(win);t.title('Comparação de nova fotografia');t.geometry('700x480')
+            from .frameless import report_header
+            report_header(t,'Comparação de nova fotografia')
             txt=tk.Text(t,wrap='word');txt.pack(fill='both',expand=True);txt.insert('end',json.dumps(r,ensure_ascii=False,indent=2));txt.configure(state='disabled')
             if r.get('estado')=='mesma_regiao_candidata':
                 ttk.Button(t,text='Inspecionar região na nova foto',command=lambda:abrir(t,f,r['caixa_nova'],'Nova fotografia')).pack()
@@ -83,6 +91,8 @@ def abrir(parent,path,caixa,titulo='Inscrição'):
             p=Path(path)
             if p.name=='original.bin':guardar(p.parent/'consensos',info,ms)
             t=tk.Toplevel(win);t.title('Consenso de fotografias — experimental');t.geometry('920x650')
+            from .frameless import report_header
+            report_header(t,'Consenso experimental de fotografias')
             painel=ttk.Frame(t);painel.pack(fill='x')
             imagens=[orig,255*(~ms['estavel']).astype('uint8'),255*(~ms['conflito']).astype('uint8')]
             for i,(nome,a) in enumerate(zip(('Original','Tinta estável candidata','Divergências'),imagens)):
@@ -115,6 +125,8 @@ def abrir(parent,path,caixa,titulo='Inscrição'):
 def selecionar(parent,path):
     im=ler_nativo(path);p=Image.fromarray(cv2.cvtColor(im,cv2.COLOR_BGR2RGB));del im;p.thumbnail((760,650))
     win=tk.Toplevel(parent);win.title('Selecione uma região para ampliar');w,h=p.size
+    from .frameless import report_header
+    report_header(win,'Selecionar região')
     c=tk.Canvas(win,width=w,height=h);c.pack();c.image=ImageTk.PhotoImage(p);c.create_image(0,0,anchor='nw',image=c.image)
     state={'inicio':None,'caixa':None}
     def inicio(e):state['inicio']=(max(0,min(w,e.x)),max(0,min(h,e.y)));state['caixa']=None;c.delete('selecionado')

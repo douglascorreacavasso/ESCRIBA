@@ -19,3 +19,6 @@
 *.docx binary
 *.xlsx binary
 # --- fim do bloco ---
+
+# Preserve pinned linguistic resource hashes exactly.
+PROGRAMA/ptbr_resources/** -text

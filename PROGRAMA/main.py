@@ -12,14 +12,16 @@ from escriba.runtime_paths import raiz_usuario
 
 class App(tk.Tk):
     def __init__(self):
-        super().__init__(); self.title('ESCRIBA 2.4.24 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(1000,600)
+        super().__init__(); self.title('ESCRIBA 2.5.0 • Laboratório de símbolos'); self.geometry('1250x800'); self.minsize(min(1200,max(1000,self.winfo_screenwidth()-32)),min(700,max(600,self.winfo_screenheight()-56)))
         self.configure(bg=PAPER); self.lab=Laboratorio(dados()/'livros'); self.b=None;self.p=None;self.g=None;self.zoom=1;self.pesquisado=None;self.face_auto=None;self.modo_auto=False;self.vista_auto=0;self.inscricao=None
         style=aplicar(self)
         bar=ttk.Frame(self,padding=(18,12),style='Mast.TFrame');bar.pack(fill='x')
         marca=ttk.Frame(bar,style='Mast.TFrame');marca.pack(side='left')
         ttk.Label(marca,text='ESCRIBA',style='Mast.TLabel').pack(anchor='w')
         ttk.Label(marca,text='LABORATÓRIO DE LÍNGUAS, MANUSCRITOS E SÍMBOLOS',style='MastSub.TLabel').pack(anchor='w')
-        tk.Frame(self,bg=GOLD,height=3).pack(fill='x')
+        from escriba.frameless import install
+        install(self,bar,(marca,*marca.winfo_children()))
+        tk.Frame(self,bg="#d5dee9",height=1).pack(fill='x')
         ttk.Button(bar,text='Mesa de tradução',command=self.mesa_traducao).pack(side='right',padx=4)
         ttk.Button(bar,text='Imagem avulsa',command=self.mesa_avulsa).pack(side='right',padx=4)
         ttk.Button(bar,text='Retomar mesa',command=self.retomar_mesa).pack(side='right',padx=4)
@@ -92,12 +94,24 @@ class App(tk.Tk):
         investigacao.add_command(label='Executar investigação automática completa',command=self.retroativo)
         investigacao.add_command(label='Cruzamento de grafos',command=self.grafos_cruzados)
         investigacao.add_command(label='Recorrências entre páginas',command=self.recorrencias)
-        menu.add_cascade(label='Investigação',menu=investigacao);self.configure(menu=menu)
-        self.status=ttk.Label(self,text='ESCRIBA 2.4.24  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+        ttk.Menubutton(tools,text='Investigação',menu=investigacao).pack(side='left',padx=2)
+        self.status=ttk.Label(self,text='ESCRIBA 2.5.0  •  Acervo local  |  Traduções verificadas e hipóteses separadas',padding=6);self.status.pack(fill='x')
+        self._project_technical=False
         self.bind('<FocusIn>',self.atualizar_biblioteca_ao_voltar,add='+')
-        self.refresh()
+        self.ids=self.lab.livros()
+        for b in self.ids:self.books.insert('end',self.lab.livro(b)['nome'])
+        from escriba.workspace_r8 import Workspace
+        self.project_panel=Workspace(self,{tools:dict(fill='x'),faixa:dict(fill='x'),body:dict(fill='both',expand=True,padx=8,pady=8)})
+        self._project_legacy_header=[w for w in bar.winfo_children() if isinstance(w,ttk.Button)]
+        self._project_legacy_header_pack={w:w.pack_info() for w in self._project_legacy_header}
+        ttk.Button(tools,text='Projetos',command=self.project_panel.home).pack(side='left',padx=2,before=tools.winfo_children()[0])
+        self.project_panel.home()
+        def close_project_window():
+            if not self.project_panel.safe_leave():return
+            self.destroy()
+        self.protocol('WM_DELETE_WINDOW',close_project_window)
     def atualizar_biblioteca_ao_voltar(self,e):
-        if e.widget is self and not self.modo_auto:
+        if e.widget is self and not self.modo_auto and self._project_technical:
             try:
                 if self.pesquisado is None:self.carregar_acervo_pesquisado()
             except (OSError,ValueError,KeyError,TypeError):pass
@@ -230,7 +244,7 @@ class App(tk.Tk):
             if resposta:return importar_verificado(self.lab,self.b,f,pagina=p)
         return importar_verificado(self.lab,self.b,f,rotacao=ang)
     def corpus(self):
-        if not self.b:return
+        if not self.b:return messagebox.showinfo('Contexto necessário','Esta função exige livro local com páginas processadas. O acervo pesquisado não será alterado automaticamente.',parent=self)
         from escriba.corpus import resumo,sugestoes_antigas
         import json
         def work():
@@ -243,7 +257,7 @@ class App(tk.Tk):
             self.result.insert("end",json.dumps(a,ensure_ascii=False,indent=2))
         self.safe(work)
     def auditar_alfabeto(self):
-        if not self.b:return
+        if not self.b:return messagebox.showinfo('Contexto necessário','Esta função exige livro local com páginas processadas. O acervo pesquisado não será alterado automaticamente.',parent=self)
         from escriba.alfabeto_global import auditar
         import json
         def work():
@@ -251,7 +265,7 @@ class App(tk.Tk):
             self.result.insert('end',json.dumps(auditar(self.lab,self.b),ensure_ascii=False,indent=2))
         self.safe(work)
     def variantes(self):
-        if not self.b:return
+        if not self.b:return messagebox.showinfo('Contexto necessário','Esta função exige livro local com páginas processadas. O acervo pesquisado não será alterado automaticamente.',parent=self)
         from escriba.variantes import variantes,tema
         import json
         def work():
@@ -341,7 +355,7 @@ class App(tk.Tk):
         from escriba.tela_dicionario import abrir
         self.navegar(lambda:abrir(self))
     def gramatica(self):
-        if not self.b:return
+        if not self.b:return messagebox.showinfo('Contexto necessário','Esta função exige livro local com páginas processadas. O acervo pesquisado não será alterado automaticamente.',parent=self)
         from escriba.gramatica import analisar,fonetica
         import json
         def work():
@@ -377,7 +391,7 @@ class App(tk.Tk):
         self.photo=ImageTk.PhotoImage(im);self.canvas.delete('all');self.canvas.create_image(0,0,anchor='nw',image=self.photo);self.canvas.configure(scrollregion=(0,0,im.width,im.height))
 
     def clicar_inscricao(self,e):
-        if not self.modo_auto or self.face_auto is None or self.vistas_auto.current()!=0 or self.stage.get()=='original' or not getattr(self,'photo',None):return
+        if not self.modo_auto or self.face_auto is None or self.vistas_auto.current()!=0 or self.stage.get()!='caixas' or not getattr(self,'photo',None):return
         x=self.canvas.canvasx(e.x)/self.photo.width();y=self.canvas.canvasy(e.y)/self.photo.height()
         self.inscricao=self.pesquisado.localizar(self.face_auto,x,y)
         if self.inscricao:
@@ -388,7 +402,7 @@ class App(tk.Tk):
 
     def destacar_inscricao(self):
         self.canvas.delete('selecao_auto')
-        if not self.inscricao or self.vistas_auto.current()!=0 or self.stage.get()=='original':return
+        if not self.inscricao or self.vistas_auto.current()!=0 or self.stage.get()!='caixas':return
         l,j=self.inscricao;g=l['tokens'][j];w,h=self.photo.width(),self.photo.height()
         def rect(b):return [b[0]*w,b[1]*h,b[2]*w,b[3]*h]
         a=rect(l['caixas'][j]);cx=(a[0]+a[2])/2;cy=(a[1]+a[3])/2
@@ -403,7 +417,10 @@ class App(tk.Tk):
         if not self.inscricao:return messagebox.showinfo('Ocorrências','Selecione uma unidade agrupada na fotografia de referência.',parent=self)
         l,j=self.inscricao;g=l['tokens'][j];rows=self.pesquisado.ocorrencias[g]
         win=tk.Toplevel(self);win.title('Ocorrências gráficas • '+g);win.geometry('680x480');win.transient(self)
-        ttk.Label(win,text=f'{len(rows)} ocorrências em {len({i for i,_,_ in rows})} grupos candidatos. Não são significados confirmados.',wraplength=640).pack(padx=12,pady=12)
+        head=ttk.Frame(win);head.pack(fill='x')
+        heading=ttk.Label(head,text=f'{len(rows)} ocorrências em {len({i for i,_,_ in rows})} grupos candidatos. Não são significados confirmados.',wraplength=640);heading.pack(side='left',fill='x',expand=True)
+        from escriba.frameless import install
+        install(win,head,(heading,),compact=True)
         box=tk.Listbox(win,exportselection=False);box.pack(fill='both',expand=True,padx=12)
         for i,ln,k in rows:box.insert('end',self.pesquisado.nome(i)+' • faixa '+ln['id'][:8]+' • unidade '+str(k+1))
         def ir():
@@ -417,7 +434,9 @@ class App(tk.Tk):
         box.bind('<Double-1>',lambda e:ir())
 
     def desenho_auto(self):
-        if self.face_auto is None:return messagebox.showinfo('Desenho','Selecione uma face do manuscrito.')
+        if self.face_auto is None:
+            from escriba.desenho_avulso import escolher
+            return self.safe(lambda:escolher(self,self.lab.base.parent/'mesas'/'desenho_manual'))
         try:
             from escriba.desenho_simbolos import abrir
             abrir(self,self.pesquisado,self.face_auto)
@@ -481,6 +500,8 @@ class App(tk.Tk):
             from escriba.fotografias import registrar
             path,reports=registrar(self.lab,self.b,self.p,files)
             win=tk.Toplevel(self);win.title('Fusão experimental • revise o alinhamento')
+            from escriba.frameless import report_header
+            report_header(win,'Fusão experimental')
             im=Image.open(path);im.thumbnail((850,650));photo=ImageTk.PhotoImage(im)
             label=ttk.Label(win,image=photo);label.image=photo;label.pack()
             ttk.Label(win,text=f"{sum(r['aceito'] for r in reports)}/{len(reports)} fotografias alinhadas. Original preservado.").pack()
@@ -526,7 +547,7 @@ def principal():
                 user.IsWindowVisible.argtypes=[ctypes.c_void_p]
                 user.ShowWindow.argtypes=[ctypes.c_void_p,ctypes.c_int]
                 user.SetForegroundWindow.argtypes=[ctypes.c_void_p]
-                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.4.24 • Laboratório de símbolos'):
+                for title in ('ESCRIBA | Investigação automática','ESCRIBA 2.5.0 • Laboratório de símbolos'):
                     h=user.FindWindowW(None,title)
                     if h and user.IsWindowVisible(h):
                         user.ShowWindow(h,9);user.SetForegroundWindow(h);break
@@ -544,6 +565,10 @@ def principal():
             messagebox.showerror('ESCRIBA',f'{valor}\n\nDetalhes em {logs() / "escriba.log"}',parent=app)
         app.report_callback_exception=erro_tk
         if len(sys.argv)>2 and sys.argv[1]=='--self-test-ui':
+            app.project_panel.pack_forget();app._project_technical=True
+            for w,opts in app.project_panel.legacy.items():w.pack(**opts,before=app.status)
+            for w,opts in app._project_legacy_header_pack.items():w.pack(**opts)
+            app.refresh()
             app.update()
             assert app.btn_continuar.winfo_ismapped()
             if os.environ.get('ESCRIBA_TEST_LIVRO'):
@@ -573,7 +598,7 @@ def principal():
             assert tela is not None and tela.winfo_viewable() and app.state()=='withdrawn'
             tela.destroy();app.update()
             assert app.winfo_viewable()
-            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.4.24'}),encoding='utf8')
+            Path(sys.argv[2]).write_text(json.dumps({'janela_principal':True,'botao_visivel':True,'investigador_aberto':True,'iniciar':True,'preparar':True,'principal_oculta':True,'retorno_botao':True,'retorno_x':True,'sem_duplicacao':True,'navegacao_biblioteca':True,'exportar_visivel':True,'aprofundar_visivel':True,'versao':'2.5.0'}),encoding='utf8')
             app.destroy();return 0
         app.mainloop();return 0
     except Exception as e:

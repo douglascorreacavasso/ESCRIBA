@@ -11,7 +11,11 @@ from . import composicao_fonetica as composicao
 
 def abrir(parent,pasta):
     w=tk.Toplevel(parent);w.title('Recorrências entre páginas');w.geometry('900x680')
-    ttk.Label(w,text='Cadastre regiões no Zoom isolado. Selecione 2 a 64 regiões; raízes e modificadores aceita uma.').pack(anchor='w')
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Cadastre regiões no Zoom isolado. Selecione 2 a 64 regiões; raízes e modificadores aceita uma.',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     lb=tk.Listbox(w,selectmode='extended',exportselection=False,height=9);lb.pack(fill='x')
     txt=tk.Text(w,wrap='word');txt.pack(fill='both',expand=True)
     status=ttk.Label(w,text='Pronto');status.pack(fill='x');bar=ttk.Frame(w);bar.pack(fill='x');state={'itens':[],'r':None};q=queue.Queue()
