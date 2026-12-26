@@ -1,0 +1,47 @@
+{
+  "scope": "invented synthetic glyph families only",
+  "train": 240,
+  "dev": 64,
+  "holdout": 96,
+  "source_hash_disjoint": true,
+  "heldout_style": [
+    -0.2,
+    1.1
+  ],
+  "baseline": "nearest centroid",
+  "baseline_holdout": 0.9479166666666666,
+  "model": "supervised linear softmax trained from zeros by gradient descent",
+  "dev_best": 1.0,
+  "epochs_selected_dev": 50,
+  "holdout_accuracy": 0.9895833333333334,
+  "holdout_confusion": [
+    [
+      24,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      23,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      24,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      24
+    ]
+  ],
+  "gain_pp": 4.166666666666674,
+  "majority_accuracy": 0.25,
+  "passes_synthetic_gate": true,
+  "no_real_htr": true
+}

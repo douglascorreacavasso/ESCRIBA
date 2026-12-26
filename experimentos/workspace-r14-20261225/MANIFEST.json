@@ -1,0 +1,145 @@
+{
+  "version": "R14",
+  "parent": "18b24d123916fdea7de159446b1bec62b5a5b1f5",
+  "production_changes": {
+    "escriba/workspace_r8.py": {
+      "previous": "c0916c757608de3b4aec89fd3abe2f6f251633b1aaf3304b7df58d86d960b55d",
+      "candidate": "98961af5231d1355157eea09f3239d8de428e67ceb568b6b818f5f9085713fd9"
+    },
+    "escriba/r13_project.py": {
+      "previous": "1b7a7823552fd26564940004343fe990d85e7da6841009343f26348e1064500c",
+      "candidate": "2ff15a45c996035fba49cf757d1c5387be559602f1bdf822f0720623fd91aa1a"
+    },
+    "escriba/r13_views.py": {
+      "previous": "1680ca6436c1887baff23e0931efd148289b043a2f0818803bc663615c67b032",
+      "candidate": "24b8b6d8895a82ccb25ac40bd25da3f665f3145f719df45202568ed04ec0fcce"
+    },
+    "escriba/r14_ptbr.py": {
+      "previous": null,
+      "candidate": "0ead2235a2a88b57ba9ca7e1ba4daa18440a53866c375e6f2671f87367cff10f"
+    },
+    "escriba/r14_glyph_experiment.py": {
+      "previous": null,
+      "candidate": "a47c1980feecf539a9f76cedf546cc0e7176522db04bc68bf0da88cf1d0a17b6"
+    }
+  },
+  "unchanged_python": 148,
+  "qa": {
+    "passed": 26,
+    "checks": [
+      "pinned-dictionary-resource",
+      "native-inflection",
+      "invalid-word-detected",
+      "valid-verb-distinction",
+      "grammar-positive",
+      "grammar-negative",
+      "grammar-guard-gender",
+      "independent-synthetic-splits",
+      "synthetic-supervised-vs-baseline",
+      "model-readback-prediction",
+      "r13-home-only",
+      "r13-book",
+      "r13-mining",
+      "r13-writing",
+      "nonblocking-review-started",
+      "review-completed-15",
+      "real-mixed-suggestions",
+      "explanation",
+      "reject-keeps-text",
+      "accept-only-selected-span",
+      "review-decisions-persisted",
+      "review-decisions-recover",
+      "review-completed-22",
+      "stale-response-rejected",
+      "source-preserved",
+      "callbacks-clean"
+    ],
+    "synthetic_only": true,
+    "training": {
+      "scope": "invented synthetic glyph families only",
+      "train": 240,
+      "dev": 64,
+      "holdout": 96,
+      "source_hash_disjoint": true,
+      "heldout_style": [
+        -0.2,
+        1.1
+      ],
+      "baseline": "nearest centroid",
+      "baseline_holdout": 0.9479166666666666,
+      "model": "supervised linear softmax trained from zeros by gradient descent",
+      "dev_best": 1.0,
+      "epochs_selected_dev": 50,
+      "holdout_accuracy": 0.9895833333333334,
+      "holdout_confusion": [
+        [
+          24,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          23,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          24
+        ]
+      ],
+      "gain_pp": 4.166666666666674,
+      "majority_accuracy": 0.25,
+      "passes_synthetic_gate": true,
+      "no_real_htr": true
+    }
+  },
+  "synthetic_npz_sha256": "eee99076adbf10aece4a73e1f03bd46738f58be4bf787530934bffe93b1118d1",
+  "capture_sha256": {
+    "01-home.png": "a65e5de6a346471537da18e76c909167e7c67a0c1d62cc3340d7ad665cb82092",
+    "02-review.png": "bf1ef410c07afdeb9e6fa49d1de72c3766619eaff9a610d97d34f48eb28bd8a1",
+    "03-accepted.png": "3d5a64b169e09de711df4bab4885389857333fb10679632332263bb63797ff1c"
+  },
+  "build": {
+    "status": "compiled, native frozen QA pending natural original close",
+    "exe_sha256": "f4938ae38be6e41ac94b4861e5c6d10fddc59147f75cfd78a84790e1d9539e3a",
+    "exe_bytes": 8391022,
+    "files": 1078,
+    "total_bytes": 216744489,
+    "tree_manifest_sha256": "511de4b5d969510393a3f08bba0ac6fc9a2ab2097530a14b341ee232f74bdea9",
+    "icon_payloads_verified": 7,
+    "spylls_modules": [
+      "spylls",
+      "spylls.hunspell",
+      "spylls.hunspell.algo",
+      "spylls.hunspell.algo.capitalization",
+      "spylls.hunspell.algo.lookup",
+      "spylls.hunspell.algo.ngram_suggest",
+      "spylls.hunspell.algo.permutations",
+      "spylls.hunspell.algo.phonet_suggest",
+      "spylls.hunspell.algo.string_metrics",
+      "spylls.hunspell.algo.suggest",
+      "spylls.hunspell.algo.trie",
+      "spylls.hunspell.data",
+      "spylls.hunspell.data.aff",
+      "spylls.hunspell.data.dic",
+      "spylls.hunspell.dictionary",
+      "spylls.hunspell.readers",
+      "spylls.hunspell.readers.aff",
+      "spylls.hunspell.readers.dic",
+      "spylls.hunspell.readers.file_reader"
+    ],
+    "resource_file_hashes_verified": 10,
+    "main_unchanged_sha256": "8dcbf56dfcc4d57ddce9e98c0ac294f7ae2985ba8afbe6afe4662be0dc2abb65"
+  },
+  "scope": "synthetic candidate; no installation or HTR activation"
+}
