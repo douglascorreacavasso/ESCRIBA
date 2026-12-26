@@ -1,0 +1,67 @@
+{
+  "version": "R13",
+  "parent": "2f64bd18494f9033280ca50bb44ed8c559af25c5",
+  "production_changes": {
+    "escriba/workspace_r8.py": {
+      "previous": "ea427932921dfeb71ecdf47de11d9fbef04ae2bf9e4d39d42364b9335f04969b",
+      "candidate": "c0916c757608de3b4aec89fd3abe2f6f251633b1aaf3304b7df58d86d960b55d"
+    },
+    "escriba/r13_project.py": {
+      "previous": null,
+      "candidate": "1b7a7823552fd26564940004343fe990d85e7da6841009343f26348e1064500c"
+    },
+    "escriba/r13_views.py": {
+      "previous": null,
+      "candidate": "1680ca6436c1887baff23e0931efd148289b043a2f0818803bc663615c67b032"
+    }
+  },
+  "unchanged_python": 148,
+  "qa": {
+    "passed": 32,
+    "checks": [
+      "home-project-only",
+      "home-project-card",
+      "home-search",
+      "home-search-return",
+      "open-book-on-click",
+      "animation-starts",
+      "animation-real-frames",
+      "reduced-motion",
+      "play-start",
+      "play-pause",
+      "three-mining-stages",
+      "same-page-review",
+      "separate-translation",
+      "writing-project-source",
+      "writing-draft",
+      "writing-draft-blocked",
+      "no-dictionary-honest",
+      "local-dictionary-actual",
+      "suggestion-explicit-applied",
+      "symbol-order-edit",
+      "human-confirmed-assoc",
+      "writing-separate-receipt",
+      "exact-approved-reuse",
+      "isolated-project-association",
+      "home-no-open-book",
+      "history-project-only",
+      "restart-no-autoload",
+      "restart-page-state",
+      "restart-writing-version",
+      "cancel-animation-on-navigation",
+      "all-sources-intact",
+      "no-callback-errors"
+    ],
+    "synthetic_only": true
+  },
+  "capture_sha256": {
+    "01-home.png": "ded8355ca96bbc346378b24c6248cf015f4c97039b5a5547d9836762d2afe21b",
+    "02-book.png": "1388666d2c35bea8a08000e2079c6f828b75c98ae58ebb6d1c02b4c13d087424",
+    "03-mining.png": "2f6f856107b9bd6dee6af269baa1de12acada49f3f3b26f4522ac28df39eb105",
+    "04-review.png": "805d1655dcb44f1835d9f8f74118926fb086acb08d8319f99b704b26abe12fb9",
+    "05-translation.png": "d5da4707843cba88446b0a7b0c0d0f2cf491dc57db9ae15998bfedbd05bd22c4",
+    "06-writing.png": "47103415a3a199ab6ed7b5ac0c5f9351ec2d23096413e2388014b29767c9f8ed",
+    "07-history.png": "b96551c293f69e9c05fa95753bdae9a135183a090970a8a6ad73d954fb72c9be"
+  },
+  "scope": "candidate source only; synthetic QA; no installation"
+}
