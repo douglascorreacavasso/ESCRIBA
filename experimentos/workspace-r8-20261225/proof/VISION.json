@@ -1,0 +1,18 @@
+{
+  "runtime": "5.1.0",
+  "checks": {
+    "none": true,
+    "empty2d": true,
+    "2d3d_equal": true,
+    "invalid_rejected": true,
+    "actual_empty_hough": true,
+    "native_horizontal": true,
+    "native_vertical": true,
+    "rotation_0": true,
+    "rotation_90": true,
+    "rotation_180": true,
+    "rotation_270": true,
+    "full_native_import": true
+  },
+  "full_native_import": true
+}

@@ -1,0 +1,32 @@
+{
+  "based_on": "08db98130f9ee901c9afe19efd0db334f6751c16",
+  "r6": "ba177498eeab50a09087ff8f3e8adbae3bd70665",
+  "candidate_only": true,
+  "production_mutex": "ESCRIBA.Desktop.Main",
+  "source_original": {
+    "main.py": "828116c817020fd2189b8acdff6847f6410a8da29c15c358806a65575460c0a3",
+    "escriba/projeto_revisao.py": "454a4caa03643ef7453574a9954fc331a38ef7cf2c2f6b77d692de7cf950c9f2",
+    "escriba/qualidade_visual.py": "cee256ecedb7bf7839c4d32f21b1115b7ede4d79f0f68d70ed6d714594393d67"
+  },
+  "files": {
+    "main.py": "37e6f5f34fddf13fb3ebe4d7433bf7a5c3c57a1d9ac314e0be1f51d29b3c8ac2",
+    "escriba/projeto_revisao.py": "8eaa2cd596c9446c5ddf7a1b8842c13af33ea6fa005bd965b0fa023675aa6633",
+    "escriba/workspace_r8.py": "1904df96d6c1c044d2caf1d04b78e75951fd93f01becd5d12185a2f4494ec0b6",
+    "escriba/qualidade_visual.py": "31694a71c329b623775e623bc6298579f4609eec8108150c2f2708ad15e026fd",
+    "escriba/vision_adapter.py": "5f9fb87a123fab431014afed1d6cada7311006d04ad217b562272b68ac3afdaf",
+    "escriba/desenho_avulso.py": "7dc1d2b9a4ffa5675f18944445c780419126319dcc85c8010a1731605b12cd39",
+    "requirements.txt": "cece3741f5b7fe2fe2be9e12af9716a7ad778d7f5478ade19fbe2d3aac30bd5c",
+    "qa/qa_projects.py": "f9146b509c1c11800db42ae6c9802b4799c0e6d8c32edfbd1c9efebaf9ab5862",
+    "qa/qa_grid.py": "9dcb9863aca00e21e1135f8834d599603ac13e37eaf672b3ea5d2815dcc6d24b",
+    "qa/qa_vision.py": "3c2f5ea44dc42c6afdf7931f11fced4e2c960fa18f79e6fb57e77e9e193856a1",
+    "proof/GUI.json": "a3ca40a658e44f587ea04e2b9a244dadad0eefcae93f1b14aaba222322bb7fdb",
+    "proof/GRID.json": "dd31ee7f132e049f87fd772dd6d5acb8fc514216bcbe4465359e401f476a1a2e",
+    "proof/VISION.json": "0e6f9c4ab9ffe4acf6404f27bab000c7dcebbef2b13ea2804c3a3ac1a4c70a9b"
+  },
+  "unchanged_python_modules": 137,
+  "tests": {
+    "gui": 58,
+    "dense_grid": 4,
+    "native_vision": 12
+  }
+}
