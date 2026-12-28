@@ -457,11 +457,24 @@ class ScanPlan:
 class MiningScanner:
     def __init__(self,store,source,plan=None,on_progress=None):
         self.store=store;self.source=source;self.plan=plan or ScanPlan();self.on_progress=on_progress or (lambda *_:None);self.stop=threading.Event();self.paused=threading.Event()
+        self.cain_fallback=None
+    def extract_faces(self,image):
+        normal=faces_from_frame(image)
+        if len(normal)!=1 or normal[0]['box']!=[0,0,*image.size]:return normal
+        try:
+            if self.cain_fallback is None:
+                from .cain24_vision import Fallback
+                from .runtime_paths import dados
+                self.cain_fallback=Fallback(dados().parent/'CAIN_ESCRIBA_R24_VISION',str(self.store.root.resolve()))
+            return self.cain_fallback.extract(image,normal,self.source)
+        except (ImportError,OSError,ValueError,RuntimeError):
+            return normal
+
     def run(self):
         p=self.store.verify_source(self.source);r=self.store.state['sources'][self.source]
         if r['kind']=='photo':
             with Image.open(p) as raw:im=ImageOps.exif_transpose(raw).convert('RGB')
-            for face in faces_from_frame(im):self.store.add(self.source,0.,face['image'],face['box'],face['method'],detect_number=self.plan.ocr)
+            for face in self.extract_faces(im):self.store.add(self.source,0.,face['image'],face['box'],face['method'],detect_number=self.plan.ocr)
             self.store.checkpoint(self.source,0.,'complete');self.on_progress(1,1,0.);return
         video=VideoReader(p)
         try:
@@ -481,7 +494,7 @@ class MiningScanner:
                 frame=video.get(float(t));pixel=_hash_image(frame)
                 # skip exact same temporal frame only, retain all distinct samples as candidates
                 if pixel!=previous:
-                    for face in faces_from_frame(frame):self.store.add(self.source,float(t),face['image'],face['box'],face['method'],detect_number=self.plan.ocr)
+                    for face in self.extract_faces(frame):self.store.add(self.source,float(t),face['image'],face['box'],face['method'],detect_number=self.plan.ocr)
                 previous=pixel;self.store.checkpoint(self.source,float(t),'running');self.on_progress(i,total,float(t))
             if samples:
                 stopped=self.stop.is_set() or samples<total
