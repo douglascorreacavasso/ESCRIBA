@@ -1,0 +1,104 @@
+{
+  "checks": [
+    "normal-exhaustion-at-least-1",
+    "new-source-cain-crop-at-least-1",
+    "new-synthesis-first",
+    "reuse-beyond-first",
+    "all-candidates-not-confirmed",
+    "sources-unchanged",
+    "negative-flat",
+    "negative-noise",
+    "negative-clipped",
+    "accepted-library",
+    "graph-outcomes-persisted",
+    "database-integrity",
+    "project-isolation"
+  ],
+  "positive": [
+    {
+      "file": "paper-0.png",
+      "normal": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "host": [
+        180,
+        55,
+        580,
+        545
+      ],
+      "iou": 1.0,
+      "method": "CAIN R24: nova receita sintetizada; candidato de contorno verificado; clahe+otsu+large-close+contour"
+    },
+    {
+      "file": "paper-1.png",
+      "normal": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "host": [
+        187,
+        58,
+        587,
+        548
+      ],
+      "iou": 1.0,
+      "method": "CAIN R24: receita reutilizada; candidato de contorno verificado; clahe+otsu+large-close+contour"
+    },
+    {
+      "file": "paper-2.png",
+      "normal": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "host": [
+        194,
+        61,
+        594,
+        551
+      ],
+      "iou": 1.0,
+      "method": "CAIN R24: receita reutilizada; candidato de contorno verificado; clahe+otsu+large-close+contour"
+    },
+    {
+      "file": "paper-3.png",
+      "normal": [
+        0,
+        0,
+        800,
+        600
+      ],
+      "host": [
+        201,
+        64,
+        601,
+        554
+      ],
+      "iou": 1.0,
+      "method": "CAIN R24: receita reutilizada; candidato de contorno verificado; clahe+otsu+large-close+contour"
+    }
+  ],
+  "negative": [
+    {
+      "case": "flat",
+      "method": "imagem integral — revisar enquadramento"
+    },
+    {
+      "case": "noise",
+      "method": "imagem integral — revisar enquadramento"
+    },
+    {
+      "case": "clipped",
+      "method": "imagem integral — revisar enquadramento"
+    }
+  ],
+  "recipes": 1,
+  "events": 6,
+  "graph": 6
+}
