@@ -1,0 +1,62 @@
+{
+  "version": "2.5.3",
+  "cold": {
+    "passed": true,
+    "mode": "native extraction button",
+    "recipe": "CAIN R24: nova receita sintetizada; candidato de contorno verificado; clahe+otsu+large-close+contour",
+    "box": [
+      195,
+      60,
+      595,
+      550
+    ],
+    "recipes": 1,
+    "events": 1,
+    "checks": [
+      "ordinary detector exhausted",
+      "no new button",
+      "real existing extraction button",
+      "verified CAIN crop",
+      "native candidate",
+      "source unchanged",
+      "no identity confirmation",
+      "separate persistent library",
+      "zero callback errors"
+    ]
+  },
+  "warm": {
+    "passed": true,
+    "mode": "native extraction button",
+    "recipe": "CAIN R24: receita reutilizada; candidato de contorno verificado; clahe+otsu+large-close+contour",
+    "box": [
+      195,
+      60,
+      595,
+      550
+    ],
+    "recipes": 1,
+    "events": 2,
+    "checks": [
+      "ordinary detector exhausted",
+      "no new button",
+      "real existing extraction button",
+      "verified CAIN crop",
+      "native candidate",
+      "source unchanged",
+      "no identity confirmation",
+      "separate persistent library",
+      "zero callback errors"
+    ]
+  },
+  "regressions_passed": 30,
+  "source_checks_passed": 13,
+  "qa_payload_files": 1171,
+  "deployed_payload_files": 1171,
+  "backup_files": 1231,
+  "supplemental_preserved": 93,
+  "prior_feedback_preserved": 3,
+  "journal_and_preferences_preserved": true,
+  "production_opened": false,
+  "exe_sha256": "efe07bec54ef2a1d3d5e736353d2047f0b1b1baace5fce753d69eaa8bc9b7ed9",
+  "installer_sha256": "95ebb9ee104821312f07ff22f1d4f409345093ae08561d924b6b31b57912244a"
+}

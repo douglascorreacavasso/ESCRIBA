@@ -1,19 +1,18 @@
 {
-  "status": "release_publicado_metadados_verificados",
-  "distribution": "github-release",
-  "sha256": "cce7e5a27b1d9d2b464d50cf5019f2865d37a0a679c8fa9f52c1120a5eefa5cb",
-  "arch": "x64",
-  "version": "2.5.2",
-  "product": "ESCRIBA",
-  "platform": "windows",
-  "reason": "Instalador local homologado, publicado sem acervo privado.",
-  "url": "https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.5.2-windows/ESCRIBA-Setup-Windows-x64.exe",
   "schema": 1,
+  "product": "ESCRIBA",
+  "version": "2.5.3",
+  "platform": "windows",
+  "arch": "x64",
+  "distribution": "github-release",
   "artifact": "ESCRIBA-Setup-Windows-x64.exe",
+  "bytes": 67714665,
+  "sha256": "95ebb9ee104821312f07ff22f1d4f409345093ae08561d924b6b31b57912244a",
+  "url": "https://github.com/douglascorreacavasso/ESCRIBA/releases/download/v2.5.3-windows/ESCRIBA-Setup-Windows-x64.exe",
+  "source_commit": "35ceb38c5935333b4feb306cf5bcbd3d16ec82da",
+  "status": "instalacao_local_validada_release_git_em_publicacao",
   "evidence": [
     "SHA256.txt",
-    "docs/ESCRIBA-R23-USABILIDADE.md"
-  ],
-  "source_commit": "c3454939162d376473485716b01346211b60ab3a",
-  "bytes": 65335201
+    "docs/ESCRIBA-CAIN-R24-RELEASE.json"
+  ]
 }

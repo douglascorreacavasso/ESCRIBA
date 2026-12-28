@@ -151,6 +151,6 @@ class Fallback:
             recipes,close=self.plans(gray)
             return test(recipes) or baseline
         except Exception as exc:
-            logging.warning('CAIN R24 vision fallback disabled for scan: %s',type(exc).__name__)
+            logging.warning('CAIN R24 vision fallback disabled for scan: %s%s',type(exc).__name__, (' - '+str(exc)) if str(exc).startswith('Aguardando recursos:') else '')
             self.disabled=True;return baseline
 

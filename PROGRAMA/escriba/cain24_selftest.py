@@ -30,7 +30,8 @@ def run(app,path):
     while p.r21_media_view['thread'] and p.r21_media_view['thread'].is_alive() and time.monotonic()<deadline:app.update();time.sleep(.1)
     app.update()
     rows=[r for r in s.candidates() if r['source']==sid]
-    assert rows and rows[0]['method'].startswith('CAIN R24: nova receita sintetizada'),str(rows and rows[0]['method'])
+    expected='CAIN R24: receita reutilizada' if os.environ.get('ESCRIBA_TEST_CAIN_WARM')=='1' else 'CAIN R24: nova receita sintetizada'
+    assert rows and rows[0]['method'].startswith(expected),str(rows and rows[0]['method'])
     assert rows[0]['box']==[195,60,595,550] and digest(f)==before and not errors and s.accounting()['confirmed_unique']==0
     exp=Experience(Path(os.environ['ESCRIBA_DADOS']).parent/'CAIN_ESCRIBA_R24_VISION',str(s.root.resolve()))
     with exp.connect() as c:
