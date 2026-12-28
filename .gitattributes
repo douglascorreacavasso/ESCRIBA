@@ -22,3 +22,6 @@
 
 # Preserve pinned linguistic resource hashes exactly.
 PROGRAMA/ptbr_resources/** -text
+
+# CAIN R24 exact bytes required by immutable manifest
+PROGRAMA/cain24/** -text -eol
