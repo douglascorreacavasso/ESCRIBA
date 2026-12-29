@@ -9,7 +9,11 @@ from .laboratorio import save
 
 def abrir(app):
     win=tk.Toplevel(app);win.title("Comparar emblemas em duas fotografias");win.geometry("1000x670")
-    ttk.Label(win,text="Abra duas fotos e arraste um retângulo sobre cada inscrição. Exclua a moldura quando possível.").pack()
+    head=ttk.Frame(win,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text="Abra duas fotos e arraste um retângulo sobre cada inscrição. Exclua a moldura quando possível.",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(win,head,(heading,),compact=True)
     area=ttk.Frame(win);area.pack(fill="both",expand=True)
     estados=[]
     for i in range(2):

@@ -1,0 +1,32 @@
+name: ESCRIBA 2.5.2 release validada localmente
+on:
+  push:
+    branches: [candidate/escriba-r23-2.5.2]
+    paths: [ESCRIBA-Setup-Windows-x64.exe, SHA256.txt, .github/workflows/release-r23-verified.yml]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            ESCRIBA-Setup-Windows-x64.exe
+            SHA256.txt
+          sparse-checkout-cone-mode: false
+      - name: Verificar instalador exato testado localmente
+        run: |
+          sha256sum -c SHA256.txt
+          test "$(sha256sum ESCRIBA-Setup-Windows-x64.exe | cut -d ' ' -f 1)" = "cce7e5a27b1d9d2b464d50cf5019f2865d37a0a679c8fa9f52c1120a5eefa5cb"
+      - name: Publicar release sem sobrescrever versão anterior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.5.2-windows --repo "$GITHUB_REPOSITORY"; then
+            echo "Release existente; não sobrescrever."
+            exit 1
+          fi
+          gh release create v2.5.2-windows ESCRIBA-Setup-Windows-x64.exe SHA256.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "ESCRIBA 2.5.2 — Windows x64" --notes "Instalador desktop aprovado localmente para melhoria de mineração e revisão. 34 testes de lógica, 34 verificações de interface, 12 testes nativos, e 1.136 arquivos conferidos em instalação isolada. Atualização local verificada, preservando dados. Não inclui acervo privado; não certifica tradução ou OCR completo."

@@ -7,6 +7,10 @@ def abrir(app):
     if not app.p:return messagebox.showinfo('Escriba','Selecione uma página.')
     m=Notacao(app.lab,app.b,app.p); win=tk.Toplevel(app);win.title('Partituras e notações experimentais');win.geometry('1100x750')
     left=ttk.Frame(win);left.pack(side='left',fill='both',expand=True);right=ttk.Frame(win);right.pack(side='right',fill='both',expand=True)
+    head=ttk.Frame(right);head.pack(fill='x')
+    caption=ttk.Label(head,text='Notação',style='Section.TLabel');caption.pack(side='left',padx=4)
+    from .frameless import install
+    install(win,head,(caption,),compact=True)
     im=Image.fromarray(m.im);im.thumbnail((580,650));sx=im.width/m.im.shape[1];sy=im.height/m.im.shape[0]
     photo=ImageTk.PhotoImage(im); c=tk.Canvas(left,width=im.width,height=im.height);c.pack();c.photo=photo
     ttk.Label(left,text='Arraste uma caixa por partitura. Linhas podem ser do caderno.').pack()

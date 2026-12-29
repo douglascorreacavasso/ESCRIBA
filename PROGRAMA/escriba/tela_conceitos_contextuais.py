@@ -6,7 +6,11 @@ from .conceitos_contextuais import analisar_texto, revisar, guardar
 
 def abrir(parent,pasta,texto=''):
     w=tk.Toplevel(parent);w.title('Conceitos e relações — léxico contextual');w.geometry('900x720')
-    ttk.Label(w,text='Relato em português (não é transcrição do caderno)').pack(anchor='w')
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Relato em português (não é transcrição do caderno)',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     src=tk.Text(w,height=8,wrap='word');src.pack(fill='x');src.insert('1.0',texto)
     bar=ttk.Frame(w);bar.pack(fill='x')
     campos=[]

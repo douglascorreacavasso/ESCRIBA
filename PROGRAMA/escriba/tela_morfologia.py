@@ -6,7 +6,11 @@ def abrir(app):
     if not app.p: return messagebox.showinfo('Escriba','Selecione uma página.')
     b,p=app.b,app.p
     win=tk.Toplevel(app);win.title('Morfologia e fonética experimental');win.geometry('850x600')
-    ttk.Label(win,text='Componentes gráficos candidatos — não são fonemas confirmados').pack()
+    head=ttk.Frame(win,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Componentes gráficos candidatos — não são fonemas confirmados',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(win,head,(heading,),compact=True)
     text=tk.Text(win,wrap='word');text.pack(fill='both',expand=True)
     def run():
         d=analisar_pagina(app.lab,b,p)

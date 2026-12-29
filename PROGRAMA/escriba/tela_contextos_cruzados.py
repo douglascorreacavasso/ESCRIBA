@@ -9,7 +9,11 @@ def abrir(app):
     if not app.b:return messagebox.showinfo('Escriba','Selecione um livro.')
     pasta=app.lab.base/app.b
     win=tk.Toplevel(app);win.title('Contraste entre páginas — M8.7g');win.geometry('900x640')
-    ttk.Label(win,text='Cadastre páginas lógicas, temas e revisões gráficas. Hipóteses não são traduções.').pack(anchor='w')
+    head=ttk.Frame(win,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Cadastre páginas lógicas, temas e revisões gráficas. Hipóteses não são traduções.',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(win,head,(heading,),compact=True)
     ids=app.lab.paginas(app.b); analises=listar(pasta)
     nomes=[json.loads((pasta/p/'meta.json').read_text(encoding='utf8'))['nome'] for p in ids]
     foto=ttk.Combobox(win,state='readonly',values=[f'{i+1}: {n}' for i,n in enumerate(nomes)]);foto.pack(fill='x')

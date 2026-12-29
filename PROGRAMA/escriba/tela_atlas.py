@@ -13,7 +13,10 @@ def abrir(app):
     win=tk.Toplevel(app);win.title("Atlas visual — candidatos, não traduções")
     page=tk.StringVar(value=app.p if app.p in paginas else paginas[0])
     tipo=tk.StringVar(value="texto_candidato")
-    ttk.Combobox(win,textvariable=page,values=paginas,state="readonly",width=45).pack()
+    head=ttk.Frame(win);head.pack(fill="x")
+    ttk.Combobox(head,textvariable=page,values=paginas,state="readonly",width=45).pack(side="left")
+    from .frameless import install
+    install(win,head,compact=True)
     ttk.Combobox(win,textvariable=tipo,values=["texto_candidato","micro","estrutura","todos"],state="readonly").pack()
     status=ttk.Label(win);status.pack()
     grid=ttk.Frame(win);grid.pack()
@@ -21,7 +24,10 @@ def abrir(app):
     def comparar(c):
         pares=buscar(state["mask"],state["d"]["componentes"],state["labels"],c)
         w=tk.Toplevel(win);w.title("Variantes candidatas — mesma página")
-        ttk.Label(w,text=f"Alvo {c['id']} — distância gráfica, não leitura").pack()
+        head=ttk.Frame(w);head.pack(fill='x')
+        label=ttk.Label(head,text=f"Alvo {c['id']} — distância gráfica, não leitura");label.pack(side='left',padx=5)
+        from .frameless import install
+        install(w,head,(label,),compact=True)
         origem=(state["d"],state["labels"])
         ttk.Button(w,text="Buscar em outras paginas",command=lambda:app.safe(lambda:cruzar(c,origem))).pack()
         def ref_fonetica(adicionar=False):
@@ -41,6 +47,8 @@ def abrir(app):
             x,y,l,h=c["bbox"]
             res=buscar_referencias(pasta,origem[1][y:y+h,x:x+l]==c["id"])
             t=tk.Toplevel(w);t.title("Referências fonéticas candidatas")
+            from .frameless import report_header
+            report_header(t,'Referências fonéticas candidatas')
             txt=tk.Text(t,width=85,height=15);txt.pack()
             txt.insert("end","Nenhuma leitura confirmada.\\n")
             for r in res:txt.insert("end",f"{r['nome']} | {r['modo']} | {r['valor']} | distância {r['distancia']:.3f}\\n")
@@ -70,6 +78,8 @@ def abrir(app):
         from .laboratorio import save
         save(base/origem[0]["pagina"]/"cruzamento_atlas.json",{"alvo":c["id_atlas"],"limiar":limite,"paginas":resultado,"indisponiveis":ausentes})
         w=tk.Toplevel(win);w.title("Candidatos interpaginas")
+        from .frameless import report_header
+        report_header(w,'Candidatos interpaginas')
         txt=tk.Text(w,width=90,height=22);txt.pack()
         txt.insert("end","Paginas ausentes: "+", ".join(ausentes)+"\n")
         for r in resultado:
@@ -98,6 +108,8 @@ def abrir(app):
     ttk.Button(bar,text="Próxima",command=lambda:mover(48)).pack(side="left")
     def refs():
         w=tk.Toplevel(win);w.title("Referências externas — sem correspondências confirmadas")
+        from .frameless import report_header
+        report_header(w,'Referências externas — sem correspondências confirmadas')
         t=tk.Text(w,width=95,height=16);t.pack()
         for r in REFERENCIAS:t.insert("end",f"{r['sistema']} | {r['modo']}\n{r['fonte']}\n")
         t.config(state="disabled")
@@ -128,6 +140,8 @@ def abrir(app):
         res=associar(state["d"]["componentes"])
         save(base/state["d"]["pagina"]/"modificadores_candidatos.json",res)
         w=tk.Toplevel(win);w.title("Modificadores candidatos — sem leitura confirmada")
+        from .frameless import report_header
+        report_header(w,'Modificadores candidatos — sem leitura confirmada')
         txt=tk.Text(w,width=85,height=20);txt.pack()
         for r in res:
             txt.insert("end",f"{r['marca']} -> {r['base']} | {r['lado']} | ambiguo={r['ambiguo']}\\n")
@@ -139,7 +153,10 @@ def abrir(app):
         w=tk.Toplevel(win);w.title("Catálogo público — referências, não traduções")
         w.geometry("850x520")
         filtro=tk.StringVar()
-        entrada=ttk.Entry(w,textvariable=filtro);entrada.pack(fill="x",padx=8,pady=6)
+        head=ttk.Frame(w);head.pack(fill="x")
+        entrada=ttk.Entry(head,textvariable=filtro);entrada.pack(side="left",fill="x",expand=True,padx=8,pady=6)
+        from .frameless import install
+        install(w,head,compact=True)
         ttk.Label(w,text="Pesquise por sistema, traço, elemento ou conceito.").pack()
         area=ttk.Frame(w);area.pack(fill="both",expand=True,padx=8,pady=6)
         texto=tk.Text(area,wrap="word",height=18)

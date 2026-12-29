@@ -6,7 +6,11 @@ from .lexico_evidencial import listar,avaliar,revisar
 def abrir(parent,pasta):
     w=tk.Toplevel(parent);w.title('Léxico de evidências — hipóteses');w.geometry('900x650')
     analyses=listar(pasta); nomes=[i[:12] for i,_ in analyses]
-    ttk.Label(w,text='Investigações salvas em Séries e narrativas → Investigar partes e raízes gráficas').pack(anchor='w')
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Investigações salvas em Séries e narrativas → Investigar partes e raízes gráficas',style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     combo=ttk.Combobox(w,state='readonly',values=nomes);combo.pack(fill='x')
     items=ttk.Combobox(w,state='readonly');items.pack(fill='x')
     txt=tk.Text(w,wrap='word');txt.pack(fill='both',expand=True)

@@ -15,7 +15,11 @@ def abrir(parent,pasta,construir):
         for ev in ('<Motion>','<KeyPress>','<ButtonPress>','<MouseWheel>','<Button-4>','<Button-5>'):
             root.bind_all(ev,atividade,add='+')
     auto=tk.BooleanVar(master=w,value=False);stop=Event();q=Queue();st={'rodando':False,'fechando':False,'ultima':0,'assinatura':None,'pendentes':True}
-    status=ttk.Label(w,text='Modo automático desativado. Nenhuma tradução é confirmada pelo ciclo.');status.pack(fill='x')
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    status=ttk.Label(head,text='Modo automático desativado. Nenhuma tradução é confirmada pelo ciclo.',style='MastSub.TLabel',wraplength=600);status.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:status.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(status,),compact=True)
     bar=ttk.Frame(w);bar.pack(fill='x');txt=tk.Text(w,wrap='word');txt.pack(fill='both',expand=True)
     def assinatura():
         # Metadados apenas: não reler todas as fotografias quando a fila está esgotada.

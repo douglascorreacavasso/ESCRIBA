@@ -8,7 +8,11 @@ def abrir(app):
     if not app.p:return messagebox.showinfo("Escriba","Selecione uma página agrupada.")
     b,p=app.b,app.p
     w=tk.Toplevel(app);w.title("Decifração experimental — substituição");w.geometry("850x600")
-    ttk.Label(w,text="Hipótese monoalfabética • não é tradução confirmada").pack()
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text="Hipótese monoalfabética • não é tradução confirmada",style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     out=tk.Text(w,wrap="word");out.pack(fill="both",expand=True)
     def executar():
         f=filedialog.askopenfilename(parent=w,filetypes=[("Corpus UTF-8","*.txt")])

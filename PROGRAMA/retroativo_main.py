@@ -190,8 +190,11 @@ def abrir(parent=None, pasta=None):
     q=Queue();stop=threading.Event();st={'rodando':False,'fechando':False,'evidencia':None,'fase_evidencia':None}
     origem=tk.StringVar(master=w,value=str(base_padrao() or pasta or ''));intervalo=tk.StringVar(master=w,value='2');retry=tk.BooleanVar(master=w,value=False);exaustiva=tk.BooleanVar(master=w,value=True);prints=tk.BooleanVar(master=w,value=True)
     mast=ttk.Frame(w,style='Mast.TFrame',padding=(20,12));mast.pack(fill='x')
-    ttk.Label(mast,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
-    ttk.Label(mast,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
+    marca=ttk.Frame(mast,style='Mast.TFrame');marca.pack(side='left',fill='x',expand=True)
+    ttk.Label(marca,text='ESCRIBA  /  Investigação',style='Mast.TLabel').pack(anchor='w')
+    ttk.Label(marca,text='ACERVO  •  RECONSTRUÇÃO  •  CORRELAÇÃO DE INSCRIÇÕES',style='MastSub.TLabel').pack(anchor='w')
+    from escriba.frameless import install
+    install(w,mast,(marca,*marca.winfo_children()))
     tk.Frame(w,bg=GOLD,height=3).pack(fill='x')
     footer=ttk.Frame(w,padding=(16,4));footer.pack(side='bottom',fill='x')
     box=ttk.Frame(w,padding=12);box.pack(fill='both',expand=True)

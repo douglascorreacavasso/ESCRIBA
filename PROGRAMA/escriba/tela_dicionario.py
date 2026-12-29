@@ -7,7 +7,11 @@ def abrir(app):
     if not app.b:return messagebox.showinfo('Escriba','Selecione um livro.')
     d=Dicionario(app.lab,app.b); pagina=app.p
     w=tk.Toplevel(app);w.title('Dicionário experimental e tradução parcial');w.geometry('950x650')
-    ttk.Label(w,text='Sequências de grupos • hipóteses não são traduções',padding=8).pack()
+    head=ttk.Frame(w,style='Mast.TFrame',padding=(8,4));head.pack(fill='x')
+    heading=ttk.Label(head,text='Sequências de grupos • hipóteses não são traduções',padding=8,style='MastSub.TLabel',wraplength=600);heading.pack(side='left',fill='x',expand=True)
+    head.bind('<Configure>',lambda e:heading.configure(wraplength=max(240,e.width-240)),add='+')
+    from .frameless import install
+    install(w,head,(heading,),compact=True)
     out=tk.Text(w,wrap='word');out.pack(fill='both',expand=True)
     def mostrar(a):
         out.delete('1.0','end');out.insert('end',json.dumps(a,ensure_ascii=False,indent=2))

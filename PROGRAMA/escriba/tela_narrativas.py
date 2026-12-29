@@ -14,6 +14,10 @@ def abrir(app):
     win=tk.Toplevel(app);win.title('Séries e narrativas — investigação local');win.geometry('1100x740')
     left=ttk.Frame(win);left.pack(side='left',fill='both',expand=True)
     right=ttk.Frame(win,padding=8);right.pack(side='right',fill='both',expand=True)
+    head=ttk.Frame(right);head.pack(fill='x')
+    caption=ttk.Label(head,text='Narrativas',style='Section.TLabel');caption.pack(side='left',padx=4)
+    from .frameless import install
+    install(win,head,(caption,),compact=True)
     pil=Image.fromarray(im[:,:,::-1]);pil.thumbnail((470,650)); photo=ImageTk.PhotoImage(pil)
     cv=tk.Canvas(left,width=pil.width,height=pil.height);cv.pack();cv.image=photo;cv.create_image(0,0,anchor='nw',image=photo)
     ttk.Label(left,text='Arraste sobre a fileira de figuras E legendas.').pack()
@@ -101,6 +105,8 @@ def abrir(app):
             r=state['result']; rr=state['rastreio']
             if not r:raise ValueError('Analise a série antes de ampliar.')
             w=tk.Toplevel(win);w.title('Escolher inscrição ou ocorrência');w.geometry('750x420')
+            from .frameless import report_header
+            report_header(w,'Escolher inscrição ou ocorrência')
             lb=tk.Listbox(w);lb.pack(fill='both',expand=True);refs=[];revisaveis={}
             for it in r['serie']['itens']:
                 refs.append((pasta/pagina/'original.bin',it['legenda'],it['id']+' — origem'));lb.insert('end',refs[-1][2])
