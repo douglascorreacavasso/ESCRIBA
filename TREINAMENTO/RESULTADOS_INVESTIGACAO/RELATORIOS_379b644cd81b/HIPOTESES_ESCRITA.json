@@ -1,0 +1,3852 @@
+{
+  "versao": 1,
+  "estado": "executado_exploratorio",
+  "cenarios": {
+    "base": {
+      "classes_distribucionais": {
+        "alternancia_reserva": 0.621622,
+        "alternancia_treino": 0.870849,
+        "classes": {
+          "G016b56a80e233a": "A",
+          "G03e5e294ac1f8d": "A",
+          "G042d2033540463": "A",
+          "G047ccb70f58eaf": "B",
+          "G04e20052538d3d": "A",
+          "G0510c2a59a3f75": "A",
+          "G069e6209a9ff2b": "B",
+          "G06f78c09928d8d": "B",
+          "G074143756a2ccd": "A",
+          "G07525f0b2bada5": "A",
+          "G07a95018c0ae60": "A",
+          "G07f261c683235a": "A",
+          "G0be25a68bfd1a7": "B",
+          "G0bf9f84950adcc": "B",
+          "G0c9ee373713796": "A",
+          "G108b13037347be": "B",
+          "G12f863ae12e94a": "A",
+          "G1322fbcfdf6f29": "A",
+          "G14059ba1b4c6d6": "B",
+          "G1433f38a9a298a": "A",
+          "G160369b255faee": "B",
+          "G16f86f5f1d6e76": "B",
+          "G1775e6190d4712": "B",
+          "G1907adadef45e0": "A",
+          "G193e82e6f238c5": "B",
+          "G19666ebd5fae29": "A",
+          "G19a0d6dca7558f": "A",
+          "G1a88fc0b7da95d": "A",
+          "G1abfda493bc916": "B",
+          "G1b4c1de5ba4f03": "B",
+          "G1bbc58f5472ae9": "A",
+          "G1bd5ff5d438304": "A",
+          "G1ddf7a04c7b69b": "B",
+          "G1ec8a5cc32f502": "B",
+          "G1f23f735c2c1ce": "A",
+          "G201f994fb0fa4f": "A",
+          "G23f367ff181afc": "B",
+          "G24495b5d1ce3a5": "A",
+          "G24f97f60fc8e67": "B",
+          "G25ec30a3cf3151": "A",
+          "G285d0baa7e9f76": "A",
+          "G2a637cbec49418": "B",
+          "G2cc3b45aa3f278": "A",
+          "G306e668f4fd992": "B",
+          "G320103a5d13e82": "B",
+          "G321ed626ca6aac": "A",
+          "G335f3350e9524e": "A",
+          "G3527bd046505a3": "A",
+          "G35cb43db18490f": "B",
+          "G36fc600ea7d0d5": "B",
+          "G370986530aa9ff": "B",
+          "G37c639efcc67b5": "A",
+          "G3b5b797acc2233": "A",
+          "G3bc5a835b0d7e8": "A",
+          "G3cb5fae137f292": "B",
+          "G3de2b0b2763f9e": "A",
+          "G40cda23f5d2e23": "A",
+          "G413250a6d533f3": "A",
+          "G4140555d71adc4": "B",
+          "G42e5e0f6bdb992": "A",
+          "G43260c294cd20c": "A",
+          "G43cf4a521603fd": "B",
+          "G44e67ea3f14ed1": "A",
+          "G4599c800bd8fe9": "B",
+          "G459c49531829a5": "B",
+          "G474c21b4b81e02": "B",
+          "G475a9540f53172": "A",
+          "G4778de2b27bb0e": "B",
+          "G48c6ed7a9ddeae": "B",
+          "G49aeade41f7389": "A",
+          "G4abbd99749cdcf": "A",
+          "G4ae0ae3bab1cca": "A",
+          "G4b1f0c8b23075b": "B",
+          "G4ce599808e3d6d": "A",
+          "G4d09b619438df7": "A",
+          "G4d8edf4113576d": "B",
+          "G4e9bc6e9a5fb1b": "A",
+          "G50f4706723087e": "B",
+          "G514292b85c88d3": "B",
+          "G527fddf1106a22": "B",
+          "G5384f21e72cf8a": "A",
+          "G53c566042dd05d": "B",
+          "G545773f5ff2fd2": "B",
+          "G5471073a78f244": "A",
+          "G5598035ac8e257": "A",
+          "G55bf35bc2a8823": "A",
+          "G562ef6785c0e5c": "A",
+          "G57d87972b7c16b": "A",
+          "G5899b9906809ac": "A",
+          "G59eded545b7bb5": "A",
+          "G5a19799080109f": "A",
+          "G5a564c42d890d5": "B",
+          "G5b558d442af050": "A",
+          "G5baca618cec764": "A",
+          "G5c2a9b70095710": "B",
+          "G5d81a684b78bcb": "A",
+          "G5d85f50539b716": "B",
+          "G5df540f4ecbf4f": "A",
+          "G5e8b3a2338178c": "B",
+          "G60a0bfb9605519": "B",
+          "G610d0c7e9a5ea1": "B",
+          "G61207c5a624ac8": "B",
+          "G61d785ff7a5e59": "B",
+          "G62ca2cab1a5ac4": "B",
+          "G6362b7d34b2444": "B",
+          "G639d312b43d00a": "A",
+          "G64e1c5d5d02af0": "A",
+          "G65bee79fe33fd1": "B",
+          "G66c6b629e5f726": "B",
+          "G68c657522892d4": "B",
+          "G699488e4304d24": "A",
+          "G6a4faa3c04c6be": "A",
+          "G6a871156d36623": "B",
+          "G6ae3b20576a25b": "B",
+          "G6be945f5130d84": "B",
+          "G6d82397423b976": "A",
+          "G6dbc670ff6f30a": "B",
+          "G6e8f93770ed44d": "B",
+          "G6eeb791375f0fc": "A",
+          "G6f64ba0bfd8357": "B",
+          "G6f7319bdfca5be": "A",
+          "G6f76c76c4f7063": "A",
+          "G71789ac5fcadd4": "B",
+          "G719d2d4718dcae": "A",
+          "G726f2669b4ff0c": "B",
+          "G74c5b993ec8af6": "A",
+          "G759c20090b0aad": "A",
+          "G75d2b199d87043": "B",
+          "G76504feb1034d6": "B",
+          "G7773f068433369": "B",
+          "G77ed83d509a7f9": "B",
+          "G79f83ad9a13ba6": "B",
+          "G7c5f929ad5f448": "A",
+          "G7c9c7dd81f3542": "A",
+          "G7edec75e1d1204": "B",
+          "G7ef62a954462b1": "B",
+          "G7f4acd4c7cb0c6": "B",
+          "G81525870542d31": "B",
+          "G8386b965e1ca02": "B",
+          "G8404f550dc980e": "A",
+          "G84ce2ccf8b8006": "A",
+          "G880eec0b1633cd": "B",
+          "G887b769abbbe2d": "B",
+          "G8a108e1a8195ae": "A",
+          "G8a7c87fafcff32": "B",
+          "G8ad286aed90fc2": "A",
+          "G8b78cdd5e80090": "B",
+          "G8ce15aabbee145": "B",
+          "G8f5a2c260253f5": "B",
+          "G90aa70d2198c39": "B",
+          "G929c0c79af906e": "B",
+          "G94ae3ee797f753": "A",
+          "G9530fe5f9257d9": "A",
+          "G9632764574b9c0": "A",
+          "G96e139680c88e9": "B",
+          "G982bc0b5d0b7a6": "A",
+          "G99836939220b90": "A",
+          "G9a44f1082e8f06": "A",
+          "G9a5d114b265914": "A",
+          "Ga08cea208dfac2": "B",
+          "Ga0c217153320c6": "B",
+          "Ga12c31f34be6f7": "B",
+          "Ga29eced5853bbb": "A",
+          "Ga38b119505f2c9": "A",
+          "Ga41a3a5be36f92": "A",
+          "Ga59411403e0408": "B",
+          "Ga77e35a5d770ea": "B",
+          "Ga7e30fee3c1bf9": "B",
+          "Gaa157c6e554c2d": "B",
+          "Gaa933454e01e8d": "A",
+          "Gabab6c3d32ff67": "A",
+          "Gac8c5d3040a7f7": "B",
+          "Gacab2f35da695c": "B",
+          "Gad3a050ffecc1f": "B",
+          "Gade07f956cfcf1": "A",
+          "Gadf397b0c388d2": "B",
+          "Gae5fc25b4c79eb": "A",
+          "Gaf4e1883567551": "A",
+          "Gb0bf69dc6e2f7a": "A",
+          "Gb0ead2ea1e3a4d": "A",
+          "Gb102c3595680ff": "A",
+          "Gb1396ed4ff3be6": "B",
+          "Gb31470beed6bae": "B",
+          "Gb6aa5a9c9db938": "A",
+          "Gb70b5407e1e3d4": "A",
+          "Gb730e254c91316": "B",
+          "Gb900d7776738a1": "A",
+          "Gbaefab4b05121d": "B",
+          "Gbb12f85b983931": "B",
+          "Gbdfd4531c08917": "A",
+          "Gbe1522593196c4": "A",
+          "Gbf0be4e97eeb62": "A",
+          "Gc068f3f14db05a": "A",
+          "Gc179cb95768898": "B",
+          "Gc2c55472adff3f": "B",
+          "Gc34f8973b1d9df": "A",
+          "Gc35817c5604045": "B",
+          "Gc3f821a10ed287": "B",
+          "Gc436c6d347b7b5": "B",
+          "Gc6dfeb56390eb9": "A",
+          "Gc7aef96d899911": "A",
+          "Gc9ec15b963c83c": "A",
+          "Gcac033df568018": "B",
+          "Gcace9c976e41be": "B",
+          "Gcafd7663518471": "B",
+          "Gcbbee732ab2269": "A",
+          "Gcd61ce5e87fda5": "A",
+          "Gd097e515e22772": "B",
+          "Gd0cb8c3a2b5d31": "B",
+          "Gd164971475e8a8": "B",
+          "Gd1d288fbcf534a": "A",
+          "Gd2afdcbcf0493a": "A",
+          "Gd2c7a593e65a73": "B",
+          "Gd435da4541f39d": "B",
+          "Gd4bf8e2611ebe6": "B",
+          "Gd4f7c6cf5840d8": "A",
+          "Gd64a112a6be9db": "B",
+          "Gd775d4ee73da97": "A",
+          "Gd8e675dcf8bd08": "A",
+          "Gdd8938bb09f550": "B",
+          "Gdda454ba00c5e2": "B",
+          "Gde0a24871ce2a5": "B",
+          "Gdecec71aa5f594": "B",
+          "Gdf267db3062b26": "A",
+          "Ge10f37fa2d7c66": "B",
+          "Ge1cdf3483fc112": "A",
+          "Ge2a660df7363f2": "A",
+          "Ge6321effd088d6": "B",
+          "Ge7ff779f5a5b42": "A",
+          "Ge872ec9fb83f9e": "B",
+          "Ge8c1cfad8bd3a0": "B",
+          "Ge97e223f850760": "B",
+          "Geb9fd28ed1cc71": "B",
+          "Gebbc851a09434f": "A",
+          "Ged7ebc719f377a": "B",
+          "Ged8077e2c81713": "B",
+          "Gf1d83542493e52": "A",
+          "Gf2d8babbec1d99": "A",
+          "Gf2f59570d2f7bb": "A",
+          "Gf6f1a8ced74265": "B",
+          "Gf7a36f68c4f3eb": "B",
+          "Gf8824baa37d516": "B",
+          "Gf8d3d5e18f5711": "B",
+          "Gfa3d7b25d09997": "B",
+          "Gfc0c510570dc60": "B",
+          "Gfd8ed052a18ac5": "A",
+          "Gff1be278825a3a": "B"
+        },
+        "cobertura_reserva": 0.342593,
+        "controles": [
+          0.567568,
+          0.567568,
+          0.648649,
+          0.594595,
+          0.621622,
+          0.567568,
+          0.594595,
+          0.621622,
+          0.675676,
+          0.621622,
+          0.621622,
+          0.621622,
+          0.594595,
+          0.648649,
+          0.621622,
+          0.621622,
+          0.594595,
+          0.594595,
+          0.540541,
+          0.621622,
+          0.567568,
+          0.621622,
+          0.621622,
+          0.540541,
+          0.567568,
+          0.621622,
+          0.567568,
+          0.621622,
+          0.648649,
+          0.648649,
+          0.621622,
+          0.594595,
+          0.594595,
+          0.594595,
+          0.621622,
+          0.648649,
+          0.567568,
+          0.621622,
+          0.621622,
+          0.567568,
+          0.621622,
+          0.675676,
+          0.621622,
+          0.621622,
+          0.702703,
+          0.648649,
+          0.621622,
+          0.567568,
+          0.621622,
+          0.648649,
+          0.621622,
+          0.540541,
+          0.675676,
+          0.594595,
+          0.567568,
+          0.594595,
+          0.594595,
+          0.594595,
+          0.594595,
+          0.648649,
+          0.594595,
+          0.540541,
+          0.540541,
+          0.621622,
+          0.594595,
+          0.621622,
+          0.702703,
+          0.702703,
+          0.594595,
+          0.567568,
+          0.594595,
+          0.567568,
+          0.567568,
+          0.621622,
+          0.648649,
+          0.594595,
+          0.621622,
+          0.621622,
+          0.675676,
+          0.648649,
+          0.621622,
+          0.567568,
+          0.621622,
+          0.648649,
+          0.621622,
+          0.594595,
+          0.648649,
+          0.540541,
+          0.621622,
+          0.621622,
+          0.621622,
+          0.621622,
+          0.594595,
+          0.702703,
+          0.621622,
+          0.621622,
+          0.621622,
+          0.621622,
+          0.621622
+        ],
+        "duplicados_excluidos": 154,
+        "estado": "executado_exploratorio",
+        "evidencias": [
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_fdc89d6fc7046211",
+            "grupos": [
+              "G475a9540f53172",
+              "Gfa3d7b25d09997"
+            ],
+            "linha": "eb45c6d9004f9642464f"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "G7edec75e1d1204",
+              "G639d312b43d00a"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_2526f9f90c423761",
+            "grupos": [
+              "G55bf35bc2a8823",
+              "Gdf267db3062b26"
+            ],
+            "linha": "97f597109217c6ffc76d"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_165d1cf19dd68927",
+            "grupos": [
+              "G4599c800bd8fe9",
+              "G4d8edf4113576d"
+            ],
+            "linha": "7207ec03f45980c40816"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_18118fdbaf9820bc",
+            "grupos": [
+              "Ge97e223f850760",
+              "Ge1cdf3483fc112"
+            ],
+            "linha": "83f00588456a2c069333"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_a1cca7a0e620a749",
+            "grupos": [
+              "G2a637cbec49418",
+              "G1a88fc0b7da95d",
+              "G4140555d71adc4"
+            ],
+            "linha": "281cc21513836d945863"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_575a354e64e00952",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G84ce2ccf8b8006"
+            ],
+            "linha": "f81d4284fb5a3dfd6ad0"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G8a7c87fafcff32",
+              "G719d2d4718dcae"
+            ],
+            "linha": "d7acbf251cc7d182fb93"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "Ge7ff779f5a5b42",
+              "Gf6f1a8ced74265"
+            ],
+            "linha": "f6cb51f30f460243233c"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_846555939c5449cd",
+            "grupos": [
+              "Gd64a112a6be9db",
+              "Ga41a3a5be36f92"
+            ],
+            "linha": "5e20e04a94f2000c3b76"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "Gcace9c976e41be",
+              "G44e67ea3f14ed1"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "G880eec0b1633cd",
+              "G8a108e1a8195ae",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "17af72a260919192e177"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_e3fd72f7d500a304",
+            "grupos": [
+              "G887b769abbbe2d",
+              "G9632764574b9c0"
+            ],
+            "linha": "8704054d305a61c6b6ce"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G7773f068433369",
+              "G03e5e294ac1f8d"
+            ],
+            "linha": "71e05f420f32ac96c249"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Ga0c217153320c6",
+              "Ge97e223f850760"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G8a108e1a8195ae",
+              "Gadf397b0c388d2",
+              "G6dbc670ff6f30a"
+            ],
+            "linha": "afa42cca9dfed1ee5eac"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G527fddf1106a22",
+              "Gdda454ba00c5e2"
+            ],
+            "linha": "646485ec971a4deee49a"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "Ga0c217153320c6",
+              "G74c5b993ec8af6"
+            ],
+            "linha": "fd9af39c1f193b00b537"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_ad24eb081c340816",
+            "grupos": [
+              "G19a0d6dca7558f",
+              "G9632764574b9c0"
+            ],
+            "linha": "28c6553c5928655b9575"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_f9e11a47022e8a7a",
+            "grupos": [
+              "G68c657522892d4",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "02f4b852157bebbbe3f4"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_9596aec4ef304095",
+            "grupos": [
+              "G1f23f735c2c1ce",
+              "G545773f5ff2fd2",
+              "Ge97e223f850760"
+            ],
+            "linha": "c392647a872d74bf29fc"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G3b5b797acc2233",
+              "G306e668f4fd992",
+              "G2a637cbec49418"
+            ],
+            "linha": "1f35c6340a69d17c9cea"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_7ea79e913c7c6c8f",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbf0be4e97eeb62"
+            ],
+            "linha": "9aeec2046e8ec249e53b"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_eacb5c881b6e93bb",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G6be945f5130d84"
+            ],
+            "linha": "5cc96da8884b809d0e71"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G335f3350e9524e",
+              "G4599c800bd8fe9",
+              "Gb70b5407e1e3d4",
+              "Gc35817c5604045"
+            ],
+            "linha": "9221a562799679f9c174"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_01a60cd0fb553754",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbe1522593196c4"
+            ],
+            "linha": "ae8fc5f5924e56e4e9d9"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Gd2afdcbcf0493a",
+              "G1f23f735c2c1ce"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_133c76b6911e545e",
+            "grupos": [
+              "G1ddf7a04c7b69b",
+              "G047ccb70f58eaf"
+            ],
+            "linha": "1834f9e2ea5344ebb816"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_ba2555abbec52025",
+            "grupos": [
+              "G320103a5d13e82",
+              "G5e8b3a2338178c"
+            ],
+            "linha": "eed0834bc139505d3452"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_16ef206239be4957",
+            "grupos": [
+              "G6eeb791375f0fc",
+              "G4abbd99749cdcf"
+            ],
+            "linha": "67d4bedf37fe335a91a1"
+          }
+        ],
+        "fonemas_confirmados": 0,
+        "media_controle": 0.61234,
+        "p_exploratorio": 0.6,
+        "pares_reserva_classificados": 37,
+        "pares_reserva_total": 108,
+        "pares_treino": 271,
+        "permutacoes": 99,
+        "reinicios": 4,
+        "reserva_fora_orcamento": 0,
+        "reserva_testada": 147,
+        "segmentos_reserva": 301,
+        "segmentos_treino": 1348,
+        "tipos_elegiveis": 247
+      },
+      "comparacao_frequencias": {
+        "aviso": "Distância de frequências ordenadas em amostras de igual tamanho. Não mede semelhança de glifos, gramática ou significado. As janelas podem se sobrepor; não são intervalos de confiança. Glifos candidatos, letras e caracteres Han não são unidades necessariamente equivalentes. Referências literárias pequenas e desbalanceadas; não classifica a escrita nem o idioma.",
+        "comparacoes": [
+          {
+            "distancia_max": 0.43359375,
+            "distancia_mediana": 0.37890625,
+            "distancia_min": 0.3046875,
+            "entropia_mediana": 6.750541640143615,
+            "escrita": "han",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/4094",
+            "idioma": "Chinês clássico",
+            "janelas_referencia": 8,
+            "sha256": "40f1733e7d7d8ee2174522118667934872a2b48917af1ea530a0935834788856",
+            "tipo": "morfossilábico",
+            "tipos_mediana": 196.0
+          },
+          {
+            "distancia_max": 0.826171875,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.159150613704937,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/800",
+            "idioma": "Francês",
+            "janelas_referencia": 8,
+            "sha256": "07a6a5cb39a5729a98e016fdf3372e341a9472bc69766e4b80e747a1b47632df",
+            "tipo": "alfabeto",
+            "tipos_mediana": 28.5
+          },
+          {
+            "distancia_max": 0.826171875,
+            "distancia_mediana": 0.80859375,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.121020657910959,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/11",
+            "idioma": "Inglês",
+            "janelas_referencia": 8,
+            "sha256": "2b37b6fa21e0e20e93dcb1297b001adc95c68713fb21ee17e54fef552b7bfe0a",
+            "tipo": "alfabeto",
+            "tipos_mediana": 24.0
+          },
+          {
+            "distancia_max": 0.826171875,
+            "distancia_mediana": 0.8095703125,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.084745925324363,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/2229",
+            "idioma": "Alemão",
+            "janelas_referencia": 8,
+            "sha256": "79f7be4160f5d4317f6e37895a1eef29e0c83f83aab6861ae9e07c07e56d0e82",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          },
+          {
+            "distancia_max": 0.857421875,
+            "distancia_mediana": 0.82421875,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 3.99939553492249,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/27236",
+            "idioma": "Português histórico",
+            "janelas_referencia": 8,
+            "sha256": "7bc7625e5ad2e1b44be88e7df0a3fda34b638691cb9d1fc94d517bbaabb05fc3",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          }
+        ],
+        "entropia_alvo_mediana": 8.323955533195619,
+        "estado": "executado_exploratorio",
+        "idioma_identificado": null,
+        "janelas_alvo": 8,
+        "sistema_identificado": null,
+        "tamanho_janela": 512,
+        "tipos_alvo_mediana": 356.0,
+        "unidades": 2270
+      }
+    },
+    "variantes_multivista": {
+      "classes_distribucionais": {
+        "alternancia_reserva": 0.486486,
+        "alternancia_treino": 0.862191,
+        "classes": {
+          "G016b56a80e233a": "A",
+          "G03e5e294ac1f8d": "A",
+          "G042d2033540463": "B",
+          "G047ccb70f58eaf": "A",
+          "G04e20052538d3d": "A",
+          "G0510c2a59a3f75": "B",
+          "G069e6209a9ff2b": "A",
+          "G06f78c09928d8d": "B",
+          "G074143756a2ccd": "B",
+          "G07525f0b2bada5": "A",
+          "G07a95018c0ae60": "B",
+          "G07f261c683235a": "B",
+          "G0be25a68bfd1a7": "A",
+          "G0bf9f84950adcc": "A",
+          "G0c9ee373713796": "B",
+          "G108b13037347be": "B",
+          "G12f863ae12e94a": "A",
+          "G1322fbcfdf6f29": "B",
+          "G14059ba1b4c6d6": "B",
+          "G1433f38a9a298a": "B",
+          "G160369b255faee": "A",
+          "G16f86f5f1d6e76": "B",
+          "G1775e6190d4712": "B",
+          "G1907adadef45e0": "B",
+          "G193e82e6f238c5": "B",
+          "G19666ebd5fae29": "A",
+          "G19a0d6dca7558f": "A",
+          "G1a88fc0b7da95d": "A",
+          "G1abfda493bc916": "B",
+          "G1b4c1de5ba4f03": "B",
+          "G1bbc58f5472ae9": "B",
+          "G1bd5ff5d438304": "B",
+          "G1ddf7a04c7b69b": "B",
+          "G1ec8a5cc32f502": "B",
+          "G1f23f735c2c1ce": "A",
+          "G201f994fb0fa4f": "B",
+          "G23f367ff181afc": "A",
+          "G24495b5d1ce3a5": "A",
+          "G24f97f60fc8e67": "A",
+          "G25ec30a3cf3151": "B",
+          "G285d0baa7e9f76": "A",
+          "G2a637cbec49418": "A",
+          "G2cc3b45aa3f278": "A",
+          "G306e668f4fd992": "A",
+          "G320103a5d13e82": "B",
+          "G321ed626ca6aac": "A",
+          "G335f3350e9524e": "A",
+          "G3527bd046505a3": "B",
+          "G35cb43db18490f": "B",
+          "G36fc600ea7d0d5": "A",
+          "G370986530aa9ff": "A",
+          "G37c639efcc67b5": "A",
+          "G3b5b797acc2233": "B",
+          "G3bc5a835b0d7e8": "A",
+          "G3cb5fae137f292": "B",
+          "G3de2b0b2763f9e": "B",
+          "G40cda23f5d2e23": "B",
+          "G413250a6d533f3": "A",
+          "G4140555d71adc4": "A",
+          "G42e5e0f6bdb992": "B",
+          "G43260c294cd20c": "A",
+          "G43cf4a521603fd": "A",
+          "G44e67ea3f14ed1": "A",
+          "G4599c800bd8fe9": "A",
+          "G459c49531829a5": "B",
+          "G474c21b4b81e02": "A",
+          "G475a9540f53172": "A",
+          "G4778de2b27bb0e": "A",
+          "G48c6ed7a9ddeae": "B",
+          "G49aeade41f7389": "B",
+          "G4abbd99749cdcf": "A",
+          "G4ae0ae3bab1cca": "B",
+          "G4b1f0c8b23075b": "A",
+          "G4ce599808e3d6d": "B",
+          "G4d09b619438df7": "B",
+          "G4d8edf4113576d": "B",
+          "G4e9bc6e9a5fb1b": "A",
+          "G50f4706723087e": "A",
+          "G514292b85c88d3": "B",
+          "G527fddf1106a22": "A",
+          "G5384f21e72cf8a": "A",
+          "G53c566042dd05d": "A",
+          "G545773f5ff2fd2": "B",
+          "G5471073a78f244": "A",
+          "G5598035ac8e257": "A",
+          "G55bf35bc2a8823": "A",
+          "G562ef6785c0e5c": "B",
+          "G57d87972b7c16b": "A",
+          "G5899b9906809ac": "B",
+          "G59eded545b7bb5": "A",
+          "G5a19799080109f": "A",
+          "G5a564c42d890d5": "A",
+          "G5b558d442af050": "A",
+          "G5baca618cec764": "B",
+          "G5c2a9b70095710": "B",
+          "G5d81a684b78bcb": "A",
+          "G5d85f50539b716": "A",
+          "G5df540f4ecbf4f": "B",
+          "G5e8b3a2338178c": "A",
+          "G60a0bfb9605519": "A",
+          "G610d0c7e9a5ea1": "A",
+          "G61207c5a624ac8": "B",
+          "G61d785ff7a5e59": "B",
+          "G62ca2cab1a5ac4": "B",
+          "G6362b7d34b2444": "A",
+          "G639d312b43d00a": "B",
+          "G64e1c5d5d02af0": "A",
+          "G65bee79fe33fd1": "A",
+          "G66c6b629e5f726": "A",
+          "G68c657522892d4": "A",
+          "G699488e4304d24": "A",
+          "G6a4faa3c04c6be": "A",
+          "G6a871156d36623": "B",
+          "G6ae3b20576a25b": "A",
+          "G6be945f5130d84": "B",
+          "G6d82397423b976": "B",
+          "G6dbc670ff6f30a": "A",
+          "G6e8f93770ed44d": "B",
+          "G6eeb791375f0fc": "B",
+          "G6f64ba0bfd8357": "B",
+          "G6f7319bdfca5be": "A",
+          "G6f76c76c4f7063": "A",
+          "G71789ac5fcadd4": "B",
+          "G719d2d4718dcae": "A",
+          "G726f2669b4ff0c": "A",
+          "G74c5b993ec8af6": "B",
+          "G759c20090b0aad": "B",
+          "G75d2b199d87043": "B",
+          "G76504feb1034d6": "B",
+          "G7773f068433369": "A",
+          "G77ed83d509a7f9": "B",
+          "G79f83ad9a13ba6": "A",
+          "G7c5f929ad5f448": "A",
+          "G7c9c7dd81f3542": "A",
+          "G7edec75e1d1204": "A",
+          "G7ef62a954462b1": "A",
+          "G7f4acd4c7cb0c6": "A",
+          "G81525870542d31": "B",
+          "G8386b965e1ca02": "A",
+          "G8404f550dc980e": "A",
+          "G84ce2ccf8b8006": "A",
+          "G880eec0b1633cd": "B",
+          "G887b769abbbe2d": "B",
+          "G8a108e1a8195ae": "B",
+          "G8a7c87fafcff32": "B",
+          "G8ad286aed90fc2": "B",
+          "G8b78cdd5e80090": "B",
+          "G8ce15aabbee145": "A",
+          "G8f5a2c260253f5": "A",
+          "G90aa70d2198c39": "B",
+          "G929c0c79af906e": "B",
+          "G94ae3ee797f753": "B",
+          "G9530fe5f9257d9": "B",
+          "G9632764574b9c0": "A",
+          "G96e139680c88e9": "B",
+          "G982bc0b5d0b7a6": "B",
+          "G99836939220b90": "B",
+          "G9a44f1082e8f06": "A",
+          "G9a5d114b265914": "B",
+          "Ga08cea208dfac2": "A",
+          "Ga0c217153320c6": "B",
+          "Ga12c31f34be6f7": "B",
+          "Ga29eced5853bbb": "B",
+          "Ga38b119505f2c9": "B",
+          "Ga41a3a5be36f92": "B",
+          "Ga59411403e0408": "B",
+          "Ga77e35a5d770ea": "A",
+          "Ga7e30fee3c1bf9": "B",
+          "Gaa157c6e554c2d": "A",
+          "Gaa933454e01e8d": "A",
+          "Gabab6c3d32ff67": "B",
+          "Gac8c5d3040a7f7": "A",
+          "Gacab2f35da695c": "A",
+          "Gad3a050ffecc1f": "A",
+          "Gade07f956cfcf1": "A",
+          "Gadf397b0c388d2": "A",
+          "Gae5fc25b4c79eb": "B",
+          "Gaf4e1883567551": "A",
+          "Gb0bf69dc6e2f7a": "B",
+          "Gb0ead2ea1e3a4d": "B",
+          "Gb102c3595680ff": "A",
+          "Gb1396ed4ff3be6": "A",
+          "Gb31470beed6bae": "B",
+          "Gb6aa5a9c9db938": "A",
+          "Gb70b5407e1e3d4": "A",
+          "Gb730e254c91316": "A",
+          "Gb900d7776738a1": "B",
+          "Gbaefab4b05121d": "A",
+          "Gbb12f85b983931": "B",
+          "Gbdfd4531c08917": "A",
+          "Gbe1522593196c4": "B",
+          "Gbf0be4e97eeb62": "A",
+          "Gc068f3f14db05a": "B",
+          "Gc179cb95768898": "B",
+          "Gc2c55472adff3f": "B",
+          "Gc34f8973b1d9df": "B",
+          "Gc35817c5604045": "A",
+          "Gc3f821a10ed287": "B",
+          "Gc436c6d347b7b5": "A",
+          "Gc6dfeb56390eb9": "A",
+          "Gc7aef96d899911": "B",
+          "Gc9ec15b963c83c": "A",
+          "Gcac033df568018": "A",
+          "Gcace9c976e41be": "B",
+          "Gcafd7663518471": "B",
+          "Gcbbee732ab2269": "B",
+          "Gcd61ce5e87fda5": "B",
+          "Gd097e515e22772": "B",
+          "Gd0cb8c3a2b5d31": "B",
+          "Gd164971475e8a8": "A",
+          "Gd1d288fbcf534a": "B",
+          "Gd2afdcbcf0493a": "B",
+          "Gd2c7a593e65a73": "A",
+          "Gd435da4541f39d": "B",
+          "Gd4bf8e2611ebe6": "A",
+          "Gd4f7c6cf5840d8": "A",
+          "Gd64a112a6be9db": "B",
+          "Gd775d4ee73da97": "B",
+          "Gd8e675dcf8bd08": "A",
+          "Gdd8938bb09f550": "B",
+          "Gdda454ba00c5e2": "B",
+          "Gde0a24871ce2a5": "A",
+          "Gdecec71aa5f594": "A",
+          "Gdf267db3062b26": "B",
+          "Ge10f37fa2d7c66": "A",
+          "Ge1cdf3483fc112": "B",
+          "Ge2a660df7363f2": "B",
+          "Ge6321effd088d6": "B",
+          "Ge7ff779f5a5b42": "A",
+          "Ge872ec9fb83f9e": "A",
+          "Ge8c1cfad8bd3a0": "A",
+          "Ge97e223f850760": "B",
+          "Geb9fd28ed1cc71": "B",
+          "Gebbc851a09434f": "A",
+          "Ged7ebc719f377a": "A",
+          "Ged8077e2c81713": "B",
+          "Gf1d83542493e52": "A",
+          "Gf2d8babbec1d99": "B",
+          "Gf2f59570d2f7bb": "B",
+          "Gf6f1a8ced74265": "A",
+          "Gf7a36f68c4f3eb": "A",
+          "Gf8824baa37d516": "B",
+          "Gf8d3d5e18f5711": "B",
+          "Gfa3d7b25d09997": "B",
+          "Gfc0c510570dc60": "A",
+          "Gfd8ed052a18ac5": "A",
+          "Gff1be278825a3a": "B"
+        },
+        "cobertura_reserva": 0.336364,
+        "controles": [
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.486486,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.594595,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.594595,
+          0.513514,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.540541
+        ],
+        "duplicados_excluidos": 156,
+        "estado": "executado_exploratorio",
+        "evidencias": [
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_fdc89d6fc7046211",
+            "grupos": [
+              "G475a9540f53172",
+              "Gfa3d7b25d09997"
+            ],
+            "linha": "eb45c6d9004f9642464f"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "G7edec75e1d1204",
+              "G639d312b43d00a"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_2526f9f90c423761",
+            "grupos": [
+              "G55bf35bc2a8823",
+              "Gdf267db3062b26"
+            ],
+            "linha": "97f597109217c6ffc76d"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_165d1cf19dd68927",
+            "grupos": [
+              "G4599c800bd8fe9",
+              "G4d8edf4113576d"
+            ],
+            "linha": "7207ec03f45980c40816"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_18118fdbaf9820bc",
+            "grupos": [
+              "Ge97e223f850760",
+              "Ge1cdf3483fc112"
+            ],
+            "linha": "83f00588456a2c069333"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_a1cca7a0e620a749",
+            "grupos": [
+              "G2a637cbec49418",
+              "G1a88fc0b7da95d",
+              "G4140555d71adc4"
+            ],
+            "linha": "281cc21513836d945863"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_575a354e64e00952",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G84ce2ccf8b8006"
+            ],
+            "linha": "f81d4284fb5a3dfd6ad0"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G8a7c87fafcff32",
+              "G719d2d4718dcae"
+            ],
+            "linha": "d7acbf251cc7d182fb93"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "Ge7ff779f5a5b42",
+              "Gf6f1a8ced74265"
+            ],
+            "linha": "f6cb51f30f460243233c"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_846555939c5449cd",
+            "grupos": [
+              "Gd64a112a6be9db",
+              "Ga41a3a5be36f92"
+            ],
+            "linha": "5e20e04a94f2000c3b76"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "Gcace9c976e41be",
+              "G44e67ea3f14ed1"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "B",
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "G880eec0b1633cd",
+              "G8a108e1a8195ae",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "17af72a260919192e177"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_e3fd72f7d500a304",
+            "grupos": [
+              "G887b769abbbe2d",
+              "G9632764574b9c0"
+            ],
+            "linha": "8704054d305a61c6b6ce"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G7773f068433369",
+              "G03e5e294ac1f8d"
+            ],
+            "linha": "71e05f420f32ac96c249"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Ga0c217153320c6",
+              "Ge97e223f850760"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G8a108e1a8195ae",
+              "Gadf397b0c388d2",
+              "G6dbc670ff6f30a"
+            ],
+            "linha": "afa42cca9dfed1ee5eac"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G527fddf1106a22",
+              "Gdda454ba00c5e2"
+            ],
+            "linha": "646485ec971a4deee49a"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "Ga0c217153320c6",
+              "G74c5b993ec8af6"
+            ],
+            "linha": "fd9af39c1f193b00b537"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_ad24eb081c340816",
+            "grupos": [
+              "G19a0d6dca7558f",
+              "G9632764574b9c0"
+            ],
+            "linha": "28c6553c5928655b9575"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_f9e11a47022e8a7a",
+            "grupos": [
+              "G68c657522892d4",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "02f4b852157bebbbe3f4"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_9596aec4ef304095",
+            "grupos": [
+              "G1f23f735c2c1ce",
+              "G545773f5ff2fd2",
+              "Ge97e223f850760"
+            ],
+            "linha": "c392647a872d74bf29fc"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G3b5b797acc2233",
+              "G306e668f4fd992",
+              "G2a637cbec49418"
+            ],
+            "linha": "1f35c6340a69d17c9cea"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7ea79e913c7c6c8f",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbf0be4e97eeb62"
+            ],
+            "linha": "9aeec2046e8ec249e53b"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_eacb5c881b6e93bb",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G6be945f5130d84"
+            ],
+            "linha": "5cc96da8884b809d0e71"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G335f3350e9524e",
+              "G4599c800bd8fe9",
+              "Gb70b5407e1e3d4",
+              "Gc35817c5604045"
+            ],
+            "linha": "9221a562799679f9c174"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_01a60cd0fb553754",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbe1522593196c4"
+            ],
+            "linha": "ae8fc5f5924e56e4e9d9"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Gd2afdcbcf0493a",
+              "G1f23f735c2c1ce"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_133c76b6911e545e",
+            "grupos": [
+              "G1ddf7a04c7b69b",
+              "G047ccb70f58eaf"
+            ],
+            "linha": "1834f9e2ea5344ebb816"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_ba2555abbec52025",
+            "grupos": [
+              "G320103a5d13e82",
+              "G5e8b3a2338178c"
+            ],
+            "linha": "eed0834bc139505d3452"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_16ef206239be4957",
+            "grupos": [
+              "G6eeb791375f0fc",
+              "G4abbd99749cdcf"
+            ],
+            "linha": "67d4bedf37fe335a91a1"
+          }
+        ],
+        "fonemas_confirmados": 0,
+        "media_controle": 0.524434,
+        "p_exploratorio": 1.0,
+        "pares_reserva_classificados": 37,
+        "pares_reserva_total": 110,
+        "pares_treino": 283,
+        "permutacoes": 99,
+        "reinicios": 4,
+        "reserva_fora_orcamento": 0,
+        "reserva_testada": 147,
+        "segmentos_reserva": 303,
+        "segmentos_treino": 1351,
+        "tipos_elegiveis": 247
+      },
+      "comparacao_frequencias": {
+        "aviso": "Distância de frequências ordenadas em amostras de igual tamanho. Não mede semelhança de glifos, gramática ou significado. As janelas podem se sobrepor; não são intervalos de confiança. Glifos candidatos, letras e caracteres Han não são unidades necessariamente equivalentes. Referências literárias pequenas e desbalanceadas; não classifica a escrita nem o idioma.",
+        "comparacoes": [
+          {
+            "distancia_max": 0.435546875,
+            "distancia_mediana": 0.37890625,
+            "distancia_min": 0.306640625,
+            "entropia_mediana": 6.750541640143615,
+            "escrita": "han",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/4094",
+            "idioma": "Chinês clássico",
+            "janelas_referencia": 8,
+            "sha256": "40f1733e7d7d8ee2174522118667934872a2b48917af1ea530a0935834788856",
+            "tipo": "morfossilábico",
+            "tipos_mediana": 196.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.084745925324363,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/2229",
+            "idioma": "Alemão",
+            "janelas_referencia": 8,
+            "sha256": "79f7be4160f5d4317f6e37895a1eef29e0c83f83aab6861ae9e07c07e56d0e82",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.159150613704937,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/800",
+            "idioma": "Francês",
+            "janelas_referencia": 8,
+            "sha256": "07a6a5cb39a5729a98e016fdf3372e341a9472bc69766e4b80e747a1b47632df",
+            "tipo": "alfabeto",
+            "tipos_mediana": 28.5
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.121020657910959,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/11",
+            "idioma": "Inglês",
+            "janelas_referencia": 8,
+            "sha256": "2b37b6fa21e0e20e93dcb1297b001adc95c68713fb21ee17e54fef552b7bfe0a",
+            "tipo": "alfabeto",
+            "tipos_mediana": 24.0
+          },
+          {
+            "distancia_max": 0.857421875,
+            "distancia_mediana": 0.8232421875,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 3.99939553492249,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/27236",
+            "idioma": "Português histórico",
+            "janelas_referencia": 8,
+            "sha256": "7bc7625e5ad2e1b44be88e7df0a3fda34b638691cb9d1fc94d517bbaabb05fc3",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          }
+        ],
+        "entropia_alvo_mediana": 8.327124588369287,
+        "estado": "executado_exploratorio",
+        "idioma_identificado": null,
+        "janelas_alvo": 8,
+        "sistema_identificado": null,
+        "tamanho_janela": 512,
+        "tipos_alvo_mediana": 356.0,
+        "unidades": 2291
+      }
+    },
+    "descritores_recuperados": {
+      "classes_distribucionais": {
+        "alternancia_reserva": 0.486486,
+        "alternancia_treino": 0.862191,
+        "classes": {
+          "G016b56a80e233a": "A",
+          "G03e5e294ac1f8d": "A",
+          "G042d2033540463": "B",
+          "G047ccb70f58eaf": "A",
+          "G04e20052538d3d": "A",
+          "G0510c2a59a3f75": "B",
+          "G069e6209a9ff2b": "A",
+          "G06f78c09928d8d": "B",
+          "G074143756a2ccd": "B",
+          "G07525f0b2bada5": "A",
+          "G07a95018c0ae60": "B",
+          "G07f261c683235a": "B",
+          "G0be25a68bfd1a7": "A",
+          "G0bf9f84950adcc": "A",
+          "G0c9ee373713796": "B",
+          "G108b13037347be": "B",
+          "G12f863ae12e94a": "A",
+          "G1322fbcfdf6f29": "B",
+          "G14059ba1b4c6d6": "B",
+          "G1433f38a9a298a": "B",
+          "G160369b255faee": "A",
+          "G16f86f5f1d6e76": "B",
+          "G1775e6190d4712": "B",
+          "G1907adadef45e0": "B",
+          "G193e82e6f238c5": "B",
+          "G19666ebd5fae29": "A",
+          "G19a0d6dca7558f": "A",
+          "G1a88fc0b7da95d": "A",
+          "G1abfda493bc916": "B",
+          "G1b4c1de5ba4f03": "B",
+          "G1bbc58f5472ae9": "B",
+          "G1bd5ff5d438304": "B",
+          "G1ddf7a04c7b69b": "B",
+          "G1ec8a5cc32f502": "B",
+          "G1f23f735c2c1ce": "A",
+          "G201f994fb0fa4f": "B",
+          "G23f367ff181afc": "A",
+          "G24495b5d1ce3a5": "A",
+          "G24f97f60fc8e67": "A",
+          "G25ec30a3cf3151": "B",
+          "G285d0baa7e9f76": "A",
+          "G2a637cbec49418": "A",
+          "G2cc3b45aa3f278": "A",
+          "G306e668f4fd992": "A",
+          "G320103a5d13e82": "B",
+          "G321ed626ca6aac": "A",
+          "G335f3350e9524e": "A",
+          "G3527bd046505a3": "B",
+          "G35cb43db18490f": "B",
+          "G36fc600ea7d0d5": "A",
+          "G370986530aa9ff": "A",
+          "G37c639efcc67b5": "A",
+          "G3b5b797acc2233": "B",
+          "G3bc5a835b0d7e8": "A",
+          "G3cb5fae137f292": "B",
+          "G3de2b0b2763f9e": "B",
+          "G40cda23f5d2e23": "B",
+          "G413250a6d533f3": "A",
+          "G4140555d71adc4": "A",
+          "G42e5e0f6bdb992": "B",
+          "G43260c294cd20c": "A",
+          "G43cf4a521603fd": "A",
+          "G44e67ea3f14ed1": "A",
+          "G4599c800bd8fe9": "A",
+          "G459c49531829a5": "B",
+          "G474c21b4b81e02": "A",
+          "G475a9540f53172": "A",
+          "G4778de2b27bb0e": "A",
+          "G48c6ed7a9ddeae": "B",
+          "G49aeade41f7389": "B",
+          "G4abbd99749cdcf": "A",
+          "G4ae0ae3bab1cca": "B",
+          "G4b1f0c8b23075b": "A",
+          "G4ce599808e3d6d": "B",
+          "G4d09b619438df7": "B",
+          "G4d8edf4113576d": "B",
+          "G4e9bc6e9a5fb1b": "A",
+          "G50f4706723087e": "A",
+          "G514292b85c88d3": "B",
+          "G527fddf1106a22": "A",
+          "G5384f21e72cf8a": "A",
+          "G53c566042dd05d": "A",
+          "G545773f5ff2fd2": "B",
+          "G5471073a78f244": "A",
+          "G5598035ac8e257": "A",
+          "G55bf35bc2a8823": "A",
+          "G562ef6785c0e5c": "B",
+          "G57d87972b7c16b": "A",
+          "G5899b9906809ac": "B",
+          "G59eded545b7bb5": "A",
+          "G5a19799080109f": "A",
+          "G5a564c42d890d5": "A",
+          "G5b558d442af050": "A",
+          "G5baca618cec764": "B",
+          "G5c2a9b70095710": "B",
+          "G5d81a684b78bcb": "A",
+          "G5d85f50539b716": "A",
+          "G5df540f4ecbf4f": "B",
+          "G5e8b3a2338178c": "A",
+          "G60a0bfb9605519": "A",
+          "G610d0c7e9a5ea1": "A",
+          "G61207c5a624ac8": "B",
+          "G61d785ff7a5e59": "B",
+          "G62ca2cab1a5ac4": "B",
+          "G6362b7d34b2444": "A",
+          "G639d312b43d00a": "B",
+          "G64e1c5d5d02af0": "A",
+          "G65bee79fe33fd1": "A",
+          "G66c6b629e5f726": "A",
+          "G68c657522892d4": "A",
+          "G699488e4304d24": "A",
+          "G6a4faa3c04c6be": "A",
+          "G6a871156d36623": "B",
+          "G6ae3b20576a25b": "A",
+          "G6be945f5130d84": "B",
+          "G6d82397423b976": "B",
+          "G6dbc670ff6f30a": "A",
+          "G6e8f93770ed44d": "B",
+          "G6eeb791375f0fc": "B",
+          "G6f64ba0bfd8357": "B",
+          "G6f7319bdfca5be": "A",
+          "G6f76c76c4f7063": "A",
+          "G71789ac5fcadd4": "B",
+          "G719d2d4718dcae": "A",
+          "G726f2669b4ff0c": "A",
+          "G74c5b993ec8af6": "B",
+          "G759c20090b0aad": "B",
+          "G75d2b199d87043": "B",
+          "G76504feb1034d6": "B",
+          "G7773f068433369": "A",
+          "G77ed83d509a7f9": "B",
+          "G79f83ad9a13ba6": "A",
+          "G7c5f929ad5f448": "A",
+          "G7c9c7dd81f3542": "A",
+          "G7edec75e1d1204": "A",
+          "G7ef62a954462b1": "A",
+          "G7f4acd4c7cb0c6": "A",
+          "G81525870542d31": "B",
+          "G8386b965e1ca02": "A",
+          "G8404f550dc980e": "A",
+          "G84ce2ccf8b8006": "A",
+          "G880eec0b1633cd": "B",
+          "G887b769abbbe2d": "B",
+          "G8a108e1a8195ae": "B",
+          "G8a7c87fafcff32": "B",
+          "G8ad286aed90fc2": "B",
+          "G8b78cdd5e80090": "B",
+          "G8ce15aabbee145": "A",
+          "G8f5a2c260253f5": "A",
+          "G90aa70d2198c39": "B",
+          "G929c0c79af906e": "B",
+          "G94ae3ee797f753": "B",
+          "G9530fe5f9257d9": "B",
+          "G9632764574b9c0": "A",
+          "G96e139680c88e9": "B",
+          "G982bc0b5d0b7a6": "B",
+          "G99836939220b90": "B",
+          "G9a44f1082e8f06": "A",
+          "G9a5d114b265914": "B",
+          "Ga08cea208dfac2": "A",
+          "Ga0c217153320c6": "B",
+          "Ga12c31f34be6f7": "B",
+          "Ga29eced5853bbb": "B",
+          "Ga38b119505f2c9": "B",
+          "Ga41a3a5be36f92": "B",
+          "Ga59411403e0408": "B",
+          "Ga77e35a5d770ea": "A",
+          "Ga7e30fee3c1bf9": "B",
+          "Gaa157c6e554c2d": "A",
+          "Gaa933454e01e8d": "A",
+          "Gabab6c3d32ff67": "B",
+          "Gac8c5d3040a7f7": "A",
+          "Gacab2f35da695c": "A",
+          "Gad3a050ffecc1f": "A",
+          "Gade07f956cfcf1": "A",
+          "Gadf397b0c388d2": "A",
+          "Gae5fc25b4c79eb": "B",
+          "Gaf4e1883567551": "A",
+          "Gb0bf69dc6e2f7a": "B",
+          "Gb0ead2ea1e3a4d": "B",
+          "Gb102c3595680ff": "A",
+          "Gb1396ed4ff3be6": "A",
+          "Gb31470beed6bae": "B",
+          "Gb6aa5a9c9db938": "A",
+          "Gb70b5407e1e3d4": "A",
+          "Gb730e254c91316": "A",
+          "Gb900d7776738a1": "B",
+          "Gbaefab4b05121d": "A",
+          "Gbb12f85b983931": "B",
+          "Gbdfd4531c08917": "A",
+          "Gbe1522593196c4": "B",
+          "Gbf0be4e97eeb62": "A",
+          "Gc068f3f14db05a": "B",
+          "Gc179cb95768898": "B",
+          "Gc2c55472adff3f": "B",
+          "Gc34f8973b1d9df": "B",
+          "Gc35817c5604045": "A",
+          "Gc3f821a10ed287": "B",
+          "Gc436c6d347b7b5": "A",
+          "Gc6dfeb56390eb9": "A",
+          "Gc7aef96d899911": "B",
+          "Gc9ec15b963c83c": "A",
+          "Gcac033df568018": "A",
+          "Gcace9c976e41be": "B",
+          "Gcafd7663518471": "B",
+          "Gcbbee732ab2269": "B",
+          "Gcd61ce5e87fda5": "B",
+          "Gd097e515e22772": "B",
+          "Gd0cb8c3a2b5d31": "B",
+          "Gd164971475e8a8": "A",
+          "Gd1d288fbcf534a": "B",
+          "Gd2afdcbcf0493a": "B",
+          "Gd2c7a593e65a73": "A",
+          "Gd435da4541f39d": "B",
+          "Gd4bf8e2611ebe6": "A",
+          "Gd4f7c6cf5840d8": "A",
+          "Gd64a112a6be9db": "B",
+          "Gd775d4ee73da97": "B",
+          "Gd8e675dcf8bd08": "A",
+          "Gdd8938bb09f550": "B",
+          "Gdda454ba00c5e2": "B",
+          "Gde0a24871ce2a5": "A",
+          "Gdecec71aa5f594": "A",
+          "Gdf267db3062b26": "B",
+          "Ge10f37fa2d7c66": "A",
+          "Ge1cdf3483fc112": "B",
+          "Ge2a660df7363f2": "B",
+          "Ge6321effd088d6": "B",
+          "Ge7ff779f5a5b42": "A",
+          "Ge872ec9fb83f9e": "A",
+          "Ge8c1cfad8bd3a0": "A",
+          "Ge97e223f850760": "B",
+          "Geb9fd28ed1cc71": "B",
+          "Gebbc851a09434f": "A",
+          "Ged7ebc719f377a": "A",
+          "Ged8077e2c81713": "B",
+          "Gf1d83542493e52": "A",
+          "Gf2d8babbec1d99": "B",
+          "Gf2f59570d2f7bb": "B",
+          "Gf6f1a8ced74265": "A",
+          "Gf7a36f68c4f3eb": "A",
+          "Gf8824baa37d516": "B",
+          "Gf8d3d5e18f5711": "B",
+          "Gfa3d7b25d09997": "B",
+          "Gfc0c510570dc60": "A",
+          "Gfd8ed052a18ac5": "A",
+          "Gff1be278825a3a": "B"
+        },
+        "cobertura_reserva": 0.336364,
+        "controles": [
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.486486,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.594595,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.594595,
+          0.513514,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.540541
+        ],
+        "duplicados_excluidos": 156,
+        "estado": "executado_exploratorio",
+        "evidencias": [
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_fdc89d6fc7046211",
+            "grupos": [
+              "G475a9540f53172",
+              "Gfa3d7b25d09997"
+            ],
+            "linha": "eb45c6d9004f9642464f"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "G7edec75e1d1204",
+              "G639d312b43d00a"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_2526f9f90c423761",
+            "grupos": [
+              "G55bf35bc2a8823",
+              "Gdf267db3062b26"
+            ],
+            "linha": "97f597109217c6ffc76d"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_165d1cf19dd68927",
+            "grupos": [
+              "G4599c800bd8fe9",
+              "G4d8edf4113576d"
+            ],
+            "linha": "7207ec03f45980c40816"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_18118fdbaf9820bc",
+            "grupos": [
+              "Ge97e223f850760",
+              "Ge1cdf3483fc112"
+            ],
+            "linha": "83f00588456a2c069333"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_a1cca7a0e620a749",
+            "grupos": [
+              "G2a637cbec49418",
+              "G1a88fc0b7da95d",
+              "G4140555d71adc4"
+            ],
+            "linha": "281cc21513836d945863"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_575a354e64e00952",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G84ce2ccf8b8006"
+            ],
+            "linha": "f81d4284fb5a3dfd6ad0"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G8a7c87fafcff32",
+              "G719d2d4718dcae"
+            ],
+            "linha": "d7acbf251cc7d182fb93"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "Ge7ff779f5a5b42",
+              "Gf6f1a8ced74265"
+            ],
+            "linha": "f6cb51f30f460243233c"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_846555939c5449cd",
+            "grupos": [
+              "Gd64a112a6be9db",
+              "Ga41a3a5be36f92"
+            ],
+            "linha": "5e20e04a94f2000c3b76"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "Gcace9c976e41be",
+              "G44e67ea3f14ed1"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "B",
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "G880eec0b1633cd",
+              "G8a108e1a8195ae",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "17af72a260919192e177"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_e3fd72f7d500a304",
+            "grupos": [
+              "G887b769abbbe2d",
+              "G9632764574b9c0"
+            ],
+            "linha": "8704054d305a61c6b6ce"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G7773f068433369",
+              "G03e5e294ac1f8d"
+            ],
+            "linha": "71e05f420f32ac96c249"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Ga0c217153320c6",
+              "Ge97e223f850760"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G8a108e1a8195ae",
+              "Gadf397b0c388d2",
+              "G6dbc670ff6f30a"
+            ],
+            "linha": "afa42cca9dfed1ee5eac"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G527fddf1106a22",
+              "Gdda454ba00c5e2"
+            ],
+            "linha": "646485ec971a4deee49a"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "Ga0c217153320c6",
+              "G74c5b993ec8af6"
+            ],
+            "linha": "fd9af39c1f193b00b537"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_ad24eb081c340816",
+            "grupos": [
+              "G19a0d6dca7558f",
+              "G9632764574b9c0"
+            ],
+            "linha": "28c6553c5928655b9575"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_f9e11a47022e8a7a",
+            "grupos": [
+              "G68c657522892d4",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "02f4b852157bebbbe3f4"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_9596aec4ef304095",
+            "grupos": [
+              "G1f23f735c2c1ce",
+              "G545773f5ff2fd2",
+              "Ge97e223f850760"
+            ],
+            "linha": "c392647a872d74bf29fc"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G3b5b797acc2233",
+              "G306e668f4fd992",
+              "G2a637cbec49418"
+            ],
+            "linha": "1f35c6340a69d17c9cea"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7ea79e913c7c6c8f",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbf0be4e97eeb62"
+            ],
+            "linha": "9aeec2046e8ec249e53b"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_eacb5c881b6e93bb",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G6be945f5130d84"
+            ],
+            "linha": "5cc96da8884b809d0e71"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G335f3350e9524e",
+              "G4599c800bd8fe9",
+              "Gb70b5407e1e3d4",
+              "Gc35817c5604045"
+            ],
+            "linha": "9221a562799679f9c174"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_01a60cd0fb553754",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbe1522593196c4"
+            ],
+            "linha": "ae8fc5f5924e56e4e9d9"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Gd2afdcbcf0493a",
+              "G1f23f735c2c1ce"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_133c76b6911e545e",
+            "grupos": [
+              "G1ddf7a04c7b69b",
+              "G047ccb70f58eaf"
+            ],
+            "linha": "1834f9e2ea5344ebb816"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_ba2555abbec52025",
+            "grupos": [
+              "G320103a5d13e82",
+              "G5e8b3a2338178c"
+            ],
+            "linha": "eed0834bc139505d3452"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_16ef206239be4957",
+            "grupos": [
+              "G6eeb791375f0fc",
+              "G4abbd99749cdcf"
+            ],
+            "linha": "67d4bedf37fe335a91a1"
+          }
+        ],
+        "fonemas_confirmados": 0,
+        "media_controle": 0.524434,
+        "p_exploratorio": 1.0,
+        "pares_reserva_classificados": 37,
+        "pares_reserva_total": 110,
+        "pares_treino": 283,
+        "permutacoes": 99,
+        "reinicios": 4,
+        "reserva_fora_orcamento": 0,
+        "reserva_testada": 147,
+        "segmentos_reserva": 303,
+        "segmentos_treino": 1351,
+        "tipos_elegiveis": 247
+      },
+      "comparacao_frequencias": {
+        "aviso": "Distância de frequências ordenadas em amostras de igual tamanho. Não mede semelhança de glifos, gramática ou significado. As janelas podem se sobrepor; não são intervalos de confiança. Glifos candidatos, letras e caracteres Han não são unidades necessariamente equivalentes. Referências literárias pequenas e desbalanceadas; não classifica a escrita nem o idioma.",
+        "comparacoes": [
+          {
+            "distancia_max": 0.435546875,
+            "distancia_mediana": 0.37890625,
+            "distancia_min": 0.306640625,
+            "entropia_mediana": 6.750541640143615,
+            "escrita": "han",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/4094",
+            "idioma": "Chinês clássico",
+            "janelas_referencia": 8,
+            "sha256": "40f1733e7d7d8ee2174522118667934872a2b48917af1ea530a0935834788856",
+            "tipo": "morfossilábico",
+            "tipos_mediana": 196.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.084745925324363,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/2229",
+            "idioma": "Alemão",
+            "janelas_referencia": 8,
+            "sha256": "79f7be4160f5d4317f6e37895a1eef29e0c83f83aab6861ae9e07c07e56d0e82",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.159150613704937,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/800",
+            "idioma": "Francês",
+            "janelas_referencia": 8,
+            "sha256": "07a6a5cb39a5729a98e016fdf3372e341a9472bc69766e4b80e747a1b47632df",
+            "tipo": "alfabeto",
+            "tipos_mediana": 28.5
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.121020657910959,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/11",
+            "idioma": "Inglês",
+            "janelas_referencia": 8,
+            "sha256": "2b37b6fa21e0e20e93dcb1297b001adc95c68713fb21ee17e54fef552b7bfe0a",
+            "tipo": "alfabeto",
+            "tipos_mediana": 24.0
+          },
+          {
+            "distancia_max": 0.857421875,
+            "distancia_mediana": 0.8232421875,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 3.99939553492249,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/27236",
+            "idioma": "Português histórico",
+            "janelas_referencia": 8,
+            "sha256": "7bc7625e5ad2e1b44be88e7df0a3fda34b638691cb9d1fc94d517bbaabb05fc3",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          }
+        ],
+        "entropia_alvo_mediana": 8.327124588369287,
+        "estado": "executado_exploratorio",
+        "idioma_identificado": null,
+        "janelas_alvo": 8,
+        "sistema_identificado": null,
+        "tamanho_janela": 512,
+        "tipos_alvo_mediana": 356.0,
+        "unidades": 2291
+      }
+    },
+    "familias_experimentais": {
+      "classes_distribucionais": {
+        "alternancia_reserva": 0.486486,
+        "alternancia_treino": 0.862191,
+        "classes": {
+          "G016b56a80e233a": "A",
+          "G03e5e294ac1f8d": "A",
+          "G042d2033540463": "B",
+          "G047ccb70f58eaf": "A",
+          "G04e20052538d3d": "A",
+          "G0510c2a59a3f75": "B",
+          "G069e6209a9ff2b": "A",
+          "G06f78c09928d8d": "B",
+          "G074143756a2ccd": "B",
+          "G07525f0b2bada5": "A",
+          "G07a95018c0ae60": "B",
+          "G07f261c683235a": "B",
+          "G0be25a68bfd1a7": "A",
+          "G0bf9f84950adcc": "A",
+          "G0c9ee373713796": "B",
+          "G108b13037347be": "B",
+          "G12f863ae12e94a": "A",
+          "G1322fbcfdf6f29": "B",
+          "G14059ba1b4c6d6": "B",
+          "G1433f38a9a298a": "B",
+          "G160369b255faee": "A",
+          "G16f86f5f1d6e76": "B",
+          "G1775e6190d4712": "B",
+          "G1907adadef45e0": "B",
+          "G193e82e6f238c5": "B",
+          "G19666ebd5fae29": "A",
+          "G19a0d6dca7558f": "A",
+          "G1a88fc0b7da95d": "A",
+          "G1abfda493bc916": "B",
+          "G1b4c1de5ba4f03": "B",
+          "G1bbc58f5472ae9": "B",
+          "G1bd5ff5d438304": "B",
+          "G1ddf7a04c7b69b": "B",
+          "G1ec8a5cc32f502": "B",
+          "G1f23f735c2c1ce": "A",
+          "G201f994fb0fa4f": "B",
+          "G23f367ff181afc": "A",
+          "G24495b5d1ce3a5": "A",
+          "G24f97f60fc8e67": "A",
+          "G25ec30a3cf3151": "B",
+          "G285d0baa7e9f76": "A",
+          "G2a637cbec49418": "A",
+          "G2cc3b45aa3f278": "A",
+          "G306e668f4fd992": "A",
+          "G320103a5d13e82": "B",
+          "G321ed626ca6aac": "A",
+          "G335f3350e9524e": "A",
+          "G3527bd046505a3": "B",
+          "G35cb43db18490f": "B",
+          "G36fc600ea7d0d5": "A",
+          "G370986530aa9ff": "A",
+          "G37c639efcc67b5": "A",
+          "G3b5b797acc2233": "B",
+          "G3bc5a835b0d7e8": "A",
+          "G3cb5fae137f292": "B",
+          "G3de2b0b2763f9e": "B",
+          "G40cda23f5d2e23": "B",
+          "G413250a6d533f3": "A",
+          "G4140555d71adc4": "A",
+          "G42e5e0f6bdb992": "B",
+          "G43260c294cd20c": "A",
+          "G43cf4a521603fd": "A",
+          "G44e67ea3f14ed1": "A",
+          "G4599c800bd8fe9": "A",
+          "G459c49531829a5": "B",
+          "G474c21b4b81e02": "A",
+          "G475a9540f53172": "A",
+          "G4778de2b27bb0e": "A",
+          "G48c6ed7a9ddeae": "B",
+          "G49aeade41f7389": "B",
+          "G4abbd99749cdcf": "A",
+          "G4ae0ae3bab1cca": "B",
+          "G4b1f0c8b23075b": "A",
+          "G4ce599808e3d6d": "B",
+          "G4d09b619438df7": "B",
+          "G4d8edf4113576d": "B",
+          "G4e9bc6e9a5fb1b": "A",
+          "G50f4706723087e": "A",
+          "G514292b85c88d3": "B",
+          "G527fddf1106a22": "A",
+          "G5384f21e72cf8a": "A",
+          "G53c566042dd05d": "A",
+          "G545773f5ff2fd2": "B",
+          "G5471073a78f244": "A",
+          "G5598035ac8e257": "A",
+          "G55bf35bc2a8823": "A",
+          "G562ef6785c0e5c": "B",
+          "G57d87972b7c16b": "A",
+          "G5899b9906809ac": "B",
+          "G59eded545b7bb5": "A",
+          "G5a19799080109f": "A",
+          "G5a564c42d890d5": "A",
+          "G5b558d442af050": "A",
+          "G5baca618cec764": "B",
+          "G5c2a9b70095710": "B",
+          "G5d81a684b78bcb": "A",
+          "G5d85f50539b716": "A",
+          "G5df540f4ecbf4f": "B",
+          "G5e8b3a2338178c": "A",
+          "G60a0bfb9605519": "A",
+          "G610d0c7e9a5ea1": "A",
+          "G61207c5a624ac8": "B",
+          "G61d785ff7a5e59": "B",
+          "G62ca2cab1a5ac4": "B",
+          "G6362b7d34b2444": "A",
+          "G639d312b43d00a": "B",
+          "G64e1c5d5d02af0": "A",
+          "G65bee79fe33fd1": "A",
+          "G66c6b629e5f726": "A",
+          "G68c657522892d4": "A",
+          "G699488e4304d24": "A",
+          "G6a4faa3c04c6be": "A",
+          "G6a871156d36623": "B",
+          "G6ae3b20576a25b": "A",
+          "G6be945f5130d84": "B",
+          "G6d82397423b976": "B",
+          "G6dbc670ff6f30a": "A",
+          "G6e8f93770ed44d": "B",
+          "G6eeb791375f0fc": "B",
+          "G6f64ba0bfd8357": "B",
+          "G6f7319bdfca5be": "A",
+          "G6f76c76c4f7063": "A",
+          "G71789ac5fcadd4": "B",
+          "G719d2d4718dcae": "A",
+          "G726f2669b4ff0c": "A",
+          "G74c5b993ec8af6": "B",
+          "G759c20090b0aad": "B",
+          "G75d2b199d87043": "B",
+          "G76504feb1034d6": "B",
+          "G7773f068433369": "A",
+          "G77ed83d509a7f9": "B",
+          "G79f83ad9a13ba6": "A",
+          "G7c5f929ad5f448": "A",
+          "G7c9c7dd81f3542": "A",
+          "G7edec75e1d1204": "A",
+          "G7ef62a954462b1": "A",
+          "G7f4acd4c7cb0c6": "A",
+          "G81525870542d31": "B",
+          "G8386b965e1ca02": "A",
+          "G8404f550dc980e": "A",
+          "G84ce2ccf8b8006": "A",
+          "G880eec0b1633cd": "B",
+          "G887b769abbbe2d": "B",
+          "G8a108e1a8195ae": "B",
+          "G8a7c87fafcff32": "B",
+          "G8ad286aed90fc2": "B",
+          "G8b78cdd5e80090": "B",
+          "G8ce15aabbee145": "A",
+          "G8f5a2c260253f5": "A",
+          "G90aa70d2198c39": "B",
+          "G929c0c79af906e": "B",
+          "G94ae3ee797f753": "B",
+          "G9530fe5f9257d9": "B",
+          "G9632764574b9c0": "A",
+          "G96e139680c88e9": "B",
+          "G982bc0b5d0b7a6": "B",
+          "G99836939220b90": "B",
+          "G9a44f1082e8f06": "A",
+          "G9a5d114b265914": "B",
+          "Ga08cea208dfac2": "A",
+          "Ga0c217153320c6": "B",
+          "Ga12c31f34be6f7": "B",
+          "Ga29eced5853bbb": "B",
+          "Ga38b119505f2c9": "B",
+          "Ga41a3a5be36f92": "B",
+          "Ga59411403e0408": "B",
+          "Ga77e35a5d770ea": "A",
+          "Ga7e30fee3c1bf9": "B",
+          "Gaa157c6e554c2d": "A",
+          "Gaa933454e01e8d": "A",
+          "Gabab6c3d32ff67": "B",
+          "Gac8c5d3040a7f7": "A",
+          "Gacab2f35da695c": "A",
+          "Gad3a050ffecc1f": "A",
+          "Gade07f956cfcf1": "A",
+          "Gadf397b0c388d2": "A",
+          "Gae5fc25b4c79eb": "B",
+          "Gaf4e1883567551": "A",
+          "Gb0bf69dc6e2f7a": "B",
+          "Gb0ead2ea1e3a4d": "B",
+          "Gb102c3595680ff": "A",
+          "Gb1396ed4ff3be6": "A",
+          "Gb31470beed6bae": "B",
+          "Gb6aa5a9c9db938": "A",
+          "Gb70b5407e1e3d4": "A",
+          "Gb730e254c91316": "A",
+          "Gb900d7776738a1": "B",
+          "Gbaefab4b05121d": "A",
+          "Gbb12f85b983931": "B",
+          "Gbdfd4531c08917": "A",
+          "Gbe1522593196c4": "B",
+          "Gbf0be4e97eeb62": "A",
+          "Gc068f3f14db05a": "B",
+          "Gc179cb95768898": "B",
+          "Gc2c55472adff3f": "B",
+          "Gc34f8973b1d9df": "B",
+          "Gc35817c5604045": "A",
+          "Gc3f821a10ed287": "B",
+          "Gc436c6d347b7b5": "A",
+          "Gc6dfeb56390eb9": "A",
+          "Gc7aef96d899911": "B",
+          "Gc9ec15b963c83c": "A",
+          "Gcac033df568018": "A",
+          "Gcace9c976e41be": "B",
+          "Gcafd7663518471": "B",
+          "Gcbbee732ab2269": "B",
+          "Gcd61ce5e87fda5": "B",
+          "Gd097e515e22772": "B",
+          "Gd0cb8c3a2b5d31": "B",
+          "Gd164971475e8a8": "A",
+          "Gd1d288fbcf534a": "B",
+          "Gd2afdcbcf0493a": "B",
+          "Gd2c7a593e65a73": "A",
+          "Gd435da4541f39d": "B",
+          "Gd4bf8e2611ebe6": "A",
+          "Gd4f7c6cf5840d8": "A",
+          "Gd64a112a6be9db": "B",
+          "Gd775d4ee73da97": "B",
+          "Gd8e675dcf8bd08": "A",
+          "Gdd8938bb09f550": "B",
+          "Gdda454ba00c5e2": "B",
+          "Gde0a24871ce2a5": "A",
+          "Gdecec71aa5f594": "A",
+          "Gdf267db3062b26": "B",
+          "Ge10f37fa2d7c66": "A",
+          "Ge1cdf3483fc112": "B",
+          "Ge2a660df7363f2": "B",
+          "Ge6321effd088d6": "B",
+          "Ge7ff779f5a5b42": "A",
+          "Ge872ec9fb83f9e": "A",
+          "Ge8c1cfad8bd3a0": "A",
+          "Ge97e223f850760": "B",
+          "Geb9fd28ed1cc71": "B",
+          "Gebbc851a09434f": "A",
+          "Ged7ebc719f377a": "A",
+          "Ged8077e2c81713": "B",
+          "Gf1d83542493e52": "A",
+          "Gf2d8babbec1d99": "B",
+          "Gf2f59570d2f7bb": "B",
+          "Gf6f1a8ced74265": "A",
+          "Gf7a36f68c4f3eb": "A",
+          "Gf8824baa37d516": "B",
+          "Gf8d3d5e18f5711": "B",
+          "Gfa3d7b25d09997": "B",
+          "Gfc0c510570dc60": "A",
+          "Gfd8ed052a18ac5": "A",
+          "Gff1be278825a3a": "B"
+        },
+        "cobertura_reserva": 0.336364,
+        "controles": [
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.540541,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.486486,
+          0.540541,
+          0.540541,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.540541,
+          0.567568,
+          0.486486,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.594595,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.567568,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.486486,
+          0.540541,
+          0.513514,
+          0.486486,
+          0.513514,
+          0.540541,
+          0.513514,
+          0.513514,
+          0.594595,
+          0.513514,
+          0.567568,
+          0.594595,
+          0.513514,
+          0.540541
+        ],
+        "duplicados_excluidos": 156,
+        "estado": "executado_exploratorio",
+        "evidencias": [
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_fdc89d6fc7046211",
+            "grupos": [
+              "G475a9540f53172",
+              "Gfa3d7b25d09997"
+            ],
+            "linha": "eb45c6d9004f9642464f"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "G7edec75e1d1204",
+              "G639d312b43d00a"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_2526f9f90c423761",
+            "grupos": [
+              "G55bf35bc2a8823",
+              "Gdf267db3062b26"
+            ],
+            "linha": "97f597109217c6ffc76d"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_165d1cf19dd68927",
+            "grupos": [
+              "G4599c800bd8fe9",
+              "G4d8edf4113576d"
+            ],
+            "linha": "7207ec03f45980c40816"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_18118fdbaf9820bc",
+            "grupos": [
+              "Ge97e223f850760",
+              "Ge1cdf3483fc112"
+            ],
+            "linha": "83f00588456a2c069333"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_a1cca7a0e620a749",
+            "grupos": [
+              "G2a637cbec49418",
+              "G1a88fc0b7da95d",
+              "G4140555d71adc4"
+            ],
+            "linha": "281cc21513836d945863"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_575a354e64e00952",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G84ce2ccf8b8006"
+            ],
+            "linha": "f81d4284fb5a3dfd6ad0"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G8a7c87fafcff32",
+              "G719d2d4718dcae"
+            ],
+            "linha": "d7acbf251cc7d182fb93"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "Ge7ff779f5a5b42",
+              "Gf6f1a8ced74265"
+            ],
+            "linha": "f6cb51f30f460243233c"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_846555939c5449cd",
+            "grupos": [
+              "Gd64a112a6be9db",
+              "Ga41a3a5be36f92"
+            ],
+            "linha": "5e20e04a94f2000c3b76"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_af1e15f86e086d5e",
+            "grupos": [
+              "Gcace9c976e41be",
+              "G44e67ea3f14ed1"
+            ],
+            "linha": "29dc53e5d4f084aa31d4"
+          },
+          {
+            "classes": [
+              "B",
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_be606d87f4f25423",
+            "grupos": [
+              "G880eec0b1633cd",
+              "G8a108e1a8195ae",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "17af72a260919192e177"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_e3fd72f7d500a304",
+            "grupos": [
+              "G887b769abbbe2d",
+              "G9632764574b9c0"
+            ],
+            "linha": "8704054d305a61c6b6ce"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G7773f068433369",
+              "G03e5e294ac1f8d"
+            ],
+            "linha": "71e05f420f32ac96c249"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Ga0c217153320c6",
+              "Ge97e223f850760"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_8a9d2748dc6d4784",
+            "grupos": [
+              "G8a108e1a8195ae",
+              "Gadf397b0c388d2",
+              "G6dbc670ff6f30a"
+            ],
+            "linha": "afa42cca9dfed1ee5eac"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G527fddf1106a22",
+              "Gdda454ba00c5e2"
+            ],
+            "linha": "646485ec971a4deee49a"
+          },
+          {
+            "classes": [
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "Ga0c217153320c6",
+              "G74c5b993ec8af6"
+            ],
+            "linha": "fd9af39c1f193b00b537"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_ad24eb081c340816",
+            "grupos": [
+              "G19a0d6dca7558f",
+              "G9632764574b9c0"
+            ],
+            "linha": "28c6553c5928655b9575"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_f9e11a47022e8a7a",
+            "grupos": [
+              "G68c657522892d4",
+              "Gaa933454e01e8d"
+            ],
+            "linha": "02f4b852157bebbbe3f4"
+          },
+          {
+            "classes": [
+              "A",
+              "B",
+              "B"
+            ],
+            "face_candidata": "CAND_9596aec4ef304095",
+            "grupos": [
+              "G1f23f735c2c1ce",
+              "G545773f5ff2fd2",
+              "Ge97e223f850760"
+            ],
+            "linha": "c392647a872d74bf29fc"
+          },
+          {
+            "classes": [
+              "B",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_b15fcebb619b96aa",
+            "grupos": [
+              "G3b5b797acc2233",
+              "G306e668f4fd992",
+              "G2a637cbec49418"
+            ],
+            "linha": "1f35c6340a69d17c9cea"
+          },
+          {
+            "classes": [
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7ea79e913c7c6c8f",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbf0be4e97eeb62"
+            ],
+            "linha": "9aeec2046e8ec249e53b"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_eacb5c881b6e93bb",
+            "grupos": [
+              "G7c5f929ad5f448",
+              "G6be945f5130d84"
+            ],
+            "linha": "5cc96da8884b809d0e71"
+          },
+          {
+            "classes": [
+              "A",
+              "A",
+              "A",
+              "A"
+            ],
+            "face_candidata": "CAND_7f1156d87699d28c",
+            "grupos": [
+              "G335f3350e9524e",
+              "G4599c800bd8fe9",
+              "Gb70b5407e1e3d4",
+              "Gc35817c5604045"
+            ],
+            "linha": "9221a562799679f9c174"
+          },
+          {
+            "classes": [
+              "A",
+              "B"
+            ],
+            "face_candidata": "CAND_01a60cd0fb553754",
+            "grupos": [
+              "G726f2669b4ff0c",
+              "Gbe1522593196c4"
+            ],
+            "linha": "ae8fc5f5924e56e4e9d9"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_cfc3e73f251841f3",
+            "grupos": [
+              "Gd2afdcbcf0493a",
+              "G1f23f735c2c1ce"
+            ],
+            "linha": "2b0ce40771905196b7e6"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_133c76b6911e545e",
+            "grupos": [
+              "G1ddf7a04c7b69b",
+              "G047ccb70f58eaf"
+            ],
+            "linha": "1834f9e2ea5344ebb816"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_ba2555abbec52025",
+            "grupos": [
+              "G320103a5d13e82",
+              "G5e8b3a2338178c"
+            ],
+            "linha": "eed0834bc139505d3452"
+          },
+          {
+            "classes": [
+              "B",
+              "A"
+            ],
+            "face_candidata": "CAND_16ef206239be4957",
+            "grupos": [
+              "G6eeb791375f0fc",
+              "G4abbd99749cdcf"
+            ],
+            "linha": "67d4bedf37fe335a91a1"
+          }
+        ],
+        "fonemas_confirmados": 0,
+        "media_controle": 0.524434,
+        "p_exploratorio": 1.0,
+        "pares_reserva_classificados": 37,
+        "pares_reserva_total": 110,
+        "pares_treino": 283,
+        "permutacoes": 99,
+        "reinicios": 4,
+        "reserva_fora_orcamento": 0,
+        "reserva_testada": 147,
+        "segmentos_reserva": 303,
+        "segmentos_treino": 1351,
+        "tipos_elegiveis": 247
+      },
+      "comparacao_frequencias": {
+        "aviso": "Distância de frequências ordenadas em amostras de igual tamanho. Não mede semelhança de glifos, gramática ou significado. As janelas podem se sobrepor; não são intervalos de confiança. Glifos candidatos, letras e caracteres Han não são unidades necessariamente equivalentes. Referências literárias pequenas e desbalanceadas; não classifica a escrita nem o idioma.",
+        "comparacoes": [
+          {
+            "distancia_max": 0.435546875,
+            "distancia_mediana": 0.37890625,
+            "distancia_min": 0.306640625,
+            "entropia_mediana": 6.750541640143615,
+            "escrita": "han",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/4094",
+            "idioma": "Chinês clássico",
+            "janelas_referencia": 8,
+            "sha256": "40f1733e7d7d8ee2174522118667934872a2b48917af1ea530a0935834788856",
+            "tipo": "morfossilábico",
+            "tipos_mediana": 196.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.084745925324363,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/2229",
+            "idioma": "Alemão",
+            "janelas_referencia": 8,
+            "sha256": "79f7be4160f5d4317f6e37895a1eef29e0c83f83aab6861ae9e07c07e56d0e82",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.159150613704937,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/800",
+            "idioma": "Francês",
+            "janelas_referencia": 8,
+            "sha256": "07a6a5cb39a5729a98e016fdf3372e341a9472bc69766e4b80e747a1b47632df",
+            "tipo": "alfabeto",
+            "tipos_mediana": 28.5
+          },
+          {
+            "distancia_max": 0.828125,
+            "distancia_mediana": 0.806640625,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 4.121020657910959,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/11",
+            "idioma": "Inglês",
+            "janelas_referencia": 8,
+            "sha256": "2b37b6fa21e0e20e93dcb1297b001adc95c68713fb21ee17e54fef552b7bfe0a",
+            "tipo": "alfabeto",
+            "tipos_mediana": 24.0
+          },
+          {
+            "distancia_max": 0.857421875,
+            "distancia_mediana": 0.8232421875,
+            "distancia_min": 0.79296875,
+            "entropia_mediana": 3.99939553492249,
+            "escrita": "latino",
+            "estado": "comparado",
+            "fonte": "https://www.gutenberg.org/ebooks/27236",
+            "idioma": "Português histórico",
+            "janelas_referencia": 8,
+            "sha256": "7bc7625e5ad2e1b44be88e7df0a3fda34b638691cb9d1fc94d517bbaabb05fc3",
+            "tipo": "alfabeto",
+            "tipos_mediana": 25.0
+          }
+        ],
+        "entropia_alvo_mediana": 8.327124588369287,
+        "estado": "executado_exploratorio",
+        "idioma_identificado": null,
+        "janelas_alvo": 8,
+        "sistema_identificado": null,
+        "tamanho_janela": 512,
+        "tipos_alvo_mediana": 356.0,
+        "unidades": 2291
+      }
+    }
+  },
+  "grupos_treino": [
+    "CAND_003d5d4c791094bc",
+    "CAND_006af3f5ca4bb858",
+    "CAND_01024ac2abd10266",
+    "CAND_0201b2ae3e42268a",
+    "CAND_028aca69d4bb11ba",
+    "CAND_0371072a22bcf971",
+    "CAND_0437650b8fd94df4",
+    "CAND_044b7b5f85373bae",
+    "CAND_0566172d4e60728a",
+    "CAND_073da3b5e32fa307",
+    "CAND_07fdc61d3cc6818b",
+    "CAND_09f2bb3f4b734439",
+    "CAND_0a152b5b075c8f6a",
+    "CAND_0a8bbacaf9198061",
+    "CAND_0ab7576c83274c1f",
+    "CAND_0b090dad5ea26ae9",
+    "CAND_0b15adf56e421573",
+    "CAND_0c7b553b3169a16e",
+    "CAND_0cc31237e2fa5834",
+    "CAND_0d2a81c834fedc44",
+    "CAND_0d4e7e938503c6c4",
+    "CAND_0d900046c632b4c7",
+    "CAND_0ee6501ae84fb382",
+    "CAND_0f9b869094cd1fd1",
+    "CAND_0fb753608fab8c75",
+    "CAND_0fcffda00d9b094b",
+    "CAND_0fe905e566a83cd8",
+    "CAND_103f2e229082073b",
+    "CAND_107b6a700cd95956",
+    "CAND_1166eb00ba877b68",
+    "CAND_11bf4cc0efbe8163",
+    "CAND_123ddbac73f9a24b",
+    "CAND_129bf9cb5b482feb",
+    "CAND_12a3fc505f4e3670",
+    "CAND_13caac9af60590bf",
+    "CAND_15ac641d00454be5",
+    "CAND_15bced2bf3d1d933",
+    "CAND_16bfa8c2e3566f79",
+    "CAND_16fe8a9be8457b3a",
+    "CAND_175af5d44a47b6cb",
+    "CAND_18ee9f11df5e1062",
+    "CAND_195c106b66238eb2",
+    "CAND_1aaeb50b0ac0cdba",
+    "CAND_1ab7ffbc7c5fddc4",
+    "CAND_1bda5eebc7342a9f",
+    "CAND_1beb4979a74b8956",
+    "CAND_1d6679977fcbcc00",
+    "CAND_1f2f4bf39e3975c3",
+    "CAND_1f46be8bcef39442",
+    "CAND_20f2080134f235e3",
+    "CAND_215779a0bec7d345",
+    "CAND_21c6d4c5b7adb61a",
+    "CAND_220405819b605602",
+    "CAND_222f3cc78f00bf6d",
+    "CAND_22a15b02940f0180",
+    "CAND_232abffd3a01b1d9",
+    "CAND_233cfef09427b2be",
+    "CAND_265c5105be446c87",
+    "CAND_28c638fa2742aa89",
+    "CAND_298330326f8e11ea",
+    "CAND_2a00540de6265518",
+    "CAND_2adef93fbc2cf29c",
+    "CAND_2b407241587aa7f1",
+    "CAND_2b9fea2448b1540a",
+    "CAND_2c7af89551247cea",
+    "CAND_2d7bb861c17cc42c",
+    "CAND_2de0b809478c4234",
+    "CAND_2defeffef6e2bb81",
+    "CAND_2e42f9f1e6dd662e",
+    "CAND_2ef72f99850a34a7",
+    "CAND_303bd6a9138d6710",
+    "CAND_306022027f7bb2a2",
+    "CAND_325816d8e33c0ad0",
+    "CAND_34d7cba68bfafbba",
+    "CAND_35009190105d1fd3",
+    "CAND_362d67a765affbf5",
+    "CAND_36f2f0b5ea6a4e9f",
+    "CAND_3859a3f4952463c6",
+    "CAND_3905b3569f6be0ff",
+    "CAND_39203dfa0b14582b",
+    "CAND_3a07813960e3f0de",
+    "CAND_3b3fbbebdec2139e",
+    "CAND_3b9810227eb5a6a4",
+    "CAND_3e12a23b57e6c42d",
+    "CAND_3e6e6154f189a0f9",
+    "CAND_3f110b5b1d4a1397",
+    "CAND_4276266cebe873c1",
+    "CAND_4337280b7ccd8ad6",
+    "CAND_440c21ee4a005a0a",
+    "CAND_44d3cca6045339a4",
+    "CAND_44eb25bca30a738b",
+    "CAND_458a57019d2a379b",
+    "CAND_45f7a894bae0e5c2",
+    "CAND_46358a96b1c6ff72",
+    "CAND_46f422ba550e67e1",
+    "CAND_4732378fe1e99d54",
+    "CAND_48df2fe25119f283",
+    "CAND_4bc34ecc3cdaf9fc",
+    "CAND_4ca0108a23967e11",
+    "CAND_4cfac8f6a422e68d",
+    "CAND_4e39b963a31819d0",
+    "CAND_4e60458f5625cf68",
+    "CAND_4e790c4cfaed8d49",
+    "CAND_4f5d793f293e0684",
+    "CAND_50b45144806078da",
+    "CAND_516dfb969d34a575",
+    "CAND_53eb1d60b5f12592",
+    "CAND_552020556e075c5a",
+    "CAND_567bbd13c924a84a",
+    "CAND_56983167774f4146",
+    "CAND_56d438a9a1d72b72",
+    "CAND_57029d9825ea6cfe",
+    "CAND_58ff70821b6a8a72",
+    "CAND_5a3dc4023ffa1590",
+    "CAND_5a7a0199c7d33590",
+    "CAND_5ab9599c1b3d402e",
+    "CAND_5b2ef6eab913f171",
+    "CAND_5c05c90bdf84a5d1",
+    "CAND_5c9843309473286d",
+    "CAND_5ca394620f538313",
+    "CAND_5f311177cfdb007b",
+    "CAND_5fa23604e3a57634",
+    "CAND_600287f73b40309f",
+    "CAND_6257856c3721cc52",
+    "CAND_62a5f88c0aa0424b",
+    "CAND_6362a832f6c09ab8",
+    "CAND_63913c52381d4bc7",
+    "CAND_645cfdd520f1e26f",
+    "CAND_64b07187c119c90e",
+    "CAND_64e673cdebe38519",
+    "CAND_650422a0da36b4fa",
+    "CAND_650ef36dfde96f43",
+    "CAND_657bd3ebbd5d66d3",
+    "CAND_66155e5b9d676b58",
+    "CAND_661ecc5860f908d6",
+    "CAND_664f3198ce61fff0",
+    "CAND_66c1a0e2fc301b11",
+    "CAND_681a0182920ddb30",
+    "CAND_68642ae7a96d007b",
+    "CAND_688e332961740094",
+    "CAND_6a80c6ddb0fe4943",
+    "CAND_6aa732e425489641",
+    "CAND_6b8a7b5d932714a9",
+    "CAND_6c5931f554db126d",
+    "CAND_6c8e8d7ab140ec7d",
+    "CAND_6ca7d7bff01af102",
+    "CAND_6d7063d17d9cc59e",
+    "CAND_6da884f2f9cea7e6",
+    "CAND_6eba84986b8a0f6d",
+    "CAND_712b42410abdaf46",
+    "CAND_71b2e8560083ce8a",
+    "CAND_73a79595b638086a",
+    "CAND_73aa26aab800c443",
+    "CAND_73b386fd5bd5d732",
+    "CAND_73b7d304d61c3a89",
+    "CAND_74527d2d5f7bbea4",
+    "CAND_74dbbaf9c029c02c",
+    "CAND_75f543cab31c1b76",
+    "CAND_76b4fddae78f4e1c",
+    "CAND_77af62dd5bac0a0a",
+    "CAND_78111f1a099966f5",
+    "CAND_7a198bed8d879235",
+    "CAND_7a3442d0d439a49b",
+    "CAND_7aae7f62110089e3",
+    "CAND_7acbce2e9a78b326",
+    "CAND_7cbda883e900be36",
+    "CAND_7cc43c9e741b3af7",
+    "CAND_7d6557faa2aaf748",
+    "CAND_7e385d354af55333",
+    "CAND_80f72a3f12f244fc",
+    "CAND_817888d47e7112a1",
+    "CAND_8199cb10a02fadd9",
+    "CAND_81e1d5ddbf5f842f",
+    "CAND_824a909fa15d78c1",
+    "CAND_83112557bb5435d5",
+    "CAND_84cf6b1bce7e23b1",
+    "CAND_84df6934e2279a0f",
+    "CAND_854d481efc1471b5",
+    "CAND_855216e85d0c03c5",
+    "CAND_86fdc70e9b21250d",
+    "CAND_87d6315539bbffb4",
+    "CAND_88ddf3ad7bd15980",
+    "CAND_891632f53baf0e05",
+    "CAND_89b147d30e584623",
+    "CAND_8a5a50d910d81d34",
+    "CAND_8ae2921e97137ca5",
+    "CAND_8b757285db8140a1",
+    "CAND_8bc459fb2bdab9cc",
+    "CAND_8c160433dc3b3bbd",
+    "CAND_8c946dda611a2882",
+    "CAND_8cc73025aaaa9c79",
+    "CAND_8cfa9415e8608157",
+    "CAND_8d186d11f6ea52d6",
+    "CAND_8dda9e473791f8ab",
+    "CAND_8e7e4b72fba24d50",
+    "CAND_8ee6d2f606aa7bb7",
+    "CAND_8fa65d3d2233701e",
+    "CAND_90325e9fedcb917a",
+    "CAND_906c9e7956edcce5",
+    "CAND_938c063fb22a250b",
+    "CAND_952e349eba9691dd",
+    "CAND_95ab1c2d2bfd5545",
+    "CAND_95ff3035590dcb54",
+    "CAND_97e166d29257e0c4",
+    "CAND_98960ec1a39b19c5",
+    "CAND_990789ceb2701756",
+    "CAND_99a49798cae6a668",
+    "CAND_9b943f6bb58b36ee",
+    "CAND_9c21b44f4b0c09dd",
+    "CAND_9c244296ed018ace",
+    "CAND_9d4c00953e291076",
+    "CAND_9d9e14556daacbdb",
+    "CAND_9dcaf028e1eb16d4",
+    "CAND_9fbfe3a70facd286",
+    "CAND_a0463b43fa12ff52",
+    "CAND_a05748950cb6181e",
+    "CAND_a138019a21a3f53b",
+    "CAND_a28020966e5d4b08",
+    "CAND_a34754c30d49661f",
+    "CAND_a460de4020c09b97",
+    "CAND_a51740168fb4be23",
+    "CAND_a8cea2b06d2c9467",
+    "CAND_a96cf6512964544c",
+    "CAND_aa1c0139dded8a6a",
+    "CAND_aba6bb3d6f7c5400",
+    "CAND_abe5862d8e553c61",
+    "CAND_ad7083441a5a9273",
+    "CAND_af080a6e9e14db78",
+    "CAND_af11df6bcc169ae3",
+    "CAND_b089c3741f880f56",
+    "CAND_b111c409cb5fdcda",
+    "CAND_b12ae44fcf037eda",
+    "CAND_b17c38edf6a816f2",
+    "CAND_b189e43ececadd2e",
+    "CAND_b19a1167fb8e3d97",
+    "CAND_b1d80f8268ca1c5b",
+    "CAND_b258b339244b72bf",
+    "CAND_b27bbee3947acfee",
+    "CAND_b27fd2e98529de56",
+    "CAND_b2f681ea68d0a3d5",
+    "CAND_b3c6c44d56ca6725",
+    "CAND_b469749127eecffe",
+    "CAND_b4706b34460be72d",
+    "CAND_b49d8c888342593a",
+    "CAND_b5724d84840a7e81",
+    "CAND_b69199eb5197f352",
+    "CAND_b6ad4883be55764b",
+    "CAND_b6c3f2387f7dfeb4",
+    "CAND_b80d536eaa117e21",
+    "CAND_b980826daedbe57b",
+    "CAND_bc0560989804d69b",
+    "CAND_bc2c576229b27f71",
+    "CAND_bc4743a8bd10c0e4",
+    "CAND_bca0b40a59000f4f",
+    "CAND_bd681f243661f253",
+    "CAND_becf76aa7bceba44",
+    "CAND_bf3956f4b4257114",
+    "CAND_bf4d57148028bcf5",
+    "CAND_bff3fca6b2b4653c",
+    "CAND_c003861a295bdca3",
+    "CAND_c02a4152b42be021",
+    "CAND_c061dde9a90089b3",
+    "CAND_c4555366fce60beb",
+    "CAND_c4d6fa728beb081d",
+    "CAND_c65432d1fe5e14e3",
+    "CAND_c691a0d3f70500b6",
+    "CAND_c6ae755736f3cb92",
+    "CAND_c7b798b37d4c5e14",
+    "CAND_c7fbf4383de8673b",
+    "CAND_c825a98ef22a25af",
+    "CAND_c8633e8fee148be1",
+    "CAND_c8bf9d0a2a61d2b5",
+    "CAND_ca78d0f9bcdd6589",
+    "CAND_cabdf80f243fa900",
+    "CAND_cbd2e89b69353d86",
+    "CAND_cc750a25dcbbeecd",
+    "CAND_cc8e08ed208d7bc6",
+    "CAND_ccc8d46f4abe6a76",
+    "CAND_cd274137cc0cdbda",
+    "CAND_cdd46396b749bea6",
+    "CAND_cdd9a3a4cf1ccdb0",
+    "CAND_cdf2c79f6110d6cb",
+    "CAND_ceb8ccd57dea47ea",
+    "CAND_d03702e558c7bf55",
+    "CAND_d086acb8e18a667f",
+    "CAND_d0a4a8dc9a793540",
+    "CAND_d17476fd0bd0a5b8",
+    "CAND_d2c484ab02bc07db",
+    "CAND_d3b86645b3e40a17",
+    "CAND_d3e416bf800d1d53",
+    "CAND_d45b86be06f1bf2f",
+    "CAND_d49759da8ae004bf",
+    "CAND_d66b571ba45eb70f",
+    "CAND_d714c6c0103306e8",
+    "CAND_d71e4ec9b05ff76f",
+    "CAND_d7b4a1d923ef9756",
+    "CAND_d867f2fa856ddc3b",
+    "CAND_d86bff39564d28c5",
+    "CAND_d95d7681024f123c",
+    "CAND_d9efe80d49bcce81",
+    "CAND_dadf70d80e0da9a7",
+    "CAND_db9017e23d3809f3",
+    "CAND_dca1afde83d5f4f5",
+    "CAND_dce8c2e9efd2ec9e",
+    "CAND_dcfce0f74c3c7d3b",
+    "CAND_dd53f1c8f21122eb",
+    "CAND_dec6bb3e174e2c52",
+    "CAND_dfeddae7e508701c",
+    "CAND_e03da01a969b33f3",
+    "CAND_e121d64ee5d758cd",
+    "CAND_e287c016a144c02c",
+    "CAND_e3186152e1b06dfd",
+    "CAND_e33a8468874f4044",
+    "CAND_e3a9595320bb6460",
+    "CAND_e42296c915f87101",
+    "CAND_e42a6849413c6350",
+    "CAND_e482af1b8aa4f620",
+    "CAND_e5517c7ec7f9dbb1",
+    "CAND_e7db961fc27e0ba6",
+    "CAND_e81cc3a1f202f9ad",
+    "CAND_e8a427a2d0a8dfc2",
+    "CAND_ea28e3a31dc6a8b2",
+    "CAND_ea3fcecdd5f46c21",
+    "CAND_ea89d6e554cea4da",
+    "CAND_eaa20dfd5dee445b",
+    "CAND_eb0fe9d7f61f6599",
+    "CAND_eb45b905bd85b1ac",
+    "CAND_eb5ecb26bcf04370",
+    "CAND_eb62d229ecf9e24c",
+    "CAND_eba7bc9a6c728ee2",
+    "CAND_ec0cc19b7a617eb8",
+    "CAND_ed4f659d2c4fec5f",
+    "CAND_ee0b54765acc4758",
+    "CAND_ee5e88a9ffbf2817",
+    "CAND_eea51ba59ffbe80d",
+    "CAND_eece9bae3e8cb252",
+    "CAND_ef075570977eb920",
+    "CAND_f068bab3ec75fad2",
+    "CAND_f06b40c3abd0a6fb",
+    "CAND_f0ca97444fc7d733",
+    "CAND_f169ff756a199982",
+    "CAND_f28c33d919ad51e5",
+    "CAND_f309d5ac420a50f0",
+    "CAND_f46627bdf97cbbc0",
+    "CAND_f46f3134794bc233",
+    "CAND_f80fbb839d073ae5",
+    "CAND_f815006d91907145",
+    "CAND_f82998604f46e1f9",
+    "CAND_f865062a57063faa",
+    "CAND_f8e0a36f48d14bad",
+    "CAND_f8e9b4b4d51d31cf",
+    "CAND_f93ec5206bdb945e",
+    "CAND_fa358e8b88979a2a",
+    "CAND_fa3e1ec51d1230f8",
+    "CAND_fb5cf20fbab13b26",
+    "CAND_fc740b34e0d70038",
+    "CAND_fe0f6ffe0d2e9d81",
+    "CAND_fe622e18575bbcc6",
+    "CAND_ff96c72c642b9951",
+    "CAND_ffb5e2be5bf3e828"
+  ],
+  "grupos_reserva": [
+    "CAND_01a60cd0fb553754",
+    "CAND_04454a56b8c2226f",
+    "CAND_062cea8b73ae8a82",
+    "CAND_070065f40896c3fb",
+    "CAND_0802f74f1e33084c",
+    "CAND_093298f8498df809",
+    "CAND_0b0cbe28d5b6e25e",
+    "CAND_1044be3ac8b6c257",
+    "CAND_127f2a9b42f2e960",
+    "CAND_133c76b6911e545e",
+    "CAND_165d1cf19dd68927",
+    "CAND_16ef206239be4957",
+    "CAND_175d88867a2afae3",
+    "CAND_18118fdbaf9820bc",
+    "CAND_1a3b971ff3706629",
+    "CAND_2526f9f90c423761",
+    "CAND_258f686e0553ff65",
+    "CAND_28fc281e30b49496",
+    "CAND_2cf74459cfef1c72",
+    "CAND_3c495b3ed6f2b9fe",
+    "CAND_3f1838079e6d9099",
+    "CAND_3f51c879156a00e3",
+    "CAND_400768484b879b0e",
+    "CAND_448a04513c41be5f",
+    "CAND_45de196194613e4c",
+    "CAND_575a354e64e00952",
+    "CAND_5ac05b68b81ea7ff",
+    "CAND_646a1d77c008ba4a",
+    "CAND_692585c1429bb427",
+    "CAND_69bec525ca40965f",
+    "CAND_73500a0c2fdb10c5",
+    "CAND_7384b7eff85639b9",
+    "CAND_7398dea25068e067",
+    "CAND_76ef59bb0e65ae45",
+    "CAND_791d805af7c8d0a2",
+    "CAND_7b0c35b49eee6635",
+    "CAND_7ea79e913c7c6c8f",
+    "CAND_7f1156d87699d28c",
+    "CAND_7fa70b323717a092",
+    "CAND_82d48a9a0e562e24",
+    "CAND_82d990b6f147ee76",
+    "CAND_846555939c5449cd",
+    "CAND_864d83c3b4e047aa",
+    "CAND_8a9d2748dc6d4784",
+    "CAND_9596aec4ef304095",
+    "CAND_9621b8bc64ef7d56",
+    "CAND_96df4c42bc398834",
+    "CAND_990f2e7685e0972f",
+    "CAND_9ba014f798e74cbb",
+    "CAND_9cb9024d1c54e397",
+    "CAND_9cfa8762757c2bcc",
+    "CAND_9db73931bfa0928b",
+    "CAND_a037e9b44cff07d4",
+    "CAND_a11c921331168bf1",
+    "CAND_a1cca7a0e620a749",
+    "CAND_a7ec766d584cf642",
+    "CAND_a88a8c5cf265afe6",
+    "CAND_a941c988800eeb2b",
+    "CAND_ad24eb081c340816",
+    "CAND_af1e15f86e086d5e",
+    "CAND_b15fcebb619b96aa",
+    "CAND_b5b3e88d28d40f53",
+    "CAND_b93679e1918e4056",
+    "CAND_ba2555abbec52025",
+    "CAND_be606d87f4f25423",
+    "CAND_c23c93f7d8bca655",
+    "CAND_c358f71ad19de699",
+    "CAND_c6df191211eb6f7d",
+    "CAND_c90a5035cf623936",
+    "CAND_cfc3e73f251841f3",
+    "CAND_d24b2cf629ce051c",
+    "CAND_d25cf73c4598577d",
+    "CAND_d37d42b538045da3",
+    "CAND_d4ac11ac1b5788f0",
+    "CAND_d551ca949d5d6ecd",
+    "CAND_d775728d0bb9faba",
+    "CAND_d8057f3177cb2ebf",
+    "CAND_d8f14e088f9269e3",
+    "CAND_dfd0e79d115fa918",
+    "CAND_e3fd72f7d500a304",
+    "CAND_e5f6f15d8ea1cb05",
+    "CAND_e6ca6a87b52a2e41",
+    "CAND_e97637bea31abed1",
+    "CAND_eacb5c881b6e93bb",
+    "CAND_f591de8bf05d8ad7",
+    "CAND_f78db23e5f18a418",
+    "CAND_f9e11a47022e8a7a",
+    "CAND_fd73f62697224ddb",
+    "CAND_fdc89d6fc7046211",
+    "CAND_ffef1649deaff3ef"
+  ],
+  "referencias_textuais": [
+    {
+      "idioma": "Português histórico",
+      "escrita": "latino",
+      "fonte": "https://www.gutenberg.org/ebooks/27236",
+      "sha256": "7bc7625e5ad2e1b44be88e7df0a3fda34b638691cb9d1fc94d517bbaabb05fc3"
+    },
+    {
+      "idioma": "Inglês",
+      "escrita": "latino",
+      "fonte": "https://www.gutenberg.org/ebooks/11",
+      "sha256": "2b37b6fa21e0e20e93dcb1297b001adc95c68713fb21ee17e54fef552b7bfe0a"
+    },
+    {
+      "idioma": "Alemão",
+      "escrita": "latino",
+      "fonte": "https://www.gutenberg.org/ebooks/2229",
+      "sha256": "79f7be4160f5d4317f6e37895a1eef29e0c83f83aab6861ae9e07c07e56d0e82"
+    },
+    {
+      "idioma": "Francês",
+      "escrita": "latino",
+      "fonte": "https://www.gutenberg.org/ebooks/800",
+      "sha256": "07a6a5cb39a5729a98e016fdf3372e341a9472bc69766e4b80e747a1b47632df"
+    },
+    {
+      "idioma": "Chinês clássico",
+      "escrita": "han",
+      "fonte": "https://www.gutenberg.org/ebooks/4094",
+      "sha256": "40f1733e7d7d8ee2174522118667934872a2b48917af1ea530a0935834788856"
+    }
+  ],
+  "hipoteses": [
+    {
+      "id": "classes",
+      "hipotese": "Duas classes distribucionais alternantes",
+      "estado": "testada_experimentalmente",
+      "nota": "Resultados por cenário; se amostra insuficiente, o teste não é concluído. Não equivale a vogais e consoantes."
+    },
+    {
+      "id": "han_cursivo",
+      "hipotese": "Semelhança com caligrafia chinesa cursiva",
+      "estado": "aguarda_referencias_visuais",
+      "nota": "A referência textual Han não contém imagens de caligrafia nem rótulos de traços."
+    },
+    {
+      "id": "elfico",
+      "hipotese": "Semelhança com escrita élfica",
+      "estado": "aguarda_referencias_visuais_e_modo",
+      "nota": "É necessário definir o sistema e modo de escrita e possuir amostras com correspondências documentadas."
+    },
+    {
+      "id": "cantada",
+      "hipotese": "Escrita cantada ou fonética",
+      "estado": "aguarda_ancoras_foneticas",
+      "nota": "Sem áudio associado ou pares símbolo-som verificáveis, não atribuir pronúncia."
+    },
+    {
+      "id": "mista",
+      "hipotese": "Combinação de tradições gráficas",
+      "estado": "nao_testada_visualmente"
+    }
+  ],
+  "analises_novas": 0,
+  "analises_retomadas": 4,
+  "fonemas_confirmados": 0,
+  "traducoes_confirmadas": 0,
+  "aviso": "Classes A/B são partição exploratória de transições, aprendida no treino; não são fonemas. Reserva por grupo candidato, não validação independente de reconhecimento gráfico. Permutações preservam inventário de cada trecho e lacunas; p não ajustado por múltiplos cenários. Perfis textuais não medem forma de escrita, não permitem identificar chinês cursivo, escrita élfica ou idioma. Nenhuma hipótese selecionada."
+}

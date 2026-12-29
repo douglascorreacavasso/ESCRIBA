@@ -1,0 +1,408 @@
+{
+  "versao": 1,
+  "estado": "executado_exploratorio",
+  "alvos": 4337,
+  "sem_duas_vistas": 4275,
+  "faces_investigadas": 5,
+  "regioes_recuperadas": 0,
+  "retomadas": 5,
+  "erros": [],
+  "faces": [
+    {
+      "alvos": 3,
+      "apoios": [
+        {
+          "aceito": false,
+          "cobertura_pontos": 0.524,
+          "erro_mediano_px": 1.136,
+          "inliers": 255,
+          "motivo": "Tinta discordante",
+          "pares": 297,
+          "proporcao": 0.859,
+          "sha256": "4af006c25120bba27ad986784b8a8deb7c2e21f84155109ddbc4a4af7ee79305"
+        },
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.483,
+          "correlacao_tinta": 0.60361,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.993,
+          "homografia_reduzida": [
+            [
+              1.2280370130652916,
+              0.0285469981189941,
+              -45.603980803300594
+            ],
+            [
+              -0.021141525920149888,
+              1.2595216986809057,
+              -119.85461572995672
+            ],
+            [
+              -3.6724972052048184e-05,
+              5.95595604222753e-05,
+              1.0
+            ]
+          ],
+          "inliers": 292,
+          "motivo": "Geometria consistente",
+          "pares": 318,
+          "proporcao": 0.918,
+          "sha256": "40b60f4440e5652319cf980499bb6012b883b6596aa5aff6b3e14bba12b0e45c"
+        }
+      ],
+      "face_candidata": "CAND_0ab7576c83274c1f",
+      "recuperados": [],
+      "sha256_referencia": "0ab7576c83274c1f829351538e6199d574cc2b118c92206e71157a37a680b6f0"
+    },
+    {
+      "alvos": 2,
+      "apoios": [
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.734,
+          "correlacao_tinta": 0.78931,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.623,
+          "homografia_reduzida": [
+            [
+              0.8314175630101608,
+              0.04934155306765377,
+              7.699374480157827
+            ],
+            [
+              -0.17100236200683863,
+              0.8614971099581111,
+              68.37226625144726
+            ],
+            [
+              -0.00021256503866505953,
+              -6.890207817270634e-05,
+              1.0
+            ]
+          ],
+          "inliers": 1330,
+          "motivo": "Geometria consistente",
+          "pares": 1354,
+          "proporcao": 0.982,
+          "sha256": "6a42b0ae051857a1c47f913306e7a1b6c8ec47c437326149df78376bcc7ee6d8"
+        },
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.741,
+          "correlacao_tinta": 0.81479,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.527,
+          "homografia_reduzida": [
+            [
+              0.8467561955091341,
+              0.017720100782486557,
+              77.81354049428207
+            ],
+            [
+              -0.04335077204456226,
+              0.9534437955149513,
+              -28.91201022317736
+            ],
+            [
+              -0.00014973841764034685,
+              0.00016180318652562998,
+              1.0
+            ]
+          ],
+          "inliers": 1289,
+          "motivo": "Geometria consistente",
+          "pares": 1320,
+          "proporcao": 0.977,
+          "sha256": "7b0b2f9120adc955832c925136b59641741d97b188a818e6294eca3dd7b99f27"
+        },
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.826,
+          "correlacao_tinta": 0.80811,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.574,
+          "homografia_reduzida": [
+            [
+              0.8907307043211483,
+              -0.047447747504012636,
+              54.74518469580791
+            ],
+            [
+              0.059010080733888415,
+              0.8558959589346492,
+              38.80777619573967
+            ],
+            [
+              4.8170624584515666e-05,
+              -3.33588948772585e-05,
+              1.0
+            ]
+          ],
+          "inliers": 1187,
+          "motivo": "Geometria consistente",
+          "pares": 1198,
+          "proporcao": 0.991,
+          "sha256": "d7cc575c033c812d3f7c796c0c76450f719a6e6a8690fde7297f2cb1de8b4f98"
+        }
+      ],
+      "face_candidata": "CAND_0437650b8fd94df4",
+      "recuperados": [],
+      "sha256_referencia": "0437650b8fd94df42c3e41ae64ce819d96a85406ebcbb812d8362758e3cc0134"
+    },
+    {
+      "alvos": 18,
+      "apoios": [
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.777,
+          "correlacao_tinta": 0.68273,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.797,
+          "homografia_reduzida": [
+            [
+              0.900467947237009,
+              -0.006804823661505526,
+              44.1471057538756
+            ],
+            [
+              -0.007861665829209165,
+              0.8740971259764018,
+              48.391663225024104
+            ],
+            [
+              1.8055300431190304e-05,
+              -5.0200248146427086e-05,
+              1.0
+            ]
+          ],
+          "inliers": 456,
+          "motivo": "Geometria consistente",
+          "pares": 489,
+          "proporcao": 0.933,
+          "sha256": "c7d2f52fcbe6c80b00778e44f3e42d128b0332e3244b3e4c4e3022c1c754b1d8"
+        },
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.5,
+          "correlacao_tinta": 0.50848,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 1.306,
+          "homografia_reduzida": [
+            [
+              1.2412336811970597,
+              -0.115837931729539,
+              -90.89755763262164
+            ],
+            [
+              0.3872901097096792,
+              1.18654356636058,
+              -105.39555191117067
+            ],
+            [
+              0.0005516490122762943,
+              0.00012726039883478093,
+              1.0
+            ]
+          ],
+          "inliers": 211,
+          "motivo": "Geometria consistente",
+          "pares": 236,
+          "proporcao": 0.894,
+          "sha256": "7490ae88a46e9a284d2f7ed2fa42e4e51182be150b42fe8a6586130f440c77b6"
+        }
+      ],
+      "face_candidata": "CAND_fa3e1ec51d1230f8",
+      "recuperados": [],
+      "sha256_referencia": "fa3e1ec51d1230f8ebf04524b94decf50aa709c10b6b69fe1202c26f9ef1f33a"
+    },
+    {
+      "alvos": 2,
+      "apoios": [
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.648,
+          "correlacao_tinta": 0.65037,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 1.156,
+          "homografia_reduzida": [
+            [
+              0.9820865501789309,
+              -0.03584015619270897,
+              67.50486457725272
+            ],
+            [
+              0.06083691655087616,
+              0.9399366653576795,
+              109.29712071368952
+            ],
+            [
+              2.9142963529337277e-06,
+              -3.3961718908713005e-05,
+              1.0
+            ]
+          ],
+          "inliers": 1886,
+          "motivo": "Geometria consistente",
+          "pares": 2012,
+          "proporcao": 0.937,
+          "sha256": "5469b21bd768ddd41223c0fa13176c52ec7b925173ee485c957a3291961f6aed"
+        },
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.555,
+          "correlacao_tinta": 0.51528,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 1.571,
+          "homografia_reduzida": [
+            [
+              0.9505864171472949,
+              0.1347773589123359,
+              -39.65039681469069
+            ],
+            [
+              -0.2745726919394771,
+              1.1006812635021626,
+              66.0942879766917
+            ],
+            [
+              -0.00035824527206455696,
+              4.407263918096504e-05,
+              1.0
+            ]
+          ],
+          "inliers": 1392,
+          "motivo": "Geometria consistente",
+          "pares": 1532,
+          "proporcao": 0.909,
+          "sha256": "937b69c91fd74fbc9dfd376fefc9178eaf497c629a94430537f5d77fcdb6694d"
+        },
+        {
+          "aceito": false,
+          "cobertura_pontos": 0.519,
+          "erro_mediano_px": 1.656,
+          "inliers": 864,
+          "motivo": "Tinta discordante",
+          "pares": 1138,
+          "proporcao": 0.759,
+          "sha256": "ff980beb020d8e35f8c48b2ca6c697edef74aab22080290624a61f1a53e8a917"
+        }
+      ],
+      "face_candidata": "CAND_b69199eb5197f352",
+      "recuperados": [],
+      "sha256_referencia": "b69199eb5197f352bfe58cc02d37ebfc793c143ca36fc418690434528f8d8e3a"
+    },
+    {
+      "alvos": 37,
+      "apoios": [
+        {
+          "aceito": true,
+          "cobertura_pontos": 0.609,
+          "correlacao_tinta": 0.79465,
+          "dimensoes_ref": [
+            480,
+            864
+          ],
+          "dimensoes_src": [
+            480,
+            864
+          ],
+          "erro_mediano_px": 0.618,
+          "homografia_reduzida": [
+            [
+              1.1364000922611035,
+              0.03658112554155206,
+              -76.88054116169795
+            ],
+            [
+              -0.016188336042023427,
+              1.1362585983887938,
+              -56.641047288989974
+            ],
+            [
+              1.5703852463353578e-05,
+              3.1671934804108655e-05,
+              1.0
+            ]
+          ],
+          "inliers": 770,
+          "motivo": "Geometria consistente",
+          "pares": 791,
+          "proporcao": 0.973,
+          "sha256": "b91860b72633eed2444a8e0d0673151c65efb4c87e9923afac013d6fd085d14e"
+        },
+        {
+          "aceito": false,
+          "cobertura_pontos": 0.376,
+          "erro_mediano_px": 0.959,
+          "inliers": 274,
+          "motivo": "Tinta discordante",
+          "pares": 331,
+          "proporcao": 0.828,
+          "sha256": "7bb2709cbec1e81ce0d3ec1d0a38a7096a453655d1ded1eb6a3d6bc9e249769b"
+        }
+      ],
+      "face_candidata": "CAND_63913c52381d4bc7",
+      "recuperados": [],
+      "sha256_referencia": "63913c52381d4bc790321233435423146ac69a25e062f327dc684177d65bdc3a"
+    }
+  ],
+  "traducoes_confirmadas": 0,
+  "aviso": "Máscaras alternativas nas caixas da referência reduzida; duas vistas concordantes não confirmam identidade física, grafema ou significado. Livro automático intacto."
+}

@@ -1,0 +1,46 @@
+{
+  "versao": 1,
+  "chave": "e9bf28a231489d2b6fd585be6a54c82214a63575ea987d0173614e0ffe1dbc86",
+  "estado": "executado_exploratorio",
+  "contagens": {},
+  "propostas": [],
+  "erros": [],
+  "comparacao": {
+    "anterior": {
+      "unidades": 2291,
+      "pares_adjacentes": 637,
+      "segmentos_por_tamanho": {
+        "1": 1149,
+        "2": 402,
+        "3": 80,
+        "4": 17,
+        "5": 6
+      },
+      "maior_segmento": 5,
+      "linhas_sem_lacunas": 245,
+      "pares_recorrentes": 1
+    },
+    "novo": {
+      "unidades": 2291,
+      "pares_adjacentes": 637,
+      "segmentos_por_tamanho": {
+        "1": 1149,
+        "2": 402,
+        "3": 80,
+        "4": 17,
+        "5": 6
+      },
+      "maior_segmento": 5,
+      "linhas_sem_lacunas": 245,
+      "pares_recorrentes": 1
+    },
+    "acrescimos": 0,
+    "conflitos_reabertos": 0
+  },
+  "leitura": {
+    "estado": "sem_novas_alteracoes"
+  },
+  "correspondencia": {},
+  "traducoes_confirmadas": 0,
+  "aviso": "Apenas cenário concorrente. Duas vistas e dois grupos de apoio não confirmam grafema ou significado. Agrupamento de formas usa o acervo inteiro, portanto resultados linguísticos não são validação independente. O corpus e os desenhos originais permanecem intactos."
+}

@@ -1,0 +1,1159 @@
+{
+  "versao": 1,
+  "chave": "addeed0a16d8521cc874f73ee5afb0297a0f0e640b307350f67e4f30aeb777c5",
+  "estado": "executado_exploratorio",
+  "rodadas_executadas": 2,
+  "alvos_sem_grupo": 2683,
+  "descritores_recuperados": 19,
+  "propostas_grupos_existentes": [],
+  "correspondencia": {
+    "estado": "executado_exploratorio",
+    "alvos": 19,
+    "avaliados": 19,
+    "retomadas": 0,
+    "ambiguos": 0,
+    "sem_suporte": 19,
+    "limiar": 0.24,
+    "margem_minima": 0.05,
+    "transformacoes": [
+      "original",
+      "rotacao_-7",
+      "rotacao_7",
+      "inclinacao_-0.12",
+      "inclinacao_0.12",
+      "traco_mais_grosso",
+      "traco_mais_fino"
+    ],
+    "nota": "Candidatos de semelhança gráfica em descritores de baixa resolução; não são novos tokens confirmados. Margem apenas entre grupos com dois suportes. Não inclui componentes sem descritor. Faces candidatas não garantem independência física."
+  },
+  "descoberta": {
+    "estado": "executado_exploratorio",
+    "alvos": 2003,
+    "fora_orcamento": 0,
+    "proximos_de_grupos_existentes": 314,
+    "avaliados": 1689,
+    "pares_medidos": 1425516,
+    "pares_proximos": 0,
+    "recusas": {
+      "suporte_insuficiente": 1689
+    },
+    "familias": []
+  },
+  "comparacao": {
+    "anterior": {
+      "unidades": 2291,
+      "pares_adjacentes": 637,
+      "segmentos_por_tamanho": {
+        "1": 1149,
+        "2": 402,
+        "3": 80,
+        "4": 17,
+        "5": 6
+      },
+      "maior_segmento": 5,
+      "linhas_sem_lacunas": 245,
+      "pares_recorrentes": 1
+    },
+    "grupos_existentes": {
+      "unidades": 2291,
+      "pares_adjacentes": 637,
+      "segmentos_por_tamanho": {
+        "1": 1149,
+        "2": 402,
+        "3": 80,
+        "4": 17,
+        "5": 6
+      },
+      "maior_segmento": 5,
+      "linhas_sem_lacunas": 245,
+      "pares_recorrentes": 1
+    },
+    "familias_experimentais": {
+      "unidades": 2291,
+      "pares_adjacentes": 637,
+      "segmentos_por_tamanho": {
+        "1": 1149,
+        "2": 402,
+        "3": 80,
+        "4": 17,
+        "5": 6
+      },
+      "maior_segmento": 5,
+      "linhas_sem_lacunas": 245,
+      "pares_recorrentes": 1
+    }
+  },
+  "linhas_alteradas": [
+    {
+      "linha": "6ac6bd47d79056b9f778",
+      "captura": "1:0d900046c632b4c77d195e05a3f4eb8c5287484083862901a6da3dc3a739a5c9:imagem",
+      "face_candidata": "CAND_0d900046c632b4c7",
+      "caixas": [
+        [
+          0.3148148,
+          0.733871,
+          0.3217593,
+          0.7560484
+        ],
+        [
+          0.3298611,
+          0.7237903,
+          0.337963,
+          0.7479839
+        ],
+        null,
+        [
+          0.3668981,
+          0.7278226,
+          0.3715278,
+          0.7580645
+        ],
+        null,
+        [
+          0.3796296,
+          0.7540323,
+          0.3842593,
+          0.7701613
+        ]
+      ],
+      "original": [
+        "G474c21b4b81e02",
+        null,
+        null,
+        null,
+        null,
+        "G32ef1476e93c68"
+      ],
+      "alternativa": [
+        "G474c21b4b81e02",
+        "Gd435da4541f39d",
+        null,
+        null,
+        null,
+        "G32ef1476e93c68"
+      ],
+      "indices_propostos": [
+        1
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "1a4bd70455a1902a654d",
+      "captura": "1:0ee6501ae84fb3829bc2b737ed1eb7c903cd8094444ac0ac7b1f057828cc8b0f:imagem",
+      "face_candidata": "CAND_0ee6501ae84fb382",
+      "caixas": [
+        [
+          0.1643519,
+          0.7419355,
+          0.1759259,
+          0.7560484
+        ],
+        null,
+        [
+          0.2384259,
+          0.7540323,
+          0.25,
+          0.7741935
+        ],
+        null,
+        [
+          0.2766204,
+          0.7560484,
+          0.2893519,
+          0.7721774
+        ],
+        [
+          0.2962963,
+          0.7600806,
+          0.3090278,
+          0.7741935
+        ],
+        [
+          0.3159722,
+          0.7641129,
+          0.3275463,
+          0.7802419
+        ],
+        [
+          0.3460648,
+          0.7701613,
+          0.3611111,
+          0.7903226
+        ]
+      ],
+      "original": [
+        "G60d08004b34da1",
+        null,
+        null,
+        null,
+        null,
+        "G654009390a955d",
+        null,
+        null
+      ],
+      "alternativa": [
+        "G60d08004b34da1",
+        null,
+        null,
+        null,
+        "Gb70b5407e1e3d4",
+        "G654009390a955d",
+        null,
+        null
+      ],
+      "indices_propostos": [
+        4
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "4863e4fbd58e3993548c",
+      "captura": "1:232abffd3a01b1d97d323bdfaeed4d4078ffb3ee5df39314fc74f1f3de5b30ca:imagem",
+      "face_candidata": "CAND_232abffd3a01b1d9",
+      "caixas": [
+        [
+          0.5791016,
+          0.9270833,
+          0.5839844,
+          0.96875
+        ],
+        null,
+        [
+          0.5917969,
+          0.9097222,
+          0.5966797,
+          0.9409722
+        ],
+        [
+          0.6035156,
+          0.90625,
+          0.6123047,
+          0.9444444
+        ],
+        [
+          0.6152344,
+          0.953125,
+          0.6201172,
+          1.0
+        ],
+        null,
+        [
+          0.6357422,
+          0.9444444,
+          0.6425781,
+          0.9861111
+        ],
+        [
+          0.6513672,
+          0.9496528,
+          0.65625,
+          1.0
+        ],
+        null,
+        [
+          0.6523438,
+          0.9184028,
+          0.6582031,
+          0.9427083
+        ],
+        [
+          0.6630859,
+          0.921875,
+          0.6767578,
+          1.0
+        ],
+        [
+          0.6806641,
+          0.9375,
+          0.6894531,
+          0.9635417
+        ]
+      ],
+      "original": [
+        null,
+        null,
+        "Gd812c5e2c92839",
+        null,
+        "G769a4855374824",
+        null,
+        "G552efa2d8d83eb",
+        null,
+        null,
+        null,
+        null,
+        "Gabb904ecfc2651"
+      ],
+      "alternativa": [
+        "G769a4855374824",
+        null,
+        "Gd812c5e2c92839",
+        null,
+        "G769a4855374824",
+        null,
+        "G552efa2d8d83eb",
+        null,
+        null,
+        null,
+        null,
+        "Gabb904ecfc2651"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "c538a5c17d802ed2f52f",
+      "captura": "1:440c21ee4a005a0a3122b9e07b792de2b6238e86d5b90937512aaf29c5176edf:imagem",
+      "face_candidata": "CAND_440c21ee4a005a0a",
+      "caixas": [
+        [
+          0.0039062,
+          0.4166667,
+          0.015625,
+          0.4375
+        ],
+        [
+          0.0166016,
+          0.4513889,
+          0.0263672,
+          0.46875
+        ],
+        null,
+        [
+          0.0029297,
+          0.3315972,
+          0.0439453,
+          0.3489583
+        ],
+        null,
+        [
+          0.03125,
+          0.4270833,
+          0.0410156,
+          0.4479167
+        ],
+        null,
+        [
+          0.0605469,
+          0.3454861,
+          0.0673828,
+          0.3611111
+        ],
+        null,
+        [
+          0.0576172,
+          0.3680556,
+          0.0703125,
+          0.3854167
+        ],
+        [
+          0.0771484,
+          0.3888889,
+          0.0927734,
+          0.3993056
+        ],
+        null,
+        [
+          0.0800781,
+          0.4097222,
+          0.09375,
+          0.4305556
+        ],
+        null,
+        [
+          0.0898438,
+          0.34375,
+          0.1191406,
+          0.3836806
+        ],
+        null,
+        [
+          0.1015625,
+          0.3923611,
+          0.1152344,
+          0.4045139
+        ],
+        null,
+        [
+          0.1396484,
+          0.3645833,
+          0.1552734,
+          0.3871528
+        ],
+        null,
+        [
+          0.1064453,
+          0.40625,
+          0.2041016,
+          0.4444444
+        ],
+        null,
+        [
+          0.171875,
+          0.3541667,
+          0.1904297,
+          0.3697917
+        ],
+        null,
+        [
+          0.2265625,
+          0.3472222,
+          0.2412109,
+          0.3541667
+        ]
+      ],
+      "original": [
+        "G9a44f1082e8f06",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Gd1c63a2d0f112b",
+        null,
+        "Gf9d53f09e8f41a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "alternativa": [
+        "G9a44f1082e8f06",
+        "G6ae3b20576a25b",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Gd1c63a2d0f112b",
+        null,
+        "Gf9d53f09e8f41a",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "indices_propostos": [
+        1
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "559314b40007e1e507f2",
+      "captura": "1:4e39b963a31819d08d18e77f29715933eead4aa3efda240962c0b68d5024a1f5:imagem",
+      "face_candidata": "CAND_4e39b963a31819d0",
+      "caixas": [
+        [
+          0.0277778,
+          0.6592742,
+          0.1365741,
+          0.6774194
+        ],
+        null,
+        [
+          0.125,
+          0.6794355,
+          0.1446759,
+          0.6935484
+        ],
+        [
+          0.1446759,
+          0.6733871,
+          0.1608796,
+          0.6875
+        ]
+      ],
+      "original": [
+        null,
+        null,
+        "G1b4c1de5ba4f03",
+        null
+      ],
+      "alternativa": [
+        null,
+        null,
+        "G1b4c1de5ba4f03",
+        "G1b4c1de5ba4f03"
+      ],
+      "indices_propostos": [
+        3
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "73162c852977406e31a7",
+      "captura": "1:4e39b963a31819d08d18e77f29715933eead4aa3efda240962c0b68d5024a1f5:imagem",
+      "face_candidata": "CAND_4e39b963a31819d0",
+      "caixas": [
+        [
+          0.7326389,
+          0.5181452,
+          0.7962963,
+          0.5504032
+        ],
+        [
+          0.8483796,
+          0.5100806,
+          0.8796296,
+          0.5241935
+        ]
+      ],
+      "original": [
+        null,
+        "Gaa933454e01e8d"
+      ],
+      "alternativa": [
+        "G59eded545b7bb5",
+        "Gaa933454e01e8d"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "63eb6523a8a3f263e4eb",
+      "captura": "1:5a7a0199c7d33590a0e85f715ae888179e9a19b1dbbc88a37afa27162ff93e9a:imagem",
+      "face_candidata": "CAND_5a7a0199c7d33590",
+      "caixas": [
+        [
+          0.5625,
+          0.0221774,
+          0.5740741,
+          0.0524194
+        ],
+        null,
+        [
+          0.6273148,
+          0.0221774,
+          0.6354167,
+          0.0403226
+        ],
+        [
+          0.6458333,
+          0.0,
+          0.6516204,
+          0.0322581
+        ],
+        null,
+        [
+          0.6643519,
+          0.0080645,
+          0.6712963,
+          0.0443548
+        ]
+      ],
+      "original": [
+        null,
+        null,
+        null,
+        "Gc7aef96d899911",
+        null,
+        "Gaa157c6e554c2d"
+      ],
+      "alternativa": [
+        null,
+        null,
+        "G8b78cdd5e80090",
+        "Gc7aef96d899911",
+        null,
+        "Gaa157c6e554c2d"
+      ],
+      "indices_propostos": [
+        2
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "1c842bbdc7eade487c19",
+      "captura": "1:645cfdd520f1e26ff8acc4fffd991a072d83c21e6de1ec428339a2a1f805c4e9:imagem",
+      "face_candidata": "CAND_645cfdd520f1e26f",
+      "caixas": [
+        [
+          0.1025943,
+          0.36875,
+          0.1320755,
+          0.3833333
+        ],
+        [
+          0.1521226,
+          0.3583333,
+          0.1709906,
+          0.375
+        ]
+      ],
+      "original": [
+        null,
+        "Gc068f3f14db05a"
+      ],
+      "alternativa": [
+        "G6f64ba0bfd8357",
+        "Gc068f3f14db05a"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "36306f77d89677fd7097",
+      "captura": "1:64b07187c119c90efb8cf8107a1534840e3039820f9c647085099332791fcda4:imagem",
+      "face_candidata": "CAND_64b07187c119c90e",
+      "caixas": [
+        [
+          0.5770833,
+          0.2847222,
+          0.6604167,
+          0.2905093
+        ],
+        [
+          0.6666667,
+          0.2743056,
+          0.7208333,
+          0.2847222
+        ]
+      ],
+      "original": [
+        null,
+        "Gbb12f85b983931"
+      ],
+      "alternativa": [
+        "G3bc5a835b0d7e8",
+        "Gbb12f85b983931"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "162d68b0d826fa592d36",
+      "captura": "1:650422a0da36b4faa9ea411f67aeeae6d00a5e64dcb48d17ea91c382f98e3014:imagem",
+      "face_candidata": "CAND_650422a0da36b4fa",
+      "caixas": [
+        [
+          0.375,
+          0.0729167,
+          0.4020833,
+          0.0787037
+        ],
+        [
+          0.4520833,
+          0.0462963,
+          0.4895833,
+          0.0532407
+        ]
+      ],
+      "original": [
+        null,
+        "G43260c294cd20c"
+      ],
+      "alternativa": [
+        "G545773f5ff2fd2",
+        "G43260c294cd20c"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "bd6d295ac0555ddf8b59",
+      "captura": "1:69bec525ca40965f088f5e65b4b0969a700db92bedb75f24b30ef3048367f70f:imagem",
+      "face_candidata": "CAND_69bec525ca40965f",
+      "caixas": [
+        [
+          0.3634259,
+          0.8266129,
+          0.4131944,
+          0.8447581
+        ],
+        [
+          0.4201389,
+          0.8125,
+          0.4444444,
+          0.828629
+        ],
+        null,
+        [
+          0.5115741,
+          0.8508065,
+          0.5439815,
+          0.8669355
+        ],
+        null,
+        [
+          0.5150463,
+          0.8185484,
+          0.5428241,
+          0.8366935
+        ]
+      ],
+      "original": [
+        null,
+        "G5b53dd12a839e8",
+        null,
+        null,
+        null,
+        "G4ae0ae3bab1cca"
+      ],
+      "alternativa": [
+        "G9632764574b9c0",
+        "G5b53dd12a839e8",
+        null,
+        null,
+        null,
+        "G4ae0ae3bab1cca"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "67fcb5f4ebec63e8fb66",
+      "captura": "1:791d805af7c8d0a28dc6ca229e65eaf2ce4833bd836eb637690ccacf12fe372e:imagem",
+      "face_candidata": "CAND_791d805af7c8d0a2",
+      "caixas": [
+        [
+          0.7729167,
+          0.0694444,
+          0.8229167,
+          0.0810185
+        ],
+        [
+          0.8541667,
+          0.0601852,
+          0.9,
+          0.0740741
+        ],
+        null,
+        [
+          0.8666667,
+          0.0729167,
+          1.0,
+          0.0925926
+        ]
+      ],
+      "original": [
+        null,
+        "Gf1117d7339756b",
+        null,
+        "G5022f41fb68d08"
+      ],
+      "alternativa": [
+        "G193e82e6f238c5",
+        "Gf1117d7339756b",
+        null,
+        "G5022f41fb68d08"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "b08a926ba80e8038271b",
+      "captura": "1:82d48a9a0e562e24c09cfe10a41c3fcfd0049ec4b18c982138c9158c7465c348:imagem",
+      "face_candidata": "CAND_82d48a9a0e562e24",
+      "caixas": [
+        [
+          0.0,
+          0.0763889,
+          0.0333333,
+          0.0914352
+        ],
+        null,
+        [
+          0.025,
+          0.0578704,
+          0.1083333,
+          0.0821759
+        ],
+        [
+          0.1041667,
+          0.0613426,
+          0.1458333,
+          0.0717593
+        ],
+        null,
+        [
+          0.2416667,
+          0.0601852,
+          0.29375,
+          0.0729167
+        ],
+        [
+          0.2958333,
+          0.0625,
+          0.3458333,
+          0.0775463
+        ]
+      ],
+      "original": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Gb4a7a6c8c0b345"
+      ],
+      "alternativa": [
+        "Gd097e515e22772",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Gb4a7a6c8c0b345"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "0f7c84a3e124edecf12d",
+      "captura": "1:8b757285db8140a1f1d8216f5e026c72813de19a4a93a378984895c148a37e50:imagem",
+      "face_candidata": "CAND_8b757285db8140a1",
+      "caixas": [
+        [
+          0.1666667,
+          0.6108871,
+          0.1759259,
+          0.6290323
+        ],
+        [
+          0.1921296,
+          0.6129032,
+          0.2210648,
+          0.6350806
+        ]
+      ],
+      "original": [
+        null,
+        null
+      ],
+      "alternativa": [
+        null,
+        "G1b4c1de5ba4f03"
+      ],
+      "indices_propostos": [
+        1
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "e46a09dbde2d159927ff",
+      "captura": "1:8fa65d3d2233701e21bf9aab9d003fd900a7c79d1998384859279263be113297:imagem",
+      "face_candidata": "CAND_8fa65d3d2233701e",
+      "caixas": [
+        [
+          0.4708333,
+          0.0,
+          0.5125,
+          0.0069444
+        ],
+        [
+          0.55,
+          0.0046296,
+          0.5666667,
+          0.0173611
+        ]
+      ],
+      "original": [
+        null,
+        "Gcbbee732ab2269"
+      ],
+      "alternativa": [
+        "G285d0baa7e9f76",
+        "Gcbbee732ab2269"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "6b940e353ab64f397a1c",
+      "captura": "1:990789ceb270175678537f302796829a7ce44afb973276eab62ac525d322edc3:imagem",
+      "face_candidata": "CAND_990789ceb2701756",
+      "caixas": [
+        [
+          0.4681604,
+          0.7854167,
+          0.4870283,
+          0.7979167
+        ],
+        [
+          0.4882075,
+          0.7541667,
+          0.5436321,
+          0.7895833
+        ],
+        [
+          0.5483491,
+          0.7479167,
+          0.5601415,
+          0.7583333
+        ]
+      ],
+      "original": [
+        "G5a564c42d890d5",
+        null,
+        null
+      ],
+      "alternativa": [
+        "G5a564c42d890d5",
+        "G74c5b993ec8af6",
+        null
+      ],
+      "indices_propostos": [
+        1
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "77e313447d2a370acd0e",
+      "captura": "1:9cfa8762757c2bcc6db1005e2c33a0b7f98e9ec1c1866c150579533b5ef49db6:imagem",
+      "face_candidata": "CAND_9cfa8762757c2bcc",
+      "caixas": [
+        [
+          0.09375,
+          0.3729839,
+          0.1122685,
+          0.4173387
+        ],
+        null,
+        [
+          0.1400463,
+          0.4012097,
+          0.1585648,
+          0.4354839
+        ],
+        null,
+        [
+          0.1481481,
+          0.4153226,
+          0.1701389,
+          0.4455645
+        ],
+        null,
+        [
+          0.1550926,
+          0.3487903,
+          0.1678241,
+          0.3891129
+        ],
+        [
+          0.1967593,
+          0.3689516,
+          0.2175926,
+          0.4274194
+        ]
+      ],
+      "original": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "alternativa": [
+        "G5d85f50539b716",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "bbb73c7eaa49e3c9190f",
+      "captura": "1:a8cea2b06d2c9467f408cc9d092af61a8bc013fb11dbac5189951b9f945edd7d:imagem",
+      "face_candidata": "CAND_a8cea2b06d2c9467",
+      "caixas": [
+        [
+          0.0145833,
+          0.1319444,
+          0.0645833,
+          0.1423611
+        ],
+        [
+          0.0875,
+          0.1261574,
+          0.1375,
+          0.1400463
+        ]
+      ],
+      "original": [
+        null,
+        null
+      ],
+      "alternativa": [
+        "G193e82e6f238c5",
+        null
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "55e060982fef03444a5d",
+      "captura": "1:c061dde9a90089b3d56f2685a8eab12fb0f69591feee133132fe0b58d04987bc:imagem",
+      "face_candidata": "CAND_c061dde9a90089b3",
+      "caixas": [
+        [
+          0.1666667,
+          0.453629,
+          0.1909722,
+          0.4616935
+        ],
+        [
+          0.2037037,
+          0.4455645,
+          0.2164352,
+          0.4516129
+        ],
+        [
+          0.2685185,
+          0.4254032,
+          0.3287037,
+          0.4435484
+        ],
+        [
+          0.3333333,
+          0.4233871,
+          0.349537,
+          0.4294355
+        ]
+      ],
+      "original": [
+        null,
+        "G9632764574b9c0",
+        "Gb13fb9af6df018",
+        "G8ce15aabbee145"
+      ],
+      "alternativa": [
+        "G62ca2cab1a5ac4",
+        "G9632764574b9c0",
+        "Gb13fb9af6df018",
+        "G8ce15aabbee145"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "a23ed2c5f8934b90c32f",
+      "captura": "1:d3b86645b3e40a17d50e1e2e8d2c71d1f88d341971115ed4de54a6c238d4c9cc:imagem",
+      "face_candidata": "CAND_d3b86645b3e40a17",
+      "caixas": [
+        [
+          0.7802734,
+          0.7517361,
+          0.7978516,
+          0.7621528
+        ],
+        [
+          0.8173828,
+          0.7413194,
+          0.828125,
+          0.7482639
+        ],
+        [
+          0.8291016,
+          0.7291667,
+          0.8554688,
+          0.7447917
+        ]
+      ],
+      "original": [
+        null,
+        "Gace94e172affea",
+        null
+      ],
+      "alternativa": [
+        null,
+        "Gace94e172affea",
+        "G0e2dd39338cbf3"
+      ],
+      "indices_propostos": [
+        2
+      ],
+      "confirmado": false
+    },
+    {
+      "linha": "541b59f2e25f902db112",
+      "captura": "1:e81cc3a1f202f9ad9c3f53fa05298663a6d3c3512c6af839b8a06ad93775ed1c:imagem",
+      "face_candidata": "CAND_e81cc3a1f202f9ad",
+      "caixas": [
+        [
+          0.6215278,
+          0.5504032,
+          0.6712963,
+          0.5806452
+        ],
+        [
+          0.6712963,
+          0.5504032,
+          0.6851852,
+          0.5665323
+        ]
+      ],
+      "original": [
+        null,
+        "G1abfda493bc916"
+      ],
+      "alternativa": [
+        "Gd4bf8e2611ebe6",
+        "G1abfda493bc916"
+      ],
+      "indices_propostos": [
+        0
+      ],
+      "confirmado": false
+    }
+  ],
+  "segmentacao": {
+    "estado": "sem_familias_novas"
+  },
+  "traducoes_confirmadas": 0,
+  "aviso": "Famílias gráficas candidatas, não grafemas ou palavras. Distância descritiva não calibrada; grupos de vistas podem duplicar faces físicas. Sem treino circular, sem alteração do corpus. Duas rodadas finitas; orçamento de 6000 ocorrências para descoberta, sem execução indefinida."
+}

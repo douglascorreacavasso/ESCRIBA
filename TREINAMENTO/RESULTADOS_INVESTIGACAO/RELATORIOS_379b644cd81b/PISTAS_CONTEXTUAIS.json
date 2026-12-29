@@ -1,0 +1,489 @@
+{
+  "versao": 1,
+  "chave": "b05a3866032e233655a829b61fa50fc4252d4f2d8689d45c44692ce29008e086",
+  "estado": "executado_exploratorio",
+  "cenarios": {
+    "base": {
+      "estado": "executado_exploratorio",
+      "temas": [
+        {
+          "id": "sol",
+          "rotulo": "12",
+          "tema": "Divindade equivalente ao Sol",
+          "conceitos": [
+            "Sol",
+            "divindade"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "sementes",
+          "rotulo": "21",
+          "tema": "Sete sementes douradas; sete males; traição ao final",
+          "conceitos": [
+            "sete sementes",
+            "ouro",
+            "tempestade",
+            "invasão",
+            "filho",
+            "esposa",
+            "traição"
+          ],
+          "estado": "sem_unidades_graficas",
+          "localizacoes": [
+            {
+              "face_candidata": "CAND_1d8ec7fc6150509d",
+              "sha256": "1d8ec7fc6150509dc75a5f68979980bb2627aab744ec19733888816da14989dc",
+              "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\1d8ec7fc6150_1000878213(1).webp",
+              "rotulos_observados": [
+                "21"
+              ],
+              "rotulos_revisados": [],
+              "linhas": 0,
+              "com_unidades": false
+            }
+          ],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "portal",
+          "rotulo": "27",
+          "tema": "Portal",
+          "conceitos": [
+            "portal"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "alquimia",
+          "rotulo": "58",
+          "tema": "Alquimia; oito elementos e quatro receitas, conforme relato",
+          "conceitos": [
+            "elemento",
+            "combinação",
+            "receita"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "projecao",
+          "rotulo": "68",
+          "tema": "Projeção mental",
+          "conceitos": [
+            "projeção",
+            "mente"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "mundos",
+          "rotulo": "81",
+          "tema": "Mundos",
+          "conceitos": [
+            "mundos"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "holograma",
+          "rotulo": "82",
+          "tema": "Holograma sólido 3D por laser e frequência",
+          "conceitos": [
+            "holograma",
+            "laser",
+            "frequência"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "processador",
+          "rotulo": "85",
+          "tema": "Cristal e anel metálico em plataforma magnética",
+          "conceitos": [
+            "processador",
+            "cristal",
+            "anel",
+            "magnetismo"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "dedos",
+          "rotulo": "88",
+          "tema": "Pontos de energia da mão esquerda",
+          "conceitos": [
+            "mão",
+            "dedos",
+            "energia"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "partituras",
+          "rotulo": null,
+          "tema": "Página com símbolos rítmicos; rótulo não localizado",
+          "conceitos": [
+            "ritmo",
+            "notação musical"
+          ],
+          "estado": "rotulo_nao_informado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "serie_sete",
+          "rotulo": null,
+          "tema": "Série de sete símbolos associados aos sete males; localização pendente",
+          "conceitos": [
+            "sete símbolos",
+            "traição"
+          ],
+          "estado": "rotulo_nao_informado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 384,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        }
+      ],
+      "grupos_com_unidades": 384,
+      "temas_localizados": 1,
+      "temas_com_unidades": 0,
+      "candidatos": 0,
+      "traducoes_confirmadas": 0,
+      "lexico_localizado": {
+        "estado": "aguarda_evidencia",
+        "motivo": "Nenhuma pista semântica localizada elegível",
+        "ancoras_recebidas": 0,
+        "ancoras_aceitas": 0,
+        "rejeitadas": [],
+        "sequencias_ancoradas": 0,
+        "interpretacoes_concorrentes": 0,
+        "hipoteses": [],
+        "traducoes_confirmadas": 0
+      }
+    },
+    "alternativa": {
+      "estado": "executado_exploratorio",
+      "temas": [
+        {
+          "id": "sol",
+          "rotulo": "12",
+          "tema": "Divindade equivalente ao Sol",
+          "conceitos": [
+            "Sol",
+            "divindade"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "sementes",
+          "rotulo": "21",
+          "tema": "Sete sementes douradas; sete males; traição ao final",
+          "conceitos": [
+            "sete sementes",
+            "ouro",
+            "tempestade",
+            "invasão",
+            "filho",
+            "esposa",
+            "traição"
+          ],
+          "estado": "sem_unidades_graficas",
+          "localizacoes": [
+            {
+              "face_candidata": "CAND_1d8ec7fc6150509d",
+              "sha256": "1d8ec7fc6150509dc75a5f68979980bb2627aab744ec19733888816da14989dc",
+              "arquivo": "PROCESSAR\\FOTOS_ORIGINAIS\\1d8ec7fc6150_1000878213(1).webp",
+              "rotulos_observados": [
+                "21"
+              ],
+              "rotulos_revisados": [],
+              "linhas": 0,
+              "com_unidades": false
+            }
+          ],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "portal",
+          "rotulo": "27",
+          "tema": "Portal",
+          "conceitos": [
+            "portal"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "alquimia",
+          "rotulo": "58",
+          "tema": "Alquimia; oito elementos e quatro receitas, conforme relato",
+          "conceitos": [
+            "elemento",
+            "combinação",
+            "receita"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "projecao",
+          "rotulo": "68",
+          "tema": "Projeção mental",
+          "conceitos": [
+            "projeção",
+            "mente"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "mundos",
+          "rotulo": "81",
+          "tema": "Mundos",
+          "conceitos": [
+            "mundos"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "holograma",
+          "rotulo": "82",
+          "tema": "Holograma sólido 3D por laser e frequência",
+          "conceitos": [
+            "holograma",
+            "laser",
+            "frequência"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "processador",
+          "rotulo": "85",
+          "tema": "Cristal e anel metálico em plataforma magnética",
+          "conceitos": [
+            "processador",
+            "cristal",
+            "anel",
+            "magnetismo"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "dedos",
+          "rotulo": "88",
+          "tema": "Pontos de energia da mão esquerda",
+          "conceitos": [
+            "mão",
+            "dedos",
+            "energia"
+          ],
+          "estado": "rotulo_nao_localizado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "partituras",
+          "rotulo": null,
+          "tema": "Página com símbolos rítmicos; rótulo não localizado",
+          "conceitos": [
+            "ritmo",
+            "notação musical"
+          ],
+          "estado": "rotulo_nao_informado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        },
+        {
+          "id": "serie_sete",
+          "rotulo": null,
+          "tema": "Série de sete símbolos associados aos sete males; localização pendente",
+          "conceitos": [
+            "sete símbolos",
+            "traição"
+          ],
+          "estado": "rotulo_nao_informado",
+          "localizacoes": [],
+          "localizacoes_ambiguas": [],
+          "grupos_alvo_com_unidades": 0,
+          "grupos_contraste_com_unidades": 385,
+          "padroes_avaliados": 0,
+          "candidatos": [],
+          "significado": null,
+          "nota": "Uma pista de página não localiza uma palavra; razão de presença é apenas prioridade de revisão."
+        }
+      ],
+      "grupos_com_unidades": 385,
+      "temas_localizados": 1,
+      "temas_com_unidades": 0,
+      "candidatos": 0,
+      "traducoes_confirmadas": 0,
+      "lexico_localizado": {
+        "estado": "aguarda_evidencia",
+        "motivo": "Nenhuma pista semântica localizada elegível",
+        "ancoras_recebidas": 0,
+        "ancoras_aceitas": 0,
+        "rejeitadas": [],
+        "sequencias_ancoradas": 0,
+        "interpretacoes_concorrentes": 0,
+        "hipoteses": [],
+        "traducoes_confirmadas": 0
+      }
+    }
+  },
+  "erro_ancoras": null,
+  "origem_pistas": "Contextos prévios do projeto e relatos do usuário; nenhum rótulo ou conceito constitui tradução.",
+  "aviso": "Grupos candidatos podem repetir faces físicas. Contraste descritivo sem validação estatística ou semântica. Âncoras são pistas revisadas pelo usuário, não traduções. Nenhuma atribuição automática de conceito a uma sequência.",
+  "traducoes_confirmadas": 0
+}

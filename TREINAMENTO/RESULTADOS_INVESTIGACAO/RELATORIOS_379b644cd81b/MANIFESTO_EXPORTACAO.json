@@ -2,24 +2,24 @@
   "arquivos": [
     {
       "arquivo": "RELATORIO.json",
-      "bytes": 190613,
-      "sha256": "a59058579bea4445240588641559a79d0b9a7164e7d993fad9cef87231e42521",
+      "bytes": 231793,
+      "sha256": "99627ae6b4a98e72743eadb9485ced0bb3417f975a76934095c44aaeb29ad894",
       "partes": [
         "RELATORIO.json"
       ]
     },
     {
       "arquivo": "RECONCILIACAO_FACES.json",
-      "bytes": 865271,
-      "sha256": "95f0ed4c66727a2c9df241284bc4ebd6574c62e1cdbffcd3f5be9dff9f8d4e63",
+      "bytes": 951999,
+      "sha256": "8d3af667d52b10a73e300b6f0108b1233dbeb6f3041c0ac04142be253085fa8b",
       "partes": [
         "RECONCILIACAO_FACES.json"
       ]
     },
     {
       "arquivo": "capturas.json",
-      "bytes": 108968492,
-      "sha256": "95da0001d77b6b46a66ad7a9235d904e45acffdd89b9be9f0cd32064b3eba7ad",
+      "bytes": 116693181,
+      "sha256": "7e97b4c4397ae2bfd8e5456670b7054a4f07566f70e643e2352d053b8ca15fca",
       "partes": [
         "capturas.json.parte-0001.bin",
         "capturas.json.parte-0002.bin"
@@ -27,8 +27,8 @@
     },
     {
       "arquivo": "recorrencias.json",
-      "bytes": 34091711,
-      "sha256": "8e14046f1784ee99d501b4bf527267d1ccb7c8b29e2fb000eb7f339816e11294",
+      "bytes": 36612373,
+      "sha256": "0205898dda57cc9678d7a21c90cc2c95db5ae324bbc5a0a29c6cdd67f6e5fea8",
       "partes": [
         "recorrencias.json"
       ]
@@ -43,34 +43,146 @@
     },
     {
       "arquivo": "CORRELACOES_TEXTUAIS.json",
-      "bytes": 1737428,
-      "sha256": "a276eeaff26fbdffd0e30388f72d711c4ab48a1537c21e2bb09ac941d0333606",
+      "bytes": 1982024,
+      "sha256": "33534c1fb5a2ae1f59774fe571efda57f24dde2c8a15cad76995c9bf42f63123",
       "partes": [
         "CORRELACOES_TEXTUAIS.json"
       ]
     },
     {
       "arquivo": "TEXTOS_PRIORITARIOS.json",
-      "bytes": 1656155,
-      "sha256": "026caa692bad69516e068155d57ad696ca2d6eab8d6f1da532d0f3077d51e270",
+      "bytes": 1752292,
+      "sha256": "aaaa818c8e4756e2b8a4e1ddf71110b83ef1fef4c02170a23f7c08175226586e",
       "partes": [
         "TEXTOS_PRIORITARIOS.json"
       ]
     },
     {
       "arquivo": "CORPUS_PROVISORIO.json",
-      "bytes": 1202656,
-      "sha256": "647a1fca5586f5af3f4858c1e5b447dd88f366fd7159644758f60a192b7ee640",
+      "bytes": 1266047,
+      "sha256": "44519aafbdcf69fe43503cbde6aae38b07f1f165c99da1aa404452fd9ead81bb",
       "partes": [
         "CORPUS_PROVISORIO.json"
       ]
     },
     {
       "arquivo": "RELATORIO_LINGUISTICO.json",
-      "bytes": 1801677,
-      "sha256": "6ad7e5b8097148a509e90d5818b736d0859a3a5776726b07cd12159801ecb20c",
+      "bytes": 2443320,
+      "sha256": "9af35a5e22f4f010837fcc58da547b48a5720466d96463ccd0709325c36a214b",
       "partes": [
         "RELATORIO_LINGUISTICO.json"
+      ]
+    },
+    {
+      "arquivo": "LIVRO_DIGITAL.json",
+      "bytes": 343592,
+      "sha256": "f5616b5db5fecd65bc18bddae7a1356ce4978404c851da9bd502fab8d768c0f9",
+      "partes": [
+        "LIVRO_DIGITAL.json"
+      ]
+    },
+    {
+      "arquivo": "LIVRO_DIGITAL.zip",
+      "bytes": 4328169,
+      "sha256": "e6a14f502776fd84640fd6479fb5bfabdd1da64d05a1a78fe92a1c72a1d15e10",
+      "partes": [
+        "LIVRO_DIGITAL.zip"
+      ]
+    },
+    {
+      "arquivo": "CATALOGO_SIMBOLOS.json",
+      "bytes": 4602022,
+      "sha256": "aa417df7cc17f792ba456d76c7d0fb55be9f77835213ccf638af57c1a5744569",
+      "partes": [
+        "CATALOGO_SIMBOLOS.json"
+      ]
+    },
+    {
+      "arquivo": "EVIDENCIAS_EXECUCAO.json",
+      "bytes": 31058,
+      "sha256": "937b291bf582180edcb0ac11452fbf427c9349a7bef82fde07c35c8b53d2c22b",
+      "partes": [
+        "EVIDENCIAS_EXECUCAO.json"
+      ]
+    },
+    {
+      "arquivo": "EVIDENCIAS_EXECUCAO.zip",
+      "bytes": 225747,
+      "sha256": "1d4c64e8fc92fd23808b6f02d27744af8d555b34d74de023e09c40a0200cb7e7",
+      "partes": [
+        "EVIDENCIAS_EXECUCAO.zip"
+      ]
+    },
+    {
+      "arquivo": "RECUPERACAO_MULTIVISTA.json",
+      "bytes": 11528,
+      "sha256": "3f28290d41dc30252cd1ffd8731604ee8838055002b74e5750966ff3cf26abcd",
+      "partes": [
+        "RECUPERACAO_MULTIVISTA.json"
+      ]
+    },
+    {
+      "arquivo": "RECUPERACAO_MULTIVISTA.zip",
+      "bytes": 2568,
+      "sha256": "1ef6c56873cda2e7494a0bb3a9f65c6bf2211620b35c3978487efb02cf8ac33c",
+      "partes": [
+        "RECUPERACAO_MULTIVISTA.zip"
+      ]
+    },
+    {
+      "arquivo": "LEITURA_MULTIVISTA.json",
+      "bytes": 1292,
+      "sha256": "769f71da174e934bb9b51e5950d8506c250375054bb09ebba476d23b902c2ba9",
+      "partes": [
+        "LEITURA_MULTIVISTA.json"
+      ]
+    },
+    {
+      "arquivo": "PISTAS_CONTEXTUAIS.json",
+      "bytes": 17629,
+      "sha256": "1d230260b82fa1876983962184a0dc0ea78c050e691bb000c8bb01045b8a0620",
+      "partes": [
+        "PISTAS_CONTEXTUAIS.json"
+      ]
+    },
+    {
+      "arquivo": "FAMILIAS_EXPERIMENTAIS.json",
+      "bytes": 24274,
+      "sha256": "c221d435c3604ea11789bbe596ee648ee222276c1fb7adddc9be6e527828335c",
+      "partes": [
+        "FAMILIAS_EXPERIMENTAIS.json"
+      ]
+    },
+    {
+      "arquivo": "GRAMATICA_CONCORRENTE.json",
+      "bytes": 200810,
+      "sha256": "0b91c8ef6646a894a20e24bdf3e77f327d780976ee94876bef0bc3f621793bff",
+      "partes": [
+        "GRAMATICA_CONCORRENTE.json"
+      ]
+    },
+    {
+      "arquivo": "HIPOTESES_ESCRITA.json",
+      "bytes": 116993,
+      "sha256": "0af923957be96af77e1902ea945bc5353d5d2c90e0710c3b3bb249bab498d66c",
+      "partes": [
+        "HIPOTESES_ESCRITA.json"
+      ]
+    },
+    {
+      "arquivo": "COMPARACAO_GRAFICA_EXTERNA.json",
+      "bytes": 475390,
+      "sha256": "cd5d2597fd215b75e1a3074eda71cf7bba51cef1f8d54181f10a4e9da119428a",
+      "partes": [
+        "COMPARACAO_GRAFICA_EXTERNA.json"
+      ]
+    },
+    {
+      "arquivo": "GRAFO_EVIDENCIAS.json",
+      "bytes": 6011278,
+      "sha256": "f02ada0e975201218592925085ab3c5c9a05de5b73fb53dc9b6bc9b77e2bcb5b",
+      "partes": [
+        "GRAFO_EVIDENCIAS.json"
       ]
     }
   ],
