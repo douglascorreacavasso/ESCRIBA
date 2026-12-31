@@ -1,12 +1,12 @@
 """Grafo de evidências da investigação atual, sem propagação de certezas."""
-import json
+import json,re
 from collections import Counter,defaultdict
 from pathlib import Path
 from .livro_digital import digest
 from .correlacao_textual import caixa
 from .retroativo import gravar
 
-VERSAO=2
+VERSAO=3
 NOME='GRAFO_EVIDENCIAS.json'
 # Apenas relatórios produzidos/retomados na execução atual.
 FONTES={'texto_prioritario':'TEXTOS_PRIORITARIOS.json','leitura_multivista':'LEITURA_MULTIVISTA.json',
@@ -14,6 +14,11 @@ FONTES={'texto_prioritario':'TEXTOS_PRIORITARIOS.json','leitura_multivista':'LEI
     'pistas_contextuais':'PISTAS_CONTEXTUAIS.json','gramatica_concorrente':'GRAMATICA_CONCORRENTE.json',
     'hipoteses_escrita':'HIPOTESES_ESCRITA.json'}
 LIMITE_FILA=200
+SHA=re.compile(r'[a-f0-9]{64}\Z')
+
+def caixa_segura(b):
+    try:return caixa(b)
+    except (TypeError,ValueError,OverflowError):return None
 
 def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
     nodes={};edges=set();rec=Counter();fila=defaultdict(list)
@@ -27,29 +32,40 @@ def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
         else:rec['aresta_sem_no']+=1
     def tarefa(tipo,alvo,prioridade,motivo,acao,**kw):
         fila[tipo].append(dict(tipo=tipo,alvo=alvo,prioridade=prioridade,motivo=motivo,acao=acao,**kw))
-    faces={}
+    faces={};referencias=defaultdict(set);faces_referencia={}
     for g in rr['grupos']:
         if cancelar():return None
         f=g['id'];r=g['referencia'];i=no('face',f,face_candidata=f,confirmada=bool(g.get('face_fisica_confirmada')),rotulos=g.get('rotulos_candidatos',[]))
         faces[f]=i
+        h=r['sha256'];referencias[h].add(f);faces_referencia[f]=h
         for papel,rs in [('referencia',[r]),('vista',g.get('vistas',[])),('detalhe',g.get('detalhes',[]))]:
             for v in rs:
                 h=v['sha256'];j=no('fotografia',h,sha256=h,arquivo=v.get('arquivo'))
                 link(i,j,papel,'reconciliacao')
     # Uma ocorrência pode ser ambígua quando aparece em mais de uma linha.
+    linhas_por_chave=Counter((l.get('face_candidata'),l.get('captura'),l.get('id')) for l in c['linhas']
+                            if isinstance(l,dict) and all(isinstance(l.get(k),str) for k in ('face_candidata','captura','id')))
     for l in c['linhas']:
         if cancelar():return None
+        if not isinstance(l,dict) or not all(isinstance(l.get(k),str) and l[k] for k in ('face_candidata','captura','id')):
+            rec['linha_invalida']+=1;continue
         f=l['face_candidata'];cap=l['captura'];sha=cap.split(':')
-        if f not in faces or len(sha)!=3 or sha[0]!='1' or sha[2]!='imagem':
+        if f not in faces or len(sha)!=3 or sha[0]!='1' or sha[2]!='imagem' or not SHA.fullmatch(sha[1]):
             rec['linha_sem_proveniencia']+=1;continue
-        if len(l['tokens'])!=len(l['caixas']):rec['linha_invalida']+=1;continue
+        # O corpus utiliza somente a vista de referência da face candidata.
+        # Um SHA compartilhado por mais de uma face nunca prova identidade.
+        if faces_referencia[f]!=sha[1] or referencias[sha[1]]!={f}:
+            rec['captura_sem_referencia_univoca']+=1;continue
+        if linhas_por_chave[(f,cap,l['id'])]!=1:
+            rec['linha_duplicada']+=1;continue
+        if not isinstance(l.get('tokens'),list) or not isinstance(l.get('caixas'),list) or len(l['tokens'])!=len(l['caixas']):rec['linha_invalida']+=1;continue
         li=no('linha',[f,cap,l['id']],linha=l['id'],captura=cap,face_candidata=f);linhas[li]=l
         link(faces[f],li,'contem_linha','corpus')
         prev=None
         for i,(t,b) in enumerate(zip(l['tokens'],l['caixas'])):
             if b is None:
                 prev=None;rec['lacunas_espaciais']+=1;continue
-            b=caixa(b)
+            b=caixa_segura(b)
             if b is None:prev=None;rec['caixa_invalida']+=1;continue
             oid=digest([sha[1],b])[:24]
             o=no('ocorrencia',[li,i],ocorrencia=oid,captura=cap,face_candidata=f,linha=l['id'],indice=i,caixa=list(b),grupo_original=t)
@@ -59,12 +75,15 @@ def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
                 g=no('grupo',t,grupo=t,confirmado=False);link(o,g,'agrupamento_original','corpus')
             if prev is not None:link(prev,o,'vizinho_registrado','corpus')
             prev=o
-    def localizar(cap,b):
+    def localizar(cap,b,face=None):
         if b is None:return None
-        bs=caixa(b)
+        bs=caixa_segura(b)
         xs=loc.get((cap,bs),[])
         if len(xs)!=1:rec['localizacao_nao_univoca']+=1;return None
-        return xs[0]
+        x=xs[0]
+        if face is not None and nodes[x]['face_candidata']!=face:
+            rec['proveniencia_divergente']+=1;return None
+        return x
     def porid(oid,face=None,sha=None):
         xs=byid.get(oid,[])
         if len(xs)!=1:rec['ocorrencia_nao_univoca']+=1;return None
@@ -80,7 +99,7 @@ def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
                      ('descritor_recuperado',fam.get('propostas_grupos_existentes',[]))]:
         for r in rs:
             if cancelar():return None
-            o=localizar(r['captura'],r['caixa']);g=r.get('grupo_candidato')
+            o=localizar(r['captura'],r['caixa'],r.get('face_candidata'));g=r.get('grupo_candidato')
             if o is None or r.get('confirmado') is not False or g not in originais or nodes[o]['grupo_original'] is not None:continue
             p=no('hipotese',[motor,o,g],motor=motor,grupo_candidato=g,confirmado=False,significado=None)
             link(o,p,'tem_proposta',motor);link(p,no('grupo',g),'sugere_grupo',motor);props[o][g].add(motor)
@@ -89,7 +108,7 @@ def construir(rr,c,rel,cancelar=lambda:False,progresso=lambda s:None):
         if g.get('confirmado') is not False:continue
         f=no('familia_experimental',g['id'],grupo=g['id'],confirmado=False)
         for r in g['membros']:
-            o=localizar(r['captura'],r['caixa'])
+            o=localizar(r['captura'],r['caixa'],r.get('face_candidata'))
             if o is not None and nodes[o]['grupo_original'] is None:link(o,f,'membro_candidato','familias_experimentais')
     graf=rel.get('referencias_graficas',{})
     for r in graf.get('estruturas_internas',{}).get('hipoteses',[]):
@@ -176,12 +195,14 @@ def executar(out,rr,c,etapas,cancelar=lambda:False,progresso=lambda s:None):
     d=construir(rr,c,rel,cancelar,progresso)
     if d is None or cancelar():return dict(estado='pausado')
     key=digest([VERSAO,d,sorted(rel),ausentes])
+    d.update(chave=key,relatorios_usados=[FONTES[k] for k in rel],etapas_ausentes=ausentes)
     if dest.is_file():
         try:
             old=json.loads(dest.read_text(encoding='utf8'))
-            if old.get('chave')==key:return resumo(old,True)
+            # A chave armazenada é um índice, não autenticação do conteúdo.
+            # Reusar apenas o artefato derivado inteiro, já recalculado.
+            if old==d:return resumo(old,True)
         except (OSError,ValueError):pass
-    d.update(chave=key,relatorios_usados=[FONTES[k] for k in rel],etapas_ausentes=ausentes)
     gravar(dest,d);return resumo(d,False)
 
 def resumo(d,reuso):
