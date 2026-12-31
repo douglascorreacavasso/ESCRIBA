@@ -1,0 +1,35 @@
+name: ESCRIBA - grafo de evidências
+on:
+  pull_request:
+    paths:
+      - 'PROGRAMA/escriba/**'
+      - 'PROGRAMA/tests/smoke_grafo_evidencias.py'
+      - '.github/workflows/escriba-grafo-evidencias.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            PROGRAMA/escriba
+            PROGRAMA/tests
+            PROGRAMA/requirements.txt
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r PROGRAMA/requirements.txt
+      - run: python -m compileall -q PROGRAMA/escriba
+      - run: python PROGRAMA/tests/smoke_grafo_evidencias.py
+      - run: python PROGRAMA/tests/smoke_reconciliacao.py
+      - run: python PROGRAMA/tests/smoke_correlacao.py
+      - run: python PROGRAMA/tests/smoke_linguistica_autonoma.py
