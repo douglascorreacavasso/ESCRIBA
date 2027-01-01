@@ -5,6 +5,7 @@ from PIL import Image,ImageTk,ImageOps
 import tkinter as tk
 from tkinter import ttk,messagebox
 from .runtime_paths import acervo_pesquisado
+from .acervo_identity_alias import resolve_acervo_namespace
 from .livro_pesquisado import LivroPesquisado
 from .tema import INK,PAPER,PANEL,TEAL
 
@@ -44,7 +45,7 @@ class Catalog:
         return Manual(ident,pr)
 class Archive:
     def __init__(self,ident,pr):
-        self.ident=ident;self.namespace=ident+':'+key(pr['base'].resolve());self.name=pr['name'];self.book=LivroPesquisado(pr['base']) if pr['ready'] else None
+        self.ident=ident;self.namespace=resolve_acervo_namespace(ident,pr['base']);self.name=pr['name'];self.book=LivroPesquisado(pr['base']) if pr['ready'] else None
     def pages(self):
         if not self.book:return []
         return [{'id':g['id'],'name':self.book.nome(i),'state':('Falta associar referência' if g.get('detalhe_pendente') else 'Marcações disponíveis • revisão pendente' if any(validbox(b) for r in self.book.linhas.get(g['id'],[]) if r.get('captura','').split(':')[1:2]==[g['referencia']['sha256']] for b in r.get('caixas',[])) else 'Sem marcações — falta validar processamento'),'index':i,'sha':g['referencia']['sha256']} for i,g in enumerate(self.book.faces)]
