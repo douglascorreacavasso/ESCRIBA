@@ -57,7 +57,7 @@ class Fixture(unittest.TestCase):
     def plan(self,j,src,sha,d,**kwargs):
         b=json.dumps(d).encode();return plan_r21_remap(b,expected_state_sha256=H(b),new_journal_root=j,source_map=kwargs.get('source_map',{sha:src}),approved_source_roots=[self.new])
     def test_r21_both_paths_and_immutable_feedback(self):
-        j,s,h,d=self.state();r=self.plan(j,s,h,d);self.assertEqual(r['state'],'verified_review_only');p=r['proposed_state']
+        j,s,h,d=self.state();r=self.plan(j,s,h,d);self.assertEqual(r['state'],'verified_review_only',r['errors']);p=r['proposed_state']
         self.assertEqual(p['sources'][h]['path'],str(s.resolve()));self.assertEqual(p['candidates']['c1']['image'],str(s.resolve()));self.assertEqual(p['candidates']['c2']['image'],'frames/c.png')
         for k in ['feedback','checkpoint','session','book_config','updated','expected_faces']:self.assertEqual(p[k],d[k])
         self.assertEqual(d['sources'][h]['path'],'E:\\old\\a.jpg');self.assertFalse(r['production_changed'])
