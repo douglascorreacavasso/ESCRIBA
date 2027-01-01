@@ -9,12 +9,16 @@ def checked(p,approved_roots,sha):
     b=next((b for b in approved_roots if r.is_relative_to(b)),None)
     if b is None:raise ValueError('Fonte fora do escopo.')
     # Check the supplied lexical path as well as resolved root.
-    original=Path(p).absolute()
-    if not original.is_relative_to(b):raise ValueError('Caminho de fonte redirecionado.')
-    cursor=b
-    for part in original.relative_to(b).parts:
-        cursor=cursor/part
+    cursor=Path(p).absolute()
+    # Windows may represent the same approved directory by an 8.3 name.
+    # Walk the supplied lexical ancestors, reject reparse points, and require
+    # a physically identical approved root; never substitute another root.
+    while True:
         if not no_redirect(cursor):raise ValueError('Caminho de fonte redirecionado.')
+        if cursor.resolve(strict=True)==b:break
+        parent=cursor.parent
+        if parent==cursor:raise ValueError('Caminho fora da raiz aprovada.')
+        cursor=parent
     if sha_file(r)!=sha:raise ValueError('SHA divergente.')
     return r
 def plan_r21_remap(state_bytes,*,expected_state_sha256,new_journal_root,source_map,approved_source_roots):
