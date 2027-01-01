@@ -1,0 +1,13 @@
+{
+  "estado": "concluido_com_revisao",
+  "faces_confirmadas": 0,
+  "grupos_candidatos": 1162,
+  "capturas": 1780,
+  "pares_planejados": 40919,
+  "pares_medidos": 40919,
+  "pares_retomados": 29532,
+  "pares_novos": 11387,
+  "pares_com_erro": 0,
+  "segundos_comparacao": 114.92,
+  "grupos_isolados": 797
+}

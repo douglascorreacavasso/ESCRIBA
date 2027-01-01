@@ -1,0 +1,82 @@
+{
+  "videos": [
+    {
+      "video": "1 a 13.mp4",
+      "sha256": "01b3f5897aeef0fa1b26469e990764604b4811f92c0649f32b454f3ad62d3ef6",
+      "amostrados": 358,
+      "selecionados": 349,
+      "score_quartil_inferior": 387.547,
+      "score_mediana": 776.86,
+      "revisar": 88
+    },
+    {
+      "video": "15 a 33 .mp4",
+      "sha256": "36cc39d4c9a828724d9ed664a3b1bb1f69034897cf950727c433cfb99bad39b8",
+      "amostrados": 314,
+      "selecionados": 302,
+      "score_quartil_inferior": 324.614,
+      "score_mediana": 707.615,
+      "revisar": 76
+    },
+    {
+      "video": "34 a 47.mp4",
+      "sha256": "583a1f87946e9c9880af085f765bd4ca0c89e7b1f4ff9009fd1ba88c0621d37a",
+      "amostrados": 225,
+      "selecionados": 225,
+      "score_quartil_inferior": 272.011,
+      "score_mediana": 518.304,
+      "revisar": 57
+    },
+    {
+      "video": "92 a 100.mp4",
+      "sha256": "24bc214239efa7663873a88f707c5711ad085e403531523f59a4acfbe4f710e6",
+      "amostrados": 188,
+      "selecionados": 187,
+      "score_quartil_inferior": 230.369,
+      "score_mediana": 431.357,
+      "revisar": 47
+    },
+    {
+      "video": "WhatsApp Video 2026-12-10 at 21.23.06.mp4",
+      "sha256": "4cff25ff7de8bd99c94f0d9842fc2d7159476660c6a464992b583dc8a6e14957",
+      "amostrados": 180,
+      "selecionados": 180,
+      "score_quartil_inferior": 320.274,
+      "score_mediana": 532.9975,
+      "revisar": 46
+    },
+    {
+      "video": "WhatsApp Video 2026-12-10 at 21.23.57.mp4",
+      "sha256": "eb0386f382b3c83a816eefe7bec36209a2a42b22423daf31c3a0836be777aa20",
+      "amostrados": 180,
+      "selecionados": 179,
+      "score_quartil_inferior": 253.016,
+      "score_mediana": 458.526,
+      "revisar": 45
+    },
+    {
+      "video": "WhatsApp Video 2026-12-10 at 21.42.00.mp4",
+      "sha256": "977a74550367332c1deb4fd3f8d77898f2281ea2bddf5ad6d751d9cfdf39c50d",
+      "amostrados": 358,
+      "selecionados": 358,
+      "score_quartil_inferior": 285.274,
+      "score_mediana": 473.416,
+      "revisar": 90
+    }
+  ],
+  "amostrados": 1803,
+  "selecionados": 1780,
+  "sha256_verificados": 1780,
+  "janelas": 303,
+  "janelas_todos_revisar": 2,
+  "folhas_explicitamente_identificadas_por_nome": 55,
+  "intervalos_sem_rotulo": [
+    "14",
+    "48–91"
+  ],
+  "videos_sem_rotulo": 3,
+  "folhas_confirmadas": 0,
+  "faces_confirmadas": 0,
+  "criterio": "Triagem relativa ao video; nitidez e contraste nao comprovam legibilidade nem cobertura. Uma recomendacao por seis segundos nao representa face unica. Todas as demais imagens preservadas.",
+  "paginas_faltantes": "Indeterminadas ate reconciliar e numerar manualmente."
+}

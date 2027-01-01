@@ -1,0 +1,17 @@
+{
+  "estado": "concluido_com_revisao",
+  "pares": 40919,
+  "estados": {
+    "insuficiente": 39645,
+    "detalhe_candidato": 592,
+    "vista_equivalente": 682
+  },
+  "grupos": 1162,
+  "grupos_multiplas_vistas": 333,
+  "grupos_isolados": 829,
+  "detalhes_pendentes": 14,
+  "conflitos": 69,
+  "confirmados": 0,
+  "ordem": "ordem temporal de fontes, nao ordem de folhas",
+  "aviso": "Candidatos por correspondencia, sem inferir identidade fisica. Nenhuma face confirmada. Ausencia de par positivo nao e prova de folha unica ou faltante."
+}
