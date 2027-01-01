@@ -1,0 +1,21 @@
+name: ESCRIBA identity and R21 remap review R1
+on:
+  push:
+    branches: [candidate/escriba-acervo-identity-remap-r1-20270101]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  identity:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s PROGRAMA/tests -p test_acervo_identity_remap.py -v
+        env:
+          PYTHONPATH: PROGRAMA
